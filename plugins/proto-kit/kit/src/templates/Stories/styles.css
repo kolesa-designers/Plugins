@@ -1,0 +1,16 @@
+.tpl-story { width: 360px; height: 800px; background: #1c1819; display: flex; flex-direction: column; font-family: var(--st-font); }
+.tpl-story__card { position: relative; flex: 1; margin-bottom: 36px; border-radius: 0 0 16px 16px; overflow: hidden; color: #fff; display: flex; flex-direction: column; }
+.tpl-story__card .st-status { background: transparent; }
+.tpl-story__steps { display: flex; gap: 4px; padding: 8px 16px 0; }
+.tpl-story__steps > span { flex: 1; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .4); }
+.tpl-story__steps > span.is-done { background: #fff; }
+.tpl-story__actions { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 8px 0; }
+.tpl-story__actions button { border: 0; background: none; color: #fff; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.tpl-story__text { padding: 44px 32px 0; }
+.tpl-story__label { display: inline-block; padding: 2px 8px; border-radius: 6px; background: #ffd338; color: #1f2329; font: 400 13px/18px var(--st-font); margin-bottom: 12px; }
+.tpl-story__text h2 { margin: 0 0 16px; font: 500 24px/30px var(--st-font); }
+.tpl-story__text ul { list-style: none; margin: 0; padding: 0; }
+.tpl-story__text li { position: relative; display: flex; gap: 12px; align-items: flex-start; font: 400 15px/22px var(--st-font); padding-bottom: 16px; }
+.tpl-story__text li:not(:last-child)::after { content: ''; position: absolute; left: 11px; top: 30px; bottom: 4px; width: 1px; background: rgba(255, 255, 255, .5); }
+.tpl-story__img { position: absolute; left: 0; top: 407px; width: 360px; height: 258px; object-fit: contain; }
+.tpl-story__btn { position: absolute; left: 16px; right: 16px; bottom: 16px; }

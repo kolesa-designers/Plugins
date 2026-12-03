@@ -1011,7 +1011,11 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Stories",
+      "implemented": true,
+      "file": "kit/src/templates/Stories/index.tsx",
+      "props": {},
+      "data": "label, title, points, image, button, count/current (прогресс), background"
      }
     },
     {
@@ -1192,7 +1196,23 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Messages",
+      "implemented": true,
+      "file": "kit/src/templates/Messages/index.tsx",
+      "props": {
+       "Messages": {
+        "prop": "tab",
+        "map": {
+         "есть сообщения": "main",
+         "Обмен": "exchange",
+         "Спам": "spam",
+         "Empty State": {
+          "empty": true
+         }
+        }
+       }
+      },
+      "data": "chats (ChatPreview: name, avatar, text, kind, unread, verified, online, read), counters; Toast(depricated) из макета не переносится"
      }
     },
     {
@@ -1214,7 +1234,11 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.ChatBot",
+      "implemented": true,
+      "file": "kit/src/templates/Messages/index.tsx",
+      "props": {},
+      "data": "title, items (date, title, text, button, time)"
      }
     },
     {
@@ -1236,7 +1260,11 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.SupportChat",
+      "implemented": true,
+      "file": "kit/src/templates/Messages/index.tsx",
+      "props": {},
+      "data": "title, items (как у T.ChatBot) + поле ввода"
      }
     },
     {
@@ -1258,7 +1286,11 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Chat",
+      "implemented": true,
+      "file": "kit/src/templates/Messages/index.tsx",
+      "props": {},
+      "data": "name, status, ad (title, price, image), warning, items (сообщения и даты)"
      }
     },
     {
@@ -3640,7 +3672,25 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Gallery",
+      "implemented": true,
+      "file": "kit/src/templates/Gallery/index.tsx",
+      "props": {
+       "Состояние": {
+        "prop": "orientation",
+        "map": {
+         "Вертикальная": "vertical",
+         "Горизонтальная": "horizontal"
+        }
+       },
+       "Скрыть интерфейс": {
+        "prop": "hideUi"
+       },
+       "Backdrop": {
+        "prop": "backdrop"
+       }
+      },
+      "data": "photo (по умолчанию заглушка), index/total, price, monthly"
      }
     },
     {

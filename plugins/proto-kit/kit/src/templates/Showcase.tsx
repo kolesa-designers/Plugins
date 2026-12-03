@@ -77,6 +77,26 @@ export default function TemplatesShowcase() {
       <div className="tplsc__row">
         <Item title="Шаг 1"><T.Onboarding /></Item>
       </div>
+      <h2 className="sc-h">Сторис · stories/storis</h2>
+      <div className="tplsc__row">
+        <Item title="Сторис"><T.Stories /></Item>
+      </div>
+      <h2 className="sc-h">ЛС · messages</h2>
+      <div className="tplsc__row">
+        <Item title="Messages=есть сообщения"><T.Messages /></Item>
+        <Item title="Messages=Обмен"><T.Messages tab="exchange" /></Item>
+        <Item title="Messages=Спам"><T.Messages tab="spam" /></Item>
+        <Item title="Messages=Empty State"><T.Messages empty /></Item>
+        <Item title="Чат с пользователем"><T.Chat /></Item>
+        <Item title="Чат-бот"><T.ChatBot /></Item>
+        <Item title="Служба заботы"><T.SupportChat /></Item>
+      </div>
+      <h2 className="sc-h">Галерея · gallery/galereya</h2>
+      <div className="tplsc__row">
+        <Item title="Вертикальная, Backdrop"><T.Gallery /></Item>
+        <Item title="Вертикальная, Скрыть интерфейс"><T.Gallery hideUi /></Item>
+        <Item title="Горизонтальная"><T.Gallery orientation="horizontal" /></Item>
+      </div>
     </div>
   )
 }

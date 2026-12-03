@@ -26,6 +26,12 @@ import * as T from './templates'
 | Экран успеха | `result/ekran-uspekha` | `T.SuccessScreen` | Кнопки → `buttons` |
 | Success_подача авто_new | `success-posting/success-podacha-avto-new` | `T.SuccessPosting` | — |
 | Онбординг | `onboarding/onbording-default` | `T.Onboarding` | — (шаг — `step`) |
+| Сторис | `stories/storis` | `T.Stories` | — |
+| ЛС: Screen | `messages/chats-list` | `T.Messages` | Messages → `tab` (main/exchange/spam), Empty State → `empty` |
+| Чат с пользователем | `messages/chat-s-polzovatelem` | `T.Chat` | — |
+| Чат-бот | `messages/chat-bot` | `T.ChatBot` | — |
+| Служба заботы | `messages/sluzhba-zaboty` | `T.SupportChat` | — |
+| Галерея | `gallery/galereya` | `T.Gallery` | Состояние → `orientation`; Скрыть интерфейс → `hideUi`; Backdrop → `backdrop` |
 
 - Данные из макета подставлены по умолчанию; тексты, карточки и блоки меняются пропами.
 - Фото объявлений в Templates — заглушки, в шаблонах тоже заглушки (передай свои через пропсы `photos`, `image`).

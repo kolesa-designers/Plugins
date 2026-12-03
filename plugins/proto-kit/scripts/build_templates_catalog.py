@@ -204,6 +204,33 @@ IMPLEMENTED = {
         "component": "T.Onboarding", "implemented": True, "file": "kit/src/templates/Onboarding/index.tsx",
         "props": {}, "data": "title, subtitle, step/steps (точки), button; герой-мокап телефона собран из HTML",
     },
+    "80d2807b715663b6ca2df0ee50af8f49c0d23b40": {  # Сторис
+        "component": "T.Stories", "implemented": True, "file": "kit/src/templates/Stories/index.tsx",
+        "props": {}, "data": "label, title, points, image, button, count/current (прогресс), background",
+    },
+    "85dbf1729f129c2fb18c63107553300509ae4ed9": {  # ЛС / Screen
+        "component": "T.Messages", "implemented": True, "file": "kit/src/templates/Messages/index.tsx",
+        "props": {"Messages": {"prop": "tab", "map": {"есть сообщения": "main", "Обмен": "exchange", "Спам": "spam", "Empty State": {"empty": True}}}},
+        "data": "chats (ChatPreview: name, avatar, text, kind, unread, verified, online, read), counters; Toast(depricated) из макета не переносится",
+    },
+    "f29ab9cba21a08e13aa726f2d5dc5292d2b67a50": {  # Чат с пользователем
+        "component": "T.Chat", "implemented": True, "file": "kit/src/templates/Messages/index.tsx",
+        "props": {}, "data": "name, status, ad (title, price, image), warning, items (сообщения и даты)",
+    },
+    "39a12b151a905ab4450cbf37f09fd0329a29e536": {  # Чат-бот
+        "component": "T.ChatBot", "implemented": True, "file": "kit/src/templates/Messages/index.tsx",
+        "props": {}, "data": "title, items (date, title, text, button, time)",
+    },
+    "56f0d55fed4ba0fd7de8998021db6469fd2bc608": {  # Служба заботы
+        "component": "T.SupportChat", "implemented": True, "file": "kit/src/templates/Messages/index.tsx",
+        "props": {}, "data": "title, items (как у T.ChatBot) + поле ввода",
+    },
+    "c1904b99f23f4a8b3723de3e353ec804a26407af": {  # Галерея
+        "component": "T.Gallery", "implemented": True, "file": "kit/src/templates/Gallery/index.tsx",
+        "props": {"Состояние": {"prop": "orientation", "map": {"Вертикальная": "vertical", "Горизонтальная": "horizontal"}},
+                  "Скрыть интерфейс": {"prop": "hideUi"}, "Backdrop": {"prop": "backdrop"}},
+        "data": "photo (по умолчанию заглушка), index/total, price, monthly",
+    },
 }
 
 # Из какой ДС собран раздел (по ключам вложенных инстансов, сверено с components.json и steppe.json).
