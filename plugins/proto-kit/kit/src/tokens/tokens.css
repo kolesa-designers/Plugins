@@ -1,0 +1,48 @@
+/*
+ * Токены Kolesa DS для прототипов (тема kolesa, светлая).
+ * ЧЕРНОВИК: несколько значений взяты из спек Badge/Input в Figma (03.12.2026).
+ * Истина — core-styles (ADR-001). Заменить целиком, когда появится доступ
+ * к пакету design-tokens или к Figma-переменным Semantic.
+ */
+:root {
+  --color-text-main: #242933;
+  --color-text-additional: #808a9c;
+  --color-text-inverse: #ffffff;
+  --color-action-primary: #1a7beb;
+  --color-element-fill-light: #f0f2f5;
+  --color-error-validation: #fc2e2b;
+  --color-success-back-alt: #19b526;
+  --color-highlight-yellow: #ffdc4f;
+  --color-back-layer3: #ffffff;
+
+  --radius-200: 4px;
+  --radius-250: 6px;
+  --radius-300: 8px;
+  --radius-400: 12px;
+
+  --space-300: 2px;
+  --space-350: 4px;
+  --space-375: 6px;
+  --space-400: 8px;
+  --space-450: 12px;
+  --space-500: 16px;
+
+  --font-family: 'Golos Text', system-ui, -apple-system, sans-serif;
+  --body-500: 400 16px/20px var(--font-family);
+  --caption-500: 400 12px/16px var(--font-family);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  color: var(--color-text-main);
+  background: #e5e7eb;
+}
+
+.device {
+  width: 375px;
+  min-height: 812px;
+  margin: 24px auto;
+  background: var(--color-back-layer3);
+  overflow: hidden;
+}
