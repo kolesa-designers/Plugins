@@ -1,0 +1,14 @@
+.tpl-sp { background: var(--st-bg-surface-1); color: var(--st-fg-default); min-height: 800px; font-family: var(--st-font); }
+.tpl-sp__head { padding: 60px 16px 0; text-align: center; }
+.tpl-sp__head h1 { margin: 0 0 8px; font: 500 24px/29px var(--st-font); }
+.tpl-sp__head p { margin: 0; font: 400 15px/22px var(--st-font); }
+.tpl-sp__preview { position: relative; height: 260px; margin-top: 16px; display: flex; justify-content: center; }
+.tpl-sp__halo { position: absolute; top: 20px; width: 240px; height: 240px; border-radius: 50%; background: #e9f2fd; }
+.tpl-sp__timer { position: absolute; top: 10px; z-index: 1; width: 32px; height: 32px; border-radius: 50%; background: #ffd43b; display: flex; align-items: center; justify-content: center; color: #242933; }
+.tpl-sp__card { position: relative; margin-top: 40px; width: 260px; height: 152px; box-sizing: border-box; padding: 12px; border-radius: 8px; background: #fff; box-shadow: 0 2px 12px rgba(36, 41, 51, .14); display: flex; flex-direction: column; gap: 4px; }
+.tpl-sp__title { font: 400 14px/20px var(--st-font); }
+.tpl-sp__price { font: 500 16px/22px var(--st-font); }
+.tpl-sp__row { display: flex; gap: 8px; margin-top: 4px; }
+.tpl-sp__params { font: 400 12px/16px var(--st-font); }
+.tpl-sp__foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font: 400 12px/16px var(--st-font); color: var(--st-fg-muted); }
+.tpl-sp__btns { padding: 16px; display: flex; flex-direction: column; gap: 12px; background: var(--st-bg-surface-1); }

@@ -1,0 +1,71 @@
+/* Боттомшит оплаты (Steppe) */
+.tpl-pay { width: 360px; box-sizing: border-box; padding: 8px 16px 24px; display: flex; flex-direction: column; gap: 12px; background: #fff; border-radius: 16px 16px 0 0; font-family: var(--st-font); color: var(--st-fg-default); box-shadow: 0 -4px 24px rgba(0,0,0,.08); }
+.tpl-pay__grip { align-self: center; width: 36px; height: 4px; border-radius: 2px; background: #d5dae0; margin-bottom: 4px; }
+.tpl-pay__grip--light { background: rgba(255,255,255,.6); }
+.tpl-pay h3 { margin: 0; font: 500 20px/28px var(--st-font); }
+.tpl-pay__brand { width: 32px; height: 20px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; font: 700 9px/1 var(--st-font); flex: none; }
+.tpl-pay__ad { display: flex; gap: 12px; align-items: center; }
+.tpl-pay__ad img { width: 56px; height: 42px; border-radius: 6px; object-fit: cover; flex: none; }
+.tpl-pay__ad > div { display: flex; flex-direction: column; font: 400 13px/18px var(--st-font); color: var(--st-fg-muted); }
+.tpl-pay__ad b { font: 400 15px/20px var(--st-font); color: var(--st-fg-default); }
+.tpl-pay__ad--ok { padding: 12px; border-radius: 8px; background: var(--st-bg-surface-1, #f4f6f8); }
+.tpl-pay__ad--ok img { width: 88px; height: 66px; }
+.tpl-pay__sum { display: flex; justify-content: space-between; gap: 12px; font: 500 17px/24px var(--st-font); }
+.tpl-pay__sum b { font-weight: 500; }
+.tpl-pay__line { margin: -8px 0 0; font: 400 13px/18px var(--st-font); color: var(--st-fg-muted); }
+.tpl-pay__bullets { margin: -4px 0 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 4px; font: 400 13px/18px var(--st-font); color: var(--st-fg-muted); }
+.tpl-pay__check { display: flex; align-items: center; justify-content: space-between; padding: 4px 0; font: 400 15px/20px var(--st-font); }
+.tpl-pay__methods { display: flex; flex-direction: column; }
+.tpl-pay__method { display: flex; align-items: center; gap: 12px; padding: 12px 0; border: 0; border-bottom: 1px solid #eef0f3; background: none; text-align: left; cursor: pointer; font: 400 15px/20px var(--st-font); color: inherit; }
+.tpl-pay__method > span:not(.tpl-pay__brand) { flex: 1; }
+.tpl-pay__method > svg, .tpl-pay__method > .st-icon { flex: none; }
+.tpl-pay__btns { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.tpl-pay__note { display: flex; gap: 12px; align-items: flex-start; }
+.tpl-pay__note > div { display: flex; flex-direction: column; gap: 4px; font: 400 13px/18px var(--st-font); color: var(--st-fg-muted); }
+.tpl-pay__note b { font: 500 17px/24px var(--st-font); color: var(--st-fg-default); }
+.tpl-pay__okhead { display: flex; align-items: center; gap: 8px; font: 500 17px/24px var(--st-font); }
+.tpl-pay__okhead b { font-weight: 500; }
+
+/* Акция на продвижение */
+.tpl-promo__card { display: flex; flex-direction: column; gap: 12px; padding: 12px; border-radius: 12px; background: #fff6ed; border: 1px solid #ffd8b0; }
+.tpl-promo__icons { display: flex; align-items: center; gap: 4px; font: 400 13px/18px var(--st-font); color: var(--st-fg-muted); }
+.tpl-promo__icons span { margin-left: 4px; }
+.tpl-promo__text { margin: -4px 0 4px; font: 400 15px/20px var(--st-font); color: var(--st-fg-muted); }
+
+/* Kolesa Plus */
+.tpl-plus { width: 360px; min-height: 800px; display: flex; flex-direction: column; font-family: var(--st-font); color: var(--st-fg-default); background: linear-gradient(180deg, #0f1b2d 0%, #13294a 100%); }
+.tpl-plus .st-status { background: transparent; color: #fff; }
+.tpl-plus__hero { position: relative; padding: 48px 16px 0; color: #fff; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.tpl-plus__back { position: absolute; left: 8px; top: 4px; width: 40px; height: 40px; border: 0; background: none; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.tpl-plus__hero h1 { margin: 0 0 8px; font: 700 28px/36px var(--st-font); background: linear-gradient(90deg, #ffd15c, #ff8a5c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tpl-plus__hero p { margin: 0 0 16px; font: 400 15px/20px var(--st-font); color: rgba(255,255,255,.8); max-width: 300px; }
+.tpl-plus__hero img { width: 200px; height: 121px; object-fit: contain; }
+.tpl-plus__sheet { flex: 1; margin-top: 8px; padding: 20px 16px 24px; background: #fff; border-radius: 16px 16px 0 0; display: flex; flex-direction: column; }
+.tpl-plus__sheet h2 { margin: 0 0 8px; font: 500 20px/28px var(--st-font); }
+.tpl-plus__row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border: 0; background: none; text-align: left; cursor: pointer; font: 400 15px/20px var(--st-font); color: inherit; }
+.tpl-plus__row > span:nth-child(2) { flex: 1; }
+.tpl-plus__ic { width: 36px; height: 36px; border-radius: 10px; background: #e8f2fd; display: flex; align-items: center; justify-content: center; flex: none; }
+.tpl-plus__sheet .st-button { margin-top: 16px; }
+
+/* Боттомшит преимуществ Plus */
+.tpl-pf { width: 360px; border-radius: 16px 16px 0 0; overflow: hidden; font-family: var(--st-font); color: var(--st-fg-default); background: #fff; box-shadow: 0 -4px 24px rgba(0,0,0,.08); }
+.tpl-pf__top { padding: 8px 24px 24px; background: linear-gradient(180deg, #13294a 0%, #1e4b86 100%); display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.tpl-pf__card { align-self: stretch; padding: 12px; border-radius: 12px; background: #fff; display: flex; flex-direction: column; gap: 8px; }
+.tpl-pf__cardhead { display: flex; align-items: center; gap: 8px; font: 400 13px/18px var(--st-font); color: var(--st-fg-muted); }
+.tpl-pf__cardhead b { flex: 1; font: 500 15px/20px var(--st-font); color: var(--st-fg-default); }
+.tpl-pf__plus { padding: 0 6px; border-radius: 4px; background: linear-gradient(90deg, #ffd15c, #ff8a5c); color: #13294a; font: 700 10px/16px var(--st-font); }
+.tpl-pf__price { display: flex; justify-content: space-between; padding: 8px; border-radius: 8px; font: 400 13px/18px var(--st-font); color: var(--st-fg-muted); }
+.tpl-pf__price > span:last-child { display: flex; flex-direction: column; align-items: flex-end; }
+.tpl-pf__price b { font: 500 15px/20px var(--st-font); color: var(--st-fg-default); }
+.tpl-pf__price i { font-style: normal; }
+.tpl-pf__price--hl { background: #e8f2fd; }
+.tpl-pf .is-down { color: #2fb344; }
+.tpl-pf .is-up { color: #f04438; }
+.tpl-pf__p { margin: 0; font: 400 13px/18px var(--st-font); color: var(--st-fg-muted); }
+.tpl-pf__toggle { display: flex; align-items: center; justify-content: space-between; font: 400 15px/20px var(--st-font); }
+.tpl-pf__body { padding: 20px 16px 24px; display: flex; flex-direction: column; gap: 8px; text-align: center; }
+.tpl-pf__body h3 { margin: 0; font: 500 20px/28px var(--st-font); }
+.tpl-pf__body p { margin: 0; font: 400 15px/20px var(--st-font); color: var(--st-fg-muted); }
+.tpl-pf__dots { display: flex; justify-content: center; gap: 6px; margin: 8px 0; }
+.tpl-pf__dots i { width: 6px; height: 6px; border-radius: 3px; background: #d5dae0; }
+.tpl-pf__dots i.is-active { width: 16px; background: var(--st-accent-default); }
