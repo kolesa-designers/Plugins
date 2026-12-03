@@ -38,6 +38,11 @@
 | ResultState (ResultBanner) | success/warning/error, заголовок, описание | **иллюстрация — заглушка** (круг + иконка): растровые plug-* из Figma не скачать из облака; передай `illustration`, если нужна точная |
 | EmptyState | S/M, иллюстрация, описание, кнопка | иллюстрация — заглушка, см. выше |
 | UnavailableState | нет интернета, что-то пошло не так, не найдено, заблокировано (тексты из мастера) | иллюстрация — заглушка; экран UnavailablePage = state + кнопка в ButtonBar |
+| CellCard | S/M, primary/secondary, caption, подзаголовок, левый/правый слоты, hover/pressed | цвет caption/subtitle — secondary по аналогии с Cell (не сверен) |
+| CategoryCard | XL/L/M/S, NEW, skeleton | **иллюстрации — заглушки**, передай `image` |
+| StoriesItem · StoriesGroup | new/viewed/skeleton, лента | полноэкранный .Stories не входит — собирай экраном |
+| CabinetCard | шапка (бейдж, цена, заголовок, город, услуги, ID), слот, skeleton | — |
+| ServiceCard | default/secondary/promo, иконка, цена, скидка | — |
 
 Общее:
 - **Иконки** (`Icon`) — упрощённый набор, похожий на Core Icons. Настоящие SVG из библиотеки иконок ещё не перенесены.

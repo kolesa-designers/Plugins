@@ -99,6 +99,9 @@
 
   /* highlight */
   --colors-highlight-red: #fc2e2b;
+  --colors-label-new: #fc2e2b;          /* бейдж NEW (CategoryCard) */
+  --colors-active-primary: #1a7beb;     /* кольцо новой истории (StoriesItem) */
+  --colors-transparent-white-40: rgba(255, 255, 255, 0.4);
   --colors-highlight-red-light: #ffebea;
   --colors-highlight-yellow: #ffdc4f;
   --colors-highlight-orange: #e56300;

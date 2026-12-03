@@ -4,7 +4,8 @@ import { useState, type ReactNode } from 'react'
 import { Badge, Button, ButtonBar, Cell, CellImage, ChipGroup, Chip, ChipSelect, Input, NavBar, ProductCard, TabBar, type BadgeColor,
   Checkbox, RadioButton, RadioGroup, Toggle, Select, SearchBar, InputSearch, Link,
   Divider, Spinner, ProgressBar, ProgressCircle, StepBar, Tooltip, Rating, PaidIconsGroup, Logo, BadgePlus, Image, FAB,
-  NoticeBanner, ResultState, EmptyState, UnavailableState } from '../components'
+  NoticeBanner, ResultState, EmptyState, UnavailableState,
+  CellCard, CategoryCard, StoriesGroup, CabinetCard, ServiceCard } from '../components'
 
 function Section({ id, title, children, pad = true }: { id: string; title: string; children: ReactNode; pad?: boolean }) {
   return (
@@ -204,6 +205,37 @@ export default function Showcase() {
         <EmptyState size="m" title="Нет сохранённых поисков" />
         <UnavailableState variant="no-internet" />
         <UnavailableState variant="not-found" action={false} />
+      </Section>
+
+      <Section id="cards" title="CellCard · ServiceCard · CabinetCard">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, background: 'var(--colors-back-layer2)', margin: -16, padding: 16 }}>
+          <CellCard title="Мои объявления" caption="12" subtitle="3 активных" left={<CellImage />} right="chevron" onClick={() => {}} />
+          <CellCard size="m" title="Кошелёк" subtitle="Баланс 5 000 ₸" right="chevron" onClick={() => {}} />
+          <ServiceCard icon="placeholder" title="Турбо х10" subtitle="10 поднятий в топ за 7 дней" price="2 500 ₸" discount="−50%" onClick={() => {}} />
+          <ServiceCard color="promo" icon="placeholder" title="Стать VIP на 3 дня" price="1 200 ₸" onClick={() => {}} />
+          <CabinetCard title="13 000 ₸" subtitle="2-комнатная квартира · 58 м² посуточно" label="Алматы" id="ID 182736455" badge="Активно" services={['crown', 'fire']} onClick={() => {}}>
+            <span style={{ color: 'var(--colors-text-secondary)' }}>23 просмотра · +1 сегодня</span>
+          </CabinetCard>
+          <CabinetCard skeleton />
+        </div>
+      </Section>
+
+      <Section id="categories" title="CategoryCard · Stories" pad={false}>
+        <div style={{ display: 'flex', gap: 8, padding: '0 16px', flexWrap: 'wrap' }}>
+          <CategoryCard size="xl" title="Легковые" isNew />
+          <CategoryCard size="l" title="Спецтехника" />
+          <CategoryCard size="xl" title="Легковые" skeleton />
+        </div>
+        <div style={{ display: 'flex', gap: 8, padding: '16px 16px 0', flexWrap: 'wrap' }}>
+          <CategoryCard size="m" title="Мото" isNew />
+          <CategoryCard size="m" title="Запчасти" />
+          <CategoryCard size="s" title="Шины" isNew />
+          <CategoryCard size="s" title="Диски" />
+          <CategoryCard size="s" title="Шины" skeleton />
+        </div>
+        <div style={{ paddingTop: 16 }}>
+          <StoriesGroup items={[{ label: 'Новинки недели' }, { label: 'Скидки' }, { label: 'Как продать' }, { label: 'Кредит', state: 'viewed' }, { state: 'skeleton' }]} />
+        </div>
       </Section>
 
       <Section id="chips" title="ChipGroup" pad={false}>

@@ -1,0 +1,8 @@
+.kds-stories { display: flex; gap: 6px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
+.kds-stories::-webkit-scrollbar { display: none; }
+.kds-story { flex: none; width: 90px; height: 90px; padding: 3px; border-radius: 18px; border: 0; background: none; cursor: pointer; box-sizing: border-box; }
+.kds-story--new { box-shadow: inset 0 0 0 1px var(--colors-active-primary); }
+.kds-story__content { position: relative; width: 84px; height: 84px; border-radius: 16px; overflow: hidden; }
+.kds-story__label { position: absolute; left: 6px; right: 6px; bottom: 6px; font: 600 10px/12px var(--font-family); color: var(--colors-text-main); text-align: left; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.kds-skeleton { background: linear-gradient(90deg, var(--colors-element-fill-light) 0%, var(--colors-back-base) 50%, var(--colors-element-fill-light) 100%); background-size: 200% 100%; animation: kds-skel 1.2s linear infinite; }
+@keyframes kds-skel { from { background-position: 200% 0; } to { background-position: 0 0; } }

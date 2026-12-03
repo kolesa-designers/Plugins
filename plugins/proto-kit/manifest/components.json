@@ -743,6 +743,277 @@
       ]
     },
     {
+      "id": "cellcard",
+      "name": "CellCard",
+      "figma": {
+        "componentSetKey": "def2ff7ef60d4e3b17d6931f6628a02aab9501b6",
+        "setName": "CellCard",
+        "library": "Cell",
+        "masterFile": "a5zkLOl4XqO52wt22n01qC",
+        "masterUrl": "https://www.figma.com/design/a5zkLOl4XqO52wt22n01qC?node-id=19548-3469",
+        "publishedVariants": 12,
+        "variantAxes": {
+          "Size": [
+            "M",
+            "S"
+          ],
+          "State": [
+            "Default",
+            "Hover",
+            "Pressed"
+          ],
+          "Color": [
+            "Primary",
+            "Secondary"
+          ]
+        },
+        "properties": {
+          "hasSubtitle": "boolean",
+          "hasLeftSlot": "boolean",
+          "hasRightSlot": "boolean"
+        }
+      },
+      "status": {
+        "design": "done",
+        "vue": "done",
+        "readiness": "Не готов",
+        "tableName": "CellCard"
+      },
+      "code": {
+        "component": "CellCard",
+        "implemented": true,
+        "props": {
+          "title": "Title",
+          "caption": "Caption справа от заголовка",
+          "subtitle": "Subtitle (если hasSubtitle)",
+          "left": "левый слот 40×40 (hasLeftSlot)",
+          "right": "'chevron' или узел (hasRightSlot)",
+          "size": "Size → s|m",
+          "color": "Color → primary|secondary",
+          "onClick": "State Hover/Pressed — поведение"
+        }
+      },
+      "notes": [
+        "Цвет Caption и Subtitle взят secondary по аналогии с Cell — мастер не дал прочитать слой (read-only)."
+      ]
+    },
+    {
+      "id": "categorycard",
+      "name": "CategoryCard",
+      "figma": {
+        "componentSetKey": "a66de1a2620c51ababf31f3ce881c15d33487fb0",
+        "setName": "Assets/CategoryCard",
+        "library": "Categories",
+        "masterFile": "AMfrGA17bl2Y1sGjh1KxEq",
+        "masterUrl": "https://www.figma.com/design/AMfrGA17bl2Y1sGjh1KxEq?node-id=139-4",
+        "publishedVariants": 8,
+        "variantAxes": {
+          "Size": [
+            "XL",
+            "L",
+            "M",
+            "S"
+          ],
+          "State": [
+            "Default",
+            "Skeleton"
+          ]
+        },
+        "properties": {
+          "Title": "text",
+          "Text": "text",
+          "hasNew": "boolean",
+          "Change Illustration XL/L/M/S": "instance_swap"
+        },
+        "related": [
+          {
+            "name": "CategoriesKolesa / CategoriesKrisha",
+            "note": "готовые наборы категорий продукта — собирай из CategoryCard"
+          }
+        ]
+      },
+      "status": {
+        "design": "done",
+        "vue": "done",
+        "ios": "done",
+        "android": "done",
+        "readiness": "Готов",
+        "tableName": "CategoryCard"
+      },
+      "code": {
+        "component": "CategoryCard",
+        "implemented": true,
+        "props": {
+          "title": "Text",
+          "size": "Size → xl|l|m|s",
+          "isNew": "hasNew → Badge S Red pill «NEW»",
+          "image": "Change Illustration (URL или узел)",
+          "skeleton": "State=Skeleton"
+        }
+      },
+      "notes": [
+        "Иллюстрации категорий — растровые ассеты Figma, из облака не скачать: без image рисуется заглушка."
+      ]
+    },
+    {
+      "id": "stories",
+      "name": "StoriesItem / StoriesGroup",
+      "figma": {
+        "componentSetKey": "28fb8e53e4b08c6a8fd102536aac910724641aa1",
+        "setName": "Assets/StoriesItem",
+        "library": "Stories",
+        "masterFile": "yE4EiufbqgTaUYC7ZSqNt7",
+        "masterUrl": "https://www.figma.com/design/yE4EiufbqgTaUYC7ZSqNt7?node-id=4233-128",
+        "publishedVariants": 3,
+        "variantAxes": {
+          "State": [
+            "New",
+            "Viewed",
+            "Skeleton"
+          ]
+        },
+        "properties": {
+          "ChangeImage": "instance_swap"
+        },
+        "related": [
+          {
+            "name": "StoriesGroup",
+            "key": "d4063efb3b723e0a47a17e1d218956b4a9acf449",
+            "note": "лента историй → <StoriesGroup items>"
+          },
+          {
+            "name": ".Stories",
+            "note": "полноэкранный просмотр (служебный) — собирать экраном"
+          }
+        ]
+      },
+      "status": {
+        "design": "done",
+        "vue": "done",
+        "ios": "done",
+        "android": "done",
+        "readiness": "Готов",
+        "tableName": "Stories"
+      },
+      "code": {
+        "component": "StoriesItem",
+        "implemented": true,
+        "props": {
+          "label": "Label",
+          "image": "ChangeImage (URL)",
+          "state": "State → new|viewed|skeleton",
+          "StoriesGroup.items": "массив StoriesItem"
+        }
+      }
+    },
+    {
+      "id": "cabinetcard",
+      "name": "CabinetCard",
+      "figma": {
+        "componentSetKey": "f41edb5b1a6d6f49d0ff4d84c3c15b374b9c1901",
+        "setName": "CabinetCard",
+        "library": "CabinetCard",
+        "masterFile": "MNRDvABPnoSpoUK3p3SwlQ",
+        "masterUrl": "https://www.figma.com/design/MNRDvABPnoSpoUK3p3SwlQ?node-id=43-2074",
+        "publishedVariants": 2,
+        "variantAxes": {
+          "State": [
+            "Default",
+            "Skeleton"
+          ]
+        },
+        "properties": {
+          "Slot": "slot",
+          "hasSlot": "boolean"
+        },
+        "related": [
+          {
+            "name": ".assets/Product summary",
+            "key": "87d7f6e9ddca7786fde6d347ecc460e201ff655e",
+            "note": "шапка: Title, Subtitle, Label, ID + hasTitle/hasSubtitle/hasLabel/hasID/hasServiceIcons/hasBadge/hasRow"
+          }
+        ]
+      },
+      "status": {
+        "design": "done",
+        "vue": "done",
+        "ios": "backlog",
+        "android": "backlog",
+        "readiness": "Не готов",
+        "tableName": "CabinetCard"
+      },
+      "code": {
+        "component": "CabinetCard",
+        "implemented": true,
+        "props": {
+          "title": "Title (цена)",
+          "subtitle": "Subtitle",
+          "label": "Label (город)",
+          "id": "ID",
+          "image": "Image",
+          "badge": "текст Badge M Green (hasBadge)",
+          "services": "hasServiceIcons → PaidIconsGroup S",
+          "children": "Slot (hasSlot)",
+          "skeleton": "State=Skeleton"
+        }
+      },
+      "notes": [
+        "Набор не опубликован в библиотеке (снимок базы знаний: «Опубликованных наборов нет»)."
+      ]
+    },
+    {
+      "id": "servicecard",
+      "name": "ServiceCard",
+      "figma": {
+        "componentSetKey": "9f23da1e31316db84f6f7ed18c53189d5ab11e75",
+        "setName": "ServiceCard",
+        "library": "ServiceCard",
+        "masterFile": "JpMN2GazVp9zVdORqMCoV1",
+        "masterUrl": "https://www.figma.com/design/JpMN2GazVp9zVdORqMCoV1?node-id=9-343",
+        "publishedVariants": 3,
+        "variantAxes": {
+          "color": [
+            "Default",
+            "Secondary",
+            "Promo"
+          ]
+        },
+        "properties": {
+          "Title": "text",
+          "Subtitle": "text",
+          "Icon": "instance_swap",
+          "hasIcon": "boolean",
+          "Price": "boolean",
+          "Discount": "boolean",
+          "hasSubtitle": "boolean"
+        }
+      },
+      "status": {
+        "design": "done",
+        "vue": "done",
+        "ios": "backlog",
+        "android": "backlog",
+        "readiness": "Не готов",
+        "tableName": "ServiceCard"
+      },
+      "code": {
+        "component": "ServiceCard",
+        "implemented": true,
+        "props": {
+          "title": "Title",
+          "subtitle": "Subtitle (hasSubtitle)",
+          "icon": "Icon (hasIcon)",
+          "price": "Price → Badge L Blue-soft",
+          "discount": "Discount → Badge S Red, только с subtitle",
+          "color": "color → default|secondary|promo",
+          "onClick": "вся карточка"
+        }
+      },
+      "notes": [
+        "Набор не опубликован в библиотеке (снимок базы знаний)."
+      ]
+    },
+    {
       "id": "noticebanner",
       "name": "NoticeBanner",
       "figma": {
