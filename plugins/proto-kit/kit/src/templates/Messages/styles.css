@@ -41,5 +41,4 @@
 .tpl-chat__bot p { margin: 0; font: 400 13px/20px var(--st-font); white-space: pre-line; }
 .tpl-chat__input { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: #fff; border-top: 1px solid #e6e9ee; }
 .tpl-chat__field { flex: 1; padding: 10px 16px; border-radius: 12px; background: #f2f4f7; color: var(--st-fg-muted); font: 400 15px/20px var(--st-font); }
-.tpl-msg__read { display: inline-block; vertical-align: -3px; margin-right: 4px; }
 .tpl-msg__text--link { -webkit-line-clamp: 1; word-break: break-all; }

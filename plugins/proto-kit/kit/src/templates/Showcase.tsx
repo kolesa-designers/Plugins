@@ -97,6 +97,34 @@ export default function TemplatesShowcase() {
         <Item title="Вертикальная, Скрыть интерфейс"><T.Gallery hideUi /></Item>
         <Item title="Горизонтальная"><T.Gallery orientation="horizontal" /></Item>
       </div>
+      <h2 className="sc-h">Пейволы · paywalls</h2>
+      <div className="tplsc__row">
+        <Item title="Пейвол _ new, Selected=Basic"><T.Paywall /></Item>
+        <Item title="Пейвол _ new, Selected=Gold"><T.Paywall tier="gold" /></Item>
+        <Item title="Пейвол _ new, Selected=Premium"><T.Paywall tier="premium" /></Item>
+        <Item title="Пейвол _ лк"><T.PaywallCabinet /></Item>
+        <Item title="Сверхлимит"><T.OverLimit /></Item>
+        <Item title="Выбор кабинета"><T.CabinetOffer /></Item>
+        <Item title="Выбор кабинета, Тип=Продавец"><T.PublishCabinet /></Item>
+        <Item title="Выбор кабинета, Тип=Дилер"><T.PublishCabinet type="dealer" /></Item>
+      </div>
+      <h2 className="sc-h">Оплата и промо · payment-sheets, promo</h2>
+      <div className="tplsc__row">
+        <Item title="Оплата, Тип=ТОП"><T.PaymentSheet /></Item>
+        <Item title="Оплата, Тип=VIP, со счёта"><T.PaymentSheet service="vip" methods={false} /></Item>
+        <Item title="Оплата, Тип=Сверхлимит"><T.PaymentSheet service="overlimit" method="kaspi" /></Item>
+        <Item title="Оплата, Успех"><T.PaymentSheet success /></Item>
+        <Item title="Сверхлимит, не оплачено"><T.PaymentSheet service="overlimit-unpaid" /></Item>
+        <Item title="Способы оплаты"><T.PaymentMethodsSheet /></Item>
+        <Item title="Акция на продвижение"><T.PromoSheet /></Item>
+      </div>
+      <h2 className="sc-h">Kolesa Plus · kolesa-plus</h2>
+      <div className="tplsc__row">
+        <Item title="Подписка Kolesa Plus"><T.KolesaPlus /></Item>
+        <Item title="Plus active"><T.KolesaPlus active /></Item>
+        <Item title="Преимущество: изменение цены"><T.PlusFeatureSheet /></Item>
+        <Item title="Преимущество: частные продавцы"><T.PlusFeatureSheet feature="private-sellers" /></Item>
+      </div>
     </div>
   )
 }

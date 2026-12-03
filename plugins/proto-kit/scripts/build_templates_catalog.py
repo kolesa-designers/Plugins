@@ -231,6 +231,54 @@ IMPLEMENTED = {
                   "Скрыть интерфейс": {"prop": "hideUi"}, "Backdrop": {"prop": "backdrop"}},
         "data": "photo (по умолчанию заглушка), index/total, price, monthly",
     },
+    # Партия 3c — пейволы, оплата, промо, Kolesa Plus
+    "5173470847d11396949cd9ea6b7584d73aac0146": {  # Пейвол _ new
+        "component": "T.Paywall", "implemented": True, "file": "kit/src/templates/Paywalls/index.tsx",
+        "props": {"Selected": {"prop": "tier", "map": {"Basic": "start", "Gold": "gold", "Premium": "premium"}}},
+        "data": "options (пакеты ТОПов и цены по тарифу)",
+    },
+    "9265e612f8725b4d01d96f8f7cf25ace3b146e90": {  # Пейвол _ лк
+        "component": "T.PaywallCabinet", "implemented": True, "file": "kit/src/templates/Paywalls/index.tsx",
+    },
+    "ad664a11aa8d7ab3d3b1adc2ebadb671bd11ba6f": {  # Сверхлимит
+        "component": "T.OverLimit", "implemented": True, "file": "kit/src/templates/Paywalls/index.tsx",
+    },
+    "2aee0b6cb21f164ab36c82024bf5268f1095a60f": {  # Выбор кабинета (предложения для профессионалов)
+        "component": "T.CabinetOffer", "implemented": True, "file": "kit/src/templates/Paywalls/index.tsx",
+    },
+    "3cded36c5cadf77f2c5a94dcf9ab07e7d03a4f82": {  # Выбор кабинета, Тип
+        "component": "T.PublishCabinet", "implemented": True, "file": "kit/src/templates/Paywalls/index.tsx",
+        "props": {"Тип": {"prop": "type", "map": {"Продавец": "seller", "Дилер": "dealer"}}},
+    },
+    "05ce8f825fee9be00398ad6b7baf51f41a7846e8": {  # Bottom sheet оплаты
+        "component": "T.PaymentSheet", "implemented": True, "file": "kit/src/templates/Monetization/index.tsx",
+        "props": {
+            "Тип": {"prop": "service", "map": {
+                "ТОП": "top", "ТОП + карточка": "top-card", "VIP": "vip", "Горячие": "hot", "3 в 1": "3in1",
+                "Сверхлимит": "overlimit", "Сверхлимит _ 2": "overlimit-2", "Сверхлимит _ неоплачено": "overlimit-unpaid",
+                "Продление": "renew", "Продление профи": "renew-pro", "Plus": "plus", "Турбо х10": "turbo-x10",
+                "Быстро х5": "fast-x5", "Восстановление": "restore", "Восстановление профи": "restore-pro",
+                "Подача профи": "posting-pro", "Подача дилер": "posting-dealer", "История авто": "car-history"}},
+            "Способы оплаты": {"prop": "methods", "map": {"Yes": True, "No": False}},
+            "Успех": {"prop": "success", "map": {"Yes": True, "No": False}},
+        },
+        "data": "price, ad, method; варианты «VIP _ old» и «Горячие _ old» устарели и не свёрстаны",
+    },
+    "7ce073d5cac6eda34b2ae66d24e918101513a441": {  # Bottom sheet способов оплаты
+        "component": "T.PaymentMethodsSheet", "implemented": True, "file": "kit/src/templates/Monetization/index.tsx",
+    },
+    "aca0fd0f3be0c2d1590f418b10a5aac220af3490": {  # Акция на продвижение
+        "component": "T.PromoSheet", "implemented": True, "file": "kit/src/templates/Monetization/index.tsx",
+    },
+    "17d4b63d59362076839a86d26ddb41ddd51bcd12": {  # Подписка Kolesa Plus
+        "component": "T.KolesaPlus", "implemented": True, "file": "kit/src/templates/Monetization/index.tsx",
+        "props": {"Plus active": {"prop": "active"}, "Button": {"prop": "button"}},
+    },
+    "4a8b3e35c6d1d119820beb858e6bccc6c87938ce": {  # Bottom sheet/preimushestva
+        "component": "T.PlusFeatureSheet", "implemented": True, "file": "kit/src/templates/Monetization/index.tsx",
+        "props": {"Button": {"prop": "button"}},
+        "data": "feature: price-history | below-average | private-sellers | no-ads | hide-ads-count | notifications | fresh-ads | reports",
+    },
 }
 
 # Из какой ДС собран раздел (по ключам вложенных инстансов, сверено с components.json и steppe.json).

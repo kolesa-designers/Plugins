@@ -6331,7 +6331,18 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.PublishCabinet",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/index.tsx",
+      "props": {
+       "Тип": {
+        "prop": "type",
+        "map": {
+         "Продавец": "seller",
+         "Дилер": "dealer"
+        }
+       }
+      }
      }
     },
     {
@@ -6361,7 +6372,20 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.Paywall",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/index.tsx",
+      "props": {
+       "Selected": {
+        "prop": "tier",
+        "map": {
+         "Basic": "start",
+         "Gold": "gold",
+         "Premium": "premium"
+        }
+       }
+      },
+      "data": "options (пакеты ТОПов и цены по тарифу)"
      }
     },
     {
@@ -6387,7 +6411,9 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.PaywallCabinet",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/index.tsx"
      }
     },
     {
@@ -6409,7 +6435,9 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.OverLimit",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/index.tsx"
      }
     },
     {
@@ -6431,7 +6459,9 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.CabinetOffer",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/index.tsx"
      }
     },
     {
@@ -7098,7 +7128,49 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PaymentSheet",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/index.tsx",
+      "props": {
+       "Тип": {
+        "prop": "service",
+        "map": {
+         "ТОП": "top",
+         "ТОП + карточка": "top-card",
+         "VIP": "vip",
+         "Горячие": "hot",
+         "3 в 1": "3in1",
+         "Сверхлимит": "overlimit",
+         "Сверхлимит _ 2": "overlimit-2",
+         "Сверхлимит _ неоплачено": "overlimit-unpaid",
+         "Продление": "renew",
+         "Продление профи": "renew-pro",
+         "Plus": "plus",
+         "Турбо х10": "turbo-x10",
+         "Быстро х5": "fast-x5",
+         "Восстановление": "restore",
+         "Восстановление профи": "restore-pro",
+         "Подача профи": "posting-pro",
+         "Подача дилер": "posting-dealer",
+         "История авто": "car-history"
+        }
+       },
+       "Способы оплаты": {
+        "prop": "methods",
+        "map": {
+         "Yes": true,
+         "No": false
+        }
+       },
+       "Успех": {
+        "prop": "success",
+        "map": {
+         "Yes": true,
+         "No": false
+        }
+       }
+      },
+      "data": "price, ad, method; варианты «VIP _ old» и «Горячие _ old» устарели и не свёрстаны"
      }
     },
     {
@@ -7126,7 +7198,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PaymentMethodsSheet",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/index.tsx"
      }
     },
     {
@@ -7650,7 +7724,9 @@
      },
      "ds": "new",
      "code": {
-      "implemented": false
+      "component": "T.PromoSheet",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/index.tsx"
      }
     },
     {
@@ -8063,7 +8139,17 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.KolesaPlus",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/index.tsx",
+      "props": {
+       "Plus active": {
+        "prop": "active"
+       },
+       "Button": {
+        "prop": "button"
+       }
+      }
      }
     },
     {
@@ -8087,7 +8173,15 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PlusFeatureSheet",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/index.tsx",
+      "props": {
+       "Button": {
+        "prop": "button"
+       }
+      },
+      "data": "feature: price-history | below-average | private-sellers | no-ads | hide-ads-count | notifications | fresh-ads | reports"
      }
     },
     {

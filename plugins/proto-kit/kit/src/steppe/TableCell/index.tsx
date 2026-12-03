@@ -67,12 +67,12 @@ function RightPart({ kind, text, checked, onClick }: { kind: SteppeTableCellRigh
     case 'text': body = t(); break
     case 'action': body = <>{t()}{chevron}</>; break
     case 'primary-action': body = <>{t('st-cell__rtext--accent')}<Icon name="chevron-right" size={20} color="var(--st-accent-default)" /></>; break
-    case 'check': body = checked !== false ? <Icon name="check" size={24} color="var(--st-accent-default)" /> : null; break
-    case 'check-text': body = <>{t()}{checked !== false && <Icon name="check" size={24} color="var(--st-accent-default)" />}</>; break
+    case 'check': body = checked !== false ? <Icon name="checkmark" size={24} color="var(--st-accent-default)" /> : null; break
+    case 'check-text': body = <>{t()}{checked !== false && <Icon name="checkmark" size={24} color="var(--st-accent-default)" />}</>; break
     case 'reset': body = <>{t()}<Icon name="reset-fill" size={20} color="var(--st-fg-muted)" /></>; break
     case 'error': body = <>{t('st-cell__rtext--error')}<span className="st-cell__alert">!</span></>; break
     case 'badge-arrow': body = <><span className="st-cell__badge" />{chevron}</>; break
-    case 'checkbox': body = <span className={`st-cell__checkbox${checked ? ' is-on' : ''}`}>{checked && <Icon name="check" size={18} color="#fff" />}</span>; break
+    case 'checkbox': body = <span className={`st-cell__checkbox${checked ? ' is-on' : ''}`}>{checked && <Icon name="checkmark" size={18} color="#fff" />}</span>; break
     case 'radio': body = <span className={`st-cell__radio${checked ? ' is-on' : ''}`} />; break
     case 'toggle': body = <span className={`st-cell__toggle${checked ? ' is-on' : ''}`} />; break
   }

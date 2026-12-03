@@ -32,6 +32,16 @@ import * as T from './templates'
 | Чат-бот | `messages/chat-bot` | `T.ChatBot` | — |
 | Служба заботы | `messages/sluzhba-zaboty` | `T.SupportChat` | — |
 | Галерея | `gallery/galereya` | `T.Gallery` | Состояние → `orientation`; Скрыть интерфейс → `hideUi`; Backdrop → `backdrop` |
+| Пейвол _ new | `paywalls/peyvol-new` | `T.Paywall` | Selected → `tier` (start / gold / premium) |
+| Пейвол _ лк | `paywalls/peyvol-lk` | `T.PaywallCabinet` | — |
+| Сверхлимит | `paywalls/sverkhlimit` | `T.OverLimit` | — |
+| Выбор кабинета | `paywalls/vybor-kabineta` | `T.CabinetOffer` | — |
+| Выбор кабинета (Тип) | `paywalls/vybor-kabineta-tip` | `T.PublishCabinet` | Тип → `type` (seller / dealer) |
+| Боттомшит оплаты | `payment-sheets/payment-sheet` | `T.PaymentSheet` | Тип → `service` (18 видов, без `_ old`); Способы оплаты → `methods`; Успех → `success` |
+| Способы оплаты | `payment-sheets/payment-sheet-simple` | `T.PaymentMethodsSheet` | — |
+| Акция на продвижение | `promo/promo-sheet` | `T.PromoSheet` | — |
+| Подписка Kolesa Plus | `kolesa-plus/podpiska-kolesa-plus` | `T.KolesaPlus` | Plus active → `active`; Button → `button` |
+| Преимущества Plus | `kolesa-plus/bottom-sheet-preimushestva` | `T.PlusFeatureSheet` | вид → `feature`; Button → `button` |
 
 - Данные из макета подставлены по умолчанию; тексты, карточки и блоки меняются пропами.
 - Фото объявлений в Templates — заглушки, в шаблонах тоже заглушки (передай свои через пропсы `photos`, `image`).

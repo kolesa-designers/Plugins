@@ -51,12 +51,9 @@ export const messagesChats: ChatPreview[] = [
   ...userChats.slice(1),
 ]
 
-/** Двойная галочка «прочитано» (в Tanba нет отдельной иконки). */
-const ReadMark = ({ size = 16 }: { size?: number }) => (
-  <svg className="tpl-msg__read" width={size} height={size} viewBox="0 0 16 16" fill="none" stroke="var(--st-accent-default)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="M1.5 8.5 4.5 11.5 10.5 4.5" /><path d="M7.5 10.5 8.5 11.5 14.5 4.5" />
-  </svg>
-)
+/** Двойная галочка «прочитано». */
+const ReadMark = ({ size = 16 }: { size?: number }) =>
+  <Steppe.Icon name="checkmark-double" size={size} color="var(--st-accent-default)" style={{ display: 'inline-block', verticalAlign: '-3px', marginRight: 4 }} />
 
 const kindIcon: Partial<Record<ChatPreviewKind, string>> = {
   audio: 'microphone-on-fill', file: 'blank-sheet', geo: 'geo-fill', link: 'blank-sheet', photo: 'photo-camera-fill',
