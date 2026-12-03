@@ -1,0 +1,280 @@
+#!/usr/bin/env python3
+"""Генератор manifest/templates.json — каталог шаблонов экранов (Templates).
+
+Шаблоны — отдельный слой поверх ДС: экраны и блоки продуктов, собранные из компонентов
+Steppe и новой ДС. Держим их отдельно от манифестов ДС (components.json, steppe.json).
+
+Источник данных: scripts/data/templates_<библиотека>_scan.json — снимок Figma
+(use_figma: все компоненты/наборы верхнего уровня на каждой странице файла шаблонов).
+Здесь — только человеческая разметка: разделы, синонимы для поиска, флоу, устаревшее
+и то, что уже свёрстано в ките (IMPLEMENTED).
+
+Правим здесь, затем: python3 scripts/build_templates_catalog.py
+"""
+import json
+import re
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "plugins/proto-kit/manifest/templates.json"
+
+# ---------------------------------------------------------------- библиотеки
+LIBRARIES = {
+    "kolesa": {
+        "title": "Kolesa — 🏛 Templates 2.0",
+        "figmaLibraryName": "🏛  Templates 2.0",
+        "file": "y6jS12lk7TKj4gNIn0HyFx",
+        "scan": "templates_kolesa_scan.json",
+        "published": "templates_kolesa_published.json",
+        "platform": "Android, 360 px (ЛК iOS — 375 px)",
+    },
+    # "krisha":  {...}  — Krisha Templates 💛, следующий этап
+    # "avtoelon": {...} — Avtoelon Templates, следующий этап
+}
+
+# ---------------------------------------------------------------- разделы Kolesa
+# страница Figma → (id раздела, название, id страницы, синонимы для поиска по смыслу)
+SECTIONS = {
+    "Главная": ("home", "Главная", "1:59904",
+                ["главная", "главный экран", "домашняя", "home", "лента", "рекомендации", "категории"]),
+    "Онбординг": ("onboarding", "Онбординг", "3111:77338",
+                  ["онбординг", "onboarding", "первый запуск", "приветствие", "сторис онбординга"]),
+    "Сторис": ("stories", "Сторис", "76:2040", ["сторис", "stories", "истории"]),
+    "Личные сообщения": ("messages", "Личные сообщения", "1:137327",
+                         ["лс", "личные сообщения", "сообщения", "чат", "чаты", "мессенджер", "чат-бот", "служба заботы", "поддержка"]),
+    "Листинг": ("listing", "Листинг", "1:82335",
+                ["листинг", "выдача", "результаты поиска", "список объявлений", "каталог", "раздел", "хотлистинг", "запчасти", "мототехника", "коммерческие", "ремонт и услуги"]),
+    "Страница объявления": ("ad", "Страница объявления", "0:1",
+                            ["страница объявления", "объявление", "карточка объявления", "детальная", "пдп", "advert", "легковые", "resale", "новые авто", "мото", "комтранс", "водный"]),
+    "Галерея": ("gallery", "Галерея", "4160:9814", ["галерея", "фото объявления", "просмотр фото", "gallery"]),
+    "Фильтр (легковые/ресейл/мотоциклы)": ("filter", "Фильтр", "1:82334",
+                                           ["фильтр", "фильтры", "поиск", "параметры поиска", "легковые", "ресейл", "авто от колеса", "мотоциклы"]),
+    "Избранное": ("favorites", "Избранное", "54:152106",
+                  ["избранное", "избранные", "сохранённые", "лайки", "подписки", "сохранённые поиски", "продавцы", "новости"]),
+    "Подача объявления": ("posting", "Подача объявления", "1:137328",
+                          ["подача", "подать объявление", "разместить объявление", "создание объявления", "выбор категории", "posting"]),
+    "Личный кабинет": ("cabinet", "Личный кабинет", "1:66993",
+                       ["лк", "личный кабинет", "кабинет", "профиль", "мои объявления", "кошелёк", "продвижение", "profile"]),
+    "Карточки объявлений": ("cards", "Карточки объявлений", "1:137326",
+                            ["карточка объявления в выдаче", "карточка", "сниппет", "card", "vip", "gold", "premium"]),
+    "Авторизация": ("auth", "Авторизация", "4604:19426",
+                    ["авторизация", "вход", "логин", "регистрация", "телефон", "пароль", "код", "забыл пароль", "смена пароля"]),
+    "Настройки": ("settings", "Настройки", "91:164740", ["настройки", "о приложении", "settings"]),
+    "Пейволы": ("paywalls", "Пейволы", "34:54469",
+                ["пейвол", "paywall", "тарифы", "пакеты", "сверхлимит", "выбор кабинета", "монетизация", "платное размещение"]),
+    "Боттомшиты оплаты": ("payment-sheets", "Боттомшиты оплаты", "34:54470",
+                          ["оплата", "боттомшит оплаты", "способы оплаты", "kaspi", "услуги", "топ", "vip", "горячие", "продление", "монетизация"]),
+    "Промо экраны": ("promo", "Промо экраны", "1309:45583", ["промо", "промо-экран", "описание функции", "promo"]),
+    "Саксессы": ("success-posting", "Саксессы", "65:114117",
+                 ["саксесс", "success", "успешная подача", "объявление опубликовано", "после подачи"]),
+    "Успех/ Предупреждение / Ошибка": ("result", "Успех / предупреждение / ошибка", "717:4818",
+                                       ["экран успеха", "успех", "предупреждение", "результат"]),
+    "Ошибки": ("errors", "Ошибки", "86:157398",
+               ["ошибка", "ошибки", "нет интернета", "404", "500", "403", "заглушка"]),
+    "Kolesa Plus": ("kolesa-plus", "Kolesa Plus", "884:834",
+                    ["kolesa plus", "плюс", "подписка", "подписка plus", "преимущества"]),
+    "Bottom sheets": ("bottom-sheets", "Bottom sheets", "2460:40002",
+                      ["боттомшит", "bottom sheet", "шторка", "модалка снизу"]),
+    "Баннера": ("banners", "Баннеры", "3471:40331", ["баннер", "баннеры", "banner", "реклама"]),
+}
+
+# Флоу: по смыслу запроса «весь флоу подачи» и т. п. Шаги — id шаблонов (см. ниже, tid()).
+FLOWS = [
+    {"id": "buyer", "title": "Путь покупателя",
+     "synonyms": ["флоу покупателя", "покупка", "поиск авто", "от главной до объявления"],
+     "steps": ["home/glavnaya", "filter/filtr-legkovye", "ad/obyavlenie-legkovye", "gallery/galereya"]},
+    {"id": "posting", "title": "Подача объявления",
+     "synonyms": ["флоу подачи", "подача", "разместить объявление", "продать авто"],
+     "steps": ["auth/avtorizatsiya", "posting/podacha", "paywalls/peyvol-new", "payment-sheets/payment-sheet",
+               "success-posting/success-podacha-avto-new"]},
+    {"id": "cabinet", "title": "Личный кабинет",
+     "synonyms": ["флоу кабинета", "лк", "мои объявления", "профиль"],
+     "steps": ["cabinet/lk-android", "cabinet/moi-obyavleniya-ios", "ad/obyavlenie-predprosmotr-iz-lk",
+               "paywalls/peyvol-lk", "settings/nastroyki-kabineta", "settings/o-prilozhenii"]},
+    {"id": "auth", "title": "Авторизация",
+     "synonyms": ["вход", "логин", "регистрация"], "steps": ["auth/avtorizatsiya"]},
+    {"id": "messages", "title": "Сообщения",
+     "synonyms": ["лс", "чаты", "переписка"],
+     "steps": ["messages/chats-list", "messages/chat-s-polzovatelem", "messages/chat-bot", "messages/sluzhba-zaboty"]},
+    {"id": "favorites", "title": "Избранное", "synonyms": ["избранное", "сохранённое"],
+     "steps": ["favorites/izbrannye", "ad/obyavlenie-predprosmotr-iz-izbrannoe"]},
+    {"id": "monetization", "title": "Монетизация",
+     "synonyms": ["платные услуги", "продвижение", "оплата", "пейвол", "сверхлимит"],
+     "steps": ["paywalls/peyvol-new", "paywalls/peyvol-lk", "paywalls/sverkhlimit", "paywalls/vybor-kabineta-tip",
+               "payment-sheets/payment-sheet", "result/ekran-uspekha"]},
+    {"id": "kolesa-plus", "title": "Kolesa Plus", "synonyms": ["плюс", "подписка"],
+     "steps": ["kolesa-plus/podpiska-kolesa-plus", "kolesa-plus/bottom-sheet-preimushestva"]},
+    {"id": "first-launch", "title": "Первый запуск",
+     "synonyms": ["онбординг", "первое открытие приложения"],
+     "steps": ["onboarding/onbording-default", "home/glavnaya", "stories/storis"]},
+]
+
+# ---------------------------------------------------------------- устаревшее
+# Явно устаревшее (по названию и секциям файла). Не вставляем и не верстаем.
+DEPRECATED_NAME = re.compile(r"\b(old|OLD)\b|_old$|deprecated|depricated", re.I)
+DEPRECATED_SECTIONS = {"Архив", "Прежний пейвол", "Бэклог"}
+DEPRECATED_EXTRA = {
+    # ключ: причина
+    "649bb3e02fd608f542eaca05a8f67266ff09c950": "Старая карточка в выдаче — актуальная: cards/card",
+}
+# Служебное, не шаблоны (комментарии, шаблоны-заготовки, свапы).
+SKIP_NAMES = re.compile(r"^(comment|Swap frame|illustration template|brad label-template)$")
+
+# Понятные id вместо безликих имён Figma («Screen», «Bottom sheet»).
+ID_OVERRIDE = {
+    "85dbf1729f129c2fb18c63107553300509ae4ed9": "messages/chats-list",        # Screen — список чатов
+    "d8c98ce18245bcf44db384095d4337da6f582eee": "errors/error-screen",        # Screen — экран ошибки
+    "05ce8f825fee9be00398ad6b7baf51f41a7846e8": "payment-sheets/payment-sheet",  # Bottom sheet, 20 типов услуг
+    "7ce073d5cac6eda34b2ae66d24e918101513a441": "payment-sheets/payment-sheet-simple",
+    "aca0fd0f3be0c2d1590f418b10a5aac220af3490": "promo/promo-sheet",
+    "3cded36c5cadf77f2c5a94dcf9ab07e7d03a4f82": "paywalls/vybor-kabineta-tip",
+}
+
+# Ключ шаблона → компонент кита (заполняется по мере вёрстки, партиями).
+# "code" как в манифестах ДС: component — экспорт из kit/src/templates, props — Figma → пропсы.
+IMPLEMENTED = {}
+
+# Из какой ДС собран раздел (по ключам вложенных инстансов, сверено с components.json и steppe.json).
+DS_BY_SECTION = {
+    "home": "new+steppe", "promo": "new", "bottom-sheets": "new+steppe", "paywalls": "steppe+unknown",
+}
+
+
+# ---------------------------------------------------------------- транслит для id
+TR = dict(zip("абвгдеёжзийклмнопрстуфхцчшщъыьэюя",
+              ["a", "b", "v", "g", "d", "e", "e", "zh", "z", "i", "y", "k", "l", "m", "n", "o", "p", "r", "s", "t", "u",
+               "f", "kh", "ts", "ch", "sh", "shch", "", "y", "", "e", "yu", "ya"]))
+
+
+def slug(s):
+    s = s.lower().strip().lstrip("_.")
+    s = "".join(TR.get(ch, ch) for ch in s)
+    s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+    return s or "x"
+
+
+def figma_url(file_key, node_id):
+    return f"https://www.figma.com/design/{file_key}?node-id={node_id.replace(':', '-')}"
+
+
+def build_library(lib_id, lib):
+    scan = json.loads((ROOT / "scripts/data" / lib["scan"]).read_text())
+    # Что реально доступно из библиотеки: импорт каждого ключа в чистый файл (importComponent(Set)ByKeyAsync).
+    # Сабкомпоненты с «_» / «.» в начале имени Figma не публикует — их можно только смотреть в файле.
+    pub = json.loads((ROOT / "scripts/data" / lib["published"]).read_text())
+    templates, seen = [], {}
+    for page, items in scan["pages"].items():
+        if page not in SECTIONS:
+            raise SystemExit(f"Нет раздела для страницы «{page}» — добавь в SECTIONS")
+        sec_id, sec_title, page_id, _ = SECTIONS[page]
+        # экраны раньше блоков, крупные наборы раньше мелких — им достаются «чистые» id
+        items = sorted(items, key=lambda it: (it["r"] != "screen", -len(json.dumps(it.get("v", {})))))
+        for it in items:
+            if SKIP_NAMES.match(it["n"]):
+                continue
+            base = ID_OVERRIDE.get(it["k"]) or f"{sec_id}/{slug(it['n'])}"
+            tid = base
+            if tid in seen:  # одноимённые шаблоны в разделе
+                tid = f"{base}-{'set' if it['t'] == 'set' else 'comp'}"
+                if tid in seen:
+                    tid = f"{base}-{it['id'].replace(':', '-')}"
+            seen[tid] = True
+            subsection = it.get("s") or ""
+            dep_reason = None
+            if DEPRECATED_NAME.search(it["n"]):
+                dep_reason = "Устаревшая версия (в названии old/deprecated)"
+            elif any(part in DEPRECATED_SECTIONS for part in subsection.split("/")):
+                dep_reason = f"Лежит в секции «{subsection}»"
+            elif it["k"] in DEPRECATED_EXTRA:
+                dep_reason = DEPRECATED_EXTRA[it["k"]]
+            fig = {
+                "keyType": "componentSet" if it["t"] == "set" else "component",
+                "key": it["k"],
+                "nodeId": it["id"],
+                "url": figma_url(lib["file"], it["id"]),
+                "size": [it.get("vw"), it.get("vh")],
+            }
+            if it.get("v"):
+                fig["variants"] = it["v"]
+                fig["defaultVariant"] = it.get("dv")
+            if it.get("b"):
+                fig["booleans"] = it["b"]
+            p = pub.get(it["k"][:10])
+            fig["published"] = bool(p and p["ok"])
+            if p and p["ok"]:
+                if p["v"] != (it.get("v") or {}):
+                    fig["publishedVariants"] = p["v"]
+                    fig["unpublishedChanges"] = True
+                if sorted(p["b"]) != sorted(it.get("b") or []):
+                    fig["publishedBooleans"] = p["b"]
+                    fig["unpublishedChanges"] = True
+            if subsection:
+                fig["figmaSection"] = subsection
+            t = {
+                "id": tid,
+                "name": it["n"],
+                "kind": it["r"],  # screen — целый экран (секция «Мама ❤️»), block — блок экрана
+                "section": sec_id,
+                "figma": fig,
+                "ds": DS_BY_SECTION.get(sec_id, "steppe"),
+            }
+            if it.get("d"):
+                t["description"] = it["d"].replace("\n", " ").strip()
+            if dep_reason:
+                t["deprecated"] = dep_reason
+            code = IMPLEMENTED.get(it["k"])
+            t["code"] = code if code else {"implemented": False}
+            templates.append(t)
+
+    ids = {t["id"] for t in templates}
+    for f in FLOWS:
+        missing = [s for s in f["steps"] if s not in ids]
+        if missing:
+            raise SystemExit(f"Флоу {f['id']}: нет шаблонов {missing}")
+
+    sections = []
+    for page, (sid, title, page_id, syn) in SECTIONS.items():
+        ts = [t for t in templates if t["section"] == sid and not t.get("deprecated")]
+        sections.append({
+            "id": sid, "title": title, "figmaPage": page, "pageUrl": figma_url(lib["file"], page_id),
+            "synonyms": syn,
+            "screens": [t["id"] for t in ts if t["kind"] == "screen"],
+            "blocks": len([t for t in ts if t["kind"] == "block"]),
+        })
+    return {
+        "id": lib_id, **{k: v for k, v in lib.items() if k not in ("scan", "published")},
+        "fileUrl": f"https://www.figma.com/design/{lib['file']}",
+        "scannedAt": scan["scannedAt"],
+        "sections": sections, "flows": FLOWS, "templates": templates,
+    }
+
+
+def main():
+    libs = [build_library(k, v) for k, v in LIBRARIES.items()]
+    out = {
+        "$schema_version": 1,
+        "generatedAt": date.today().isoformat(),
+        "about": "Каталог шаблонов экранов (Templates). Отдельный слой поверх ДС: шаблоны собраны из "
+                 "компонентов Steppe и новой ДС. Ищи по sections[].synonyms, flows[] и templates[].name; "
+                 "вставка в Figma — по figma.key (опубликованная библиотека), в прототипе — code.component.",
+        "matching": {
+            "rule": "Ключ = ключ набора (COMPONENT_SET), если мастер инстанса — вариант, иначе ключ компонента. "
+                    "Сначала ищи в templates[].figma.key, потом в манифестах ДС.",
+            "insert": "В Figma вставляй только figma.published=true: importComponentSetByKeyAsync / importComponentByKeyAsync. "
+                      "Если есть publishedVariants — бери варианты оттуда: в файле шаблонов есть неопубликованные правки.",
+            "skipDeprecated": "Шаблоны с полем deprecated не вставляй и не верстай — предложи актуальный из того же раздела.",
+        },
+        "libraries": libs,
+    }
+    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
+    n = sum(len(l["templates"]) for l in libs)
+    scr = sum(1 for l in libs for t in l["templates"] if t["kind"] == "screen" and not t.get("deprecated"))
+    dep = sum(1 for l in libs for t in l["templates"] if t.get("deprecated"))
+    pubn = sum(1 for l in libs for t in l["templates"] if t["figma"]["published"] and not t.get("deprecated"))
+    impl = sum(1 for l in libs for t in l["templates"] if t["code"].get("implemented"))
+    print(f"{OUT.relative_to(ROOT)}: {n} шаблонов, экранов {scr}, устаревших {dep}, опубликовано {pubn}, свёрстано {impl}")
+
+
+if __name__ == "__main__":
+    main()

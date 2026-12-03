@@ -21,6 +21,13 @@
 
 Claude прочитает макет, соберёт прототип из готовых компонентов кита в папке `prototype-<название>/` рядом (не в репозитории плагина), запустит его и пришлёт отчёт: что взято из кита, что свёрстано заново и какие устаревшие компоненты стоит заменить в макете.
 
+### 4. Добавить экраны из шаблонов в Figma
+Открой свой Figma-файл и напиши Claude, например:
+> Добавь в https://www.figma.com/design/… экраны личного кабинета
+> Накидай весь флоу подачи объявления
+
+Claude найдёт экраны в библиотеке «🏛 Templates 2.0» и поставит их в файл инстансами (связанными с библиотекой), в ряд и с подписями. Устаревшие экраны не вставляет, предлагает актуальные.
+
 ---
 
 В ките две отдельные библиотеки: **новая ДС** (36 компонентов, 551 Core Icons, 39 Core Illustrations, витрина `/#kit`) и **легаси Steppe** (все актуальные компоненты Steppe UI Android library, 528 иконок Tanba, типографика и тени, витрина `/#kit-steppe`).
@@ -32,13 +39,16 @@ Claude прочитает макет, соберёт прототип из го�
 plugins/proto-kit/
   .claude-plugin/plugin.json           описание плагина и версия
   skills/build-prototype/SKILL.md      скилл «собери прототип» (черновик)
+  skills/insert-templates/SKILL.md     скилл «добавь экраны из шаблонов в Figma»
   manifest/components.json             манифест новой ДС: ключ Figma → компонент кита и пропсы
   manifest/steppe.json                 манифест легаси-ДС Steppe (отдельно, чтобы удалить целиком)
+  manifest/templates.json              каталог шаблонов экранов (Templates): разделы, флоу, ключи, что свёрстано
   kit/                                 шаблон прототипа: React + Vite + TS
     src/components/, src/tokens/       новая ДС
     src/steppe/                        Steppe: компоненты, токены --st-*, иконки Tanba
 scripts/build_manifest.py              генератор components.json (правим данные тут, не JSON руками)
 scripts/build_steppe_manifest.py       генератор steppe.json
+scripts/build_templates_catalog.py     генератор templates.json (снимок Figma — scripts/data/)
 ```
 
 ### Как это работает
@@ -56,6 +66,9 @@ Cell, Button, NavBar, Input, ButtonBar, TabBar, Badge, ChipGroup. Для каж�
 
 ![Steppe](docs/steppe-showcase.png)
 
+### Шаблоны экранов (Templates)
+Отдельный слой поверх ДС: экраны продуктов из «🏛 Templates 2.0» (Главная, Страница объявления, Фильтр, Подача, ЛК, Избранное, Авторизация, Пейволы, Оплата, Саксессы, Ошибки, Kolesa Plus…). Каталог — `manifest/templates.json`: 40 актуальных экранов и ~230 блоков, разделы с синонимами для поиска по смыслу, сквозные флоу (путь покупателя, подача, кабинет, монетизация…), что опубликовано в библиотеке и что устарело. Экраны собраны в основном на Steppe, Главная и промо — на новой ДС. Вёрстка шаблонов в ките — `kit/src/templates/`, партиями.
+
 ### Допущения
 - **Стек кита — React + Vite + TypeScript.** Выбран как самый простой для прототипов. Когда появится read-only доступ к репозиторию ДС, кит заменится на настоящие компоненты, а манифест (левая часть, Figma) и скилл останутся.
 - **API в коде (`code.props`) — наше предложение**, не контракт ДС.
@@ -65,4 +78,5 @@ Cell, Button, NavBar, Input, ButtonBar, TabBar, Badge, ChipGroup. Для каж�
 
 - Манифест новой ДС: правка в `scripts/build_manifest.py` → `python3 scripts/build_manifest.py` → коммит.
 - Манифест Steppe: правка в `scripts/build_steppe_manifest.py` → `python3 scripts/build_steppe_manifest.py`.
+- Каталог шаблонов: снимок Figma в `scripts/data/templates_*_scan.json` и `*_published.json`, разметка (разделы, флоу, что свёрстано) — в `scripts/build_templates_catalog.py` → `python3 scripts/build_templates_catalog.py`.
 - После заметных изменений поднимай `version` в `plugin.json` и `marketplace.json` — по версии Claude Code понимает, что пора обновить.
