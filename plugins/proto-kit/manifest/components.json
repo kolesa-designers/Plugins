@@ -757,68 +757,126 @@
       "id": "productcard",
       "name": "ProductCard",
       "figma": {
-        "componentSetKey": "9ad05a8b03bb95a655bd7d89841f691f8a3885b6",
-        "setName": "ProductCard",
-        "library": "не найдена: нет ни в библиотеках ДС, ни в «Templates 2.0». Стиль новой ДС (Golos, Semantic). Снято с инстансов во флоу «ИИ-ассистент»",
+        "componentSetKey": "5195cca64aef9d3ab32439c52a89bf51a028d146",
+        "setName": "ProductCardKolesa",
+        "library": "ProductCard",
+        "masterFile": "081VRwdQR1IDM3Co9W7FWN",
+        "masterUrl": "https://www.figma.com/design/081VRwdQR1IDM3Co9W7FWN",
+        "publishedVariants": 30,
         "variantAxes": {
-          "Product": [
-            "Kolesa.kz",
-            "Krisha.kz",
-            "Avtoelon.uz"
+          "recipe": [
+            "standard",
+            "empty-image",
+            "archive",
+            "skeleton"
+          ],
+          "size": [
+            "S",
+            "M",
+            "L"
+          ],
+          "color": [
+            "default",
+            "yellow",
+            "blue"
           ]
         },
         "properties": {
-          "TopBadge": "boolean",
-          "ButtonBar": "boolean",
-          "PriceChange": "boolean",
-          "Note": "boolean",
-          "PricePerSquareMeter": "boolean",
-          "BadgeProduct": "boolean",
-          "BadgeArchive": "boolean",
-          "BadgeLoan": "boolean",
-          "NewAd": "boolean",
-          "TopBadgeProduct": "boolean"
+          "hasBadgeGroup": "boolean",
+          "hasButtonBar": "boolean",
+          "hasNote": "boolean"
         },
+        "related": [
+          {
+            "name": "ProductCardKrisha",
+            "key": "d7c8bf347a5bfbf7446981b733b596a5db2bf01b",
+            "note": "тот же компонент кита с product='krisha'; оси recipe, size; свойство hasAddLable"
+          },
+          {
+            "name": "_deprecated/ProductCard",
+            "key": "9ad05a8b03bb95a655bd7d89841f691f8a3885b6",
+            "note": "старая версия (ось Product Kolesa.kz|Krisha.kz|Avtoelon.uz), ещё стоит во флоу «ИИ-ассистент». Рисуем ProductCard: Product → product, Avtoelon не поддержан"
+          },
+          {
+            "name": "_deprecated/ProductCardCompact",
+            "key": "f0c901c6af33cab7c7e9269f12e002a231a8100b",
+            "note": "не свёрстан"
+          }
+        ],
         "nestedParts": [
           {
-            "name": ".Assets/BadgeLoan",
-            "role": "платёж в жёлтой плашке + срок"
+            "name": ".Kolesa/ProductCardTopContent",
+            "key": "b1399c75be9fbca40dac1f3e40edb6ba955c34e2"
           },
           {
-            "name": ".Assets/Image",
-            "role": "фото 160×120 + текст"
+            "name": ".Krisha/ProductCardTopContent",
+            "key": "30079878d8b70712f2b594ee7082b4dcdd95bc95"
           },
           {
-            "name": "ButtonBar (Layout=Horizontal, Padding=off)",
-            "key": "3e7100fc74fac0e5d89c22c3f108ddc47cde2d82"
+            "name": ".ProductCardImage",
+            "key": "57d2e1f5d7e907b3459db7256416126c13a8a384"
+          },
+          {
+            "name": ".ProductCardLabelGroup",
+            "key": "050567f606c59f0ac699875bbf2fc1cd6f43bc20"
+          },
+          {
+            "name": ".ProductCardLabel",
+            "key": "2326421ee4cea0fb1e5841571181a1b1d1de4cd1"
+          },
+          {
+            "name": ".Kolesa/ProductCardBadge",
+            "key": "47df42cc7a63de2b6bef2f02f62ee6f22b89e849"
+          },
+          {
+            "name": ".Krisha/ProductCardBadge",
+            "key": "a18e5559ea70eea8fe3fafccf7f99d07e067a3f5"
+          },
+          {
+            "name": ".ProductCardNote",
+            "key": "30dde501411e5cb90cfd430bfe72e4f6d639901f"
+          },
+          {
+            "name": ".ProductCardFooter",
+            "key": "45bf7fe7247b23072b126965b76b0b064984f726"
+          },
+          {
+            "name": ".top-icons",
+            "key": "5e383c8f40114258786e7a1461002bb2bbd4e269"
           }
         ]
       },
       "status": {
-        "design": "?",
-        "readiness": "вне пилота: нет в таблице статусов"
+        "design": "done",
+        "readiness": "вне пилота",
+        "kb": "03_COMPONENTS/_figma/ProductCard.md"
       },
       "code": {
         "component": "ProductCard",
         "implemented": true,
         "props": {
-          "title": "Name",
+          "product": "набор: ProductCardKolesa → kolesa, ProductCardKrisha → krisha",
+          "recipe": "recipe",
+          "size": "size → s|m|l (фото 158×120 рядом / 328×184 / 328×224)",
+          "color": "color → default|yellow|blue (только Kolesa)",
+          "title": "Name (Kolesa) / строка описания (Krisha)",
           "price": "Price",
+          "priceChange": "PriceChange → down|up",
           "loan": "BadgeLoan → {amount, term}",
-          "image": "фото",
-          "photoCount": "счётчик фото",
-          "params": "Title (параметры)",
-          "city": "Caption",
-          "date/views/likes": "Bottom content",
-          "liked": "лайк",
-          "buttons": "ButtonBar → {secondary, primary}",
-          "promo": "_Icons (услуги)"
+          "priceBadge": "зелёная плашка под ценой (Есть лизинг)",
+          "pricePerMeter/priceChangeText/rating/tags": "только Krisha",
+          "image/photoCount": ".ProductCardImage",
+          "lines": ".ProductCardLabelGroup (первая строка основная, остальные серые)",
+          "badges": "hasBadgeGroup → [{text, kind: new|neutral|gray|red|yellow|blue|green, icon}]",
+          "buttons": "hasButtonBar → {secondary, primary}",
+          "note": "hasNote",
+          "date/views/likes/liked/promo": "футер и кнопка лайка"
         }
       },
       "notes": [
-        "Сделан только Product=Kolesa.kz. Krisha (цена за м², заметка) и Avtoelon не сделаны.",
-        "TopBadge, BadgeProduct, BadgeArchive, PriceChange, Note — пока не поддержаны.",
-        "Иконки услуг упрощены."
+        "Иконки в .top-icons в мастере — заглушки, в ките только лайк.",
+        "Иконки платных услуг упрощены до кружков.",
+        "У yellow/blue заметка (note) в мастере скрыта."
       ]
     }
   ]

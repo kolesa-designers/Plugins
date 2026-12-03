@@ -186,7 +186,7 @@ components.append({
 
 not_in_kit = [
     {"name": "Keyboard", "key": "37bd9a987d4993ec99716816b46bb3fda29a8809", "note": "системная клавиатура — в прототипе не рисуем"},
-    {"name": "ProductCard", "key": "9ad05a8b03bb95a655bd7d89841f691f8a3885b6", "note": "не Steppe: Golos и токены новой ДС → в components.json"},
+    {"name": "ProductCard", "key": "9ad05a8b03bb95a655bd7d89841f691f8a3885b6", "note": "не Steppe: это _deprecated/ProductCard новой ДС → в components.json (related у ProductCard)"},
 ]
 
 manifest = {

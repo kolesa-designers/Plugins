@@ -576,7 +576,7 @@
     {
       "name": "ProductCard",
       "key": "9ad05a8b03bb95a655bd7d89841f691f8a3885b6",
-      "note": "не Steppe: Golos и токены новой ДС → в components.json"
+      "note": "не Steppe: это _deprecated/ProductCard новой ДС → в components.json (related у ProductCard)"
     }
   ]
 }

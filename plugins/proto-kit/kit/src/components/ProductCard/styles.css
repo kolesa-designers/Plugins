@@ -2,31 +2,72 @@
   display: flex; flex-direction: column; gap: 16px; padding: 16px; width: 100%;
   border-radius: 24px; background: var(--colors-back-layer1); cursor: pointer;
 }
-.kds-pcard__top { display: flex; gap: 16px; align-items: flex-start; }
-.kds-pcard__head { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-.kds-pcard__title { font: var(--body-500); color: var(--colors-text-main); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.kds-pcard__price-line { display: flex; align-items: center; gap: 8px; }
-.kds-pcard__price { font: 500 20px/24px var(--font-family); color: var(--colors-text-main); white-space: nowrap; }
+.kds-pcard--bg-yellow { background: var(--colors-back-promo-yellow); }
+.kds-pcard--bg-blue { background: var(--colors-back-promo-blue); }
+.kds-pcard__top { display: flex; gap: 8px; align-items: flex-start; }
+.kds-pcard__head { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.kds-pcard__title { max-width: 100%; font: var(--body-500); color: var(--colors-text-main); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kds-pcard__price-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.kds-pcard__price { display: inline-flex; align-items: center; gap: 4px; font: 500 20px/24px var(--font-family); color: var(--colors-text-main); white-space: nowrap; }
+.kds-pcard__per-m { font: var(--label-500); color: var(--colors-text-secondary); }
+.kds-pcard__price-change { display: inline-flex; align-items: center; gap: 4px; font: var(--label-500-soft); color: var(--colors-success-text); }
 .kds-pcard__loan { display: inline-flex; align-items: center; gap: 6px; }
 .kds-pcard__loan-amount {
   padding: 3px 8px; border-radius: var(--radius-250); background: var(--colors-action-promo);
   font: 500 14px/18px var(--font-family); color: var(--colors-text-main); white-space: nowrap;
 }
 .kds-pcard__loan-term { font: var(--caption-500); color: var(--colors-text-secondary); }
-.kds-pcard__like { flex: none; border: 0; background: none; padding: 0; cursor: pointer; display: flex; }
-.kds-pcard__body { display: flex; gap: 12px; }
-.kds-pcard__thumb { position: relative; flex: none; }
-.kds-pcard__img { display: block; width: 160px; height: 120px; border-radius: var(--radius-400); object-fit: cover; }
+.kds-pcard__rating { display: inline-flex; align-items: center; gap: 4px; font: var(--label-500); color: var(--colors-text-secondary); }
+.kds-pcard__rating b { font-weight: 500; color: var(--colors-text-main); }
+.kds-pcard__star { color: #f5b400; }
+.kds-pcard__top-icons { display: flex; flex: none; margin: -10px -10px 0 0; }
+.kds-pcard__icon { width: 44px; height: 44px; border: 0; background: none; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+
+.kds-pcard__row { display: flex; gap: 12px; }
+.kds-pcard__row > * { flex: 1 1 0; min-width: 0; }
+.kds-pcard__thumb { position: relative; display: block; }
+.kds-pcard__img { display: block; width: 100%; border-radius: var(--radius-400); object-fit: cover; }
+.kds-pcard--s .kds-pcard__img { height: 120px; }
+.kds-pcard--m .kds-pcard__img { height: 184px; }
+.kds-pcard--l .kds-pcard__img { height: 224px; }
 .kds-pcard__ph { background: var(--colors-element-fill-light); }
 .kds-pcard__count {
   position: absolute; right: 8px; bottom: 8px; padding: 0 4px; border-radius: var(--radius-200);
-  background: var(--colors-transparent-black-80); color: var(--colors-text-inverse); font: 500 11px/16px var(--font-family);
+  background: var(--colors-transparent-black-60); color: var(--colors-text-inverse); font: 500 11px/16px var(--font-family);
 }
-.kds-pcard__text { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.kds-pcard__params { font: 400 14px/18px var(--font-family); color: var(--colors-text-main); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.kds-pcard__city { font: 400 14px/18px var(--font-family); color: var(--colors-text-secondary); }
+.kds-pcard__lines { display: flex; flex-direction: column; gap: 4px; }
+.kds-pcard__line { font: var(--label-500); color: var(--colors-text-main); }
+.kds-pcard__line--muted { color: var(--colors-text-secondary); }
+
+.kds-pcard__badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.kds-pcard__badge {
+  display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 2px 8px; border-radius: var(--radius-250);
+  font: var(--label-500-soft); white-space: nowrap;
+}
+.kds-pcard__badge--success { background: var(--colors-success-back); color: var(--colors-success-text); }
+.kds-pcard__badge--new, .kds-pcard__badge--green { background: var(--colors-success-back-alt); color: var(--colors-text-inverse); }
+.kds-pcard__badge--neutral { background: var(--colors-element-fill-light); color: var(--colors-text-main); }
+.kds-pcard--bg-yellow .kds-pcard__badge--neutral, .kds-pcard--bg-blue .kds-pcard__badge--neutral { background: var(--colors-element-fill-inverse); }
+.kds-pcard__badge--gray { background: var(--colors-highlight-gray-dark); color: var(--colors-text-inverse); }
+.kds-pcard__badge--red { background: var(--colors-highlight-red); color: var(--colors-text-inverse); }
+.kds-pcard__badge--yellow { background: var(--colors-highlight-yellow); color: var(--colors-text-main); }
+.kds-pcard__badge--blue { background: var(--colors-highlight-blue-bright); color: var(--colors-text-inverse); }
+
+.kds-pcard__buttons { display: flex; gap: 12px; }
+.kds-pcard__note {
+  display: flex; align-items: center; gap: 8px; padding: 12px; border-radius: var(--radius-400);
+  background: var(--colors-back-layer2); color: var(--colors-text-secondary); font: var(--label-500);
+}
+.kds-pcard__note svg { width: 24px; height: 24px; }
 .kds-pcard__bottom { display: flex; align-items: center; gap: 16px; }
 .kds-pcard__meta { flex: 1; display: flex; gap: 12px; font: var(--caption-500); color: var(--colors-text-secondary); }
 .kds-pcard__stat { display: inline-flex; align-items: center; gap: 4px; }
 .kds-pcard__promo { display: flex; }
 .kds-pcard__promo span { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid #fff; margin-left: -6px; }
+
+.kds-pcard--archive .kds-pcard__title { color: var(--colors-text-main); }
+.kds-pcard--skeleton { cursor: default; gap: 12px; }
+.kds-sk { display: block; border-radius: var(--radius-300); background: var(--colors-element-fill-light); }
+.kds-pcard__media-sk { width: 100%; height: 120px; }
+.kds-pcard--m .kds-pcard__media-sk { height: 184px; }
+.kds-pcard--l .kds-pcard__media-sk { height: 224px; }

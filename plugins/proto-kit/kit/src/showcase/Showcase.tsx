@@ -139,11 +139,19 @@ export default function Showcase() {
         <div style={{ height: 8 }} />
         <TabBar active={1} items={[{ icon: 'home', label: 'Главная' }, { icon: 'search', label: 'Поиск' }, { icon: 'user', label: 'Профиль' }]} />
       </Section>
-      <Section id="productcard" title="ProductCard (не из библиотек ДС, по инстансам)">
-        <ProductCard title="Changan CS75 Plus Luxe 4WD, 2026" price="12 500 000 ₸" loan={{ amount: '409 795 ₸', term: '×60' }}
-          photoCount={15} params="2 л • Бензин • Автомат • 68 322 км • Передний" city="Алматы" date="11 февраля" views="6 104" likes={12} />
-        <ProductCard title="Toyota Camry, 2021" price="14 200 000 ₸" params="2.5 л • Бензин • Автомат" city="Астана"
-          date="вчера" views={340} likes={3} liked buttons={{ secondary: 'Написать', primary: 'Позвонить' }} />
+      <Section id="productcard" title="ProductCard">
+        <ProductCard title="Changan CS75 Plus Luxe 4WD, 2026" price="12 500 000 ₸" priceChange="down" loan={{ amount: '409 795 ₸', term: '×60' }}
+          priceBadge="Есть лизинг" photoCount={15} lines={['2 л • Бензин • Автомат • 68 322 км', 'Алматы']}
+          badges={[{ text: 'Новая', kind: 'new' }, { text: 'Гарантия' }, { text: 'История авто' }, { text: 'От дилера', kind: 'gray' }]}
+          buttons={{ secondary: 'Написать', primary: 'Позвонить' }} note="Позвонить после 18:00" date="11 февраля" views="6 104" likes={12} />
+        <ProductCard size="m" color="yellow" title="Toyota Camry, 2021" price="14 200 000 ₸" loan={{ amount: '450 000 ₸', term: '×60' }}
+          photoCount={22} lines={['2.5 л • Бензин • Автомат', 'Астана']} badges={[{ text: 'Проверенный продавец', kind: 'gray' }]} date="вчера" views={340} likes={3} liked />
+        <ProductCard recipe="archive" title="Hyundai Elantra, 2019" price="8 000 000 ₸" lines={['Снято с продажи', 'Шымкент']} date="3 марта" views={98} likes={1} />
+        <ProductCard product="krisha" title="2-комнатная квартира · 54 м² · 5/9 этаж" price="32 000 000 ₸" pricePerMeter="592 593 ₸/м²"
+          priceChange="down" priceChangeText="−1 000 000 ₸" rating={{ value: '4.9', text: 'ЖК Комфорт' }}
+          tags={[{ text: 'Ипотека', kind: 'yellow' }, { text: 'Рассрочка', kind: 'blue' }]} photoCount={12} lines={['Алматы, Бостандыкский р-н', 'ул. Розыбакиева']}
+          badges={[{ text: 'Хозяин недвижимости', kind: 'yellow' }, { text: 'Новостройка', kind: 'green' }]} buttons={{ secondary: 'Написать', primary: 'Позвонить' }} date="сегодня" views={210} likes={5} />
+        <ProductCard recipe="skeleton" title="" price="" />
       </Section>
     </div>
   )

@@ -12,6 +12,8 @@
   --colors-back-layer1: #ffffff;
   --colors-back-layer2: #f3f6f8;
   --colors-back-layer3: #ffffff;
+  --colors-back-promo-yellow: #fff5cb; /* ProductCard color=yellow */
+  --colors-back-promo-blue: #ddebfc;   /* ProductCard color=blue */
 
   /* text */
   --colors-text-main: #242933;
