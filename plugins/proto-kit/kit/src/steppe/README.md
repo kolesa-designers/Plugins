@@ -17,8 +17,9 @@
 | NavigationBar | заголовок/подзаголовок, лого, назад/закрыть/закрыть справа, до 3 иконок, ссылка, фильтр, сортировка, verified, поиск, статус-бар | Лого — текстовый знак. Варианты avtoelon не сделаны |
 | BottomAppBar | Kolesa/Krisha/Avtoelon, 4 вкладки + «Подать», бейджи точка/число | — |
 | StatusBar | Android, Light/Dark | Иконки сети упрощены |
+| Card, ColumnCard | Из «Templates 2.0» (шаблоны на Steppe): Base, Gold, Premium, VIP, Column card (default/inverse/backing), скелетон, платёж, лейблы, кнопки | Иконки услуг — цветные кружки; иконка «История авто» — заглушка |
 
-Не в ките: Card и ProductCard из флоу — не из этой библиотеки (источник уточнить), Keyboard — системная, не рисуем.
+Не в ките: Keyboard — системная, не рисуем. ProductCard — не Steppe (Golos, токены новой ДС), лежит в новой ДС.
 iOS-версия Steppe не снята.
 
 Когда Steppe уйдёт: удалить `kit/src/steppe/`, `manifest/steppe.json`, `scripts/build_steppe_manifest.py`

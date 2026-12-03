@@ -14,6 +14,9 @@
   --st-bg-surface-1: #ffffff;
   --st-bg-surface-2: #f8fafb;
   --st-bg-disabled: #f0f2f5;
+  --st-bg-page-primary: #ffffff;
+  --st-bg-surface-inverse-3: #1d2129;
+  --st-overlay-neutral-70: rgba(29, 33, 41, 0.7);
   --st-fg-default: #242933;
   --st-fg-muted: #808a9c;
   --st-fg-disabled: #a2aab8;
@@ -76,6 +79,9 @@
   --st-status-bar-light: #242933; /* Mode=Light: тёмный контент на светлом фоне */
   --st-status-bar-dark: #ffffff;
 
+  /* без токена в шаблонах (хекс в макете) */
+  --st-label-dealer: #8fa0b2;
+
   /* typography (текстовые стили Steppe, Roboto) */
   --st-headline-semibold: 600 17px/22px var(--st-font);
   --st-body-1: 400 16px/24px var(--st-font);
@@ -84,6 +90,9 @@
   --st-caption: 400 13px/20px var(--st-font);
   --st-caption-lh18: 400 13px/18px var(--st-font);
   --st-caption-2: 400 11px/20px var(--st-font);
+  --st-price-l: 500 20px/32px var(--st-font);
+  --st-price-m: 500 16px/24px var(--st-font);
+  --st-body-2-lh22: 400 14px/22px var(--st-font);
 }
 
 /* Корень любого Steppe-компонента — шрифт Roboto, независимо от темы новой ДС */

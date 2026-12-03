@@ -91,6 +91,24 @@ export default function SteppeShowcase() {
         <Steppe.TableCell title="Пробег" subtitle="Обязательное поле" subtitleTop right="error" rightText="Ошибка" />
         <Steppe.TableCell title="Сообщения" image="" imageSize="big" right="badge-arrow" />
       </Section>
+      <Section title="Card (Templates 2.0)" pad={false}>
+        <div className="sc-col0" style={{ background: 'var(--st-neutral-container-default)', padding: '8px 0' }}>
+          <Steppe.Card title="Toyota Camry, 2021" price="12 000 000 ₸" priceDown monthly={{ amount: '453 303 ₸', term: 'x60' }}
+            photoCount={88} params="2 л • Бензин • Автомат • 68 322 км • Передний привод" city="Усть-Каменогорск"
+            labels={[{ text: 'Новая', kind: 'new' }, { text: 'От дилера' }, { text: 'Проверенный дилер' }, { text: 'История авто', kind: 'history' }]}
+            date="15 минут назад" views="1 095" likes={4} />
+          <Steppe.Card type="gold" title="Toyota Camry, 2021" price="12 000 000 ₸" monthly={{ amount: '453 303 ₸', term: 'x60' }}
+            params="2 л • Бензин • Автомат • 68 322 км" city="Усть-Каменогорск" date="15 минут назад" views="1 095" likes={4} />
+          <Steppe.Card type="vip" title="Toyota Camry, 2021" price="12 000 000 ₸" monthly={{ amount: '453 303 ₸', term: 'x60' }}
+            params="2 л • Бензин • Автомат • 68 322 км" city="Усть-Каменогорск" labels={[{ text: 'Новая', kind: 'new' }]}
+            date="15 минут назад" views="1 095" likes={4} />
+          <Steppe.Card skeleton title="" price="" />
+          <div className="sc-row" style={{ padding: '0 16px', alignItems: 'flex-start' }}>
+            <Steppe.ColumnCard title="Toyota Corolla, 2007" price="4 850 000 ₸" monthly={{ amount: '134 011 ₸', term: 'x60' }} description="1.6 л, бензин, автомат, 240 000 км" city="Алматы" />
+            <Steppe.ColumnCard subtype="inverse" title="Toyota Corolla, 2007" price="4 850 000 ₸" monthly={{ amount: '134 011 ₸', term: 'x60' }} description="1.6 л, бензин, автомат, 240 000 км" city="Алматы" />
+          </div>
+        </div>
+      </Section>
       <Section title="Bottom app bar + Status bar" pad={false}>
         <div className="sc-col0">
           <Steppe.BottomAppBar selected={tab} onSelect={setTab} badges={{ messages: 3, profile: 'dot' }} />

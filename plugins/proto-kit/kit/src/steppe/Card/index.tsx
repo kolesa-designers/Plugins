@@ -1,0 +1,183 @@
+// Steppe Card — карточка объявления из «🏛 Templates 2.0» (y6jS12lk7TKj4gNIn0HyFx, страница «Карточки объявлений»),
+// набор «Card» (03745f9f57b38163675c3e31934e043640bcfe6f). Шаблон собран на Steppe: Roboto, токены Steppe.
+// Оси Figma: Type Base|Gold|Premium|VIP|Column card; Subtype Default|Default invers|With backing (только Column card);
+// Skeleton No|Yes; свойства Price change, Monthly payment, City, Buttons, Labels.
+import { Icon } from '../Icon'
+import { Button } from '../Button'
+import './styles.css'
+
+export type SteppeCardType = 'base' | 'gold' | 'premium' | 'vip'
+
+export interface SteppeCardLabel { text: string; kind?: 'new' | 'dealer' | 'history' }
+
+export interface SteppeCardProps {
+  type?: SteppeCardType
+  title: string
+  price: string
+  /** Monthly payment: сумма в жёлтой плашке и срок (x60) */
+  monthly?: { amount: string; term?: string }
+  /** Price change: зелёная стрелка у цены */
+  priceDown?: boolean
+  /** Фото: Base — 1 (152×108), Gold — галерея 200×136, Premium/VIP — галерея 320×224 */
+  images?: string[]
+  /** Счётчик фото на превью (Base) */
+  photoCount?: number
+  params?: string
+  city?: string
+  /** Labels: «Новая», «От дилера», «История авто»… */
+  labels?: SteppeCardLabel[]
+  date?: string
+  views?: string | number
+  likes?: string | number
+  liked?: boolean
+  /** Иконки платных услуг справа внизу (упрощённые) */
+  promo?: boolean
+  /** Buttons: «Написать» / «Позвонить» (VIP) */
+  buttons?: boolean
+  skeleton?: boolean
+  onClick?: () => void
+  onLike?: () => void
+  onWrite?: () => void
+  onCall?: () => void
+}
+
+const Img = ({ src, className }: { src?: string; className: string }) =>
+  src ? <img className={className} src={src} alt="" /> : <span className={`${className} st-card__ph`} />
+
+export function Card({
+  type = 'base', title, price, monthly, priceDown, images = [], photoCount, params, city, labels = [],
+  date, views, likes, liked, promo = true, buttons = type === 'vip', skeleton, onClick, onLike, onWrite, onCall,
+}: SteppeCardProps) {
+  if (skeleton) return <div className="st st-card st-card--skeleton"><span /><span /><span /></div>
+  const gallery = (cls: string, n: number) => (
+    <div className="st-card__gallery">{Array.from({ length: Math.max(n, images.length || n) }).map((_, i) => <Img key={i} src={images[i]} className={cls} />)}</div>
+  )
+  return (
+    <article className={`st st-card st-card--${type}`} onClick={onClick}>
+      <div className="st-card__main">
+        <div className="st-card__info">
+          <span className="st-card__title">{title}</span>
+          <span className="st-card__price-line">
+            <span className="st-card__price">
+              {priceDown && <svg width="16" height="16" viewBox="0 0 16 16" fill="var(--st-success-default)" aria-hidden><path d="M8 2 14 9H10v5H6V9H2l6-7Z" /></svg>}
+              {price}
+            </span>
+            {monthly && (
+              <span className="st-card__monthly">
+                <span className="st-card__monthly-amount">{monthly.amount}</span>
+                {monthly.term && <span className="st-card__monthly-term">{monthly.term}</span>}
+              </span>
+            )}
+          </span>
+        </div>
+        <button type="button" className="st-card__like" aria-label="В избранное" onClick={(e) => { e.stopPropagation(); onLike?.() }}>
+          <Icon name={liked ? 'like-fill' : 'like'} size={24} color="var(--st-accent-default)" />
+        </button>
+      </div>
+
+      {type === 'base' ? (
+        <div className="st-card__row">
+          <span className="st-card__thumb">
+            <Img src={images[0]} className="st-card__img st-card__img--base" />
+            {photoCount != null && <span className="st-card__count">{photoCount}</span>}
+          </span>
+          <span className="st-card__text">
+            {params && <span className="st-card__params">{params}</span>}
+            {city && <span className="st-card__city">{city}</span>}
+          </span>
+        </div>
+      ) : (
+        <>
+          {gallery(type === 'gold' ? 'st-card__img st-card__img--gold' : 'st-card__img st-card__img--big', 3)}
+          <div className="st-card__text st-card__text--below">
+            {params && <span className="st-card__params st-card__params--one">{params}</span>}
+            {city && <span className="st-card__city">{city}</span>}
+          </div>
+        </>
+      )}
+
+      {labels.length > 0 && (
+        <div className="st-card__labels">
+          {labels.map((l, i) => (
+            <span key={i} className={`st-card__label st-card__label--${l.kind ?? 'dealer'}`}>
+              {l.kind === 'history' && <Icon name="placeholder" size={16} color="var(--st-accent-default)" />}
+              {l.text}
+            </span>
+          ))}
+        </div>
+      )}
+
+      {buttons && (
+        <div className="st-card__buttons">
+          <Button label="Написать" priority="secondary-outline" fill onClick={(e) => { e.stopPropagation(); onWrite?.() }} />
+          <Button label="Позвонить" color="green" fill onClick={(e) => { e.stopPropagation(); onCall?.() }} />
+        </div>
+      )}
+
+      <div className="st-card__bottom">
+        <span className="st-card__meta">
+          {date && <span>{date}</span>}
+          {views != null && <span className="st-card__stat"><EyeIcon />{views}</span>}
+          {likes != null && <span className="st-card__stat"><Icon name="like" size={16} />{likes}</span>}
+        </span>
+        {promo && <PromoIcons />}
+      </div>
+    </article>
+  )
+}
+
+const EyeIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+    <path fillRule="evenodd" d="M12 5c4.5 0 8.3 2.9 10 7-1.7 4.1-5.5 7-10 7S3.7 16.1 2 12c1.7-4.1 5.5-7 10-7Zm0 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm0 2a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z" />
+  </svg>
+)
+
+/** Иконки услуг (бриллиант, корона, кубок, топ, огонь) — упрощены до цветных кружков */
+function PromoIcons() {
+  const colors = ['#1a7beb', '#ff6e00', '#fc2e2b', '#fc2e2b', '#fc2e2b']
+  return <span className="st-card__promo">{colors.map((c, i) => <span key={i} style={{ background: c }} />)}</span>
+}
+
+/** Column card — маленькая карточка в две колонки (160 px). Subtype: default | inverse | backing */
+export interface SteppeColumnCardProps {
+  title: string
+  price: string
+  monthly?: { amount: string; term?: string }
+  image?: string
+  description?: string
+  city?: string
+  subtype?: 'default' | 'inverse' | 'backing'
+  liked?: boolean
+  onClick?: () => void
+  onLike?: () => void
+}
+
+export function ColumnCard({ title, price, monthly, image, description, city, subtype = 'default', liked, onClick, onLike }: SteppeColumnCardProps) {
+  return (
+    <article className={`st st-ccard st-ccard--${subtype}`} onClick={onClick}>
+      <Img src={image} className="st-ccard__img" />
+      <button type="button" className="st-ccard__like" aria-label="В избранное" onClick={(e) => { e.stopPropagation(); onLike?.() }}>
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden>
+          <path d="M12 4.37C9.6 1.9 6.6 2.1 5.3 3 3.1 4.1 1.5 6.4 1.5 9c0 3.6 2.7 6.8 5.1 9 1.7 1.5 3.5 2.8 5.4 3.9 1.9-1.1 3.7-2.4 5.4-3.9 2.5-2.2 5.1-5.4 5.1-9 0-2.6-1.6-4.9-3.8-6-1.3-.9-4.3-1.1-6.7 1.37Z"
+            fill={liked ? 'var(--st-error-default)' : 'var(--st-overlay-neutral-70)'} stroke="var(--st-fg-inverse-default)" strokeWidth="1.5" />
+        </svg>
+      </button>
+      <div className="st-ccard__info">
+        <div>
+          <div className="st-ccard__title">{title}</div>
+          <div className="st-ccard__price">{price}</div>
+          {monthly && (
+            <div className="st-ccard__monthly">
+              <span className="st-ccard__monthly-amount">{monthly.amount}</span>
+              {monthly.term && <span className="st-ccard__monthly-term">{monthly.term}</span>}
+            </div>
+          )}
+        </div>
+        <div className="st-ccard__desc">
+          {description && <div>{description}</div>}
+          {city && <div>{city}</div>}
+        </div>
+      </div>
+    </article>
+  )
+}

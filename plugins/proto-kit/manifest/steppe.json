@@ -6,7 +6,8 @@
   "sources": {
     "components": "https://www.figma.com/design/IyKuX1yl4gMbB59t9RwZS8?node-id=6927-865",
     "tokens": "https://www.figma.com/design/4TeNgRmixJmZKTBQastRPv",
-    "icons": "https://www.figma.com/design/RawutDWynVbkVbGtGWNOhc (Tanba icons)"
+    "icons": "https://www.figma.com/design/RawutDWynVbkVbGtGWNOhc (Tanba icons)",
+    "templates": "https://www.figma.com/design/y6jS12lk7TKj4gNIn0HyFx (🏛 Templates 2.0 — продуктовые шаблоны на Steppe)"
   },
   "matching": {
     "rule": "То же правило, что в components.json: key набора (или компонента) → componentSetKey/componentKey → related[].key → nestedParts[].key.",
@@ -469,6 +470,101 @@
           "mode": "Mode → light (тёмный контент) | dark (светлый)"
         }
       }
+    },
+    {
+      "id": "steppe-card",
+      "name": "Card",
+      "figma": {
+        "componentSetKey": "03745f9f57b38163675c3e31934e043640bcfe6f",
+        "setName": "Card",
+        "library": "🏛 Templates 2.0 (страница «Карточки объявлений»)",
+        "masterUrl": "https://www.figma.com/design/y6jS12lk7TKj4gNIn0HyFx?node-id=13-15222",
+        "variantAxes": {
+          "Type": [
+            "Base",
+            "Gold",
+            "Premium",
+            "VIP",
+            "Column card"
+          ],
+          "Subtype": [
+            "Default",
+            "Default invers",
+            "With backing",
+            "—"
+          ],
+          "Skeleton": [
+            "No",
+            "Yes"
+          ]
+        },
+        "properties": {
+          "Price change": "BOOLEAN",
+          "Monthly payment": "BOOLEAN",
+          "City": "BOOLEAN",
+          "Buttons": "BOOLEAN",
+          "Labels": "BOOLEAN"
+        },
+        "nestedParts": [
+          {
+            "name": "_Buttons",
+            "key": "d83b579694d3e1fcca72b92858020ebe5f76009d"
+          },
+          {
+            "name": "_Top content",
+            "key": "2316c0490287710d2d7a04a1630b31f050b85b4a"
+          },
+          {
+            "name": "_Parameters",
+            "key": "0f6363ed92630c91144fbe30f477a4db35cc476e"
+          },
+          {
+            "name": "_Icons",
+            "key": "77a25f72bb7f2c44e171bddbf25f393f335bec6f"
+          },
+          {
+            "name": "_Image",
+            "key": "0ffb7af43d4e6e8493f23e5a4b1e812b45346c19"
+          },
+          {
+            "name": "_Like",
+            "key": "9f6801256d5e27b636ae5a6c4534d59e885c9c6c"
+          },
+          {
+            "name": "_Labels",
+            "key": "23cd0ecd87f97fb4f6f4a22a7d20f663f2ba483b"
+          },
+          {
+            "name": "_Down payment",
+            "key": "6c974b394f8dea9ea79745218defaf5aca8b5a9e"
+          }
+        ]
+      },
+      "code": {
+        "component": "Card / ColumnCard",
+        "implemented": true,
+        "props": {
+          "type": "Type → base|gold|premium|vip (Column card → ColumnCard)",
+          "subtype": "ColumnCard: Subtype → default|inverse|backing",
+          "skeleton": "Skeleton=Yes",
+          "title": "Name",
+          "price": "Цена",
+          "priceDown": "Price change",
+          "monthly": "Monthly payment → {amount, term}",
+          "images": "фото: base 1, gold 200×136, premium/vip 320×224",
+          "photoCount": "счётчик фото (Base)",
+          "params": "_Parameters",
+          "city": "City",
+          "labels": "Labels → [{text, kind: new|dealer|history}]",
+          "buttons": "Buttons (Написать / Позвонить)",
+          "date/views/likes": "нижняя строка",
+          "promo": "_Icons (услуги)"
+        }
+      },
+      "notes": [
+        "Иконки услуг (бриллиант, корона…) упрощены до цветных кружков.",
+        "Цвет плашек «От дилера» в макете — хекс #8fa0b2 без токена."
+      ]
     }
   ],
   "knownNotInKit": [
@@ -478,14 +574,9 @@
       "note": "системная клавиатура — в прототипе не рисуем"
     },
     {
-      "name": "Card",
-      "key": "03745f9f57b38163675c3e31934e043640bcfe6f",
-      "note": "НЕ из Android library (продуктовая библиотека) — источник уточнить у дизайнеров"
-    },
-    {
       "name": "ProductCard",
       "key": "9ad05a8b03bb95a655bd7d89841f691f8a3885b6",
-      "note": "НЕ из Android library — источник уточнить"
+      "note": "не Steppe: Golos и токены новой ДС → в components.json"
     }
   ]
 }

@@ -350,6 +350,34 @@ components = [
     },
 ]
 
+components.append({
+    "id": "productcard",
+    "name": "ProductCard",
+    "figma": {
+        "componentSetKey": "9ad05a8b03bb95a655bd7d89841f691f8a3885b6",
+        "setName": "ProductCard",
+        "library": "не найдена: нет ни в библиотеках ДС, ни в «Templates 2.0». Стиль новой ДС (Golos, Semantic). Снято с инстансов во флоу «ИИ-ассистент»",
+        "variantAxes": {"Product": ["Kolesa.kz", "Krisha.kz", "Avtoelon.uz"]},
+        "properties": {"TopBadge": B, "ButtonBar": B, "PriceChange": B, "Note": B, "PricePerSquareMeter": B, "BadgeProduct": B,
+                       "BadgeArchive": B, "BadgeLoan": B, "NewAd": B, "TopBadgeProduct": B},
+        "nestedParts": [
+            {"name": ".Assets/BadgeLoan", "role": "платёж в жёлтой плашке + срок"},
+            {"name": ".Assets/Image", "role": "фото 160×120 + текст"},
+            {"name": "ButtonBar (Layout=Horizontal, Padding=off)", "key": "3e7100fc74fac0e5d89c22c3f108ddc47cde2d82"},
+        ],
+    },
+    "status": {"design": "?", "readiness": "вне пилота: нет в таблице статусов"},
+    "code": {
+        "component": "ProductCard",
+        "implemented": True,
+        "props": {"title": "Name", "price": "Price", "loan": "BadgeLoan → {amount, term}", "image": "фото", "photoCount": "счётчик фото",
+                  "params": "Title (параметры)", "city": "Caption", "date/views/likes": "Bottom content", "liked": "лайк",
+                  "buttons": "ButtonBar → {secondary, primary}", "promo": "_Icons (услуги)"},
+    },
+    "notes": ["Сделан только Product=Kolesa.kz. Krisha (цена за м², заметка) и Avtoelon не сделаны.",
+              "TopBadge, BadgeProduct, BadgeArchive, PriceChange, Note — пока не поддержаны.", "Иконки услуг упрощены."],
+})
+
 manifest = {
     "$schema_version": 1,
     "generatedAt": "2026-12-03",

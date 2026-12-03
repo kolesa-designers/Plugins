@@ -2,7 +2,7 @@
 
 Плагин Claude Code для дизайнеров: собирает кликабельный прототип из Figma-флоу, **переиспользуя готовые компоненты дизайн-системы**, а не верстая их каждый раз заново.
 
-> Статус: тестовый репозиторий. В ките две отдельные библиотеки: **новая ДС** (8 компонентов, витрина `/#kit`) и **легаси Steppe** (8 компонентов, витрина `/#kit-steppe`). Скилл — черновик.
+> Статус: тестовый репозиторий. В ките две отдельные библиотеки: **новая ДС** (8 компонентов + ProductCard, витрина `/#kit`) и **легаси Steppe** (8 компонентов + карточка объявления из Templates 2.0, витрина `/#kit-steppe`). Скилл — черновик.
 
 ## Что внутри
 
@@ -29,8 +29,8 @@ scripts/build_steppe_manifest.py       генератор steppe.json
 ### Пилот новой ДС: 8 компонентов
 Cell, Button, NavBar, Input, ButtonBar, TabBar, Badge, ChipGroup. Для каждого в манифесте: ключ набора из опубликованной библиотеки, оси вариантов, свойства, вложенные части, статусы по платформам (из таблицы «DS-Компоненты» на 03.12.2026) и предложенный API в коде.
 
-### Steppe: 8 компонентов
-Button, Label, Chips, Search field, Table cell, Navigation bar, Bottom app bar, Status bar — из «Steppe UI – Android library», самые частые во флоу «ИИ-ассистент». Подробности и расхождения — `plugins/proto-kit/kit/src/steppe/README.md`.
+### Steppe
+Button, Label, Chips, Search field, Table cell, Navigation bar, Bottom app bar, Status bar — из «Steppe UI – Android library», самые частые во флоу «ИИ-ассистент». Card и ColumnCard — из «Templates 2.0» (продуктовые шаблоны на Steppe). Подробности и расхождения — `plugins/proto-kit/kit/src/steppe/README.md`.
 
 ![Steppe](docs/steppe-showcase.png)
 

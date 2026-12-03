@@ -64,6 +64,7 @@ description: Собирает кликабельный прототип из Fig
 
 ## Ограничения пилота
 - Новая ДС: 8 компонентов — Cell, Button, NavBar, Input, ButtonBar, TabBar, Badge, ChipGroup.
-- Steppe (Android library): 8 компонентов — Button, Label, Chips, Search field, Table cell, Navigation bar, Bottom app bar, Status bar. Card и ProductCard во флоу — не из этой библиотеки, верстаем локально.
+- Новая ДС, вне пилота: ProductCard (карточка объявления на Golos; мастер-файл не найден).
+- Steppe (Android library): Button, Label, Chips, Search field, Table cell, Navigation bar, Bottom app bar, Status bar. Из «Templates 2.0» (шаблоны на Steppe): Card и ColumnCard.
 - Steppe-версия для iOS пока не снята: на iOS-макетах ключи Steppe могут не совпасть — тогда верстай по макету и отметь в отчёте.
 - Стек кита (React + Vite) — допущение. Когда появится доступ к коду ДС, меняется только кит и поле `code` манифеста; этот скилл остаётся.

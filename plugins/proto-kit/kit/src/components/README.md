@@ -14,6 +14,7 @@
 | Input | M/S, Default/Active/Error/Disabled, плавающая подпись, required, hint, маски (card, iin, account, date, phone, number), unit, иконки, очистка | Active — это реальный фокус; `forceActive` для показа «как в макете». Цвет `text/disabled` не снят из Figma — подобран |
 | ChipGroup | Chip и ChipSelect, xs/s, wrap/scroll, multiple/single/none, padded, count, иконка, бейдж | Оси hasPadding и Padding в Figma дублируют друг друга — в коде один `padded` |
 | NavBar | iOS 44 / Android 56 / web 56, title/logo/none, description, inverse, back/close, иконки, текст-действие, фильтр со счётчиком | Лого — упрощённый текстовый знак вместо компонента Logo. Слот Language не сделан |
+| ProductCard | Kolesa.kz: название, цена, платёж (BadgeLoan), фото со счётчиком, параметры, город, дата/просмотры/лайки, кнопки | Не из библиотек ДС: мастер не найден, снято с инстансов во флоу. Krisha/Avtoelon и бейджи (TopBadge, Archive, Note) не сделаны |
 | TabBar | 2–5 вкладок, Default/Selected/Accent, подпись, счётчик | Цвет иконок взят из цвета подписи (переменные иконок не сняты) |
 
 Общее:

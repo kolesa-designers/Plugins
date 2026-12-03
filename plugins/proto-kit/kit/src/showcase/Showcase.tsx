@@ -1,7 +1,7 @@
 // Витрина кита: все пилотные компоненты и их основные варианты.
 // Открывается по адресу /#kit — удобно сверять с Figma.
 import type { ReactNode } from 'react'
-import { Badge, Button, ButtonBar, Cell, CellImage, ChipGroup, Chip, ChipSelect, Input, NavBar, TabBar, type BadgeColor } from '../components'
+import { Badge, Button, ButtonBar, Cell, CellImage, ChipGroup, Chip, ChipSelect, Input, NavBar, ProductCard, TabBar, type BadgeColor } from '../components'
 
 function Section({ id, title, children, pad = true }: { id: string; title: string; children: ReactNode; pad?: boolean }) {
   return (
@@ -138,6 +138,12 @@ export default function Showcase() {
         ]} />
         <div style={{ height: 8 }} />
         <TabBar active={1} items={[{ icon: 'home', label: 'Главная' }, { icon: 'search', label: 'Поиск' }, { icon: 'user', label: 'Профиль' }]} />
+      </Section>
+      <Section id="productcard" title="ProductCard (не из библиотек ДС, по инстансам)">
+        <ProductCard title="Changan CS75 Plus Luxe 4WD, 2026" price="12 500 000 ₸" loan={{ amount: '409 795 ₸', term: '×60' }}
+          photoCount={15} params="2 л • Бензин • Автомат • 68 322 км • Передний" city="Алматы" date="11 февраля" views="6 104" likes={12} />
+        <ProductCard title="Toyota Camry, 2021" price="14 200 000 ₸" params="2.5 л • Бензин • Автомат" city="Астана"
+          date="вчера" views={340} likes={3} liked buttons={{ secondary: 'Написать', primary: 'Позвонить' }} />
       </Section>
     </div>
   )
