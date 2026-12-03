@@ -2,15 +2,20 @@
 import { useState, type ReactNode } from 'react'
 import * as Steppe from '.'
 
-function Section({ title, children, pad = true }: { title: string; children: ReactNode; pad?: boolean }) {
+function Section({ id, title, children, pad = true }: { id?: string; title: string; children: ReactNode; pad?: boolean }) {
   return (
-    <section className="sc-section">
+    <section id={id} className="sc-section">
       <h2 className="sc-h">{title}</h2>
       <div className={pad ? 'sc-body' : ''}>{children}</div>
     </section>
   )
 }
 const Row = ({ children }: { children: ReactNode }) => <div className="sc-row">{children}</div>
+const typeStyles = ['h1', 'h2', 'h3', 'subtitle', 'headline', 'body-1', 'body-1-lh22', 'body-2', 'body-2-lh22', 'caption', 'caption-lh18', 'caption-2']
+const shadowColors = ['black', 'blue', 'yellow', 'red', 'orange', 'green']
+const shadowSteps = ['4-10', '4-30', '10-10', '10-30', '10-60', '30-30', '30-60']
+const shadowExists = (c: string, st: string) => c === 'black' ? true : !st.endsWith('-10')
+const tanbaTotal = Object.values(Steppe.tanbaGroups).reduce((a, g) => a + g.length, 0)
 const types: Steppe.SteppeLabelType[] = ['accent', 'success', 'error', 'warning', 'alt-accent', 'neutral']
 
 export default function SteppeShowcase() {
@@ -115,6 +120,41 @@ export default function SteppeShowcase() {
           <Steppe.BottomAppBar product="krisha" selected="favorites" />
           <div style={{ background: '#1d2129' }}><Steppe.StatusBar mode="dark" /></div>
         </div>
+      </Section>
+      <Section id="st-typography" title="Typography · 24 стиля (Roboto)">
+        <div style={{ display: 'grid', gap: 8 }}>
+          {typeStyles.map((t) => (
+            <div key={t} className="sc-row" style={{ alignItems: 'baseline', gap: 24 }}>
+              <span style={{ width: 120, font: '11px/14px system-ui', color: '#808a9c' }}>{t}</span>
+              <span className={`st-text-${t}-semibold`}>Semibold Объявление</span>
+              <span className={`st-text-${t}-regular`}>Regular Объявление</span>
+            </div>
+          ))}
+        </div>
+      </Section>
+      <Section id="st-shadows" title="Shadows · 32 effect styles">
+        <div style={{ display: 'grid', gap: 16 }}>
+          {shadowColors.map((c) => (
+            <div key={c} className="sc-row" style={{ gap: 16 }}>
+              {shadowSteps.filter((st) => shadowExists(c, st)).map((st) => (
+                <div key={st} style={{ width: 84, height: 56, borderRadius: 12, background: '#fff', boxShadow: `var(--st-shadow-${c}-${st})`,
+                  display: 'grid', placeItems: 'center', font: '10px/12px system-ui', color: '#808a9c', textAlign: 'center' }}>{c}<br />{st.replace('-', 'px · ')}%</div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </Section>
+      <Section id="st-icons" title={`Icons · Tanba (${tanbaTotal})`}>
+        {Object.entries(Steppe.tanbaGroups).map(([g, names]) => (
+          <div key={g} className="sc-icons">
+            <div className="sc-icons__g">{g} · {names.length}</div>
+            <div className="sc-icons__grid">
+              {names.map((n) => (
+                <div key={n} className="sc-icons__i" title={n} style={{ color: '#242933' }}><Steppe.Icon name={n} /><span>{n}</span></div>
+              ))}
+            </div>
+          </div>
+        ))}
       </Section>
     </div>
   )

@@ -98,3 +98,91 @@
 /* Корень любого Steppe-компонента — шрифт Roboto, независимо от темы новой ДС */
 .st { font-family: var(--st-font); -webkit-font-smoothing: antialiased; box-sizing: border-box; }
 .st *, .st *::before, .st *::after { box-sizing: border-box; }
+
+/* ── Текстовые стили Steppe (24 стиля из Steppe UI Android library, Roboto) ──
+ * Semibold в Steppe = Roboto Medium (500), кроме Headline Semibold = Roboto SemiBold (600).
+ * Токен: --st-type-<стиль>-<semibold|regular>; класс: .st-text-<стиль>-<semibold|regular>. */
+:root {
+  --st-type-h1-semibold: 500 34px/56px var(--st-font);
+  --st-type-h1-regular: 400 34px/56px var(--st-font);
+  --st-type-h2-semibold: 500 24px/36px var(--st-font);
+  --st-type-h2-regular: 400 24px/36px var(--st-font);
+  --st-type-h3-semibold: 500 20px/32px var(--st-font);
+  --st-type-h3-regular: 400 20px/32px var(--st-font);
+  --st-type-subtitle-semibold: 500 18px/28px var(--st-font);
+  --st-type-subtitle-regular: 400 18px/28px var(--st-font);
+  --st-type-headline-semibold: 600 17px/22px var(--st-font);
+  --st-type-headline-regular: 400 17px/22px var(--st-font);
+  --st-type-body-1-semibold: 500 16px/24px var(--st-font);
+  --st-type-body-1-regular: 400 16px/24px var(--st-font);
+  --st-type-body-1-lh22-semibold: 500 16px/22px var(--st-font);
+  --st-type-body-1-lh22-regular: 400 16px/22px var(--st-font);
+  --st-type-body-2-semibold: 500 14px/24px var(--st-font);
+  --st-type-body-2-regular: 400 14px/24px var(--st-font);
+  --st-type-body-2-lh22-semibold: 500 14px/22px var(--st-font);
+  --st-type-body-2-lh22-regular: 400 14px/22px var(--st-font);
+  --st-type-caption-semibold: 500 13px/20px var(--st-font);
+  --st-type-caption-regular: 400 13px/20px var(--st-font);
+  --st-type-caption-lh18-semibold: 500 13px/18px var(--st-font);
+  --st-type-caption-lh18-regular: 400 13px/18px var(--st-font);
+  --st-type-caption-2-semibold: 500 11px/20px var(--st-font);
+  --st-type-caption-2-regular: 400 11px/20px var(--st-font);
+
+  /* Тени (effect styles «<Цвет>/<blur> - <прозрачность>»: drop shadow 0 2px <blur>) */
+  --st-shadow-black-4-10: 0 2px 4px rgba(28,24,25, 0.1);
+  --st-shadow-black-4-30: 0 2px 4px rgba(28,24,25, 0.3);
+  --st-shadow-black-10-10: 0 2px 10px rgba(28,24,25, 0.1);
+  --st-shadow-black-10-30: 0 2px 10px rgba(28,24,25, 0.3);
+  --st-shadow-black-10-60: 0 2px 10px rgba(28,24,25, 0.6);
+  --st-shadow-black-30-30: 0 2px 30px rgba(28,24,25, 0.3);
+  --st-shadow-black-30-60: 0 2px 30px rgba(28,24,25, 0.6);
+  --st-shadow-blue-4-30: 0 2px 4px rgba(0,102,204, 0.3);
+  --st-shadow-blue-10-30: 0 2px 10px rgba(0,102,204, 0.3);
+  --st-shadow-blue-10-60: 0 2px 10px rgba(0,102,204, 0.6);
+  --st-shadow-blue-30-30: 0 2px 30px rgba(0,102,204, 0.3);
+  --st-shadow-blue-30-60: 0 2px 30px rgba(0,102,204, 0.6);
+  --st-shadow-yellow-4-30: 0 2px 4px rgba(255,211,19, 0.3);
+  --st-shadow-yellow-10-30: 0 2px 10px rgba(255,211,19, 0.3);
+  --st-shadow-yellow-10-60: 0 2px 10px rgba(255,211,19, 0.6);
+  --st-shadow-yellow-30-30: 0 2px 30px rgba(255,211,19, 0.3);
+  --st-shadow-yellow-30-60: 0 2px 30px rgba(255,211,19, 0.6);
+  --st-shadow-red-4-30: 0 2px 4px rgba(255,51,51, 0.3);
+  --st-shadow-red-10-30: 0 2px 10px rgba(255,51,51, 0.3);
+  --st-shadow-red-10-60: 0 2px 10px rgba(255,51,51, 0.6);
+  --st-shadow-red-30-30: 0 2px 30px rgba(255,51,51, 0.3);
+  --st-shadow-red-30-60: 0 2px 30px rgba(255,51,51, 0.6);
+  --st-shadow-orange-4-30: 0 2px 4px rgba(255,119,51, 0.3);
+  --st-shadow-orange-10-30: 0 2px 10px rgba(255,119,51, 0.3);
+  --st-shadow-orange-10-60: 0 2px 10px rgba(255,119,51, 0.6);
+  --st-shadow-orange-30-30: 0 2px 30px rgba(255,119,51, 0.3);
+  --st-shadow-orange-30-60: 0 2px 30px rgba(255,119,51, 0.6);
+  --st-shadow-green-4-30: 0 2px 4px rgba(100,189,56, 0.3);
+  --st-shadow-green-10-30: 0 2px 10px rgba(100,189,56, 0.3);
+  --st-shadow-green-10-60: 0 2px 10px rgba(100,189,56, 0.6);
+  --st-shadow-green-30-30: 0 2px 30px rgba(100,189,56, 0.3);
+  --st-shadow-green-30-60: 0 2px 30px rgba(100,189,56, 0.6);
+}
+.st-text-h1-semibold { font: var(--st-type-h1-semibold); }
+.st-text-h1-regular { font: var(--st-type-h1-regular); }
+.st-text-h2-semibold { font: var(--st-type-h2-semibold); }
+.st-text-h2-regular { font: var(--st-type-h2-regular); }
+.st-text-h3-semibold { font: var(--st-type-h3-semibold); }
+.st-text-h3-regular { font: var(--st-type-h3-regular); }
+.st-text-subtitle-semibold { font: var(--st-type-subtitle-semibold); }
+.st-text-subtitle-regular { font: var(--st-type-subtitle-regular); }
+.st-text-headline-semibold { font: var(--st-type-headline-semibold); }
+.st-text-headline-regular { font: var(--st-type-headline-regular); }
+.st-text-body-1-semibold { font: var(--st-type-body-1-semibold); }
+.st-text-body-1-regular { font: var(--st-type-body-1-regular); }
+.st-text-body-1-lh22-semibold { font: var(--st-type-body-1-lh22-semibold); }
+.st-text-body-1-lh22-regular { font: var(--st-type-body-1-lh22-regular); }
+.st-text-body-2-semibold { font: var(--st-type-body-2-semibold); }
+.st-text-body-2-regular { font: var(--st-type-body-2-regular); }
+.st-text-body-2-lh22-semibold { font: var(--st-type-body-2-lh22-semibold); }
+.st-text-body-2-lh22-regular { font: var(--st-type-body-2-lh22-regular); }
+.st-text-caption-semibold { font: var(--st-type-caption-semibold); }
+.st-text-caption-regular { font: var(--st-type-caption-regular); }
+.st-text-caption-lh18-semibold { font: var(--st-type-caption-lh18-semibold); }
+.st-text-caption-lh18-regular { font: var(--st-type-caption-lh18-regular); }
+.st-text-caption-2-semibold { font: var(--st-type-caption-2-semibold); }
+.st-text-caption-2-regular { font: var(--st-type-caption-2-regular); }

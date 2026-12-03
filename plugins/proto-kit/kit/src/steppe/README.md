@@ -2,7 +2,7 @@
 
 Прод ещё на Steppe, поэтому элементы Steppe в прототипах рисуем **Steppe-компонентами как есть**, без замены на новую ДС.
 Библиотека полностью отделена от новой ДС: своя папка, свои токены (`tokens.css`, префикс `--st-`, шрифт Roboto),
-свои иконки (`Icon.tsx`, контуры из Tanba icons), свои классы `.st-*`, свой манифест `manifest/steppe.json`.
+свои иконки (`Icon.tsx` + `tanbaIcons.ts` — все 528 актуальных иконок Tanba, SVG из Figma), свои классы `.st-*`, свой манифест `manifest/steppe.json`.
 
 Источник: «Steppe UI – Android library» (`IyKuX1yl4gMbB59t9RwZS8`), токены — «Steppe tokens», иконки — «Tanba icons». Снято 03.12.2026.
 Импорт: `import * as Steppe from './steppe'` → `<Steppe.Button … />`. Витрина: `/#kit-steppe`.
@@ -24,3 +24,11 @@ iOS-версия Steppe не снята.
 
 Когда Steppe уйдёт: удалить `kit/src/steppe/`, `manifest/steppe.json`, `scripts/build_steppe_manifest.py`
 и две строки с `SteppeShowcase` в `kit/src/App.tsx`.
+
+## Типографика, тени, иконки (v0.12.0)
+- 24 текстовых стиля: токен `--st-type-<стиль>-<semibold|regular>` и класс `.st-text-<стиль>-<semibold|regular>`.
+  Стили: h1 34/56, h2 24/36, h3 20/32, subtitle 18/28, headline 17/22, body-1 16/24, body-1-lh22 16/22, body-2 14/24, body-2-lh22 14/22, caption 13/20, caption-lh18 13/18, caption-2 11/20.
+  «Semibold» в Steppe — Roboto Medium (500); исключение Headline Semibold — Roboto SemiBold (600).
+- 32 тени (effect styles): `--st-shadow-<цвет>-<blur>-<прозрачность>`, все drop shadow `0 2px <blur>`. «Blue/10px - 30%» → `--st-shadow-blue-10-30`.
+- Иконки: `<Steppe.Icon name="like-fill" />`. Имя — без группы, нижний регистр; `Transport/moto=fill` → `moto-fill`, кириллическая «с» в именах (`сalendar`, `reсtangle`, `*-сrop-*`) заменена латинской. 41 многоцветная иконка хранит свои цвета (проп `color` на неё не действует), `combo` — 178×24.
+  `check` (простая галка) и `placeholder` — глифы кита, в Tanba их нет. Витрина: `/#kit-steppe` → Icons.

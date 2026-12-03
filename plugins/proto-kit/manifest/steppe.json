@@ -17,8 +17,8 @@
   "kit": {
     "path": "kit/src/steppe/<Component>/",
     "import": "import * as Steppe from './steppe'  →  <Steppe.Button … />  (пространство имён, чтобы не путать с новой ДС)",
-    "tokens": "kit/src/steppe/tokens.css (префикс --st-, шрифт Roboto)",
-    "icons": "Steppe.Icon — контуры из Tanba icons; имя = имя иконки Tanba без группы (Action/like-fill → like-fill)",
+    "tokens": "kit/src/steppe/tokens.css (префикс --st-, шрифт Roboto): цвета; 24 текстовых стиля --st-type-<стиль>-<semibold|regular> и классы .st-text-<стиль>-<semibold|regular> (стили: h1, h2, h3, subtitle, headline, body-1, body-1-lh22, body-2, body-2-lh22, caption, caption-lh18, caption-2); 32 тени --st-shadow-<black|blue|yellow|red|orange|green>-<blur>-<прозрачность%> (effect style «Blue/10px - 30%» → --st-shadow-blue-10-30)",
+    "icons": "Steppe.Icon — все 528 актуальных иконок Tanba (kit/src/steppe/tanbaIcons.ts, выгружены SVG из Figma). Имя = имя иконки без группы, в нижнем регистре, '=' → '-', кириллическая «с» → латинская (Action/like-fill → like-fill, Transport/moto=fill → moto-fill). Многоцветные (tanbaMulti) хранят свои цвета. Deprecated-иконки не включены",
     "showcase": "npm run dev → /#kit-steppe"
   },
   "components": [
