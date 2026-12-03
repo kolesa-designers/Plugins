@@ -22,6 +22,10 @@ import * as T from './templates'
 | ЛК Android | `cabinet/lk-android` | `T.Cabinet` | Тип → `type` (private/seller/dealer); Resale promo banner → `resaleBanner` |
 | Настройки кабинета | `settings/nastroyki-kabineta` | `T.CabinetSettings` | — |
 | О приложении | `settings/o-prilozhenii` | `T.AboutApp` | — |
+| Ошибки (Screen) | `errors/error-screen` | `T.ErrorScreen` | `_Тип ошибки.State` → `type`, Bottom app bar → `bottomAppBar` |
+| Экран успеха | `result/ekran-uspekha` | `T.SuccessScreen` | Кнопки → `buttons` |
+| Success_подача авто_new | `success-posting/success-podacha-avto-new` | `T.SuccessPosting` | — |
+| Онбординг | `onboarding/onbording-default` | `T.Onboarding` | — (шаг — `step`) |
 
 - Данные из макета подставлены по умолчанию; тексты, карточки и блоки меняются пропами.
 - Фото объявлений в Templates — заглушки, в шаблонах тоже заглушки (передай свои через пропсы `photos`, `image`).

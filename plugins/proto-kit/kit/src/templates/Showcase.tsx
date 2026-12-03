@@ -60,6 +60,23 @@ export default function TemplatesShowcase() {
         <Item title="Настройки кабинета"><T.CabinetSettings /></Item>
         <Item title="О приложении"><T.AboutApp /></Item>
       </div>
+      <h2 className="sc-h">Ошибки · errors/error-screen</h2>
+      <div className="tplsc__row">
+        <Item title="Нет интернета"><T.ErrorScreen /></Item>
+        <Item title="500"><T.ErrorScreen type="500" /></Item>
+        <Item title="404, без кнопки"><T.ErrorScreen type="404" button={null} /></Item>
+        <Item title="403, Bottom App Bar"><T.ErrorScreen type="403" bottomAppBar /></Item>
+      </div>
+      <h2 className="sc-h">Саксессы · result, success-posting</h2>
+      <div className="tplsc__row">
+        <Item title="Экран успеха"><T.SuccessScreen /></Item>
+        <Item title="Экран успеха, Кнопки"><T.SuccessScreen buttons /></Item>
+        <Item title="Success_подача авто_new"><T.SuccessPosting /></Item>
+      </div>
+      <h2 className="sc-h">Онбординг · onboarding</h2>
+      <div className="tplsc__row">
+        <Item title="Шаг 1"><T.Onboarding /></Item>
+      </div>
     </div>
   )
 }

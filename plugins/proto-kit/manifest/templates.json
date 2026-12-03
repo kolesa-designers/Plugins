@@ -950,7 +950,11 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Onboarding",
+      "implemented": true,
+      "file": "kit/src/templates/Onboarding/index.tsx",
+      "props": {},
+      "data": "title, subtitle, step/steps (точки), button; герой-мокап телефона собран из HTML"
      }
     },
     {
@@ -7698,7 +7702,11 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.SuccessPosting",
+      "implemented": true,
+      "file": "kit/src/templates/SuccessPosting/index.tsx",
+      "props": {},
+      "data": "title, price, params, city, image; onCabinet, onHome"
      }
     },
     {
@@ -7844,7 +7852,15 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.SuccessScreen",
+      "implemented": true,
+      "file": "kit/src/templates/SuccessScreen/index.tsx",
+      "props": {
+       "Кнопки": {
+        "prop": "buttons"
+       }
+      },
+      "data": "title, text, primary, secondary"
      }
     },
     {
@@ -7921,7 +7937,24 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.ErrorScreen",
+      "implemented": true,
+      "file": "kit/src/templates/ErrorScreen/index.tsx",
+      "props": {
+       "Bottom app bar": {
+        "prop": "bottomAppBar"
+       },
+       "_Тип ошибки.State": {
+        "prop": "type",
+        "map": {
+         "Нет интернета": "no-internet",
+         "500": "500",
+         "404": "404",
+         "403": "403"
+        }
+       }
+      },
+      "data": "title, text, button (null — без кнопки); тип ошибки в макете — вложенный «_Тип ошибки» (State), Legasy не переносится"
      }
     },
     {

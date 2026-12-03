@@ -185,6 +185,25 @@ IMPLEMENTED = {
         "component": "T.AboutApp", "implemented": True, "file": "kit/src/templates/AboutApp/index.tsx",
         "props": {}, "data": "version, schedule; onSupport, onItem(id)",
     },
+    # Партия 3
+    "d8c98ce18245bcf44db384095d4337da6f582eee": {  # Ошибки / Screen
+        "component": "T.ErrorScreen", "implemented": True, "file": "kit/src/templates/ErrorScreen/index.tsx",
+        "props": {"Bottom app bar": {"prop": "bottomAppBar"},
+                  "_Тип ошибки.State": {"prop": "type", "map": {"Нет интернета": "no-internet", "500": "500", "404": "404", "403": "403"}}},
+        "data": "title, text, button (null — без кнопки); тип ошибки в макете — вложенный «_Тип ошибки» (State), Legasy не переносится",
+    },
+    "5d96f46010637c2e986194719235834fce5b3f4c": {  # Экран успеха
+        "component": "T.SuccessScreen", "implemented": True, "file": "kit/src/templates/SuccessScreen/index.tsx",
+        "props": {"Кнопки": {"prop": "buttons"}}, "data": "title, text, primary, secondary",
+    },
+    "0ceb711fc4d0f08eaba0f485fb4773d68c9df350": {  # Success_подача авто_new
+        "component": "T.SuccessPosting", "implemented": True, "file": "kit/src/templates/SuccessPosting/index.tsx",
+        "props": {}, "data": "title, price, params, city, image; onCabinet, onHome",
+    },
+    "2e4b13315bb096a4a30d916f9d658737cd1f99d5": {  # Онбординг/Default
+        "component": "T.Onboarding", "implemented": True, "file": "kit/src/templates/Onboarding/index.tsx",
+        "props": {}, "data": "title, subtitle, step/steps (точки), button; герой-мокап телефона собран из HTML",
+    },
 }
 
 # Из какой ДС собран раздел (по ключам вложенных инстансов, сверено с components.json и steppe.json).
