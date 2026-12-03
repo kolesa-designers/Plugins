@@ -5,7 +5,7 @@ import { Badge, Button, ButtonBar, Cell, CellImage, ChipGroup, Chip, ChipSelect,
   Checkbox, RadioButton, RadioGroup, Toggle, Select, SearchBar, InputSearch, Link,
   Divider, Spinner, ProgressBar, ProgressCircle, StepBar, Tooltip, Rating, PaidIconsGroup, Logo, BadgePlus, Image, FAB,
   NoticeBanner, ResultState, EmptyState, UnavailableState,
-  CellCard, CategoryCard, StoriesGroup, CabinetCard, ServiceCard, Icon, coreIconGroups } from '../components'
+  CellCard, CategoryCard, StoriesGroup, CabinetCard, ServiceCard, Icon, coreIconGroups, illustrations, illustrationNames } from '../components'
 
 function Section({ id, title, children, pad = true }: { id: string; title: string; children: ReactNode; pad?: boolean }) {
   return (
@@ -307,6 +307,13 @@ export default function Showcase() {
             </div>
           </div>
         ))}
+      </Section>
+      <Section id="illustrations" title={`Illustrations · Core Illustrations (${illustrationNames.length})`}>
+        <div className="sc-ills">
+          {illustrationNames.map((n) => (
+            <div key={n} className="sc-ills__i" title={n}><img src={illustrations[n]} alt="" /><span>{n}</span></div>
+          ))}
+        </div>
       </Section>
     </div>
   )

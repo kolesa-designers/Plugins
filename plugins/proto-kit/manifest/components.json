@@ -847,12 +847,12 @@
           "title": "Text",
           "size": "Size → xl|l|m|s",
           "isNew": "hasNew → Badge S Red pill «NEW»",
-          "image": "Change Illustration (URL или узел)",
+          "image": "Change Illustration (имя из illustrations, URL или узел)",
           "skeleton": "State=Skeleton"
         }
       },
       "notes": [
-        "Иллюстрации категорий — растровые ассеты Figma, из облака не скачать: без image рисуется заглушка."
+        "Без image — заглушка ДС illustration-place-* (Core Illustrations). Фото категорий (mobile-*) в кит не выгружены: передай image."
       ]
     },
     {
@@ -1113,11 +1113,11 @@
           "type": "Type → success|warning|error",
           "title": "Title",
           "description": "Description (если hasDescription)",
-          "illustration": "своя картинка вместо заглушки"
+          "illustration": "имя иллюстрации (plug-…), URL или узел вместо стандартной"
         }
       },
       "notes": [
-        "Иллюстрации в ките — заглушки (круг + иконка): растровые plug-* из Figma не скачать из облака. Передавай illustration, если нужна точная картинка."
+        "Иллюстрации — реальные ассеты из Core Illustrations Kolesa (kit/src/assets/illustrations): success/warning/error → plug-status-*-400. Любой plug-* подставляется по имени: illustration=\"plug-news-400\"."
       ]
     },
     {
@@ -1165,7 +1165,7 @@
         }
       },
       "notes": [
-        "Иллюстрация — заглушка, см. ResultState."
+        "Иллюстрация из Core Illustrations, см. ResultState; другую — по имени plug-*."
       ]
     },
     {
@@ -1220,7 +1220,7 @@
         }
       },
       "notes": [
-        "Иллюстрация — заглушка, см. ResultState."
+        "Иллюстрация из Core Illustrations, см. ResultState; другую — по имени plug-*."
       ]
     },
     {

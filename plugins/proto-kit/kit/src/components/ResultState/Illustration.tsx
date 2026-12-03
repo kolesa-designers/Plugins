@@ -1,32 +1,23 @@
-// Заглушки иллюстраций. В ДС это растровые ассеты из библиотеки иллюстраций (plug-*-400/500):
-// из облака кита их не выгрузить (домен Figma закрыт сетевой политикой), поэтому рисуем простые
-// заглушки того же размера. Свою картинку можно передать пропом illustration (src или узел).
+// Иллюстрации состояний — реальные ассеты из Figma «• Core Illustrations Kolesa» (src/assets/illustrations).
+// kind → ассет ДС; custom: имя иллюстрации из библиотеки (напр. 'plug-news-400'), URL картинки или свой узел.
 import type { ReactNode } from 'react'
-import { Icon } from '../Icon'
+import { illustrations, illustrationSrc } from '../../assets/illustrations'
 
 const kinds = {
-  success: { bg: '#ddf4df', fg: '#19b526', icon: 'checkmark' },
-  error: { bg: '#ffe0df', fg: '#fc2e2b', icon: 'close' },
-  warning: { bg: '#ffe9d9', fg: '#ff6e00', icon: 'warning' },
-  'no-internet': { bg: '#ddebfc', fg: '#1a7beb', icon: 'wifi-off' },
-  'something-wrong': { bg: '#ffe9d9', fg: '#ff6e00', icon: 'warning' },
-  'not-found': { bg: '#f0f2f5', fg: '#808a9c', icon: 'search' },
-  blocked: { bg: '#f0f2f5', fg: '#808a9c', icon: 'lock' },
-  place: { bg: '#f0f2f5', fg: '#b2b8c6', icon: 'placeholder' },
+  success: 'plug-status-success-400',
+  error: 'plug-status-error-400',
+  warning: 'plug-status-warning-400',
+  'no-internet': 'plug-connection-interrupted-500',
+  'something-wrong': 'plug-document-error-500',
+  'not-found': 'plug-page-not-found-500',
+  blocked: 'plug-page-access-denied-500',
+  place: 'plug-illustration-place-400',
 } as const
 export type IllustrationKind = keyof typeof kinds
 
 export function Illustration({ kind, w, h, custom }: { kind: IllustrationKind; w: number; h: number; custom?: string | ReactNode }) {
-  if (custom) return typeof custom === 'string'
-    ? <img src={custom} alt="" width={w} height={h} style={{ display: 'block', objectFit: 'contain', flex: 'none' }} />
-    : <>{custom}</>
-  const k = kinds[kind]
-  const d = Math.round(h * 0.72)
-  return (
-    <div style={{ width: w, height: h, display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }} aria-hidden>
-      <div style={{ width: d, height: d, borderRadius: '50%', background: k.bg, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <Icon name={k.icon} size={Math.round(d * 0.5)} color={k.fg} />
-      </div>
-    </div>
-  )
+  if (custom && typeof custom !== 'string') return <>{custom}</>
+  let src = typeof custom === 'string' ? illustrationSrc(custom) : illustrations[kinds[kind]]
+  if (!custom && kind === 'place' && w > 150) src = illustrations['plug-illustration-place-500']
+  return <img src={src} alt="" width={w} height={h} style={{ display: 'block', objectFit: 'contain', flex: 'none' }} aria-hidden />
 }

@@ -35,11 +35,11 @@
 | Image | Default (fill/fit), Loading (скелетон), Empty (иконка) | — |
 | FAB | текст, иконка+текст, только иконка, hover/pressed | — |
 | NoticeBanner | neutral/destructive/warning/success, S/M, заголовок, описание, ссылка, крестик | — |
-| ResultState (ResultBanner) | success/warning/error, заголовок, описание | **иллюстрация — заглушка** (круг + иконка): растровые plug-* из Figma не скачать из облака; передай `illustration`, если нужна точная |
-| EmptyState | S/M, иллюстрация, описание, кнопка | иллюстрация — заглушка, см. выше |
-| UnavailableState | нет интернета, что-то пошло не так, не найдено, заблокировано (тексты из мастера) | иллюстрация — заглушка; экран UnavailablePage = state + кнопка в ButtonBar |
+| ResultState (ResultBanner) | success/warning/error, заголовок, описание | иллюстрации из Core Illustrations (plug-status-*); другую — `illustration="plug-…"`, URL или узел |
+| EmptyState | S/M, иллюстрация, описание, кнопка | иллюстрация plug-illustration-place-400/500 или любая `plug-…` по имени |
+| UnavailableState | нет интернета, что-то пошло не так, не найдено, заблокировано (тексты из мастера) | иллюстрации: plug-connection-interrupted / document-error / page-not-found / page-access-denied; экран UnavailablePage = state + кнопка в ButtonBar |
 | CellCard | S/M, primary/secondary, caption, подзаголовок, левый/правый слоты, hover/pressed | цвет caption/subtitle — secondary по аналогии с Cell (не сверен) |
-| CategoryCard | XL/L/M/S, NEW, skeleton | **иллюстрации — заглушки**, передай `image` |
+| CategoryCard | XL/L/M/S, NEW, skeleton | без `image` — заглушка ДС illustration-place-*; фото категорий передай `image` |
 | StoriesItem · StoriesGroup | new/viewed/skeleton, лента | полноэкранный .Stories не входит — собирай экраном |
 | CabinetCard | шапка (бейдж, цена, заголовок, город, услуги, ID), слот, skeleton | — |
 | ServiceCard | default/secondary/promo, иконка, цена, скидка | — |
@@ -53,3 +53,8 @@
 - Новый компонент: папка `<Component>/index.tsx` + `styles.css`, экспорт в `index.ts`, запись в `scripts/build_manifest.py`, пример в витрине.
 - Пропсы называем по смыслу, не копируем опечатки Figma (`Bage`, `Titile`, `Them`).
 - Только токены, без хексов.
+
+## Иллюстрации
+
+`src/assets/illustrations/` — 39 ассетов из Figma «• Core Illustrations Kolesa» (wR7ojW1XjbqdmvdRd40LNS): 35 `plug-*` (400 = 150×108, 500 = 186×144) и 4 `illustration-place-*` для CategoryCard. Карта `illustrations` (имя → URL) и `illustrationNames` экспортируются из `components`. Галерея — раздел `#illustrations` витрины.
+Не выгружены (большой объём растра): фото категорий `mobile-*`, `plug-page-not-found-building-500`, растровые `plug-profile-*`, `plug-collections-empty-400`, `plug-favorites-properties/residential-complexes-empty-400`, `plug-video-verification-*-500`, `plug-status-*-500`. Нужны — экспортируй из Figma и положи в ту же папку под тем же именем.

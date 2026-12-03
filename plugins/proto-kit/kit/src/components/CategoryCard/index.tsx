@@ -2,9 +2,10 @@
 // Size XL 132×144 (текст сверху, иллюстрация 132×108 снизу) | L 188×68 (текст слева, иллюстрация 112×68 справа)
 // | M 104 (плашка 104×40, иллюстрация 96×50 выступает вверх на 14, подпись по центру)
 // | S 72 (плашка 56×56, подпись по центру). Фон element/fill-light, r16. hasNew → Badge S Red pill «NEW».
-// State Skeleton — загрузка. Иллюстрации категорий — растровые ассеты Figma: передай image, иначе заглушка.
+// State Skeleton — загрузка. Без image — заглушка illustration-place-* из Core Illustrations (фото категорий передай через image).
 import type { ReactNode } from 'react'
 import { Badge } from '../Badge'
+import { illustrations, illustrationSrc } from '../../assets/illustrations'
 import './styles.css'
 
 export interface CategoryCardProps {
@@ -19,16 +20,16 @@ export interface CategoryCardProps {
 
 const ill: Record<string, [number, number]> = { xl: [132, 108], l: [112, 68], m: [96, 50], s: [56, 56] }
 
+const placeholder: Record<string, string> = {
+  xl: 'illustration-place-rectangle-500', l: 'illustration-place-rectangle-400',
+  m: 'illustration-place-rectangle-300', s: 'illustration-place-square-200',
+}
+
 function Illustration({ image, size }: { image?: string | ReactNode; size: string }) {
   const [w, h] = ill[size]
-  if (typeof image === 'string') return <img className="kds-catcard__ill" src={image} alt="" style={{ width: w, height: h }} />
-  if (image) return <div className="kds-catcard__ill" style={{ width: w, height: h }}>{image}</div>
-  const g = size === 'xl' ? 28 : 20
-  return (
-    <div className="kds-catcard__ill kds-catcard__ill--ph" style={{ width: w, height: h }}>
-      <svg width={g} height={g} viewBox="0 0 24 24"><path fill="var(--colors-icon-light)" fillRule="evenodd" d="M5 4h14a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Zm2.5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM4 17.5 9 12l3 3 3-3.5 5 6V7a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10.5Z" /></svg>
-    </div>
-  )
+  if (image && typeof image !== 'string') return <div className="kds-catcard__ill" style={{ width: w, height: h }}>{image}</div>
+  const src = typeof image === 'string' && image ? illustrationSrc(image) : illustrations[placeholder[size]]
+  return <img className="kds-catcard__ill" src={src} alt="" style={{ width: w, height: h }} />
 }
 
 export function CategoryCard({ title, size = 'xl', image, isNew = false, skeleton = false, onClick }: CategoryCardProps) {
