@@ -44,3 +44,13 @@ Badge, Banner, Toast, Tooltip, Dialog (+ Backdrop), Loading, Skeleton.
 - Фоны Banner Success/Error/Warning (#e8f8ea, #ffebea, #fff1e6) и зелёная иконка Toast Success (#5ecc68) в мастере — хексы без токенов, перенесены как есть.
 - Toast(depricated) и .Toast base(depricated) не переносим.
 - Тень Dialog/Toast — `--st-shadow-black-10-30` (в мастере drop shadow 10).
+
+## Навигация и контейнеры (v0.15.0)
+Tab / TabGroup, SegmentedControl, HorizontalSteps, VerticalStep / VerticalSteps, BottomSheet (+ BottomSheetHeader, `overlay` = Bottomsheet-wrapper), Image, ProjectLogo, Backdrop.
+- ProjectLogo — настоящие SVG из «Project logo» (одноцветные: Light/Yellow — тёмные, Blue/Dark — белые). NavigationBar `logo` теперь рисует их же вместо текстового знака.
+- Классы Tab — `.st-pill*` (`.st-tab*` занят вкладками Bottom app bar).
+- Segmented control Type=Depricated не воспроизводим.
+- Фон выбранного Tab (#e9f2fd) — хекс мастера без токена.
+
+## Что из Steppe UI Android library не в ките
+- Keyboard (системная, не рисуем), deprecated-компоненты и иконки, Navigation bar варианты avtoelon (Settings/Search/Dropdown).

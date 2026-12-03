@@ -6,6 +6,7 @@ import type { ReactNode } from 'react'
 import { Icon } from '../Icon'
 import { StatusBar } from '../StatusBar'
 import { SearchField } from '../SearchField'
+import { ProjectLogo } from '../ProjectLogo'
 import './styles.css'
 
 export interface SteppeNavAction { icon: string; label?: string; onClick?: () => void }
@@ -26,7 +27,6 @@ export interface SteppeNavigationBarProps {
   statusBar?: boolean
 }
 
-const logos = { kolesa: 'kolesa.kz', krisha: 'krisha.kz', avtoelon: 'avtoelon.uz' }
 
 function ActionIcon({ icon, label, onClick }: SteppeNavAction) {
   return (
@@ -59,7 +59,7 @@ export function NavigationBar({
             <ActionIcon icon={navigation === 'back' ? 'arrow-left' : 'close'} label={navigation === 'back' ? 'Назад' : 'Закрыть'} onClick={onNavigation} />
           )}
           <div className={`st-nav__text${navigation === 'none' || navigation === 'close-right' ? ' st-nav__text--pad' : ''}`}>
-            {logo ? <span className="st-nav__logo">{logos[logo]}</span> : (
+            {logo ? <span className="st-nav__logo"><ProjectLogo project={logo} /></span> : (
               <>
                 <span className="st-nav__title">
                   <span className="st-nav__title-text">{title}</span>

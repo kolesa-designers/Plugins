@@ -20,7 +20,7 @@ description: Собирает кликабельный прототип из Fig
 - `manifest/components.json` — манифест новой ДС: ключ мастер-компонента Figma → компонент кита и его пропсы.
 - `manifest/steppe.json` — манифест легаси-ДС Steppe в том же формате. Читай оба первыми.
 - `kit/` — шаблон проекта (React + Vite + TypeScript) и готовые компоненты в `kit/src/components/<Component>/`. Импорт: `import { Button, Cell, … } from './components'`. Что покрыто и известные расхождения с Figma — `kit/src/components/README.md`. Витрина — `/#kit`.
-- `kit/src/steppe/` — компоненты Steppe со своими токенами (`--st-*`, Roboto) и иконками Tanba. Импорт только пространством имён: `import * as Steppe from './steppe'` → `<Steppe.Button … />`. Расхождения — `kit/src/steppe/README.md`. Витрина — `/#kit-steppe`.
+- `kit/src/steppe/` — компоненты Steppe со своими токенами (`--st-*`, Roboto) и иконками Tanba. Импорт только пространством имён: `import * as Steppe from './steppe'` → `<Steppe.Button … />`. Steppe в ките полный: все актуальные компоненты библиотеки «Steppe UI – Android library» (31 в `steppe.json`), 528 иконок Tanba, текстовые стили и тени. Расхождения — `kit/src/steppe/README.md`. Витрина — `/#kit-steppe`.
 
 ## Шаги
 

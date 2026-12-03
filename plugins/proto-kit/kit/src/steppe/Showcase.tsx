@@ -130,6 +130,69 @@ function FeedbackDemo() {
   )
 }
 
+function NavDemo() {
+  const [tab, setTab] = useState('Все')
+  const [seg, setSeg] = useState('Продажа')
+  return (
+    <>
+      <Section id="st-tab" title="Tab" pad={false}>
+        <div style={{ padding: '16px 0', display: 'grid', gap: 12 }}>
+          <Steppe.TabGroup tabs={['Все', { label: 'На сайте', icon: 'like-fill', counter: 1 }, 'Архив', 'Черновики']} value={tab} onChange={setTab} />
+        </div>
+      </Section>
+      <Section id="st-segmented" title="Segmented control">
+        <div style={{ display: 'grid', gap: 12, maxWidth: 360 }}>
+          <Steppe.SegmentedControl segments={['Продажа', 'Аренда']} value={seg} onChange={setSeg} />
+          <Steppe.SegmentedControl segments={['Любой', 'Новый', 'С пробегом']} value="Новый" />
+          <Steppe.SegmentedControl segments={['1', '2', '3', '4', { label: '5+', counter: 2 }]} value="1" />
+        </div>
+      </Section>
+      <Section id="st-steps" title="Steps">
+        <div style={{ display: 'grid', gap: 16, maxWidth: 360 }}>
+          <Steppe.HorizontalSteps total={4} current={1} />
+          <Steppe.HorizontalSteps total={8} current={5} />
+          <Steppe.VerticalSteps steps={[
+            { type: 'done', title: 'Заявка', subtitle: '24 февраля' },
+            { type: 'processing', title: 'Оценка авто', subtitle: 'Оценка пройдёт в течение 2-х часов', action: 'Подробнее' },
+            { type: 'active', title: 'Подписание договора', subtitle: 'Нужно приехать в салон' },
+            { type: 'error', title: 'Оплата', subtitle: 'Платёж отклонён', action: 'Повторить' },
+            { type: 'disabled', title: 'Получение денег' },
+          ]} />
+        </div>
+      </Section>
+      <Section id="st-sheet" title="Bottom sheet">
+        <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'flex-end' }}>
+          <div style={{ width: 360, background: '#d5d9e3', paddingTop: 24 }}>
+            <Steppe.BottomSheet title="Сортировка" left={{ icon: 'sort' }} right="reset" primary="Применить">
+              <Steppe.TableCell title="Сначала новые" right="check" checked />
+              <Steppe.TableCell title="Сначала дешёвые" />
+              <Steppe.TableCell title="Сначала дорогие" />
+            </Steppe.BottomSheet>
+          </div>
+          <div style={{ position: 'relative', width: 360, height: 420, background: '#fff', overflow: 'hidden' }}>
+            <Steppe.BottomSheet overlay title="Удалить объявление?" right="close" text="Объявление будет перемещено в архив. Его можно восстановить в течение 30 дней." primary="Удалить" secondary="Отмена" secondaryPriority="tertiary" />
+          </div>
+        </div>
+      </Section>
+      <Section id="st-image-logo" title="Image · Project logo">
+        <Row>
+          <Steppe.Image size={40} shape="rounded" /><Steppe.Image size={40} /><Steppe.Image size={40} shape="square" />
+          <Steppe.Image size={32} shape="rounded" /><Steppe.Image size={32} />
+        </Row>
+        <div style={{ display: 'grid', gap: 12 }}>
+          {(['kolesa', 'krisha', 'avtoelon', 'kolesa-group'] as const).map((p) => (
+            <div key={p} className="sc-row" style={{ gap: 12 }}>
+              <Steppe.ProjectLogo project={p} />
+              <span style={{ background: p === 'krisha' ? '#ffdc4f' : '#1a7beb', padding: 8, borderRadius: 8 }}><Steppe.ProjectLogo project={p} background={p === 'krisha' ? 'yellow' : 'blue'} /></span>
+              <span style={{ background: '#1d2129', padding: 8, borderRadius: 8 }}><Steppe.ProjectLogo project={p} background="dark" size="small" /></span>
+            </div>
+          ))}
+        </div>
+      </Section>
+    </>
+  )
+}
+
 export default function SteppeShowcase() {
   const [tab, setTab] = useState<Steppe.SteppeTab>('main')
   const [toggle, setToggle] = useState(true)
@@ -235,6 +298,7 @@ export default function SteppeShowcase() {
       </Section>
       <FormsDemo />
       <FeedbackDemo />
+      <NavDemo />
       <Section id="st-typography" title="Typography · 24 стиля (Roboto)">
         <div style={{ display: 'grid', gap: 8 }}>
           {typeStyles.map((t) => (

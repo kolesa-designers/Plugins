@@ -396,7 +396,7 @@
         }
       },
       "notes": [
-        "Логотип — текстовый знак, не компонент Product.",
+        "Логотип — SVG из Project logo (ProjectLogo).",
         "Варианты avtoelon (Settings/Search/Dropdown) не сделаны."
       ]
     },
@@ -1089,6 +1089,322 @@
         "implemented": true,
         "props": {
           "width/height/radius": "размер плашки"
+        }
+      }
+    },
+    {
+      "id": "steppe-tab",
+      "name": "Tab",
+      "figma": {
+        "componentSetKey": "10eb9b0afe58b17a1a523c5e3eb4823707788aab",
+        "setName": "Tab",
+        "masterUrl": "https://www.figma.com/design/IyKuX1yl4gMbB59t9RwZS8?node-id=4308-1074",
+        "variantAxes": {
+          "Selected": [
+            "True",
+            "False"
+          ],
+          "State": [
+            "Default",
+            "Hover",
+            "Pressed"
+          ]
+        },
+        "properties": {
+          "Icon": "BOOLEAN",
+          "Counter": "BOOLEAN"
+        }
+      },
+      "code": {
+        "component": "Tab",
+        "implemented": true,
+        "props": {
+          "label": "текст",
+          "selected": "Selected",
+          "icon": "Icon (16)",
+          "counter": "Counter (Badge 2xs)"
+        },
+        "group": "TabGroup { tabs, value, onChange } — ряд табов со скроллом"
+      },
+      "notes": [
+        "Не путать с вкладками Bottom app bar. State — реальное состояние."
+      ]
+    },
+    {
+      "id": "steppe-segmented-control",
+      "name": "Segmented control",
+      "figma": {
+        "componentSetKey": "0a897dae450f305c8e14bc511241704bacf9d042",
+        "setName": "Radio segmented control",
+        "masterUrl": "https://www.figma.com/design/IyKuX1yl4gMbB59t9RwZS8?node-id=3482-38825",
+        "variantAxes": {
+          "Segments": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "Counter": [
+            "True",
+            "False"
+          ],
+          "Type": [
+            "Depricated",
+            "Actual"
+          ],
+          "Selected segment": [
+            "Default",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        }
+      },
+      "code": {
+        "component": "SegmentedControl",
+        "implemented": true,
+        "props": {
+          "segments": "подписи (или {label, counter})",
+          "value": "Selected segment",
+          "onChange": "(label) => void"
+        }
+      },
+      "notes": [
+        "Type=Depricated не воспроизводим — рисуем Actual и предупреждаем в отчёте."
+      ]
+    },
+    {
+      "id": "steppe-horizontal-steps",
+      "name": "Horisontal steps",
+      "figma": {
+        "componentSetKey": "98e92abb473e787bbbb52dcb77897af95ae6f363",
+        "setName": "Horisontal steps",
+        "masterUrl": "https://www.figma.com/design/IyKuX1yl4gMbB59t9RwZS8?node-id=3482-46120",
+        "variantAxes": {
+          "Number of steps": [
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12"
+          ]
+        }
+      },
+      "code": {
+        "component": "HorizontalSteps",
+        "implemented": true,
+        "props": {
+          "total": "Number of steps",
+          "current": "сколько .Step On=True"
+        }
+      }
+    },
+    {
+      "id": "steppe-vertical-step",
+      "name": "Vertical step",
+      "figma": {
+        "componentSetKey": "466692c428c526c8d3316ece7eb21cc81d96be45",
+        "setName": "Vertical step",
+        "masterUrl": "https://www.figma.com/design/IyKuX1yl4gMbB59t9RwZS8?node-id=3482-46224",
+        "variantAxes": {
+          "Type": [
+            "Processing",
+            "Active",
+            "Error",
+            "Disabled",
+            "Done"
+          ],
+          "Last step": [
+            "False",
+            "True"
+          ]
+        },
+        "properties": {
+          "Action": "BOOLEAN",
+          "Subtitle": "BOOLEAN"
+        },
+        "related": [
+          {
+            "name": "Vertical step group",
+            "key": "6cc1025b713f0ea6162eb0f73d6777bf8d79c4e5"
+          }
+        ]
+      },
+      "code": {
+        "component": "VerticalStep",
+        "implemented": true,
+        "props": {
+          "type": "Type → processing|active|error|disabled|done",
+          "title": "Headline",
+          "subtitle": "Subtitle",
+          "action": "Action (Button S)",
+          "last": "Last step"
+        },
+        "group": "VerticalSteps { steps[] } — Vertical step group"
+      }
+    },
+    {
+      "id": "steppe-bottom-sheet",
+      "name": "Bottom sheet",
+      "figma": {
+        "componentSetKey": "b1fc5e6f61d2cdae1aff0e5c155f13c71b984eeb",
+        "setName": "Bottom sheet",
+        "masterUrl": "https://www.figma.com/design/IyKuX1yl4gMbB59t9RwZS8?node-id=3374-21048",
+        "variantAxes": {
+          "Type": [
+            "Text",
+            "Table cell",
+            "Textarea",
+            "Do it yourself"
+          ],
+          "Show button": [
+            "False",
+            "True"
+          ]
+        },
+        "properties": {
+          "Drag handle": "BOOLEAN",
+          "Hide scroll": "BOOLEAN"
+        },
+        "nestedParts": [
+          {
+            "name": "Header",
+            "key": "26be72d49311c4f61659d4a2457db84ec9ad4da9",
+            "variantAxes": {
+              "Headline": [
+                "Two lines",
+                "One line"
+              ],
+              "Right": [
+                "None",
+                "Reset",
+                "Close"
+              ],
+              "Left": [
+                "Icon",
+                "Back",
+                "None"
+              ]
+            }
+          },
+          {
+            "name": "Table cell group",
+            "key": "b8e143f3ac1779086cdb9c4dcadfa52e4a256c1a"
+          },
+          {
+            "name": ".Button set",
+            "key": "459799efa45aeda97222ce6efe893c96f4493ac3"
+          }
+        ],
+        "related": [
+          {
+            "name": "Bottomsheet-wrapper",
+            "key": "97a1e19f28ee07ea127a41cbfc1fd7cdbc6d66df"
+          }
+        ]
+      },
+      "code": {
+        "component": "BottomSheet",
+        "implemented": true,
+        "props": {
+          "title/left/right/twoLines": "Header (left: {icon} | 'back'; right: 'reset' | 'close')",
+          "text": "Type=Text",
+          "children": "Table cell / Textarea / Do it yourself",
+          "primary/secondary/secondaryPriority": ".Button set",
+          "dragHandle": "Drag handle",
+          "overlay": "Bottomsheet-wrapper (Backdrop + прижать к низу)"
+        },
+        "parts": "BottomSheetHeader — отдельно, если нужен только Header"
+      }
+    },
+    {
+      "id": "steppe-image",
+      "name": "Image",
+      "figma": {
+        "componentSetKey": "3c7419b79a324c58fd6099bb215a44af28bd92b0",
+        "setName": "Image",
+        "masterUrl": "https://www.figma.com/design/IyKuX1yl4gMbB59t9RwZS8?node-id=113-2723",
+        "variantAxes": {
+          "Size": [
+            "32px",
+            "40px"
+          ],
+          "Shape": [
+            "Rounded",
+            "Square",
+            "Rounded square"
+          ]
+        }
+      },
+      "code": {
+        "component": "Image",
+        "implemented": true,
+        "props": {
+          "src": "картинка",
+          "size": "32|40",
+          "shape": "rounded|square|rounded-square"
+        }
+      }
+    },
+    {
+      "id": "steppe-project-logo",
+      "name": "Project logo",
+      "figma": {
+        "componentSetKey": "9b5900ff921c758bc38079b8bab4f8f7283b1d54",
+        "setName": "Project logo",
+        "masterUrl": "https://www.figma.com/design/IyKuX1yl4gMbB59t9RwZS8?node-id=244-210",
+        "variantAxes": {
+          "Project": [
+            "Kolesa.kz",
+            "Krisha.kz",
+            "Avtoelon.uz",
+            "Kolesa Group"
+          ],
+          "Size": [
+            "Default >24pt",
+            "Small <24 pt"
+          ],
+          "Background": [
+            "Light",
+            "Blue",
+            "Dark",
+            "Yellow"
+          ]
+        }
+      },
+      "code": {
+        "component": "ProjectLogo",
+        "implemented": true,
+        "props": {
+          "project": "kolesa|krisha|avtoelon|kolesa-group",
+          "size": "default (24) | small (16)",
+          "background": "light|blue|dark|yellow"
+        }
+      },
+      "notes": [
+        "SVG логотипов выгружены из Figma (ProjectLogo/logos.ts). NavigationBar logo=… использует их же."
+      ]
+    },
+    {
+      "id": "steppe-backdrop",
+      "name": "Backdrop",
+      "figma": {
+        "componentKey": "0753061e057933040d9850ed3ba4ddfc9845e52e",
+        "setName": "Backdrop",
+        "masterUrl": "https://www.figma.com/design/IyKuX1yl4gMbB59t9RwZS8?node-id=206-4940"
+      },
+      "code": {
+        "component": "Backdrop",
+        "implemented": true,
+        "props": {
+          "children": "содержимое по центру (Dialog)"
         }
       }
     }
