@@ -5,7 +5,7 @@ import { Badge, Button, ButtonBar, Cell, CellImage, ChipGroup, Chip, ChipSelect,
   Checkbox, RadioButton, RadioGroup, Toggle, Select, SearchBar, InputSearch, Link,
   Divider, Spinner, ProgressBar, ProgressCircle, StepBar, Tooltip, Rating, PaidIconsGroup, Logo, BadgePlus, Image, FAB,
   NoticeBanner, ResultState, EmptyState, UnavailableState,
-  CellCard, CategoryCard, StoriesGroup, CabinetCard, ServiceCard } from '../components'
+  CellCard, CategoryCard, StoriesGroup, CabinetCard, ServiceCard, Icon, coreIconGroups } from '../components'
 
 function Section({ id, title, children, pad = true }: { id: string; title: string; children: ReactNode; pad?: boolean }) {
   return (
@@ -276,8 +276,8 @@ export default function Showcase() {
 
       <Section id="tabbar" title="TabBar" pad={false}>
         <TabBar active={0} items={[
-          { icon: 'home', label: 'Главная' }, { icon: 'heart', label: 'Избранное', counter: 2 }, { icon: 'add', label: 'Подать', accent: true },
-          { icon: 'chat', label: 'Сообщения', counter: 5 }, { icon: 'user', label: 'Профиль' },
+          { icon: 'home', label: 'Главная' }, { icon: 'like', label: 'Избранное', counter: 2 }, { icon: 'add', label: 'Подать', accent: true },
+          { icon: 'message', label: 'Сообщения', counter: 5 }, { icon: 'user', label: 'Профиль' },
         ]} />
         <div style={{ height: 8 }} />
         <TabBar active={1} items={[{ icon: 'home', label: 'Главная' }, { icon: 'search', label: 'Поиск' }, { icon: 'user', label: 'Профиль' }]} />
@@ -295,6 +295,18 @@ export default function Showcase() {
           tags={[{ text: 'Ипотека', kind: 'yellow' }, { text: 'Рассрочка', kind: 'blue' }]} photoCount={12} lines={['Алматы, Бостандыкский р-н', 'ул. Розыбакиева']}
           badges={[{ text: 'Хозяин недвижимости', kind: 'yellow' }, { text: 'Новостройка', kind: 'green' }]} buttons={{ secondary: 'Написать', primary: 'Позвонить' }} date="сегодня" views={210} likes={5} />
         <ProductCard recipe="skeleton" title="" price="" />
+      </Section>
+      <Section id="icons" title="Icons · Core Icons (551)">
+        {Object.entries(coreIconGroups).map(([g, names]) => (
+          <div key={g} className="sc-icons">
+            <div className="sc-icons__g">{g} · {names.length}</div>
+            <div className="sc-icons__grid">
+              {names.map((n) => (
+                <div key={n} className="sc-icons__i" title={n}><Icon name={n} /><span>{n}</span></div>
+              ))}
+            </div>
+          </div>
+        ))}
       </Section>
     </div>
   )

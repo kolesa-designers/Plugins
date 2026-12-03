@@ -661,7 +661,7 @@ manifest = {
         "path": "kit/src/components/<Component>/",
         "import": "import { Button, Cell, ... } from './components'",
         "showcase": "npm run dev → /#kit (src/showcase/Showcase.tsx)",
-        "icons": "Icon — упрощённый набор (placeholder, chevron-*, close, search, home, heart, chat, user, filter, share, check, add-circle-fill, reset-fill). Настоящие иконки — Core Icons, в кит пока не перенесены.",
+        "icons": "Icon — 551 иконка библиотеки «• Core Icons» (Figma F4VCMeHDWdiHapoN3TLu2p, размер 500, 24×24), выгружены из Figma. name = имя в Figma без группы и суффикса -500 (Arrow/chevron-right-500 → chevron-right; инстанс иконки в макете → то же имя). Заглушка — icon-place. Старые имена работают как алиасы: placeholder→icon-place, heart→like, chat→message, filter→filter-horizontal, share→share-ios, warning→attention, check→checkmark, add→add-plus. Полный список — kit/src/components/Icon/coreIcons.ts и витрина /#kit, раздел Icons.",
     },
     "components": components,
     "deprecated": [

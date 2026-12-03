@@ -45,7 +45,7 @@
 | ServiceCard | default/secondary/promo, иконка, цена, скидка | — |
 
 Общее:
-- **Иконки** (`Icon`) — упрощённый набор, похожий на Core Icons. Настоящие SVG из библиотеки иконок ещё не перенесены.
+- **Иконки** (`Icon`) — настоящие 551 иконка «• Core Icons» (F4VCMeHDWdiHapoN3TLu2p), SVG выгружены из Figma в `Icon/coreIcons.ts`. Имя = имя в Figma без группы и `-500`. Старые имена (placeholder, heart, chat, filter, share, warning, check, add) — алиасы. `wifi-off` в Core Icons нет, оставлен упрощённый глиф для иллюстрации «Нет интернета».
 - **Токены** (`src/tokens/tokens.css`) — тема kolesa, светлая; значения сняты с переменных, привязанных к компонентам. Тёмной темы и Krisha пока нет.
 - **Шрифт** — Golos Text из Google Fonts.
 
