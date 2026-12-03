@@ -353,7 +353,8 @@ manifest = {
         "knowledgeBase": "kolesa DS MCP: 03_COMPONENTS/_figma/<Name>.md",
     },
     "matching": {
-        "rule": "Инстанс в макете → mainComponent → если родитель COMPONENT_SET, берём его key, иначе key самого компонента. Ищем его в figma.componentSetKey / figma.componentKey, затем в related[].key.",
+        "rule": "Инстанс в макете → mainComponent → если родитель COMPONENT_SET, берём его key, иначе key самого компонента. Ищем его в figma.componentSetKey / figma.componentKey, затем в related[].key, затем в nestedParts[].key (дизайнеры вставляют части отдельно: например .Assets/Chip без ChipGroup → Chip из кита).",
+        "legacy": "Ключ не найден, но это опубликованный компонент легаси-библиотеки Steppe с тем же смыслом (например Button) → можно заменить компонентом кита и обязательно указать это в отчёте как замену.",
         "valuesNote": "Значения вариантов в Figma пишутся по-разному (True/False, true/false, on/off). Сравнивать без учёта регистра и приводить on→true, off→false.",
         "unknown": "Не нашли ключ → компонента нет в ките: сверстать локально по макету и отметить в отчёте.",
     },
