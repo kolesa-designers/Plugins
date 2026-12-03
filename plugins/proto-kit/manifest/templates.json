@@ -4295,7 +4295,28 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Favorites",
+      "implemented": true,
+      "file": "kit/src/templates/Favorites/index.tsx",
+      "props": {
+       "Chapter": {
+        "prop": "chapter",
+        "map": {
+         "Объявления": "ads",
+         "Поиски": "searches",
+         "Продавцы": "sellers",
+         "Новости": "news"
+        }
+       },
+       "Empty": {
+        "prop": "empty",
+        "map": {
+         "True": true,
+         "False": false
+        }
+       }
+      },
+      "data": "ads, searches, sellers, news; карточки объявлений — Steppe.Card (в макете устаревшие «_Карточки объявления OLD»)"
      }
     },
     {
@@ -4517,7 +4538,21 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Posting",
+      "implemented": true,
+      "file": "kit/src/templates/Posting/index.tsx",
+      "props": {
+       "Category": {
+        "prop": "category",
+        "map": {
+         "Машины": "cars",
+         "Запчасти": "parts",
+         "Коммерческие": "commercial",
+         "Ремонт и услуги": "services"
+        }
+       }
+      },
+      "data": "groups (postingGroups — категории и картинки из макета); onSelect(category, item)"
      }
     },
     {
@@ -4583,7 +4618,23 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Cabinet",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/index.tsx",
+      "props": {
+       "Тип": {
+        "prop": "type",
+        "map": {
+         "Частник": "private",
+         "Продавец": "seller",
+         "Дилер": "dealer"
+        }
+       },
+       "Resale promo banner": {
+        "prop": "resaleBanner"
+       }
+      },
+      "data": "name, phone, balance, account, promocodes, counts, ads (cabinetAds)"
      }
     },
     {
@@ -5957,7 +6008,22 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Auth",
+      "implemented": true,
+      "file": "kit/src/templates/Auth/index.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "step",
+        "map": {
+         "Авторизация": "start",
+         "Ввод телефона": "phone",
+         "Активный пароль": "password-active",
+         "Ввод пароля": "password",
+         "Забыл пароль": "forgot"
+        }
+       }
+      },
+      "data": "phone, password, resendIn; системная клавиатура из макета не рисуется"
      }
     },
     {
@@ -6153,7 +6219,11 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetSettings",
+      "implemented": true,
+      "file": "kit/src/templates/CabinetSettings/index.tsx",
+      "props": {},
+      "data": "name, phone, language, notifications, lowBalance; onItem(id)"
      }
     },
     {
@@ -6174,7 +6244,11 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AboutApp",
+      "implemented": true,
+      "file": "kit/src/templates/AboutApp/index.tsx",
+      "props": {},
+      "data": "version, schedule; onSupport, onItem(id)"
      }
     },
     {

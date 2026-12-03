@@ -154,6 +154,37 @@ IMPLEMENTED = {
         "props": {"Property 1": {"prop": "variant", "map": {"легковые": "cars", "Авто от колеса": "kolesa", "мотоциклы": "moto"}}},
         "data": "brand (null — пустой блок), region, count; onShow получает выбранные фильтры",
     },
+    # Партия 2
+    "da749b4ecc0973fab5e2b0d415ba70c9ef064328": {  # Подача
+        "component": "T.Posting", "implemented": True, "file": "kit/src/templates/Posting/index.tsx",
+        "props": {"Category": {"prop": "category", "map": {"Машины": "cars", "Запчасти": "parts", "Коммерческие": "commercial", "Ремонт и услуги": "services"}}},
+        "data": "groups (postingGroups — категории и картинки из макета); onSelect(category, item)",
+    },
+    "832bf6e59fcb2e412f93ae96ec79b7010f5e67e1": {  # Избранные
+        "component": "T.Favorites", "implemented": True, "file": "kit/src/templates/Favorites/index.tsx",
+        "props": {"Chapter": {"prop": "chapter", "map": {"Объявления": "ads", "Поиски": "searches", "Продавцы": "sellers", "Новости": "news"}},
+                  "Empty": {"prop": "empty", "map": {"True": True, "False": False}}},
+        "data": "ads, searches, sellers, news; карточки объявлений — Steppe.Card (в макете устаревшие «_Карточки объявления OLD»)",
+    },
+    "94b7a60ecf0014ea06311536ee824c28bccfb6be": {  # Авторизация
+        "component": "T.Auth", "implemented": True, "file": "kit/src/templates/Auth/index.tsx",
+        "props": {"Property 1": {"prop": "step", "map": {"Авторизация": "start", "Ввод телефона": "phone", "Активный пароль": "password-active", "Ввод пароля": "password", "Забыл пароль": "forgot"}}},
+        "data": "phone, password, resendIn; системная клавиатура из макета не рисуется",
+    },
+    "e24a4618e1ff759037a13408441464200503400c": {  # ЛК Android
+        "component": "T.Cabinet", "implemented": True, "file": "kit/src/templates/Cabinet/index.tsx",
+        "props": {"Тип": {"prop": "type", "map": {"Частник": "private", "Продавец": "seller", "Дилер": "dealer"}},
+                  "Resale promo banner": {"prop": "resaleBanner"}},
+        "data": "name, phone, balance, account, promocodes, counts, ads (cabinetAds)",
+    },
+    "748e0594997d6d5bca4d8072fcb9f818b267c11f": {  # Настройки кабинета
+        "component": "T.CabinetSettings", "implemented": True, "file": "kit/src/templates/CabinetSettings/index.tsx",
+        "props": {}, "data": "name, phone, language, notifications, lowBalance; onItem(id)",
+    },
+    "3605074f0caf9bcace1e3a1bd77c0fb9b1ac41e2": {  # О приложении
+        "component": "T.AboutApp", "implemented": True, "file": "kit/src/templates/AboutApp/index.tsx",
+        "props": {}, "data": "version, schedule; onSupport, onItem(id)",
+    },
 }
 
 # Из какой ДС собран раздел (по ключам вложенных инстансов, сверено с components.json и steppe.json).

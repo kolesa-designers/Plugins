@@ -16,9 +16,17 @@ import * as T from './templates'
 | Главная | `home/glavnaya` | `T.Home` | State → `state` (default/skeleton/error); Loan banner, MTZ promo, Price drop → `loanBanner`, `mtzPromo`, `priceDrop` |
 | Объявление_Легковые | `ad/obyavlenie-legkovye` | `T.Ad` | Backdrop call → `backdropCall` |
 | Фильтр- легковые | `filter/filtr-legkovye` | `T.Filter` | Property 1 → `variant` (cars/kolesa/moto) |
+| Подача | `posting/podacha` | `T.Posting` | Category → `category` (cars/parts/commercial/services) |
+| Избранные | `favorites/izbrannye` | `T.Favorites` | Chapter → `chapter` (ads/searches/sellers/news); Empty → `empty` |
+| Авторизация | `auth/avtorizatsiya` | `T.Auth` | Property 1 → `step` (start/phone/password-active/password/forgot) |
+| ЛК Android | `cabinet/lk-android` | `T.Cabinet` | Тип → `type` (private/seller/dealer); Resale promo banner → `resaleBanner` |
+| Настройки кабинета | `settings/nastroyki-kabineta` | `T.CabinetSettings` | — |
+| О приложении | `settings/o-prilozhenii` | `T.AboutApp` | — |
 
 - Данные из макета подставлены по умолчанию; тексты, карточки и блоки меняются пропами.
 - Фото объявлений в Templates — заглушки, в шаблонах тоже заглушки (передай свои через пропсы `photos`, `image`).
 - Иллюстрации категорий и баннеров выгружены из Figma в `assets/`.
-- Шаблоны собраны из той ДС, что и в Figma: Главная — новая ДС (+ кнопки Steppe в промо-блоках), Объявление и Фильтр — Steppe.
+- Шаблоны собраны из той ДС, что и в Figma: Главная — новая ДС (+ кнопки Steppe в промо-блоках), остальные — Steppe.
 - Витрина: `/#kit-templates`. Полный список шаблонов и что уже свёрстано — `manifest/templates.json` (`code.implemented`).
+- Отличия от макета: в «Избранных» карточки объявлений — актуальная `Steppe.Card` (в Figma устаревшие «_Карточки объявления OLD»); в «Авторизации» нет системной клавиатуры; в «ЛК» карточка объявления кабинета свёрстана локально (в Steppe её нет), фото — заглушки.
+- «Избранные → Новости» в библиотеке ещё не опубликованы: в ките есть, в Figma-файл вставляются только Объявления, Поиски, Продавцы.

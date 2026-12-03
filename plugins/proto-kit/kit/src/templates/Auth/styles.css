@@ -1,0 +1,12 @@
+.tpl-auth { background: var(--st-bg-surface-1); color: var(--st-fg-default); min-height: 640px; }
+.tpl-auth__body { display: flex; flex-direction: column; gap: 16px; padding: 0 16px; }
+.tpl-auth__logo { display: flex; justify-content: center; padding: 52px 0 24px; }
+.tpl-auth__link { all: unset; cursor: pointer; align-self: center; color: var(--st-accent-default); font: 500 15px/21px var(--st-font); }
+.tpl-auth__terms { margin: auto 0 0; padding: 24px 16px 16px; text-align: center; font: 400 13px/20px var(--st-font); color: var(--st-fg-muted); }
+.tpl-auth__terms a { color: var(--st-accent-default); text-decoration: none; }
+.tpl-auth__sms { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding: 40px 16px; }
+.tpl-auth__sms p { margin: 0; font: 400 15px/21px var(--st-font); }
+.tpl-auth__code { display: flex; gap: 12px; }
+.tpl-auth__code input { width: 48px; height: 56px; box-sizing: border-box; border: 1px solid #d5dae3; border-radius: 8px; text-align: center; font: 500 24px/1 var(--st-font); color: var(--st-fg-default); outline: none; }
+.tpl-auth__code input:focus { border-color: var(--st-accent-default); }
+.tpl-auth__resend { font: 400 14px/20px var(--st-font); color: var(--st-fg-muted); }

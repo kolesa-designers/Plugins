@@ -28,6 +28,38 @@ export default function TemplatesShowcase() {
         <Item title="Авто от колеса"><T.Filter variant="kolesa" /></Item>
         <Item title="мотоциклы"><T.Filter variant="moto" brand={null} /></Item>
       </div>
+      <h2 className="sc-h">Подача · posting/podacha</h2>
+      <div className="tplsc__row">
+        <Item title="Category=Машины"><T.Posting /></Item>
+        <Item title="Category=Запчасти"><T.Posting category="parts" /></Item>
+        <Item title="Category=Коммерческие"><T.Posting category="commercial" /></Item>
+        <Item title="Category=Ремонт и услуги"><T.Posting category="services" /></Item>
+      </div>
+      <h2 className="sc-h">Избранные · favorites</h2>
+      <div className="tplsc__row">
+        <Item title="Объявления"><T.Favorites /></Item>
+        <Item title="Поиски"><T.Favorites chapter="searches" /></Item>
+        <Item title="Продавцы"><T.Favorites chapter="sellers" /></Item>
+        <Item title="Новости (не опубликовано)"><T.Favorites chapter="news" /></Item>
+        <Item title="Объявления, Empty"><T.Favorites empty /></Item>
+        <Item title="Новости, Empty"><T.Favorites chapter="news" empty /></Item>
+      </div>
+      <h2 className="sc-h">Авторизация · auth</h2>
+      <div className="tplsc__row">
+        <Item title="Авторизация"><T.Auth /></Item>
+        <Item title="Ввод телефона"><T.Auth step="phone" /></Item>
+        <Item title="Активный пароль"><T.Auth step="password-active" /></Item>
+        <Item title="Ввод пароля"><T.Auth step="password" /></Item>
+        <Item title="Забыл пароль"><T.Auth step="forgot" /></Item>
+      </div>
+      <h2 className="sc-h">Личный кабинет · cabinet</h2>
+      <div className="tplsc__row">
+        <Item title="ЛК, Тип=Частник"><T.Cabinet /></Item>
+        <Item title="ЛК, Тип=Продавец"><T.Cabinet type="seller" /></Item>
+        <Item title="ЛК, Тип=Дилер, без Resale banner"><T.Cabinet type="dealer" resaleBanner={false} /></Item>
+        <Item title="Настройки кабинета"><T.CabinetSettings /></Item>
+        <Item title="О приложении"><T.AboutApp /></Item>
+      </div>
     </div>
   )
 }
