@@ -18,6 +18,63 @@ const shadowExists = (c: string, st: string) => c === 'black' ? true : !st.endsW
 const tanbaTotal = Object.values(Steppe.tanbaGroups).reduce((a, g) => a + g.length, 0)
 const types: Steppe.SteppeLabelType[] = ['accent', 'success', 'error', 'warning', 'alt-accent', 'neutral']
 
+function FormsDemo() {
+  const [radio, setRadio] = useState('Любой')
+  const [radio2, setRadio2] = useState('Новый')
+  const [on, setOn] = useState(true)
+  return (
+    <>
+      <Section id="st-checkbox" title="Checkbox · TextCheckbox">
+        <Row>
+          <Steppe.Checkbox /><Steppe.Checkbox defaultChecked /><Steppe.Checkbox checked="indeterminate" />
+          <Steppe.Checkbox disabled /><Steppe.Checkbox checked disabled /><Steppe.Checkbox checked="indeterminate" disabled />
+        </Row>
+        <Row>
+          <Steppe.Checkbox label="С фото" defaultChecked /><Steppe.Checkbox label="Только новые" />
+          <Steppe.Checkbox label="Text size S" textSize="s" defaultChecked /><Steppe.Checkbox label="Disabled" disabled />
+        </Row>
+      </Section>
+      <Section id="st-radio" title="Radio button">
+        <Row>
+          <Steppe.RadioGroup options={['Любой', 'Новый', 'С пробегом']} value={radio} onChange={setRadio} />
+          <Steppe.RadioGroup options={['Любой', 'Новый', 'С пробегом']} value={radio2} onChange={setRadio2} checkmark />
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+            <Steppe.Radio label="Disabled" disabled /><Steppe.Radio label="Disabled" selected disabled /><Steppe.Radio label="Disabled" selected checkmark disabled />
+          </div>
+        </Row>
+      </Section>
+      <Section id="st-toggle" title="Toggle">
+        <Row>
+          <Steppe.Toggle selected={on} onChange={setOn} /><Steppe.Toggle /><Steppe.Toggle disabled /><Steppe.Toggle selected disabled />
+        </Row>
+      </Section>
+      <Section id="st-input" title="Input">
+        <div style={{ display: 'grid', gap: 16, maxWidth: 360 }}>
+          <Steppe.Input label="Марка" leftIcon="search" placeholder="Поиск" supportingText="Supporting text" />
+          <Steppe.Input label="Цена" required defaultValue="12 000 000" supportingText="Нажми, чтобы увидеть Reset button" />
+          <Steppe.Input label="VIN" defaultValue="JTDKB20U" error="Неверный VIN" />
+          <Steppe.Input label="Город" placeholder="Недоступно" disabled supportingText="Supporting text" />
+          <Steppe.Input type="textarea" label="Описание" placeholder="Расскажите об автомобиле" counter="12/300" supportingText="Supporting text" />
+          <Steppe.InputRange label="Год выпуска" from={{ defaultValue: '2015' }} to={{ placeholder: 'до' }} supportingText="Supporting text" />
+        </div>
+      </Section>
+      <Section id="st-buttons-extra" title="Reset button · Round button · Button container">
+        <Row>
+          <Steppe.ResetButton /><Steppe.ResetButton disabled />
+          <div style={{ background: '#f0f2f5', padding: 8, borderRadius: 12, display: 'flex', gap: 8 }}>
+            <Steppe.RoundButton /><Steppe.RoundButton color="black" /><Steppe.RoundButton icon="share-android-fill" />
+          </div>
+        </Row>
+        <div style={{ maxWidth: 360, border: '1px dashed #d5d9e3' }}>
+          <Steppe.ButtonContainer primary="Применить" secondary="Сбросить" />
+          <Steppe.ButtonContainer layout="vertical" primary="Позвонить" secondary="Написать" />
+          <Steppe.ButtonContainer primary="Показать 2 450 объявлений" />
+        </div>
+      </Section>
+    </>
+  )
+}
+
 export default function SteppeShowcase() {
   const [tab, setTab] = useState<Steppe.SteppeTab>('main')
   const [toggle, setToggle] = useState(true)
@@ -121,6 +178,7 @@ export default function SteppeShowcase() {
           <div style={{ background: '#1d2129' }}><Steppe.StatusBar mode="dark" /></div>
         </div>
       </Section>
+      <FormsDemo />
       <Section id="st-typography" title="Typography · 24 стиля (Roboto)">
         <div style={{ display: 'grid', gap: 8 }}>
           {typeStyles.map((t) => (

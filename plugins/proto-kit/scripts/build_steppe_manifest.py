@@ -183,6 +183,82 @@ components.append({
     "notes": ["Иконки услуг (бриллиант, корона…) упрощены до цветных кружков.", "Цвет плашек «От дилера» в макете — хекс #8fa0b2 без токена."],
 })
 
+# ── v0.13.0: формы ──
+components += [
+    {
+        "id": "steppe-checkbox", "name": "Checkbox",
+        "figma": {
+            "componentSetKey": "cc110f3eec33662e4d8648d1f3542ab39a676d12", "setName": ".Checkbox", "masterUrl": fig("3154:1029"),
+            "variantAxes": {"State": ["Default", "Pressed", "Disabled"], "Type": ["Off", "On", "Indeterminate"]},
+            "related": [{"name": "TextCheckbox", "key": "ec7efe5b9bd12444b521d11819f9a7c323f6ae5a", "variantAxes": {"Text size": ["M", "S"]}}],
+            "nestedParts": [{"name": ".Checkbox base", "key": "90e8a90dd8d8b0a0ef7f4bbbb4e3962a5a8c97ad"}],
+        },
+        "code": {"component": "Checkbox", "implemented": True,
+                 "props": {"checked": "Type → false (Off) | true (On) | 'indeterminate'", "disabled": "State=Disabled",
+                           "label": "текст TextCheckbox", "textSize": "Text size → m (16/24) | s (14/24)", "onChange": "(checked) => void"}},
+        "notes": ["Pressed — реальное нажатие, не пропс."],
+    },
+    {
+        "id": "steppe-radio", "name": "Radio button",
+        "figma": {
+            "componentSetKey": "a1b94d0a805b1d26eae7adb39cfdecde4a2d6f68", "setName": "Radiobutton", "masterUrl": fig("3481:4672"),
+            "variantAxes": {"Text": ["True", "False"]},
+            "related": [{"name": "Radibutton-states", "key": "5d3a4741a335079aa6c662907e3e4762ed2ba376",
+                         "variantAxes": {"Selected": ["False", "True"], "State": ["Default", "Pressed", "disabled"], "Checkmark": ["False", "True"]}}],
+        },
+        "code": {"component": "Radio", "implemented": True,
+                 "props": {"selected": "Selected", "disabled": "State=disabled", "checkmark": "Checkmark=True (синий круг с галкой)", "label": "Text=True"},
+                 "group": "RadioGroup { options, value, onChange, checkmark }"},
+    },
+    {
+        "id": "steppe-toggle", "name": "Toggle",
+        "figma": {
+            "componentSetKey": "36b6c221224a1a5b1b8daa18be6448801e08aa77", "setName": "Toggle", "masterUrl": fig("3487:29700"),
+            "variantAxes": {"State": ["Default", "Pressed", "Disabled", "Pressed/Animation/Frame 1", "Pressed/Animation/Frame 2"], "Selected": ["false", "True"]},
+        },
+        "code": {"component": "Toggle", "implemented": True, "props": {"selected": "Selected", "disabled": "State=Disabled", "onChange": "(v) => void"}},
+        "notes": ["Pressed и кадры анимации — реальное нажатие/переход, не пропсы."],
+    },
+    {
+        "id": "steppe-input", "name": "Input",
+        "figma": {
+            "componentSetKey": "10684ded3f0471b1b61a913d0e73c420a11641d8", "setName": "Input", "masterUrl": fig("3466:17329"), "publishedVariants": 34,
+            "variantAxes": {"Type": ["One line  input", "Text area", "2 in 1"],
+                            "State": ["Default", "Focused", "Disabled", "Error", "Focused left", "Focused right"],
+                            "Filled": ["False", "True"], "Left icon": ["true", "False"]},
+            "properties": {"Label text": T, "Required": B, "Placeholder text": T, "Input text": T, "Supporting text": B, "Supporting text value": T,
+                           "Error text value": T, "Top counter": B, "Bottom counter": B, "Counter value": T, "Icon": I,
+                           "Top content": B, "Bottom content": B},
+        },
+        "code": {"component": "Input", "implemented": True,
+                 "props": {"type": "Type → line (One line) | textarea (Text area)", "label": "Label text (Top content)", "required": "Required (*)",
+                           "placeholder": "Placeholder text", "value/defaultValue": "Input text (Filled=True)", "supportingText": "Supporting text value",
+                           "error": "State=Error + Error text value", "disabled": "State=Disabled", "leftIcon": "Left icon=true + Icon",
+                           "counter/counterPosition": "Counter value + Top/Bottom counter"},
+                 "twoInOne": "Type=2 in 1 → InputRange { label, from: {value|defaultValue|placeholder}, to: {…}, error, disabled }"},
+        "notes": ["Focused/Focused left/right и Filled — реальное состояние поля. При фокусе и непустом значении справа Reset button."],
+    },
+    {
+        "id": "steppe-reset-button", "name": "Reset button",
+        "figma": {"componentSetKey": "dda1d28b6590887be006adbd07675e55a8c08dc2", "setName": "Reset button", "masterUrl": fig("3467:38108"),
+                  "variantAxes": {"State": ["Normal", "Pressed", "Disabled"]}},
+        "code": {"component": "ResetButton", "implemented": True, "props": {"disabled": "State=Disabled", "onClick": "очистка"}},
+    },
+    {
+        "id": "steppe-round-button", "name": "Round button",
+        "figma": {"componentSetKey": "0df95751bb3d939ab3dc057141a2f1873b1ab36a", "setName": "Round button", "masterUrl": fig("4933:11155"),
+                  "variantAxes": {"State": ["Default", "Pressed"], "Color": ["Black", "White"]}},
+        "code": {"component": "RoundButton", "implemented": True, "props": {"color": "Color → black|white", "icon": "иконка Tanba (по умолчанию like-fill)"}},
+    },
+    {
+        "id": "steppe-button-container", "name": "Button container",
+        "figma": {"componentSetKey": "836147099ecffe15fc4904fdfd85aa20e0070f2a", "setName": "Button container", "masterUrl": fig("7445:5004"),
+                  "variantAxes": {"Layout": ["Vertical", "Horizontal"], "Number of button": ["1", "2"]}},
+        "code": {"component": "ButtonContainer", "implemented": True,
+                 "props": {"layout": "Layout → vertical|horizontal", "primary": "текст 1-й кнопки (Blue Primary L)", "secondary": "текст 2-й (Blue Secondary L) → Number of button=2", "children": "свои кнопки"}},
+    },
+]
+
 not_in_kit = [
     {"name": "Keyboard", "key": "37bd9a987d4993ec99716816b46bb3fda29a8809", "note": "системная клавиатура — в прототипе не рисуем"},
 ]

@@ -32,3 +32,9 @@ iOS-версия Steppe не снята.
 - 32 тени (effect styles): `--st-shadow-<цвет>-<blur>-<прозрачность>`, все drop shadow `0 2px <blur>`. «Blue/10px - 30%» → `--st-shadow-blue-10-30`.
 - Иконки: `<Steppe.Icon name="like-fill" />`. Имя — без группы, нижний регистр; `Transport/moto=fill` → `moto-fill`, кириллическая «с» в именах (`сalendar`, `reсtangle`, `*-сrop-*`) заменена латинской. 41 многоцветная иконка хранит свои цвета (проп `color` на неё не действует), `combo` — 178×24.
   `check` (простая галка) и `placeholder` — глифы кита, в Tanba их нет. Витрина: `/#kit-steppe` → Icons.
+
+## Формы (v0.13.0)
+Checkbox (+TextCheckbox через `label`), Radio / RadioGroup (`checkmark` — вариант с галкой), Toggle, Input (`type` line|textarea; Type=2 in 1 → `InputRange`), ResetButton, RoundButton, ButtonContainer.
+- Pressed, Focused, Filled и кадры анимации Toggle — реальное состояние, не пропсы.
+- Input: при фокусе и непустом значении справа Reset button; в Error справа `alert-fill`, пока поле не в фокусе.
+- Отклонение: в мастере Input контейнер 44 px при паддинге 12 — в ките паддинг 10/12, высота 44.

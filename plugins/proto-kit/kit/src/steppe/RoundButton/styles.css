@@ -1,0 +1,7 @@
+.st-round { position: relative; flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 9999px; cursor: pointer; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+.st-round > svg { position: relative; }
+.st-round::after { content: ''; position: absolute; inset: 0; background: transparent; }
+.st-round--black { background: var(--st-neutral-default); color: var(--st-neutral-on-neutral); }
+.st-round--white { background: var(--st-bg-surface-1); color: var(--st-fg-default); }
+.st-round--black:active::after { background: rgba(80, 91, 113, 0.25); }
+.st-round--white:active::after { background: var(--st-state-layer-on-surface); }
