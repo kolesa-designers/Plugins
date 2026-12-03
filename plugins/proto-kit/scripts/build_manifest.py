@@ -64,7 +64,7 @@ components = [
         "status": {"design": "done", "vue": "done", "ios": "done", "android": "done", "readiness": "Готов для интеграции"},
         "code": {
             "component": "Cell",
-            "implemented": False,
+            "implemented": True,
             "props": {
                 "title": "Title", "subtitle": "Subtitle (если hasSubTitle)",
                 "value": "Value (если hasValue)", "subValue": "SubValue (если hasSubValue)",
@@ -72,8 +72,8 @@ components = [
                 "disabled": "State=Disabled", "subtitleLink": "subtitleType=Link",
                 "subtitleFirst": "contentOrder=Subtitle First",
                 "titleHeavy": "isTitleHeavy", "valueHeavy": "isValueHeavy",
-                "left": "слот: содержимое .leftSlot (иконка/картинка)",
-                "right": "слот: содержимое .rightSlot (стрелка/тоггл/бейдж)",
+                "left": "слот: <CellImage/> (Type=Image), <Icon/> или свой узел",
+                "right": "'chevron' или свой узел (тоггл/чекбокс/кнопка)", "badge": "hasBadge — узел <Badge/>", "subtitleIcon": "hasIcon", "counter": "hasCounter", "subValueBadge": "isSubValueBadge=True — узел <Badge/>", "onClick": "кликабельная ячейка",
                 "divider": "hasDivider",
             },
         },
@@ -103,13 +103,13 @@ components = [
         "status": {"design": "done", "vue": "done", "ios": "done", "android": "done", "readiness": "Готов для интеграции", "version": "v3.0.0"},
         "code": {
             "component": "Button",
-            "implemented": False,
+            "implemented": True,
             "props": {
                 "label": "Text (если hasLabel=True)", "subText": "SubText (только Size=L и без иконки)",
                 "variant": "Variant → accent|inverse|green|neutral|red|yellow|plus",
                 "priority": "Priority → primary|secondary|tertiary",
                 "size": "Size → l|m|s|xs (56/48/36/28)", "loading": "State=Loading",
-                "icon": "changeIcon (если hasIcon=True)",
+                "icon": "changeIcon (если hasIcon=True); имя иконки из Icon или узел", "fill": "ширина по контейнеру (обычно задаёт ButtonBar)",
             },
         },
         "notes": ["Hover/Pressed — состояния платформы, не пропсы. Disabled в ДС нет.", "Не выключать hasLabel и hasIcon одновременно."],
@@ -151,13 +151,13 @@ components = [
         "status": {"design": "done", "vue": "backlog", "ios": "done", "android": "done", "readiness": "Не готов", "version": "v2.0.0 (в Figma 3.0.0)"},
         "code": {
             "component": "NavBar",
-            "implemented": False,
+            "implemented": True,
             "props": {
-                "platform": "System → ios|android (web — NavBar_mobile_web)",
+                "platform": "System → ios|android; web — NavBar_mobile_web (webColor: Color → blue|white)",
                 "mode": "isTitle → title|logo|none", "inverse": "Inverse",
                 "title": "Title", "description": "Description (если hasDescription)",
                 "left": "слот (back/close), есть если hasLeftSlot=True",
-                "right": "слот (Icon | Action | Filter | multi_Icons | Language)",
+                "right": "массив {icon} (Icon / multi_Icons) | {text} (Action) | {filter, count} (Filter) | свой узел",
             },
         },
         "notes": ["Title и Logo взаимоисключающи.", "Версии в Figma/базе/таблице расходятся."],
@@ -190,10 +190,10 @@ components = [
         "status": {"design": "done", "vue": "in progress", "ios": "done", "android": "done", "readiness": "Не готов", "tableName": "Inputs"},
         "code": {
             "component": "Input",
-            "implemented": False,
+            "implemented": True,
             "props": {
                 "label": "Label", "value": "Filled=true → значение из макета",
-                "size": "Size → m|s (56/48)", "error": "State=Error", "disabled": "State=Disabled",
+                "size": "Size → m|s (56/48)", "error": "State=Error (строка — текст ошибки в подсказке)", "disabled": "State=Disabled", "forceActive": "State=Active как в макете, без фокуса",
                 "required": "Required", "hint": "текст .Assets/Hint (если Hint)",
                 "mask": "Type у вложенного Asset/Placeholder: default|card|iin|account|date|phone|number",
                 "unit": "Unit (если hasUnit)", "leftIcon": "ChangeIcon (если hasLeftSlot)",
@@ -223,11 +223,11 @@ components = [
         "status": {"design": "done", "vue": "done", "ios": "done", "android": "done", "readiness": "Не готов", "tableName": "ButtonGroup", "version": "v3.0.0"},
         "code": {
             "component": "ButtonBar",
-            "implemented": False,
+            "implemented": True,
             "props": {
                 "layout": "Layout → vertical|horizontal", "size": "Size → l|m|s|xs (размер всех кнопок)",
                 "padded": "hasPadding=on (отступы 16 + фон)", "divider": "hasDivider",
-                "children": "1–2 Button (вторая если hasSecondButton)",
+                "children": "1–3 Button (вторая если hasSecondButton, третья — ButtonGroup hasThirdButton)", "reversed": "ButtonGroup: VerticalReversed/HorizontalReversed", "sticky": "закрепить внизу экрана",
             },
         },
         "notes": [
@@ -259,7 +259,7 @@ components = [
         "status": {"design": "done", "vue": "done", "ios": "done", "android": "done", "readiness": "Готов для интеграции"},
         "code": {
             "component": "TabBar",
-            "implemented": False,
+            "implemented": True,
             "props": {
                 "items": "массив вкладок: {icon, label, counter?, accent?} — 2..5 (hasTab 3/4/5)",
                 "active": "индекс вкладки с State=Selected",
@@ -292,7 +292,7 @@ components = [
         "status": {"design": "done", "vue": "done", "ios": "done", "android": "done", "readiness": "Готов для интеграции"},
         "code": {
             "component": "Badge",
-            "implemented": False,
+            "implemented": True,
             "props": {
                 "label": "label", "size": "Size → l|m|s (24/20/16)",
                 "color": "Color → gray|dark-gray|green|green-soft|blue-soft|blue-light|blue-alt|yellow|red|orange|dark-transparent|white|red-soft",
@@ -333,11 +333,11 @@ components = [
         "status": {"design": "done", "vue": "done", "ios": "done", "android": "done", "readiness": "Не готов", "tableName": "Chips"},
         "code": {
             "component": "ChipGroup",
-            "implemented": False,
+            "implemented": True,
             "props": {
                 "items": "массив чипсов из видимых «• Chip N»: {type: chip|select, label, count?, icon?, selected}",
                 "size": "Size → xs|s (32/40)", "layout": "Layout → wrap|scroll",
-                "padded": "hasPadding/Padding", "selection": "multiple|single|none — по смыслу экрана, в Figma оси нет",
+                "padded": "hasPadding/Padding", "onChipClick": "тап при selection=none (быстрые ответы)", "selection": "multiple|single|none — по смыслу экрана, в Figma оси нет",
             },
         },
         "notes": ["Две похожие оси hasPadding и Padding — уточнить у ДС, какая рабочая."],
@@ -360,6 +360,9 @@ manifest = {
     "kit": {
         "stack": "React 18 + Vite + TypeScript (допущение, пока нет доступа к коду ДС)",
         "path": "kit/src/components/<Component>/",
+        "import": "import { Button, Cell, ... } from './components'",
+        "showcase": "npm run dev → /#kit (src/showcase/Showcase.tsx)",
+        "icons": "Icon — упрощённый набор (placeholder, chevron-*, close, search, home, heart, chat, user, filter, share, check, add-circle-fill, reset-fill). Настоящие иконки — Core Icons, в кит пока не перенесены.",
     },
     "components": components,
 }

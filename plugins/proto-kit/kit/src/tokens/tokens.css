@@ -1,25 +1,95 @@
 /*
- * Токены Kolesa DS для прототипов (тема kolesa, светлая).
- * ЧЕРНОВИК: несколько значений взяты из спек Badge/Input в Figma (03.12.2026).
- * Истина — core-styles (ADR-001). Заменить целиком, когда появится доступ
- * к пакету design-tokens или к Figma-переменным Semantic.
+ * Токены Kolesa DS для прототипов — тема kolesa, светлая.
+ * Сняты 03.12.2026 с переменных Semantic, привязанных к опубликованным
+ * компонентам (Button, Cell, Input, NavBar, TabBar, Chips, Badge).
+ * Имена = имена Figma-переменных (colors/action/primary → --colors-action-primary).
+ * Истина — core-styles (ADR-001). Заменить, когда будет доступ к пакету design-tokens.
  */
-:root {
-  --color-text-main: #242933;
-  --color-text-additional: #808a9c;
-  --color-text-inverse: #ffffff;
-  --color-action-primary: #1a7beb;
-  --color-element-fill-light: #f0f2f5;
-  --color-error-validation: #fc2e2b;
-  --color-success-back-alt: #19b526;
-  --color-highlight-yellow: #ffdc4f;
-  --color-back-layer3: #ffffff;
+@import url('https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&display=swap');
 
+:root {
+  /* back */
+  --colors-back-layer1: #ffffff;
+  --colors-back-layer2: #f3f6f8;
+  --colors-back-layer3: #ffffff;
+
+  /* text */
+  --colors-text-main: #242933;
+  --colors-text-main-alt: #242933;
+  --colors-text-secondary: #808a9c;
+  --colors-text-additional: #9099aa;
+  --colors-text-inverse: #ffffff;
+  --colors-text-on-brand-muted: rgba(255, 255, 255, 0.6);
+  --colors-text-disabled: #b8bfcc; /* допущение: значение не снято */
+  --colors-link-main: #1a7beb;
+  --colors-link-main-hover: #106ac9;
+  --colors-link-main-pressed: #1059ad;
+
+  /* icon */
+  --colors-icon-main: #242933;
+  --colors-icon-accent: #808a9c; /* допущение: значение не снято */
+  --colors-icon-inverse: #ffffff;
+
+  /* action */
+  --colors-action-primary: #1a7beb;
+  --colors-action-primary-hover: #106ac9;
+  --colors-action-primary-pressed: #1059ad;
+  --colors-action-secondary: #ddebfc;
+  --colors-action-secondary-hover: #bbd8f9;
+  --colors-action-secondary-pressed: #a3caf7;
+  --colors-action-tertiary: #f0f2f5;
+  --colors-action-tertiary-hover: #eaecf1;
+  --colors-action-tertiary-pressed: #e1e5ed;
+  --colors-action-positive: #19b526;
+  --colors-action-positive-hover: #17a623;
+  --colors-action-positive-pressed: #159620;
+  --colors-action-positive-alt: #e8f8ea;
+  --colors-action-positive-alt-hover: #d1f0d4;
+  --colors-action-positive-alt-pressed: #bae9be;
+  --colors-action-destructive: #fd4341;
+  --colors-action-destructive-hover: #fc2e2b;
+  --colors-action-destructive-pressed: #e32927;
+  --colors-action-inverse: #ffffff;
+  --colors-action-inverse-hover: #f0f2f5;
+  --colors-action-inverse-pressed: #d5d9e3;
+  --colors-action-promo: #ffdc4f;
+  --colors-action-promo-hover: #f9ce24;
+  --colors-action-promo-pressed: #f0bf00;
+  --gradient-plus: linear-gradient(90deg, #18acf6 0%, #3c5cf8 50%, #7733ff 100%);
+
+  /* element */
+  --colors-element-fill-light: #f0f2f5;
+  --colors-element-fill-inverse: #ffffff;
+  --colors-element-border-light: #f0f2f5;
+
+  /* status */
+  --colors-error-validation: #c92522;
+  --colors-error-text: #fd4341;
+  --colors-success-back: #ddf4df;
+  --colors-success-back-alt: #19b526;
+  --colors-success-text: #19b526;
+  --colors-warning-counter: #fd4341;
+
+  /* highlight */
+  --colors-highlight-red: #fc2e2b;
+  --colors-highlight-red-light: #ffebea;
+  --colors-highlight-yellow: #ffdc4f;
+  --colors-highlight-orange: #e56300;
+  --colors-highlight-gray-dark: #9099aa;
+  --colors-highlight-blue-bright: #1a7beb;
+  --colors-highlight-blue-light: #d1e5fb;
+  --colors-highlight-blue-alt: #e9f2fd;
+  --colors-transparent-black-60: rgba(29, 33, 41, 0.6);
+  --colors-transparent-black-80: rgba(29, 33, 41, 0.8);
+
+  /* corners */
   --radius-200: 4px;
   --radius-250: 6px;
   --radius-300: 8px;
+  --radius-350: 10px;
   --radius-400: 12px;
 
+  /* spacing */
   --space-300: 2px;
   --space-350: 4px;
   --space-375: 6px;
@@ -27,22 +97,38 @@
   --space-450: 12px;
   --space-500: 16px;
 
+  /* typography: Golos Text */
   --font-family: 'Golos Text', system-ui, -apple-system, sans-serif;
+  --title-500-heavy: 700 16px/20px var(--font-family);
   --body-500: 400 16px/20px var(--font-family);
+  --body-500-heavy: 700 16px/20px var(--font-family);
   --caption-500: 400 12px/16px var(--font-family);
+  --caption-700: 400 16px/20px var(--font-family);
+  --caption-300: 400 11px/16px var(--font-family);
+  --label-600-soft: 500 16px/20px var(--font-family);
+  --label-500-soft: 500 14px/20px var(--font-family);
+  --label-500: 400 14px/20px var(--font-family);
+  --label-400-soft: 500 12px/16px var(--font-family);
+  --label-300-soft: 500 11px/16px var(--font-family);
 }
+
+*, *::before, *::after { box-sizing: border-box; }
 
 body {
   margin: 0;
   font-family: var(--font-family);
-  color: var(--color-text-main);
+  color: var(--colors-text-main);
   background: #e5e7eb;
+  -webkit-font-smoothing: antialiased;
 }
 
+button { font: inherit; }
+
 .device {
-  width: 375px;
-  min-height: 812px;
+  width: 360px;
+  min-height: 760px;
   margin: 24px auto;
-  background: var(--color-back-layer3);
+  background: var(--colors-back-layer2);
   overflow: hidden;
+  position: relative;
 }

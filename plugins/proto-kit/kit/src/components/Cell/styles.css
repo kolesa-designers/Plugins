@@ -1,0 +1,29 @@
+.kds-cell {
+  display: flex; flex-direction: column; width: 100%; text-align: left;
+  border: 0; margin: 0; color: inherit;
+  background: var(--colors-back-layer1);
+}
+.kds-cell--secondary { background: var(--colors-back-layer2); }
+.kds-cell--s { padding-top: 8px; }
+.kds-cell--m { padding-top: 12px; }
+.kds-cell--l { padding-top: 16px; }
+.kds-cell__content { display: flex; align-items: center; gap: var(--space-400); padding: 0 16px; }
+.kds-cell--s .kds-cell__content { padding-bottom: 8px; }
+.kds-cell--m .kds-cell__content { padding-bottom: 12px; }
+.kds-cell--l .kds-cell__content { padding-bottom: 16px; }
+.kds-cell__left { flex: none; display: flex; }
+.kds-cell__main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: var(--space-350); }
+.kds-cell__row { display: flex; align-items: center; gap: var(--space-350); min-width: 0; }
+.kds-cell__title { font: var(--body-500); color: var(--colors-text-main); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.kds-cell__title--heavy { font: var(--body-500-heavy); }
+.kds-cell__subtitle { font: var(--caption-500); color: var(--colors-text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.kds-cell__subtitle--link { color: var(--colors-link-main); }
+.kds-cell__value { flex: none; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: var(--space-350); max-width: 45%; }
+.kds-cell__divider { height: 1px; margin: 0 16px; background: var(--colors-element-fill-light); }
+.kds-cell__img { display: block; border-radius: var(--radius-400); object-fit: cover; background: var(--colors-element-fill-light); }
+.kds-cell--l .kds-cell__img { width: 46px !important; height: 46px !important; }
+.kds-cell--clickable { cursor: pointer; }
+.kds-cell--clickable:active { background: var(--colors-action-tertiary-pressed); }
+.kds-cell--disabled { pointer-events: none; }
+/* В опубликованном Figma Disabled выглядит как Default (тексты те же) — блокируем только нажатие */
+.kds-cell--disabled .kds-cell__left, .kds-cell--disabled > .kds-cell__content > :last-child { opacity: .4; }

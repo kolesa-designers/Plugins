@@ -13,7 +13,10 @@
   },
   "kit": {
     "stack": "React 18 + Vite + TypeScript (допущение, пока нет доступа к коду ДС)",
-    "path": "kit/src/components/<Component>/"
+    "path": "kit/src/components/<Component>/",
+    "import": "import { Button, Cell, ... } from './components'",
+    "showcase": "npm run dev → /#kit (src/showcase/Showcase.tsx)",
+    "icons": "Icon — упрощённый набор (placeholder, chevron-*, close, search, home, heart, chat, user, filter, share, check, add-circle-fill, reset-fill). Настоящие иконки — Core Icons, в кит пока не перенесены."
   },
   "components": [
     {
@@ -111,7 +114,7 @@
       },
       "code": {
         "component": "Cell",
-        "implemented": false,
+        "implemented": true,
         "props": {
           "title": "Title",
           "subtitle": "Subtitle (если hasSubTitle)",
@@ -124,8 +127,13 @@
           "subtitleFirst": "contentOrder=Subtitle First",
           "titleHeavy": "isTitleHeavy",
           "valueHeavy": "isValueHeavy",
-          "left": "слот: содержимое .leftSlot (иконка/картинка)",
-          "right": "слот: содержимое .rightSlot (стрелка/тоггл/бейдж)",
+          "left": "слот: <CellImage/> (Type=Image), <Icon/> или свой узел",
+          "right": "'chevron' или свой узел (тоггл/чекбокс/кнопка)",
+          "badge": "hasBadge — узел <Badge/>",
+          "subtitleIcon": "hasIcon",
+          "counter": "hasCounter",
+          "subValueBadge": "isSubValueBadge=True — узел <Badge/>",
+          "onClick": "кликабельная ячейка",
           "divider": "hasDivider"
         }
       },
@@ -203,7 +211,7 @@
       },
       "code": {
         "component": "Button",
-        "implemented": false,
+        "implemented": true,
         "props": {
           "label": "Text (если hasLabel=True)",
           "subText": "SubText (только Size=L и без иконки)",
@@ -211,7 +219,8 @@
           "priority": "Priority → primary|secondary|tertiary",
           "size": "Size → l|m|s|xs (56/48/36/28)",
           "loading": "State=Loading",
-          "icon": "changeIcon (если hasIcon=True)"
+          "icon": "changeIcon (если hasIcon=True); имя иконки из Icon или узел",
+          "fill": "ширина по контейнеру (обычно задаёт ButtonBar)"
         }
       },
       "notes": [
@@ -301,15 +310,15 @@
       },
       "code": {
         "component": "NavBar",
-        "implemented": false,
+        "implemented": true,
         "props": {
-          "platform": "System → ios|android (web — NavBar_mobile_web)",
+          "platform": "System → ios|android; web — NavBar_mobile_web (webColor: Color → blue|white)",
           "mode": "isTitle → title|logo|none",
           "inverse": "Inverse",
           "title": "Title",
           "description": "Description (если hasDescription)",
           "left": "слот (back/close), есть если hasLeftSlot=True",
-          "right": "слот (Icon | Action | Filter | multi_Icons | Language)"
+          "right": "массив {icon} (Icon / multi_Icons) | {text} (Action) | {filter, count} (Filter) | свой узел"
         }
       },
       "notes": [
@@ -386,13 +395,14 @@
       },
       "code": {
         "component": "Input",
-        "implemented": false,
+        "implemented": true,
         "props": {
           "label": "Label",
           "value": "Filled=true → значение из макета",
           "size": "Size → m|s (56/48)",
-          "error": "State=Error",
+          "error": "State=Error (строка — текст ошибки в подсказке)",
           "disabled": "State=Disabled",
+          "forceActive": "State=Active как в макете, без фокуса",
           "required": "Required",
           "hint": "текст .Assets/Hint (если Hint)",
           "mask": "Type у вложенного Asset/Placeholder: default|card|iin|account|date|phone|number",
@@ -457,13 +467,15 @@
       },
       "code": {
         "component": "ButtonBar",
-        "implemented": false,
+        "implemented": true,
         "props": {
           "layout": "Layout → vertical|horizontal",
           "size": "Size → l|m|s|xs (размер всех кнопок)",
           "padded": "hasPadding=on (отступы 16 + фон)",
           "divider": "hasDivider",
-          "children": "1–2 Button (вторая если hasSecondButton)"
+          "children": "1–3 Button (вторая если hasSecondButton, третья — ButtonGroup hasThirdButton)",
+          "reversed": "ButtonGroup: VerticalReversed/HorizontalReversed",
+          "sticky": "закрепить внизу экрана"
         }
       },
       "notes": [
@@ -521,7 +533,7 @@
       },
       "code": {
         "component": "TabBar",
-        "implemented": false,
+        "implemented": true,
         "props": {
           "items": "массив вкладок: {icon, label, counter?, accent?} — 2..5 (hasTab 3/4/5)",
           "active": "индекс вкладки с State=Selected"
@@ -595,7 +607,7 @@
       },
       "code": {
         "component": "Badge",
-        "implemented": false,
+        "implemented": true,
         "props": {
           "label": "label",
           "size": "Size → l|m|s (24/20/16)",
@@ -714,12 +726,13 @@
       },
       "code": {
         "component": "ChipGroup",
-        "implemented": false,
+        "implemented": true,
         "props": {
           "items": "массив чипсов из видимых «• Chip N»: {type: chip|select, label, count?, icon?, selected}",
           "size": "Size → xs|s (32/40)",
           "layout": "Layout → wrap|scroll",
           "padded": "hasPadding/Padding",
+          "onChipClick": "тап при selection=none (быстрые ответы)",
           "selection": "multiple|single|none — по смыслу экрана, в Figma оси нет"
         }
       },
