@@ -99,12 +99,6 @@ components = [
             },
             "properties": {"Text": T, "SubText": T, "hasSubText": B, "changeIcon": I},
             "nestedParts": [{"name": "icon-place-500", "key": "7075da161b032c9451cc866622d9c1a776f78801", "role": "иконка-заглушка"}],
-            "related": [
-                {"name": "Button (Variant=Accent…)", "key": "2862c6eb9c72698dbf58e010dc28f67a7c508a82",
-                 "note": "старая опубликованная версия Button новой ДС (обёртка над .Button c8861642…, токены Semantic, Golos). Встречается во флоу «ИИ-ассистент» («Смотреть объявления» = M, Accent, Primary). Рисуем Button из кита"},
-                {"name": ".Button (старая версия)", "key": "c8861642f1cb8abe5554d89dbc7d107b954d15a8",
-                 "note": "оси Priority, Size, State, hasLabel, hasIcon — как у текущего Button"},
-            ],
         },
         "status": {"design": "done", "vue": "done", "ios": "done", "android": "done", "readiness": "Готов для интеграции", "version": "v3.0.0"},
         "code": {
@@ -365,9 +359,6 @@ components.append({
         "related": [
             {"name": "ProductCardKrisha", "key": "d7c8bf347a5bfbf7446981b733b596a5db2bf01b",
              "note": "тот же компонент кита с product='krisha'; оси recipe, size; свойство hasAddLable"},
-            {"name": "_deprecated/ProductCard", "key": "9ad05a8b03bb95a655bd7d89841f691f8a3885b6",
-             "note": "старая версия (ось Product Kolesa.kz|Krisha.kz|Avtoelon.uz), ещё стоит во флоу «ИИ-ассистент». Рисуем ProductCard: Product → product, Avtoelon не поддержан"},
-            {"name": "_deprecated/ProductCardCompact", "key": "f0c901c6af33cab7c7e9269f12e002a231a8100b", "note": "не свёрстан"},
         ],
         "nestedParts": [
             {"name": ".Kolesa/ProductCardTopContent", "key": "b1399c75be9fbca40dac1f3e40edb6ba955c34e2"},
@@ -408,7 +399,8 @@ manifest = {
         "rule": "Инстанс в макете → mainComponent → если родитель COMPONENT_SET, берём его key, иначе key самого компонента. Ищем его в figma.componentSetKey / figma.componentKey, затем в related[].key, затем в nestedParts[].key (дизайнеры вставляют части отдельно: например .Assets/Chip без ChipGroup → Chip из кита).",
         "library": "Этот манифест — только новая ДС Kolesa. Легаси-ДС Steppe описана отдельно в manifest/steppe.json. Ключ ищем сначала здесь, потом там. Steppe никогда не заменяем компонентами новой ДС и наоборот.",
         "valuesNote": "Значения вариантов в Figma пишутся по-разному (True/False, true/false, on/off). Сравнивать без учёта регистра и приводить on→true, off→false.",
-        "unknown": "Не нашли ключ → компонента нет в ките: сверстать локально по макету и отметить в отчёте.",
+        "deprecated": "Ключ есть в deprecated[] → устаревший компонент. В кит его не переносим и не воспроизводим (дизайнеры не должны им пользоваться). В прототипе рисуем актуальную замену из replacedBy, а в отчёте отдельным блоком предупреждаем дизайнера: какой инстанс, на каком экране, на что заменить. Нет замены → серая заглушка того же размера + предупреждение.",
+        "unknown": "Не нашли ключ → ищем мастер от инстанса (см. скилл). Компонента нет в ките → сверстать локально по макету и отметить в отчёте.",
     },
     "kit": {
         "stack": "React 18 + Vite + TypeScript (допущение, пока нет доступа к коду ДС)",
@@ -418,6 +410,15 @@ manifest = {
         "icons": "Icon — упрощённый набор (placeholder, chevron-*, close, search, home, heart, chat, user, filter, share, check, add-circle-fill, reset-fill). Настоящие иконки — Core Icons, в кит пока не перенесены.",
     },
     "components": components,
+    "deprecated": [
+        {"name": "_deprecated/ProductCard", "key": "9ad05a8b03bb95a655bd7d89841f691f8a3885b6", "replacedBy": "productcard",
+         "where": fig("081VRwdQR1IDM3Co9W7FWN", "12-1241"), "note": "ось Product → product; Avtoelon в новой версии нет"},
+        {"name": "_deprecated/ProductCardCompact", "key": "f0c901c6af33cab7c7e9269f12e002a231a8100b", "replacedBy": None,
+         "where": fig("081VRwdQR1IDM3Co9W7FWN"), "note": "замена — ProductCardCompact (в ките ещё нет)"},
+        {"name": "Button (старая версия, Variant=Accent…)", "key": "2862c6eb9c72698dbf58e010dc28f67a7c508a82", "replacedBy": "button",
+         "note": "обёртка над .Button c8861642…; во флоу «ИИ-ассистент» — «Смотреть объявления» (M, Accent, Primary)"},
+        {"name": ".Button (старая версия)", "key": "c8861642f1cb8abe5554d89dbc7d107b954d15a8", "replacedBy": "button"},
+    ],
 }
 
 OUT.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

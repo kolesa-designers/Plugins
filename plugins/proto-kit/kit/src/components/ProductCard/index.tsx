@@ -2,7 +2,6 @@
 // наборы ProductCardKolesa (5195cca64aef9d3ab32439c52a89bf51a028d146) и ProductCardKrisha (d7c8bf347a5bfbf7446981b733b596a5db2bf01b).
 // Оси Figma: recipe standard|empty-image|archive|skeleton, size S|M|L, color default|yellow|blue (только Kolesa);
 // свойства hasBadgeGroup, hasButtonBar, hasNote (+ hasAddLable у Krisha).
-// Старый набор «_deprecated/ProductCard» (9ad05a8b…, ось Product) рисуется этим же компонентом.
 import type { ReactNode } from 'react'
 import { Button } from '../Button'
 import './styles.css'

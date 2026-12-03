@@ -1,6 +1,5 @@
 // Steppe Chips — набор «Chips» (d9e4e0420cb1773e6864fde8fd0ab35ed65abe6f).
 // Оси Figma: State Default|Pressed, Selected False|True, Show left icon, Show right icon; Label text, Left icon.
-// «(depricated)Chips» (dd3839f6…) — старая версия, рисуется этим же компонентом.
 import { useState } from 'react'
 import { Icon } from '../Icon'
 import './styles.css'

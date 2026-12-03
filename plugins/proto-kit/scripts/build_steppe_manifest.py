@@ -73,7 +73,6 @@ components = [
             "variantAxes": {"State": ["Default", "Pressed"], "Selected": ["False", "True"],
                             "Show left icon": ["False", "True"], "Show right icon": ["False", "True"]},
             "properties": {"Label text": T, "Left icon": I},
-            "related": [{"name": "(depricated)Chips", "key": "dd3839f6e73cff92bec598be9e20c552612f6a3a", "note": "старая версия, рисуем тем же Chip"}],
         },
         "code": {"component": "Chip", "implemented": True,
                  "props": {"label": "Label text", "selected": "Selected", "leftIcon": "Show left icon + Left icon", "rightIcon": "Show right icon"},
@@ -186,7 +185,6 @@ components.append({
 
 not_in_kit = [
     {"name": "Keyboard", "key": "37bd9a987d4993ec99716816b46bb3fda29a8809", "note": "системная клавиатура — в прототипе не рисуем"},
-    {"name": "ProductCard", "key": "9ad05a8b03bb95a655bd7d89841f691f8a3885b6", "note": "не Steppe: это _deprecated/ProductCard новой ДС → в components.json (related у ProductCard)"},
 ]
 
 manifest = {
@@ -202,6 +200,7 @@ manifest = {
     },
     "matching": {
         "rule": "То же правило, что в components.json: key набора (или компонента) → componentSetKey/componentKey → related[].key → nestedParts[].key.",
+        "deprecated": "Ключ в deprecated[] (или имя с deprecated/depricated, страница _deprecated, иконки «(Deprecated)…» в Tanba) → не воспроизводим. Рисуем replacedBy и предупреждаем дизайнера в отчёте.",
         "asIs": "Нашёлся здесь → рисуем Steppe-компонентом из kit/src/steppe как есть. НЕ заменяем новой ДС: прод ещё на Steppe, прототип должен выглядеть как прод.",
     },
     "kit": {
@@ -213,6 +212,10 @@ manifest = {
     },
     "components": components,
     "knownNotInKit": not_in_kit,
+    "deprecated": [
+        {"name": "(depricated)Chips", "key": "dd3839f6e73cff92bec598be9e20c552612f6a3a", "replacedBy": "steppe-chips",
+         "where": fig("4293:477"), "note": "в кит не переносим; в прототипе — актуальный Chips + предупреждение в отчёте"},
+    ],
 }
 
 OUT.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

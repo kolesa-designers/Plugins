@@ -11,6 +11,7 @@
   },
   "matching": {
     "rule": "То же правило, что в components.json: key набора (или компонента) → componentSetKey/componentKey → related[].key → nestedParts[].key.",
+    "deprecated": "Ключ в deprecated[] (или имя с deprecated/depricated, страница _deprecated, иконки «(Deprecated)…» в Tanba) → не воспроизводим. Рисуем replacedBy и предупреждаем дизайнера в отчёте.",
     "asIs": "Нашёлся здесь → рисуем Steppe-компонентом из kit/src/steppe как есть. НЕ заменяем новой ДС: прод ещё на Steppe, прототип должен выглядеть как прод."
   },
   "kit": {
@@ -179,14 +180,7 @@
         "properties": {
           "Label text": "TEXT",
           "Left icon": "INSTANCE_SWAP"
-        },
-        "related": [
-          {
-            "name": "(depricated)Chips",
-            "key": "dd3839f6e73cff92bec598be9e20c552612f6a3a",
-            "note": "старая версия, рисуем тем же Chip"
-          }
-        ]
+        }
       },
       "code": {
         "component": "Chip",
@@ -572,11 +566,15 @@
       "name": "Keyboard",
       "key": "37bd9a987d4993ec99716816b46bb3fda29a8809",
       "note": "системная клавиатура — в прототипе не рисуем"
-    },
+    }
+  ],
+  "deprecated": [
     {
-      "name": "ProductCard",
-      "key": "9ad05a8b03bb95a655bd7d89841f691f8a3885b6",
-      "note": "не Steppe: это _deprecated/ProductCard новой ДС → в components.json (related у ProductCard)"
+      "name": "(depricated)Chips",
+      "key": "dd3839f6e73cff92bec598be9e20c552612f6a3a",
+      "replacedBy": "steppe-chips",
+      "where": "https://www.figma.com/design/IyKuX1yl4gMbB59t9RwZS8?node-id=4293-477",
+      "note": "в кит не переносим; в прототипе — актуальный Chips + предупреждение в отчёте"
     }
   ]
 }
