@@ -743,6 +743,216 @@
       ]
     },
     {
+      "id": "noticebanner",
+      "name": "NoticeBanner",
+      "figma": {
+        "componentSetKey": "c734ef8e94aad492223a13e8a8a8c9371fbc9ac9",
+        "setName": "NoticeBanner",
+        "library": "NoticeBanner",
+        "masterFile": "ekvNQ23lrTOFZvk0brywFF",
+        "masterUrl": "https://www.figma.com/design/ekvNQ23lrTOFZvk0brywFF?node-id=6-843",
+        "publishedVariants": 8,
+        "variantAxes": {
+          "Size": [
+            "S",
+            "M"
+          ],
+          "color": [
+            "Neutral",
+            "Destructive",
+            "Warning",
+            "Success"
+          ]
+        },
+        "properties": {
+          "changeIcon": "instance_swap",
+          "hasTitle": "boolean",
+          "Title": "text",
+          "hasDescription": "boolean",
+          "Description": "text",
+          "hasLink": "boolean",
+          "closable": "boolean"
+        }
+      },
+      "status": {
+        "design": "done",
+        "vue": "done",
+        "ios": "test",
+        "android": "test",
+        "readiness": "Не готов",
+        "tableName": "NoticeBanner"
+      },
+      "code": {
+        "component": "NoticeBanner",
+        "implemented": true,
+        "props": {
+          "title": "Title (если hasTitle)",
+          "description": "Description (если hasDescription)",
+          "link": "текст ссылки (если hasLink)",
+          "closable": "closable",
+          "onClose": "крестик",
+          "icon": "changeIcon",
+          "color": "color → neutral|destructive|warning|success",
+          "size": "Size → s|m"
+        }
+      }
+    },
+    {
+      "id": "resultstate",
+      "name": "ResultState / ResultBanner",
+      "figma": {
+        "componentSetKey": "b6c5480347ac3cdfc079f92f3319526ea5a8a7f2",
+        "setName": "ResultState",
+        "library": "ResultState",
+        "masterFile": "9hNsB67FIJFPvxbXCvVrKP",
+        "masterUrl": "https://www.figma.com/design/9hNsB67FIJFPvxbXCvVrKP?node-id=14801-2863",
+        "publishedVariants": 3,
+        "variantAxes": {
+          "Type": [
+            "Success",
+            "Warning",
+            "Error"
+          ]
+        },
+        "properties": {
+          "hasDescription": "boolean",
+          "Title": "text",
+          "Description": "text"
+        },
+        "related": [
+          {
+            "name": "ResultPage",
+            "key": "e5cfd3c933ac4ded68af98432c5e83d4f71c2b27",
+            "note": "экран: State + hasButtons → ResultState + ButtonBar в футере"
+          }
+        ]
+      },
+      "status": {
+        "design": "done",
+        "vue": "done",
+        "ios": "backlog",
+        "android": "backlog",
+        "readiness": "Не готов",
+        "tableName": "ResultBanner (бывш. ResultState)"
+      },
+      "code": {
+        "component": "ResultState",
+        "implemented": true,
+        "props": {
+          "type": "Type → success|warning|error",
+          "title": "Title",
+          "description": "Description (если hasDescription)",
+          "illustration": "своя картинка вместо заглушки"
+        }
+      },
+      "notes": [
+        "Иллюстрации в ките — заглушки (круг + иконка): растровые plug-* из Figma не скачать из облака. Передавай illustration, если нужна точная картинка."
+      ]
+    },
+    {
+      "id": "emptystate",
+      "name": "EmptyState",
+      "figma": {
+        "componentSetKey": "ba59b34d03b94300db4b5e3275ecf5b13509df8c",
+        "setName": "EmptyState",
+        "library": "EmptyState",
+        "masterFile": "3MG08wu9sjG7fdzWiojpfX",
+        "masterUrl": "https://www.figma.com/design/3MG08wu9sjG7fdzWiojpfX?node-id=39-695",
+        "publishedVariants": 2,
+        "variantAxes": {
+          "Size": [
+            "S",
+            "M"
+          ]
+        },
+        "properties": {
+          "hasButton": "boolean",
+          "hasDescription": "boolean",
+          "hasIllustration": "boolean",
+          "Title": "text",
+          "Description": "text",
+          "Change Illustration S/M": "instance_swap"
+        }
+      },
+      "status": {
+        "design": "done",
+        "vue": "done",
+        "ios": "backlog",
+        "android": "backlog",
+        "readiness": "Не готов",
+        "tableName": "EmptyState"
+      },
+      "code": {
+        "component": "EmptyState",
+        "implemented": true,
+        "props": {
+          "title": "Title",
+          "description": "Description (если hasDescription)",
+          "size": "Size → s|m (иллюстрация 150×108 / 186×144)",
+          "illustration": "hasIllustration / Change Illustration (false, src или узел)",
+          "action": "{label, onClick} если hasButton → Button M fill"
+        }
+      },
+      "notes": [
+        "Иллюстрация — заглушка, см. ResultState."
+      ]
+    },
+    {
+      "id": "unavailablestate",
+      "name": "UnavailableState",
+      "figma": {
+        "componentSetKey": "62ca0d2631af2e78e26ce8e44f436e95e63a7412",
+        "setName": "UnavailableState",
+        "library": "UnavailableState",
+        "masterFile": "umctn3mlihVhKjVgZCjhJg",
+        "masterUrl": "https://www.figma.com/design/umctn3mlihVhKjVgZCjhJg?node-id=20169-1872",
+        "publishedVariants": 4,
+        "variantAxes": {
+          "Variant": [
+            "No internet",
+            "Something wrong",
+            "Not found",
+            "Blocked"
+          ]
+        },
+        "properties": {
+          "hasButton": "boolean",
+          "hasDescription": "boolean",
+          "Title": "text",
+          "Description": "text"
+        },
+        "related": [
+          {
+            "name": "UnavailablePage",
+            "key": "c2838b9f442984232b897a8d4fc65281ffa417eb",
+            "note": "экран: State; кнопка только в ButtonBar футера, у вложенного state hasButton=false"
+          }
+        ]
+      },
+      "status": {
+        "design": "done",
+        "vue": "done",
+        "ios": "backlog",
+        "android": "backlog",
+        "readiness": "Не готов",
+        "tableName": "UnavailableState"
+      },
+      "code": {
+        "component": "UnavailableState",
+        "implemented": true,
+        "props": {
+          "variant": "Variant → no-internet|something-wrong|not-found|blocked (тексты и кнопка по умолчанию из мастера)",
+          "title": "Title",
+          "description": "Description или false",
+          "action": "текст кнопки или false (hasButton)",
+          "onAction": "тап по кнопке"
+        }
+      },
+      "notes": [
+        "Иллюстрация — заглушка, см. ResultState."
+      ]
+    },
+    {
       "id": "divider",
       "name": "Divider",
       "figma": {

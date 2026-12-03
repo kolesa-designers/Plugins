@@ -342,6 +342,45 @@ components = [
         },
         "notes": ["Две похожие оси hasPadding и Padding — уточнить у ДС, какая рабочая."],
     },
+    # ---- Баннеры и состояния (партия 3, 03.12.2026) ----
+    *[
+        {
+            "id": cid, "name": name,
+            "figma": {"componentSetKey": key, "setName": set_name, "library": lib, "masterFile": mf,
+                      "masterUrl": fig(mf, node), "publishedVariants": nv, "variantAxes": axes, "properties": props,
+                      **({"related": rel} if rel else {})},
+            "status": st,
+            "code": {"component": comp, "implemented": True, "props": cprops},
+            **({"notes": notes} if notes else {}),
+        }
+        for (cid, name, key, set_name, lib, mf, node, nv, axes, props, rel, st, comp, cprops, notes) in [
+            ("noticebanner", "NoticeBanner", "c734ef8e94aad492223a13e8a8a8c9371fbc9ac9", "NoticeBanner", "NoticeBanner", "ekvNQ23lrTOFZvk0brywFF", "6-843", 8,
+             {"Size": ["S", "M"], "color": ["Neutral", "Destructive", "Warning", "Success"]},
+             {"changeIcon": I, "hasTitle": B, "Title": T, "hasDescription": B, "Description": T, "hasLink": B, "closable": B}, None,
+             {"design": "done", "vue": "done", "ios": "test", "android": "test", "readiness": "Не готов", "tableName": "NoticeBanner"},
+             "NoticeBanner", {"title": "Title (если hasTitle)", "description": "Description (если hasDescription)", "link": "текст ссылки (если hasLink)",
+                              "closable": "closable", "onClose": "крестик", "icon": "changeIcon", "color": "color → neutral|destructive|warning|success", "size": "Size → s|m"}, None),
+            ("resultstate", "ResultState / ResultBanner", "b6c5480347ac3cdfc079f92f3319526ea5a8a7f2", "ResultState", "ResultState", "9hNsB67FIJFPvxbXCvVrKP", "14801-2863", 3,
+             {"Type": ["Success", "Warning", "Error"]}, {"hasDescription": B, "Title": T, "Description": T},
+             [{"name": "ResultPage", "key": "e5cfd3c933ac4ded68af98432c5e83d4f71c2b27", "note": "экран: State + hasButtons → ResultState + ButtonBar в футере"}],
+             {"design": "done", "vue": "done", "ios": "backlog", "android": "backlog", "readiness": "Не готов", "tableName": "ResultBanner (бывш. ResultState)"},
+             "ResultState", {"type": "Type → success|warning|error", "title": "Title", "description": "Description (если hasDescription)", "illustration": "своя картинка вместо заглушки"},
+             ["Иллюстрации в ките — заглушки (круг + иконка): растровые plug-* из Figma не скачать из облака. Передавай illustration, если нужна точная картинка."]),
+            ("emptystate", "EmptyState", "ba59b34d03b94300db4b5e3275ecf5b13509df8c", "EmptyState", "EmptyState", "3MG08wu9sjG7fdzWiojpfX", "39-695", 2,
+             {"Size": ["S", "M"]}, {"hasButton": B, "hasDescription": B, "hasIllustration": B, "Title": T, "Description": T, "Change Illustration S/M": I}, None,
+             {"design": "done", "vue": "done", "ios": "backlog", "android": "backlog", "readiness": "Не готов", "tableName": "EmptyState"},
+             "EmptyState", {"title": "Title", "description": "Description (если hasDescription)", "size": "Size → s|m (иллюстрация 150×108 / 186×144)",
+                            "illustration": "hasIllustration / Change Illustration (false, src или узел)", "action": "{label, onClick} если hasButton → Button M fill"},
+             ["Иллюстрация — заглушка, см. ResultState."]),
+            ("unavailablestate", "UnavailableState", "62ca0d2631af2e78e26ce8e44f436e95e63a7412", "UnavailableState", "UnavailableState", "umctn3mlihVhKjVgZCjhJg", "20169-1872", 4,
+             {"Variant": ["No internet", "Something wrong", "Not found", "Blocked"]}, {"hasButton": B, "hasDescription": B, "Title": T, "Description": T},
+             [{"name": "UnavailablePage", "key": "c2838b9f442984232b897a8d4fc65281ffa417eb", "note": "экран: State; кнопка только в ButtonBar футера, у вложенного state hasButton=false"}],
+             {"design": "done", "vue": "done", "ios": "backlog", "android": "backlog", "readiness": "Не готов", "tableName": "UnavailableState"},
+             "UnavailableState", {"variant": "Variant → no-internet|something-wrong|not-found|blocked (тексты и кнопка по умолчанию из мастера)",
+                                  "title": "Title", "description": "Description или false", "action": "текст кнопки или false (hasButton)", "onAction": "тап по кнопке"},
+             ["Иллюстрация — заглушка, см. ResultState."]),
+        ]
+    ],
     # ---- Мелкие (партия 2, 03.12.2026) ----
     *[
         {

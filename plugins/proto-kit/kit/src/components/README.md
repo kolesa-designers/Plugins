@@ -34,6 +34,10 @@
 | BadgePlus | blue/white, S/M/L — вектор из мастера | — |
 | Image | Default (fill/fit), Loading (скелетон), Empty (иконка) | — |
 | FAB | текст, иконка+текст, только иконка, hover/pressed | — |
+| NoticeBanner | neutral/destructive/warning/success, S/M, заголовок, описание, ссылка, крестик | — |
+| ResultState (ResultBanner) | success/warning/error, заголовок, описание | **иллюстрация — заглушка** (круг + иконка): растровые plug-* из Figma не скачать из облака; передай `illustration`, если нужна точная |
+| EmptyState | S/M, иллюстрация, описание, кнопка | иллюстрация — заглушка, см. выше |
+| UnavailableState | нет интернета, что-то пошло не так, не найдено, заблокировано (тексты из мастера) | иллюстрация — заглушка; экран UnavailablePage = state + кнопка в ButtonBar |
 
 Общее:
 - **Иконки** (`Icon`) — упрощённый набор, похожий на Core Icons. Настоящие SVG из библиотеки иконок ещё не перенесены.

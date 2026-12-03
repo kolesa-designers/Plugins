@@ -1,0 +1,5 @@
+/* общие стили EmptyState / ResultState / UnavailableState — у всех одна раскладка */
+.kds-state { display: flex; flex-direction: column; align-items: center; gap: var(--space-500); padding: var(--space-500); width: 100%; text-align: center; }
+.kds-state__content { display: flex; flex-direction: column; gap: var(--space-400); width: 100%; }
+.kds-state__title { font: var(--title-600-heavy); color: var(--colors-text-main); }
+.kds-state__desc { font: var(--body-400); color: var(--colors-text-main); white-space: pre-line; }

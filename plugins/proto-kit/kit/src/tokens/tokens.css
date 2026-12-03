@@ -91,6 +91,8 @@
   --colors-error-validation: #c92522;
   --colors-error-text: #fd4341;
   --colors-success-back: #ddf4df;
+  --colors-error-back: #ffe0df;
+  --colors-warning-back: #ffe9d9;
   --colors-success-back-alt: #19b526;
   --colors-success-text: #19b526;
   --colors-warning-counter: #fd4341;
@@ -139,6 +141,7 @@
   --body-400: 400 14px/18px var(--font-family);
   --label-400: 500 14px/18px var(--font-family);
   --headline-800: 500 34px/44px var(--font-family);
+  --title-600-heavy: 700 20px/24px var(--font-family);
 }
 
 *, *::before, *::after { box-sizing: border-box; }

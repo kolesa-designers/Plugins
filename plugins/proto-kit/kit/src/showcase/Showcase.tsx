@@ -3,7 +3,8 @@
 import { useState, type ReactNode } from 'react'
 import { Badge, Button, ButtonBar, Cell, CellImage, ChipGroup, Chip, ChipSelect, Input, NavBar, ProductCard, TabBar, type BadgeColor,
   Checkbox, RadioButton, RadioGroup, Toggle, Select, SearchBar, InputSearch, Link,
-  Divider, Spinner, ProgressBar, ProgressCircle, StepBar, Tooltip, Rating, PaidIconsGroup, Logo, BadgePlus, Image, FAB } from '../components'
+  Divider, Spinner, ProgressBar, ProgressCircle, StepBar, Tooltip, Rating, PaidIconsGroup, Logo, BadgePlus, Image, FAB,
+  NoticeBanner, ResultState, EmptyState, UnavailableState } from '../components'
 
 function Section({ id, title, children, pad = true }: { id: string; title: string; children: ReactNode; pad?: boolean }) {
   return (
@@ -184,6 +185,25 @@ export default function Showcase() {
         <Divider /><Divider style="secondary" />
         <Row><span>Слева</span><Divider type="vertical" length={24} /><span>Справа</span></Row>
         <Row><FAB label="Label" /><FAB label="На карте" icon="placeholder" /><FAB icon="placeholder" /></Row>
+      </Section>
+
+      <Section id="notice" title="NoticeBanner">
+        <div className="sc-col">
+          <NoticeBanner title="Title" description="Description" link="Link" />
+          <NoticeBanner size="m" color="destructive" icon="warning" title="Оплата не прошла" description="Проверьте данные карты и попробуйте ещё раз" link="Подробнее" />
+          <NoticeBanner color="warning" icon="warning" description="Объявление скоро снимется с публикации" closable={false} />
+          <NoticeBanner color="success" icon="checkmark" title="Объявление опубликовано" link="Открыть" />
+        </div>
+      </Section>
+
+      <Section id="states" title="ResultState · EmptyState · UnavailableState" pad={false}>
+        <ResultState title="Заявка отправлена" description="Риелтор свяжется с вами в течение дня" />
+        <ResultState type="error" title="Оплата не прошла" description="Попробуйте ещё раз" />
+        <ResultState type="warning" title="Объявление на проверке" />
+        <EmptyState title="Нет избранных объявлений" description="Сохраняйте объявления, чтобы вернуться к ним позже" action={{ label: 'Перейти к поиску' }} />
+        <EmptyState size="m" title="Нет сохранённых поисков" />
+        <UnavailableState variant="no-internet" />
+        <UnavailableState variant="not-found" action={false} />
       </Section>
 
       <Section id="chips" title="ChipGroup" pad={false}>
