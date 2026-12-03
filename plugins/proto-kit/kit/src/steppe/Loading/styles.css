@@ -1,0 +1,2 @@
+.st-loading { flex: none; display: block; animation: st-spin 1s linear infinite; }
+@keyframes st-spin { to { transform: rotate(360deg); } }

@@ -38,3 +38,9 @@ Checkbox (+TextCheckbox через `label`), Radio / RadioGroup (`checkmark` —
 - Pressed, Focused, Filled и кадры анимации Toggle — реальное состояние, не пропсы.
 - Input: при фокусе и непустом значении справа Reset button; в Error справа `alert-fill`, пока поле не в фокусе.
 - Отклонение: в мастере Input контейнер 44 px при паддинге 12 — в ките паддинг 10/12, высота 44.
+
+## Обратная связь (v0.14.0)
+Badge, Banner, Toast, Tooltip, Dialog (+ Backdrop), Loading, Skeleton.
+- Фоны Banner Success/Error/Warning (#e8f8ea, #ffebea, #fff1e6) и зелёная иконка Toast Success (#5ecc68) в мастере — хексы без токенов, перенесены как есть.
+- Toast(depricated) и .Toast base(depricated) не переносим.
+- Тень Dialog/Toast — `--st-shadow-black-10-30` (в мастере drop shadow 10).

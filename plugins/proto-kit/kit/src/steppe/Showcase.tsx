@@ -75,6 +75,61 @@ function FormsDemo() {
   )
 }
 
+function FeedbackDemo() {
+  return (
+    <>
+      <Section id="st-badge" title="Badge">
+        <Row>
+          <Steppe.Badge /><Steppe.Badge text={1} /><Steppe.Badge text={12} /><Steppe.Badge text={3} color="white" />
+          <span style={{ position: 'relative', display: 'inline-flex' }}><Steppe.Icon name="message" /><span style={{ position: 'absolute', top: -4, right: -6 }}><Steppe.Badge text={3} stroke /></span></span>
+          <span style={{ position: 'relative', display: 'inline-flex' }}><Steppe.Icon name="bell" /><span style={{ position: 'absolute', top: 0, right: 0 }}><Steppe.Badge stroke /></span></span>
+        </Row>
+      </Section>
+      <Section id="st-banner" title="Banner">
+        <div style={{ display: 'grid', gap: 12, maxWidth: 360 }}>
+          <Steppe.Banner type="info" title="Проверьте объявление" description="Модерация займёт до 30 минут" onClose={() => {}} primary="Button" secondary="Button" />
+          <Steppe.Banner type="success" title="Оплата прошла" description="Услуга подключена" />
+          <Steppe.Banner type="error" title="Не удалось загрузить фото" link="Повторить" />
+          <Steppe.Banner type="warning" description="Объявление скоро будет снято с публикации" onClose={() => {}} />
+          <Steppe.Banner type="neutral" title="Ожидает проверки" description="Мы сообщим о результате" primary="Понятно" />
+        </div>
+      </Section>
+      <Section id="st-toast" title="Toast">
+        <div style={{ display: 'grid', gap: 12, maxWidth: 360 }}>
+          <Steppe.Toast text="Добавлено в избранное" action="Действие" />
+          <Steppe.Toast type="success" text="Объявление опубликовано" />
+          <Steppe.Toast type="error" text="Нет соединения" subtitle="Проверьте интернет" action="Повторить" />
+          <Steppe.Toast type="timer" seconds={5} text="Объявление удалено" action="Отменить" />
+        </div>
+      </Section>
+      <Section id="st-tooltip" title="Tooltip">
+        <Row>
+          <Steppe.Tooltip text="Tooltip description" />
+          <Steppe.Tooltip color="black" position="top-center" text="Tooltip description" />
+          <Steppe.Tooltip color="white" position="bottom-right" title="Tooltip title" text="Tooltip description" onClose={() => {}} />
+          <Steppe.Tooltip color="black" position="center-left" text="Слева" />
+        </Row>
+      </Section>
+      <Section id="st-dialog" title="Dialog · Backdrop">
+        <Row>
+          <Steppe.Dialog headline="Удалить объявление?" description="Его нельзя будет восстановить, а платные услуги сгорят." buttons={['Отмена', 'Удалить']} />
+          <Steppe.Dialog description="Без заголовка, одна кнопка." buttons={['Понятно']} />
+          <Steppe.Dialog headline="Заголовок" description="Кнопки друг под другом." buttons={['Длинное действие', 'Отмена']} stacked />
+        </Row>
+        <div style={{ position: 'relative', height: 260, maxWidth: 360, borderRadius: 12, overflow: 'hidden', background: '#fff' }}>
+          <Steppe.Dialog backdrop headline="Выйти?" description="Несохранённые изменения пропадут." buttons={['Отмена', 'Выйти']} />
+        </div>
+      </Section>
+      <Section id="st-progress" title="Loading · Skeleton">
+        <Row><Steppe.Loading size="2xs" /><Steppe.Loading size="xs" /><Steppe.Loading size="s" /><Steppe.Loading size="m" /></Row>
+        <div style={{ display: 'grid', gap: 8, maxWidth: 260 }}>
+          <Steppe.Skeleton height={71} /><Steppe.Skeleton width="70%" /><Steppe.Skeleton width="40%" />
+        </div>
+      </Section>
+    </>
+  )
+}
+
 export default function SteppeShowcase() {
   const [tab, setTab] = useState<Steppe.SteppeTab>('main')
   const [toggle, setToggle] = useState(true)
@@ -179,6 +234,7 @@ export default function SteppeShowcase() {
         </div>
       </Section>
       <FormsDemo />
+      <FeedbackDemo />
       <Section id="st-typography" title="Typography · 24 стиля (Roboto)">
         <div style={{ display: 'grid', gap: 8 }}>
           {typeStyles.map((t) => (

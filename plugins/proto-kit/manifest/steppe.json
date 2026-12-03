@@ -841,6 +841,256 @@
           "children": "свои кнопки"
         }
       }
+    },
+    {
+      "id": "steppe-badge",
+      "name": "Badge",
+      "figma": {
+        "componentSetKey": "c51923b780f06552d58cc7ce7b514866a3898313",
+        "setName": "Badge",
+        "masterUrl": "https://www.figma.com/design/IyKuX1yl4gMbB59t9RwZS8?node-id=1190-3453",
+        "variantAxes": {
+          "Color": [
+            "White",
+            "Red"
+          ],
+          "Size": [
+            "3xs",
+            "2xs"
+          ],
+          "Stroke": [
+            "False",
+            "True"
+          ]
+        },
+        "properties": {
+          "Text": "TEXT"
+        }
+      },
+      "code": {
+        "component": "Badge",
+        "implemented": true,
+        "props": {
+          "text": "Text (только 2xs)",
+          "color": "Color → red|white",
+          "size": "Size → 3xs (точка 8) | 2xs (16)",
+          "stroke": "Stroke"
+        }
+      }
+    },
+    {
+      "id": "steppe-banner",
+      "name": "Banner",
+      "figma": {
+        "componentSetKey": "d4f2df4ae9cae363679517f7f33a9ccd6ddbcfcc",
+        "setName": "Banner",
+        "masterUrl": "https://www.figma.com/design/IyKuX1yl4gMbB59t9RwZS8?node-id=8064-3787",
+        "variantAxes": {
+          "Type": [
+            "Info",
+            "Success",
+            "Error",
+            "Warning",
+            "Neutral"
+          ],
+          "Content": [
+            "Do it yourself",
+            "Text"
+          ]
+        },
+        "properties": {
+          "Icon": "BOOLEAN",
+          "Title": "BOOLEAN",
+          "Description": "BOOLEAN",
+          "Close button": "BOOLEAN",
+          "Buttons": "BOOLEAN",
+          "Custom content": "INSTANCE_SWAP"
+        },
+        "nestedParts": [
+          {
+            "name": ".buttons",
+            "key": "21ce1bf40d4c40e79a6dd0094b6d0d33d77862be",
+            "variantAxes": {
+              "Type": [
+                "Link",
+                "Two",
+                "One"
+              ]
+            }
+          }
+        ]
+      },
+      "code": {
+        "component": "Banner",
+        "implemented": true,
+        "props": {
+          "type": "Type → info|success|error|warning|neutral",
+          "title": "Title",
+          "description": "Description",
+          "icon": "Icon (false — скрыть; строка — своя иконка)",
+          "onClose": "Close button",
+          "link": ".buttons Type=Link",
+          "primary/secondary": ".buttons Type=One|Two (Button M Primary + Tertiary)",
+          "children": "Content=Do it yourself"
+        }
+      }
+    },
+    {
+      "id": "steppe-toast",
+      "name": "Toast",
+      "figma": {
+        "componentSetKey": "8980bda0a123c38139d51a10a14f092555d695d5",
+        "setName": "Toast",
+        "masterUrl": "https://www.figma.com/design/IyKuX1yl4gMbB59t9RwZS8?node-id=4300-722",
+        "variantAxes": {
+          "Type": [
+            "Default",
+            "Error",
+            "Success",
+            "Timer"
+          ],
+          "Text": [
+            "One line"
+          ]
+        },
+        "properties": {
+          "Action": "BOOLEAN",
+          "Icon": "BOOLEAN",
+          "Subtitle": "BOOLEAN"
+        }
+      },
+      "code": {
+        "component": "Toast",
+        "implemented": true,
+        "props": {
+          "type": "Type → default|error|success|timer",
+          "text": "Headline",
+          "subtitle": "Subtitle",
+          "icon": "иконка Default (false — без)",
+          "seconds": "число в .Timer",
+          "action": "Action"
+        }
+      }
+    },
+    {
+      "id": "steppe-tooltip",
+      "name": "Tooltip",
+      "figma": {
+        "componentSetKey": "e24d977ec0572dc784db6721b7d75a8f63b5c6dd",
+        "setName": "Tooltip",
+        "masterUrl": "https://www.figma.com/design/IyKuX1yl4gMbB59t9RwZS8?node-id=3492-33285",
+        "variantAxes": {
+          "Type": [
+            "Only text",
+            "Text+header"
+          ],
+          "Tooltip position": [
+            "Top left",
+            "Top center",
+            "Top right",
+            "Center left",
+            "Center right",
+            "Bottom left",
+            "Bottom center",
+            "Bottom right"
+          ],
+          "Color": [
+            "Blue",
+            "Black",
+            "White"
+          ]
+        },
+        "properties": {
+          "Close": "BOOLEAN"
+        }
+      },
+      "code": {
+        "component": "Tooltip",
+        "implemented": true,
+        "props": {
+          "text": "описание",
+          "title": "Type=Text+header",
+          "color": "Color → blue|black|white",
+          "position": "Tooltip position → top-left … bottom-right (где хвостик)",
+          "onClose": "Close"
+        }
+      }
+    },
+    {
+      "id": "steppe-dialog",
+      "name": "Dialog",
+      "figma": {
+        "componentKey": "bb4f5c75833be31e83e2892f6bf99fb763cb21ba",
+        "setName": "Dialog",
+        "masterUrl": "https://www.figma.com/design/IyKuX1yl4gMbB59t9RwZS8?node-id=777-70",
+        "variantAxes": {
+          "Buttons": [
+            "2 Side by side",
+            "2 Stacked",
+            "1"
+          ]
+        },
+        "properties": {
+          "Show headline": "BOOLEAN",
+          "Headline": "TEXT",
+          "Description": "TEXT"
+        }
+      },
+      "code": {
+        "component": "Dialog",
+        "implemented": true,
+        "props": {
+          "headline": "Headline (Show headline)",
+          "description": "Description",
+          "buttons": "тексты кнопок (1 или 2)",
+          "stacked": "Buttons=2 Stacked",
+          "backdrop": "с затемнением (Backdrop)"
+        }
+      },
+      "notes": [
+        "Backdrop (206:4940) — компонент Backdrop / проп backdrop."
+      ]
+    },
+    {
+      "id": "steppe-loading",
+      "name": "Loading",
+      "figma": {
+        "componentSetKey": "56defc91a8d134b22b84f6de21d9aa93e07002e2",
+        "setName": "Loading",
+        "masterUrl": "https://www.figma.com/design/IyKuX1yl4gMbB59t9RwZS8?node-id=3377-24187",
+        "variantAxes": {
+          "Size": [
+            "2XS",
+            "XS",
+            "S",
+            "M"
+          ]
+        }
+      },
+      "code": {
+        "component": "Loading",
+        "implemented": true,
+        "props": {
+          "size": "Size → 2xs 16 | xs 24 | s 32 | m 44",
+          "color": "по умолчанию accent"
+        }
+      }
+    },
+    {
+      "id": "steppe-skeleton",
+      "name": "Skeleton",
+      "figma": {
+        "componentKey": "02a1bfd7745fb841e3ea5793edee8dc9e50d5332",
+        "setName": "Skeleton",
+        "masterUrl": "https://www.figma.com/design/IyKuX1yl4gMbB59t9RwZS8?node-id=3377-24196"
+      },
+      "code": {
+        "component": "Skeleton",
+        "implemented": true,
+        "props": {
+          "width/height/radius": "размер плашки"
+        }
+      }
     }
   ],
   "knownNotInKit": [
