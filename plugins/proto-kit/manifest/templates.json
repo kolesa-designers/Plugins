@@ -637,7 +637,37 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.Home",
+      "implemented": true,
+      "file": "kit/src/templates/Home/index.tsx",
+      "props": {
+       "State": {
+        "prop": "state",
+        "map": {
+         "Default": "default",
+         "Skeleton": "skeleton",
+         "Что-то пошло не так": "error"
+        }
+       },
+       "Property 1": {
+        "prop": "state",
+        "map": {
+         "Главная": "default",
+         "Skeleton": "skeleton",
+         "Что-то пошло не так": "error"
+        }
+       },
+       "Loan banner": {
+        "prop": "loanBanner"
+       },
+       "MTZ promo": {
+        "prop": "mtzPromo"
+       },
+       "Price drop": {
+        "prop": "priceDrop"
+       }
+      },
+      "data": "cards, categories, carousel, services, recommendations, stories, tabs — по умолчанию из макета"
      }
     },
     {
@@ -2279,7 +2309,15 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Ad",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/index.tsx",
+      "props": {
+       "Backdrop call": {
+        "prop": "backdropCall"
+       }
+      },
+      "data": "title, price, photos, specs, comment, monthly, seller, loanOffers, similarCars; блоки выключаются пропами loanCalc/carHistory/averagePrice/loanRecs/similar/newCars/reviews"
      }
     },
     {
@@ -3765,7 +3803,20 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Filter",
+      "implemented": true,
+      "file": "kit/src/templates/Filter/index.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "variant",
+        "map": {
+         "легковые": "cars",
+         "Авто от колеса": "kolesa",
+         "мотоциклы": "moto"
+        }
+       }
+      },
+      "data": "brand (null — пустой блок), region, count; onShow получает выбранные фильтры"
      }
     },
     {

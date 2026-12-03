@@ -6,6 +6,8 @@ import Showcase from './showcase/Showcase'
 import './showcase/showcase.css'
 // Витрина легаси-ДС Steppe. Steppe уйдёт → удалить эту строку, ветку #kit-steppe и папку steppe/
 import SteppeShowcase from './steppe/Showcase'
+// Витрина шаблонов экранов (Templates 2.0): /#kit-templates
+import TemplatesShowcase from './templates/Showcase'
 
 function useHash() {
   const [hash, setHash] = useState(window.location.hash)
@@ -21,5 +23,6 @@ export default function App() {
   const hash = useHash()
   if (hash === '#kit' || hash === '') return <Showcase />
   if (hash === '#kit-steppe') return <SteppeShowcase />
+  if (hash === '#kit-templates') return <TemplatesShowcase />
   return null
 }

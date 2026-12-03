@@ -133,7 +133,28 @@ ID_OVERRIDE = {
 
 # Ключ шаблона → компонент кита (заполняется по мере вёрстки, партиями).
 # "code" как в манифестах ДС: component — экспорт из kit/src/templates, props — Figma → пропсы.
-IMPLEMENTED = {}
+IMPLEMENTED = {
+    # Партия 1
+    "92869b7b7f4da23014a1de73eb51fa6ea45615b2": {  # Главная
+        "component": "T.Home", "implemented": True, "file": "kit/src/templates/Home/index.tsx",
+        "props": {
+            "State": {"prop": "state", "map": {"Default": "default", "Skeleton": "skeleton", "Что-то пошло не так": "error"}},
+            "Property 1": {"prop": "state", "map": {"Главная": "default", "Skeleton": "skeleton", "Что-то пошло не так": "error"}},
+            "Loan banner": {"prop": "loanBanner"}, "MTZ promo": {"prop": "mtzPromo"}, "Price drop": {"prop": "priceDrop"},
+        },
+        "data": "cards, categories, carousel, services, recommendations, stories, tabs — по умолчанию из макета",
+    },
+    "c0df343ad9fbdf0cdf91e7db530798f496b131b4": {  # Объявление_Легковые
+        "component": "T.Ad", "implemented": True, "file": "kit/src/templates/Ad/index.tsx",
+        "props": {"Backdrop call": {"prop": "backdropCall"}},
+        "data": "title, price, photos, specs, comment, monthly, seller, loanOffers, similarCars; блоки выключаются пропами loanCalc/carHistory/averagePrice/loanRecs/similar/newCars/reviews",
+    },
+    "17e9fdd857a2fefdc2d9bc950042d591b6cd56ab": {  # Фильтр- легковые
+        "component": "T.Filter", "implemented": True, "file": "kit/src/templates/Filter/index.tsx",
+        "props": {"Property 1": {"prop": "variant", "map": {"легковые": "cars", "Авто от колеса": "kolesa", "мотоциклы": "moto"}}},
+        "data": "brand (null — пустой блок), region, count; onShow получает выбранные фильтры",
+    },
+}
 
 # Из какой ДС собран раздел (по ключам вложенных инстансов, сверено с components.json и steppe.json).
 DS_BY_SECTION = {
