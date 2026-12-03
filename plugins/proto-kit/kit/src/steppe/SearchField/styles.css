@@ -1,0 +1,12 @@
+.st-search { padding: 0 16px; width: 100%; }
+.st-search--flush { padding: 0; }
+.st-search__box {
+  display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px;
+  border-radius: 8px; background: var(--st-neutral-container-default); cursor: text;
+}
+.st-search__input {
+  flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; padding: 0;
+  font: var(--st-body-1); color: var(--st-fg-default); caret-color: var(--st-accent-default);
+}
+.st-search__input::placeholder { color: var(--st-fg-muted); }
+.st-search__clear { display: inline-flex; border: 0; background: none; padding: 0; cursor: pointer; }

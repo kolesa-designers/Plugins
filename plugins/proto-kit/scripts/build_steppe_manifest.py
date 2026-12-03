@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""Генератор manifest/steppe.json — манифест легаси-ДС Steppe.
+
+Отдельно от новой ДС (build_manifest.py → components.json), чтобы Steppe можно было
+удалить целиком: этот скрипт, manifest/steppe.json и kit/src/steppe/.
+Данные сняты 03.12.2026 из «Steppe UI – Android library» (IyKuX1yl4gMbB59t9RwZS8).
+Правим здесь, затем: python3 scripts/build_steppe_manifest.py
+"""
+import json
+from pathlib import Path
+
+OUT = Path(__file__).resolve().parent.parent / "plugins/proto-kit/manifest/steppe.json"
+LIB = "IyKuX1yl4gMbB59t9RwZS8"
+
+
+def fig(node=None, file_key=LIB):
+    url = f"https://www.figma.com/design/{file_key}"
+    return url + (f"?node-id={node.replace(':', '-')}" if node else "")
+
+
+T, B, I = "TEXT", "BOOLEAN", "INSTANCE_SWAP"
+
+components = [
+    {
+        "id": "steppe-button", "name": "Button",
+        "figma": {
+            "componentSetKey": "f54982c52e813e3763135b70b66f23daa65f16d7", "setName": "Button",
+            "masterUrl": fig("26:36"), "publishedVariants": 352,
+            "variantAxes": {
+                "Size": ["XL", "L", "M", "S"], "State": ["Default", "Pressed", "Disabled", "Loading"],
+                "Color": ["Blue", "Yellow", "Green", "Red Kaspi", "White"],
+                "Priority": ["Primary", "Secondary", "Secondary-outline", "Tertiary"],
+                "Content": ["Text", "Text 2 lines", "Text+icon", "Icon"],
+            },
+            "properties": {"Icon": I},
+            "nestedParts": [
+                {"name": ".Button text", "key": "c911228e17fda1cc03af05e2b83171b3f099d738"},
+                {"name": ".State layer", "key": "3e3cc29c9019b6714f32bcc222be2894a48799fc"},
+            ],
+            "related": [
+                {"name": "Round button", "key": "0df95751bb3d939ab3dc057141a2f1873b1ab36a", "note": "не свёрстан"},
+                {"name": "Button container", "key": "836147099ecffe15fc4904fdfd85aa20e0070f2a", "note": "не свёрстан: обёртка 1–2 кнопок внизу экрана"},
+            ],
+        },
+        "code": {
+            "component": "Button", "implemented": True,
+            "props": {
+                "label": "текст кнопки", "subText": "Content=Text 2 lines (только XL)",
+                "icon": "Content=Text+icon (с label) или Icon (без label); имя из steppe/Icon",
+                "color": "Color → blue|yellow|green|red-kaspi|white", "priority": "Priority → primary|secondary|secondary-outline|tertiary",
+                "size": "Size → xl|l|m|s (56/44/36/28)", "disabled": "State=Disabled", "loading": "State=Loading",
+                "fill": "ширина по контейнеру (в макетах 328)",
+            },
+        },
+        "notes": ["Pressed — реальное нажатие, не пропс.", "Yellow Primary в мастере залит accent/default (ошибка мастера?) — в ките alt-accent/default."],
+    },
+    {
+        "id": "steppe-label", "name": "Label",
+        "figma": {
+            "componentSetKey": "675e0136ee8537fc655455d3a091200af478507a", "setName": "Label", "masterUrl": fig("3479:905"),
+            "variantAxes": {"Size": ["2XS", "XS"], "Priority": ["Primary", "Secondary"],
+                            "Type": ["Accent", "Success", "Error", "Warning", "Alt-accent", "Neutral", "Neutral-accent"]},
+            "properties": {"Show icon": B, "Icon2": I},
+        },
+        "code": {"component": "Label", "implemented": True,
+                 "props": {"label": "текст", "size": "Size → 2xs|xs", "priority": "Priority → primary|secondary",
+                           "type": "Type → accent|success|error|warning|alt-accent|neutral|neutral-accent", "icon": "Show icon + Icon2 (только XS)"}},
+    },
+    {
+        "id": "steppe-chips", "name": "Chips",
+        "figma": {
+            "componentSetKey": "d9e4e0420cb1773e6864fde8fd0ab35ed65abe6f", "setName": "Chips", "masterUrl": fig("3390:25569"),
+            "variantAxes": {"State": ["Default", "Pressed"], "Selected": ["False", "True"],
+                            "Show left icon": ["False", "True"], "Show right icon": ["False", "True"]},
+            "properties": {"Label text": T, "Left icon": I},
+            "related": [{"name": "(depricated)Chips", "key": "dd3839f6e73cff92bec598be9e20c552612f6a3a", "note": "старая версия, рисуем тем же Chip"}],
+        },
+        "code": {"component": "Chip", "implemented": True,
+                 "props": {"label": "Label text", "selected": "Selected", "leftIcon": "Show left icon + Left icon", "rightIcon": "Show right icon"},
+                 "group": "Chips — ряд чипсов (items, value, multiple, scroll); в Figma группы нет"},
+    },
+    {
+        "id": "steppe-search-field", "name": "Search field",
+        "figma": {"componentSetKey": "27169c8bcf7685911faa6319fddf2631115f5c59", "setName": "Search field", "masterUrl": fig("5863:33383"),
+                  "variantAxes": {"State": ["Default", "Focus"], "Filled": ["True", "False"]}},
+        "code": {"component": "SearchField", "implemented": True,
+                 "props": {"placeholder": "текст-подсказка (Поиск)", "defaultValue": "Filled=True → текст из макета", "noPadding": "без полей 16 px"}},
+        "notes": ["Focus — реальный фокус поля."],
+    },
+    {
+        "id": "steppe-table-cell", "name": "Table cell",
+        "figma": {
+            "componentSetKey": "74811ca81c5abf80d0c7a729001a8c4d4a8b83ad", "setName": "Table cell", "masterUrl": fig("3484:48332"), "publishedVariants": 195,
+            "variantAxes": {"Size": ["S", "L"], "Left": ["None", "Icon", "Small image", "Big image"],
+                            "Text": ["Only title", "Title + subtitle", "Title + top subtitle"],
+                            "Right": ["None", "Arrow", "Text", "Action", "Primary action", "Check", "Check+text", "Reset", "Error",
+                                      "Checkbox", "Radio button", "Toggle", "Badge+arrow"]},
+            "properties": {"Top separator": B, "Bottom separator": B},
+            "nestedParts": [
+                {"name": ".Text", "key": "350915a24dbc736b7ab0d398fa00203e145260aa"},
+                {"name": ".Image", "key": "f67b122db20352c326bca00cf2d96fc65f75cb1e"},
+                {"name": ".Left", "key": "1615c174e7f57be559288f73cbf9ba5c137a24dd"},
+                {"name": ".Right", "key": "f3c1cf4c4a819771111b65714de2bf3b5b6a5412"},
+                {"name": "State layer", "key": "6fe9d276852a8fca59d61df5be4e945f703b0b3c"},
+            ],
+        },
+        "code": {"component": "TableCell", "implemented": True,
+                 "props": {"title": "Title", "subtitle": "Subtitle", "subtitleTop": "Text=Title + top subtitle", "size": "Size → s|l",
+                           "icon": "Left=Icon (24)", "image/imageSize": "Left=Small image (32) | Big image (40)",
+                           "right": "Right → none|arrow|text|action|primary-action|check|check-text|reset|error|checkbox|radio|toggle|badge-arrow",
+                           "rightText": "текст справа (Content/Action/Error)", "checked": "состояние check/checkbox/radio/toggle",
+                           "topSeparator": "Top separator", "bottomSeparator": "Bottom separator"}},
+        "notes": ["Toggle/Checkbox/Radio — упрощённые, отдельными компонентами Steppe ещё не свёрстаны."],
+    },
+    {
+        "id": "steppe-navigation-bar", "name": "Navigation bar",
+        "figma": {
+            "componentSetKey": "c7c580f364a041f2bab23cf07a2d3c0e6d3e4a93", "setName": "Navigation bar", "masterUrl": fig("3480:25294"),
+            "variantAxes": {"Type": ["Logo", "Text"], "Subtitle": ["False", "True"],
+                            "Right": ["None", "Filter", "Filter+sort", "Link", "Icons", "Settings (avtoelon)", "Search (avtoelon)"],
+                            "Page navigation": ["None", "Back", "Close", "Close on right"]},
+            "properties": {"Title value": T, "Subtitle value": T, "Separator": B, "Icon 1": B, "Icon 2": B, "icon 3": B,
+                           "Verified": B, "Search": B, "Dropdown (avtoelon)": B},
+            "nestedParts": [
+                {"name": "Action Icon", "key": "094edabffb704f3da4950059284e2b6085af63bf"},
+                {"name": "Product", "key": "12f56579f6d5e76c584e9b8cc9f4965111a263b7", "role": "логотип продукта"},
+                {"name": "Link", "key": "8670242f47a7817dc33a9ee68c89b5aa55173c2b"},
+                {"name": "Search Button", "key": "44d9437f6afdbe1897b2097173f31b1605951a4b"},
+                {"name": "Settings Button", "key": "0e03fb3fe48d62cada971b551e3f143247b068a6"},
+            ],
+        },
+        "code": {"component": "NavigationBar", "implemented": True,
+                 "props": {"title": "Title value", "subtitle": "Subtitle value (Subtitle=True)", "logo": "Type=Logo → kolesa|krisha|avtoelon",
+                           "navigation": "Page navigation → none|back|close|close-right", "right": "Right: [{icon}] до 3 | {link} | 'filter' | 'filter-sort'",
+                           "verified": "Verified", "search": "Search (строка поиска под шапкой)", "separator": "Separator",
+                           "statusBar": "Status bar внутри мастера (по умолчанию true)"}},
+        "notes": ["Логотип — текстовый знак, не компонент Product.", "Варианты avtoelon (Settings/Search/Dropdown) не сделаны."],
+    },
+    {
+        "id": "steppe-bottom-app-bar", "name": "Bottom app bar",
+        "figma": {
+            "componentSetKey": "9b921581e2702694e55e194144a89006bda2ef2b", "setName": "Bottom app bar", "masterUrl": fig("199:1154"),
+            "variantAxes": {"Product": ["Kolesa.kz", "Avtoelon", "Krisha.kz"], "Selected": ["Main page", "Favorites", "Messages", "Profile"]},
+            "nestedParts": [
+                {"name": "Tab base", "key": "d633a0e14b2bc31527bdfb602c8c1b5947dfe50d", "role": "вкладка; оси Product, Badge None|S|L"},
+                {"name": ".add tab", "key": "5da37ad4cee68578b8c8d94cd4142b8795172c85", "role": "кнопка «Подать»"},
+            ],
+        },
+        "code": {"component": "BottomAppBar", "implemented": True,
+                 "props": {"product": "Product → kolesa|avtoelon|krisha", "selected": "Selected → main|favorites|messages|profile",
+                           "badges": "Tab base Badge: S → 'dot', L → число"}},
+    },
+    {
+        "id": "steppe-status-bar", "name": "Status bar",
+        "figma": {"componentSetKey": "eb5366fb22464c658be59b02fd161789cd44bd23", "setName": "Status bar", "masterUrl": fig("101:7114"),
+                  "variantAxes": {"Mode": ["Dark", "Light"]}},
+        "code": {"component": "StatusBar", "implemented": True, "props": {"mode": "Mode → light (тёмный контент) | dark (светлый)"}},
+    },
+]
+
+not_in_kit = [
+    {"name": "Keyboard", "key": "37bd9a987d4993ec99716816b46bb3fda29a8809", "note": "системная клавиатура — в прототипе не рисуем"},
+    {"name": "Card", "key": "03745f9f57b38163675c3e31934e043640bcfe6f", "note": "НЕ из Android library (продуктовая библиотека) — источник уточнить у дизайнеров"},
+    {"name": "ProductCard", "key": "9ad05a8b03bb95a655bd7d89841f691f8a3885b6", "note": "НЕ из Android library — источник уточнить"},
+]
+
+manifest = {
+    "$schema_version": 1,
+    "library": "steppe",
+    "generatedAt": "2026-12-03",
+    "status": "легаси-ДС: прод ещё на ней. Когда уйдёт — удалить этот файл, scripts/build_steppe_manifest.py и kit/src/steppe/",
+    "sources": {
+        "components": fig("6927:865"),
+        "tokens": "https://www.figma.com/design/4TeNgRmixJmZKTBQastRPv",
+        "icons": "https://www.figma.com/design/RawutDWynVbkVbGtGWNOhc (Tanba icons)",
+    },
+    "matching": {
+        "rule": "То же правило, что в components.json: key набора (или компонента) → componentSetKey/componentKey → related[].key → nestedParts[].key.",
+        "asIs": "Нашёлся здесь → рисуем Steppe-компонентом из kit/src/steppe как есть. НЕ заменяем новой ДС: прод ещё на Steppe, прототип должен выглядеть как прод.",
+    },
+    "kit": {
+        "path": "kit/src/steppe/<Component>/",
+        "import": "import * as Steppe from './steppe'  →  <Steppe.Button … />  (пространство имён, чтобы не путать с новой ДС)",
+        "tokens": "kit/src/steppe/tokens.css (префикс --st-, шрифт Roboto)",
+        "icons": "Steppe.Icon — контуры из Tanba icons; имя = имя иконки Tanba без группы (Action/like-fill → like-fill)",
+        "showcase": "npm run dev → /#kit-steppe",
+    },
+    "components": components,
+    "knownNotInKit": not_in_kit,
+}
+
+OUT.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+print(f"wrote {OUT} ({len(components)} components)")

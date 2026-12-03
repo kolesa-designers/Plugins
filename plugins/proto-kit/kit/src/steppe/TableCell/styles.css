@@ -1,0 +1,48 @@
+.st-cell {
+  position: relative; display: flex; align-items: center; gap: 8px; width: 100%;
+  min-height: 48px; padding: 8px 0 8px 16px; background: var(--st-bg-surface-1);
+}
+.st-cell--l { min-height: 58px; }
+.st-cell--clickable { cursor: pointer; }
+.st-cell--clickable:active { background-image: linear-gradient(var(--st-state-layer-on-surface), var(--st-state-layer-on-surface)); }
+.st-cell__left { display: flex; flex: none; }
+.st-cell__img { display: block; object-fit: cover; background: var(--st-neutral-container-default); border-radius: 4px; }
+.st-cell__img--small { width: 32px; height: 32px; }
+.st-cell__img--big { width: 40px; height: 40px; }
+.st-cell__text { flex: 1; min-width: 0; display: flex; flex-direction: column; padding-right: 16px; }
+.st-cell__title { font: var(--st-body-1); color: var(--st-fg-default); }
+.st-cell--l .st-cell__title { font: var(--st-body-1-lh22); }
+.st-cell__sub { font: var(--st-caption); color: var(--st-fg-muted); }
+.st-cell__right { display: flex; align-items: center; gap: 4px; flex: none; padding-right: 12px; }
+.st-cell__right:has(.st-cell__rtext:only-child) { padding-right: 16px; }
+.st-cell__right--control { padding-right: 16px; }
+.st-cell__rtext { font: var(--st-body-1-lh22); color: var(--st-fg-muted); white-space: nowrap; }
+.st-cell__rtext--accent { color: var(--st-accent-default); }
+.st-cell__rtext--error { color: var(--st-error-default); }
+.st-cell__alert {
+  width: 20px; height: 20px; border-radius: 50%; background: var(--st-error-default); color: #fff;
+  font: 700 13px/20px var(--st-font); text-align: center;
+}
+.st-cell__badge { width: 16px; height: 16px; border-radius: 50%; background: var(--st-error-default); }
+.st-cell__sep { position: absolute; left: 16px; right: 0; height: 1px; background: var(--st-stroke-neutral-muted); }
+.st-cell__sep--top { top: 0; }
+.st-cell__sep--bottom { bottom: 0; }
+
+/* Контролы — упрощённые Toggle / Checkbox / Radio button Steppe */
+.st-cell__checkbox {
+  display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; margin: 0 2px;
+  border: 2px solid var(--st-fg-muted); border-radius: 4px;
+}
+.st-cell__checkbox.is-on { background: var(--st-accent-default); border-color: var(--st-accent-default); }
+.st-cell__radio { width: 20px; height: 20px; margin: 0 2px; border: 2px solid var(--st-fg-muted); border-radius: 50%; }
+.st-cell__radio.is-on { border: 6px solid var(--st-accent-default); }
+.st-cell__toggle {
+  position: relative; width: 36px; height: 20px; border-radius: 10px; background: var(--st-neutral-container-pressed);
+  transition: background .15s;
+}
+.st-cell__toggle::after {
+  content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; transition: transform .15s; box-shadow: 0 1px 2px rgba(0,0,0,.2);
+}
+.st-cell__toggle.is-on { background: var(--st-accent-default); }
+.st-cell__toggle.is-on::after { transform: translateX(16px); }

@@ -99,6 +99,12 @@ components = [
             },
             "properties": {"Text": T, "SubText": T, "hasSubText": B, "changeIcon": I},
             "nestedParts": [{"name": "icon-place-500", "key": "7075da161b032c9451cc866622d9c1a776f78801", "role": "иконка-заглушка"}],
+            "related": [
+                {"name": "Button (Variant=Accent…)", "key": "2862c6eb9c72698dbf58e010dc28f67a7c508a82",
+                 "note": "старая опубликованная версия Button новой ДС (обёртка над .Button c8861642…, токены Semantic, Golos). Встречается во флоу «ИИ-ассистент» («Смотреть объявления» = M, Accent, Primary). Рисуем Button из кита"},
+                {"name": ".Button (старая версия)", "key": "c8861642f1cb8abe5554d89dbc7d107b954d15a8",
+                 "note": "оси Priority, Size, State, hasLabel, hasIcon — как у текущего Button"},
+            ],
         },
         "status": {"design": "done", "vue": "done", "ios": "done", "android": "done", "readiness": "Готов для интеграции", "version": "v3.0.0"},
         "code": {
@@ -354,7 +360,7 @@ manifest = {
     },
     "matching": {
         "rule": "Инстанс в макете → mainComponent → если родитель COMPONENT_SET, берём его key, иначе key самого компонента. Ищем его в figma.componentSetKey / figma.componentKey, затем в related[].key, затем в nestedParts[].key (дизайнеры вставляют части отдельно: например .Assets/Chip без ChipGroup → Chip из кита).",
-        "legacy": "Ключ не найден, но это опубликованный компонент легаси-библиотеки Steppe с тем же смыслом (например Button) → можно заменить компонентом кита и обязательно указать это в отчёте как замену.",
+        "library": "Этот манифест — только новая ДС Kolesa. Легаси-ДС Steppe описана отдельно в manifest/steppe.json. Ключ ищем сначала здесь, потом там. Steppe никогда не заменяем компонентами новой ДС и наоборот.",
         "valuesNote": "Значения вариантов в Figma пишутся по-разному (True/False, true/false, on/off). Сравнивать без учёта регистра и приводить on→true, off→false.",
         "unknown": "Не нашли ключ → компонента нет в ките: сверстать локально по макету и отметить в отчёте.",
     },

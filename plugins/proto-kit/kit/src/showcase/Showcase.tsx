@@ -18,6 +18,7 @@ const colors: BadgeColor[] = ['gray', 'dark-gray', 'green', 'green-soft', 'blue-
 export default function Showcase() {
   return (
     <div className="sc">
+      <p className="sc-note">Новая ДС Kolesa. Легаси-ДС Steppe — <a href="#kit-steppe">#kit-steppe</a></p>
       <Section id="button" title="Button">
         {(['l', 'm', 's', 'xs'] as const).map((s) => (
           <Row key={s}>

@@ -1,0 +1,6 @@
+.st-status {
+  display: flex; align-items: center; justify-content: flex-end; gap: 4px; height: 24px; padding: 0 16px;
+  color: var(--st-status-bar-light);
+}
+.st-status--dark { color: var(--st-status-bar-dark); }
+.st-status__time { margin-left: 4px; font: 500 14px/16px var(--st-font); }

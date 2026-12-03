@@ -1,0 +1,91 @@
+/*
+ * Токены легаси-ДС Steppe (тема Kolesa, светлая) — только для компонентов из src/steppe/.
+ * Значения сняты 03.12.2026 с переменных, привязанных к компонентам библиотеки
+ * «Steppe UI – Android library» (IyKuX1yl4gMbB59t9RwZS8); источник переменных — файл «Steppe tokens».
+ * Имена = имена Figma-переменных с префиксом --st- (accent/default → --st-accent-default).
+ * Не смешивать с токенами новой ДС (src/tokens/). Steppe уйдёт — удаляется вся папка src/steppe/.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&display=swap');
+
+:root {
+  --st-font: 'Roboto', system-ui, -apple-system, sans-serif;
+
+  /* bg / fg */
+  --st-bg-surface-1: #ffffff;
+  --st-bg-surface-2: #f8fafb;
+  --st-bg-disabled: #f0f2f5;
+  --st-fg-default: #242933;
+  --st-fg-muted: #808a9c;
+  --st-fg-disabled: #a2aab8;
+  --st-fg-inverse-default: #ffffff;
+  --st-fg-inverse-soft: #e1e5ed;
+
+  /* accent */
+  --st-accent-default: #1a7beb;
+  --st-accent-pressed: #1059ad;
+  --st-accent-on-accent: #ffffff;
+  --st-accent-container-default: #ddebfc;
+  --st-accent-on-container: #1a7beb;
+
+  /* alt-accent (жёлтый) */
+  --st-alt-accent-default: #ffdc4f;
+  --st-alt-accent-on-alt-accent: #2b2100;
+  --st-alt-accent-container-default: #fff5cb;
+  --st-alt-accent-on-container: #2b2100;
+
+  /* success / error / warning */
+  --st-success-default: #19b526;
+  --st-success-on-success: #ffffff;
+  --st-success-container-default: #ddf4df;
+  --st-success-on-container: #19b526;
+  --st-error-default: #fc2e2b;
+  --st-error-on-error: #ffffff;
+  --st-error-container-default: #ffe0df;
+  --st-error-on-container: #fc2e2b;
+  --st-warning-muted: #ff9a4d;
+  --st-warning-on-warning: #ffffff;
+  --st-warning-container-default: #ffe9d9;
+  --st-warning-on-container: #ff6e00;
+
+  /* neutral */
+  --st-neutral-default: #333a47;
+  --st-neutral-on-neutral: #ffffff;
+  --st-neutral-container-default: #f0f2f5;
+  --st-neutral-container-soft: #f3f6f8;
+  --st-neutral-container-pressed: #d5d9e3;
+  --st-neutral-on-container: #505b71;
+
+  /* brand */
+  --st-brand-kaspi-default: #f14635;
+  --st-brand-kaspi-pressed: #d73e2f;
+  --st-brand-kaspi-on-brand-kaspi: #ffffff;
+
+  /* stroke */
+  --st-stroke-neutral-soft: rgba(80, 91, 113, 0.23);
+  --st-stroke-neutral-muted: rgba(80, 91, 113, 0.08);
+  --st-stroke-white: #ffffff;
+
+  /* state layers (нажатие) */
+  --st-state-layer-on-surface: rgba(162, 170, 184, 0.3);
+  --st-state-layer-on-accent: rgba(7, 61, 122, 0.5);
+  --st-state-layer-on-alt-accent: rgba(219, 165, 4, 0.5);
+  --st-state-layer-on-success: rgba(18, 133, 28, 0.5);
+  --st-state-layer-on-secondary-accent: rgba(26, 123, 235, 0.3);
+
+  /* system */
+  --st-status-bar-light: #242933; /* Mode=Light: тёмный контент на светлом фоне */
+  --st-status-bar-dark: #ffffff;
+
+  /* typography (текстовые стили Steppe, Roboto) */
+  --st-headline-semibold: 600 17px/22px var(--st-font);
+  --st-body-1: 400 16px/24px var(--st-font);
+  --st-body-1-lh22: 400 16px/22px var(--st-font);
+  --st-body-2: 400 14px/24px var(--st-font);
+  --st-caption: 400 13px/20px var(--st-font);
+  --st-caption-lh18: 400 13px/18px var(--st-font);
+  --st-caption-2: 400 11px/20px var(--st-font);
+}
+
+/* Корень любого Steppe-компонента — шрифт Roboto, независимо от темы новой ДС */
+.st { font-family: var(--st-font); -webkit-font-smoothing: antialiased; box-sizing: border-box; }
+.st *, .st *::before, .st *::after { box-sizing: border-box; }

@@ -1,0 +1,12 @@
+.st-chip {
+  display: inline-flex; align-items: center; gap: 4px; flex: none; height: 36px; padding: 0 12px;
+  border: 0; border-radius: 9999px; background: var(--st-neutral-container-soft); color: var(--st-fg-default);
+  font: var(--st-body-1); cursor: pointer; white-space: nowrap;
+}
+.st-chip:active { background: var(--st-neutral-container-pressed); }
+.st-chip--selected { background: var(--st-accent-default); color: var(--st-accent-on-accent); }
+.st-chip--selected:active { background: var(--st-accent-pressed); }
+.st-chip__right { display: inline-flex; }
+.st-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px; }
+.st-chips--scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.st-chips--scroll::-webkit-scrollbar { display: none; }

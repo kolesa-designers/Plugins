@@ -7,3 +7,6 @@
 .sc-col0 { display: flex; flex-direction: column; gap: 8px; }
 .sc-wrap { display: flex; gap: 6px; flex-wrap: wrap; }
 .sc-dark { display: flex; gap: 8px; padding: 12px; border-radius: 12px; background: #1d2129; flex-wrap: wrap; }
+.sc-note { margin: 0 16px 16px; font: 400 14px/20px var(--font-family); color: #4b5563; }
+.sc-note a { color: inherit; }
+.sc.st .sc-section { background: #fff; }

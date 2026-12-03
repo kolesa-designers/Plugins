@@ -4,6 +4,8 @@
 import { useEffect, useState } from 'react'
 import Showcase from './showcase/Showcase'
 import './showcase/showcase.css'
+// Витрина легаси-ДС Steppe. Steppe уйдёт → удалить эту строку, ветку #kit-steppe и папку steppe/
+import SteppeShowcase from './steppe/Showcase'
 
 function useHash() {
   const [hash, setHash] = useState(window.location.hash)
@@ -18,5 +20,6 @@ function useHash() {
 export default function App() {
   const hash = useHash()
   if (hash === '#kit' || hash === '') return <Showcase />
+  if (hash === '#kit-steppe') return <SteppeShowcase />
   return null
 }
