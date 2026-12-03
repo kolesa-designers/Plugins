@@ -3,6 +3,7 @@
 // mode title|logo|none, inverse, левый слот (back/close), правый слот (иконки/действие/фильтр).
 import type { ReactNode } from 'react'
 import { Icon } from '../Icon'
+import { Logo } from '../Logo'
 import { Counter } from '../Counter'
 import './styles.css'
 
@@ -26,8 +27,8 @@ export interface NavBarProps {
 }
 
 function KolesaLogo({ inverse }: { inverse?: boolean }) {
-  // упрощённый словесный знак; настоящий — компонент Logo (b6f909e0…)
-  return <span className="kds-nav__logo" style={{ color: inverse ? '#fff' : 'var(--colors-action-primary)' }}>kolesa.kz</span>
+  // компонент Logo (b6f909e0…), вектор из мастера
+  return <Logo product="kolesa.kz" color={inverse ? '#fff' : 'var(--colors-text-main)'} />
 }
 
 export function NavBar({

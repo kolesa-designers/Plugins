@@ -65,6 +65,25 @@
   --colors-element-fill-inverse: #ffffff;
   --colors-element-border-light: #f0f2f5;
   --colors-element-border-dark: #c4c9d5;
+  --colors-element-border-medium: #eaecf1;
+  --colors-icon-blue: #1a7beb;
+  --colors-icon-blue-alt: #bbd8f9;
+  --colors-icon-green: #19b526;
+  --colors-icon-yellow: #ffdc4f;
+  --colors-back-layer5: #ffffff;
+  --colors-back-layer5-dark: #333a47;
+  --colors-back-base: #f3f6f8;
+  --colors-action-brand: #1a7beb;
+  --colors-action-brand-hover: #106ac9;
+  --colors-action-brand-pressed: #1059ad;
+  --colors-text-on-brand: #ffffff;
+  --colors-transparent-white-80: rgba(255, 255, 255, 0.8);
+  --colors-graph-purple: #8058df;
+  --colors-graph-green: #19b526;
+  --colors-graph-yellow: #ffdc4f;
+  --colors-graph-pink: #f05fa4;
+  --colors-graph-blue: #1a7beb;
+  --elevation-600: 0 0 24px rgba(43, 45, 51, 0.12), 0 0 2px rgba(0, 0, 0, 0.08), 0 8px 32px rgba(43, 45, 51, 0.08);
   --colors-element-fill-dark: #d5d9e3;
   --colors-element-fill-dark-disabled: #f0f2f5;
 
@@ -116,6 +135,10 @@
   --label-500: 400 14px/20px var(--font-family);
   --label-400-soft: 500 12px/16px var(--font-family);
   --label-300-soft: 500 11px/16px var(--font-family);
+  --title-500-accent: 600 16px/20px var(--font-family);
+  --body-400: 400 14px/18px var(--font-family);
+  --label-400: 500 14px/18px var(--font-family);
+  --headline-800: 500 34px/44px var(--font-family);
 }
 
 *, *::before, *::after { box-sizing: border-box; }

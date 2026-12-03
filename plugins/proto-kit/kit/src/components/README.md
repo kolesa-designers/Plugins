@@ -13,7 +13,7 @@
 | Cell | S/M/L, Default/Secondary, title/subtitle/value/subValue, heavy, link, subtitle first, left/right слоты, counter, badge, divider | Disabled в Figma выглядит как Default — блокируем нажатие и приглушаем слоты. Правый слот: стрелка или свой узел |
 | Input | M/S, Default/Active/Error/Disabled, плавающая подпись, required, hint, маски (card, iin, account, date, phone, number), unit, иконки, очистка | Active — это реальный фокус; `forceActive` для показа «как в макете». Цвет `text/disabled` не снят из Figma — подобран |
 | ChipGroup | Chip и ChipSelect, xs/s, wrap/scroll, multiple/single/none, padded, count, иконка, бейдж | Оси hasPadding и Padding в Figma дублируют друг друга — в коде один `padded` |
-| NavBar | iOS 44 / Android 56 / web 56, title/logo/none, description, inverse, back/close, иконки, текст-действие, фильтр со счётчиком | Лого — упрощённый текстовый знак вместо компонента Logo. Слот Language не сделан |
+| NavBar | iOS 44 / Android 56 / web 56, title/logo/none, description, inverse, back/close, иконки, текст-действие, фильтр со счётчиком | Слот Language не сделан |
 | ProductCard | Kolesa и Krisha; recipe standard/empty-image/archive/skeleton; size S/M/L; color default/yellow/blue; цена, изменение цены, платёж, плашка лизинга, фото, строки, бейджи, кнопки, заметка, футер. Krisha: цена за м², рейтинг, теги | По мастеру «ProductCard» (081VRwdQR1IDM3Co9W7FWN). Иконки в .top-icons — заглушки в мастере, в ките только лайк. Иконки услуг — кружки |
 | TabBar | 2–5 вкладок, Default/Selected/Accent, подпись, счётчик | Цвет иконок взят из цвета подписи (переменные иконок не сняты) |
 | Checkbox | Active/Disabled, 24×24, опц. подпись | Подпись не входит в компонент ДС — добавлена для удобства |
@@ -22,6 +22,18 @@
 | Select | M/S, Default/Active/Error/Disabled, пусто/выбрано, required, hint, сброс, меню вариантов | Platform App/Web не различаем. Меню — упрощённый список вместо BottomSheet + SelectRow |
 | SearchBar | панель + поле, Compact, Active с «Отмена», Filled с очисткой; `InputSearch` — поле отдельно | Курсор из макета (Cursor) — настоящий курсор ввода |
 | Link | S/M/L, иконки слева/справа, hover/pressed | — |
+| Divider | horizontal/vertical, primary/secondary | `inset`/`length` — удобство, в ДС размер задаёт родитель |
+| Spinner | 5 размеров × 5 цветов, `SpinnerModal` (белый оверлей 80%) | Дуга нарисована CSS; цвета Gray/Black/Green подобраны по токенам icon/* (сняты только Blue/White) |
+| ProgressBar | S/M/L, 6 цветов, любое значение 0–100 | В библиотеке не опубликован (живёт внутри StepBar). Цвет graph-pink подобран |
+| ProgressCircle | Full/Arc, любое значение, иконка, 100% — зелёная галочка | В Figma только 0/75/100 |
+| StepBar | N шагов, completed, иконки шагов | Полоса перед текущим шагом заполнена наполовину, как в макете Completed=1 |
+| Tooltip | default/dark, 8 положений хвоста, title, closable | Тень elevation/600 — приблизительно (drop-shadow) |
+| Rating | compact S/M/L, full S/M, дробные звёзды, isLink | Размеры compact M сняты не все — подобраны между S и L |
+| PaidIconsGroup | S/M, до 10 услуг, нахлёст как в мастере | Глифы внутри кружков упрощены, цвета точные |
+| Logo | kolesa.kz, krisha.kz, avtoelon.uz — вектор из мастера | NavBar теперь использует Logo |
+| BadgePlus | blue/white, S/M/L — вектор из мастера | — |
+| Image | Default (fill/fit), Loading (скелетон), Empty (иконка) | — |
+| FAB | текст, иконка+текст, только иконка, hover/pressed | — |
 
 Общее:
 - **Иконки** (`Icon`) — упрощённый набор, похожий на Core Icons. Настоящие SVG из библиотеки иконок ещё не перенесены.

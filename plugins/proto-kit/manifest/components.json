@@ -743,6 +743,546 @@
       ]
     },
     {
+      "id": "divider",
+      "name": "Divider",
+      "figma": {
+        "componentSetKey": "d39bca8c1a802a607ab8bc1eb0b9e0ee20ccd7b5",
+        "setName": "Divider",
+        "library": "Divider",
+        "masterFile": "8gr7dF9RUjnWF6AvRyjfx0",
+        "masterUrl": "https://www.figma.com/design/8gr7dF9RUjnWF6AvRyjfx0?node-id=203-2",
+        "publishedVariants": 4,
+        "variantAxes": {
+          "Type": [
+            "Horizontal",
+            "Vertical"
+          ],
+          "Style": [
+            "Primary",
+            "Secondary"
+          ]
+        },
+        "properties": {}
+      },
+      "status": {
+        "readiness": "Готов (каталог)",
+        "tableName": "Divider — только в листе «Компоненты»"
+      },
+      "code": {
+        "component": "Divider",
+        "implemented": true,
+        "props": {
+          "type": "Type → horizontal|vertical",
+          "style": "Style → primary|secondary",
+          "length": "длина (по умолчанию тянется)"
+        }
+      }
+    },
+    {
+      "id": "spinner",
+      "name": "Spinner",
+      "figma": {
+        "componentSetKey": "6364c82439bb8ab327186527afaf209b528ee5c6",
+        "setName": "Spinner",
+        "library": "Spinner",
+        "masterFile": "35GRfLHXCaqNzKTdWLXCQU",
+        "masterUrl": "https://www.figma.com/design/35GRfLHXCaqNzKTdWLXCQU?node-id=1-3",
+        "publishedVariants": 25,
+        "variantAxes": {
+          "Size": [
+            "XXS",
+            "XS",
+            "S",
+            "M",
+            "L"
+          ],
+          "Color": [
+            "Blue",
+            "White",
+            "Gray",
+            "Black",
+            "Green"
+          ]
+        },
+        "properties": {},
+        "related": [
+          {
+            "name": ".SpinnerModal",
+            "key": "cfbc8224e6834078dc65afec281ba9bc4af0dcc2",
+            "note": "белый оверлей 80% + Spinner M → <SpinnerModal>"
+          }
+        ]
+      },
+      "status": {
+        "design": "done",
+        "vue": "done",
+        "ios": "done",
+        "android": "done",
+        "qa": "test",
+        "readiness": "Не готов",
+        "tableName": "Spinner"
+      },
+      "code": {
+        "component": "Spinner",
+        "implemented": true,
+        "props": {
+          "size": "Size → xxs|xs|s|m|l (12/16/24/32/44)",
+          "color": "Color → blue|white|gray|black|green"
+        },
+        "helpers": {
+          "SpinnerModal": "инстанс .SpinnerModal"
+        }
+      }
+    },
+    {
+      "id": "progressbar",
+      "name": "ProgressBar",
+      "figma": {
+        "componentSetKey": "6bb484715a832ba71c52dbb4a220030989c43909",
+        "setName": "ProgressBar",
+        "library": "ProgressBar",
+        "masterFile": "RXGeylfUhK8nYYIjlbaQQ0",
+        "masterUrl": "https://www.figma.com/design/RXGeylfUhK8nYYIjlbaQQ0?node-id=1-8",
+        "publishedVariants": 18,
+        "variantAxes": {
+          "Color": [
+            "success-back-alt",
+            "graph-purple",
+            "graph-green",
+            "graph-yellow",
+            "graph-pink",
+            "graph-blue"
+          ],
+          "Size": [
+            "S",
+            "M",
+            "L"
+          ]
+        },
+        "properties": {
+          "NotEmpty": "boolean"
+        },
+        "published": false
+      },
+      "status": {
+        "readiness": "Готов (каталог)",
+        "tableName": "ProgressBar — только в листе «Компоненты»"
+      },
+      "code": {
+        "component": "ProgressBar",
+        "implemented": true,
+        "props": {
+          "value": "доля заполнения 0–100 (в макете — ширина Indicator)",
+          "size": "Size → s|m|l (4/6/8)",
+          "color": "Color"
+        }
+      },
+      "notes": [
+        "Набор не опубликован — в макетах встречается внутри StepBar."
+      ]
+    },
+    {
+      "id": "progresscircle",
+      "name": "ProgressCircle",
+      "figma": {
+        "componentSetKey": "59f08879af4150fe8bd44587c4aad8ecc6570998",
+        "setName": "ProgressCircle",
+        "library": "ProgressCircle",
+        "masterFile": "fBkCORHLA4RhKjC9E3zXXT",
+        "masterUrl": "https://www.figma.com/design/fBkCORHLA4RhKjC9E3zXXT?node-id=3-40",
+        "publishedVariants": 6,
+        "variantAxes": {
+          "Variant": [
+            "Full",
+            "Arc"
+          ],
+          "Progress": [
+            "0",
+            "75",
+            "100"
+          ]
+        },
+        "properties": {
+          "changeIcon": "instance_swap"
+        }
+      },
+      "status": {
+        "design": "done",
+        "vue": "done",
+        "readiness": "Не готов",
+        "tableName": "ProgressCircle"
+      },
+      "code": {
+        "component": "ProgressCircle",
+        "implemented": true,
+        "props": {
+          "value": "Progress (в ките любое 0–100)",
+          "variant": "Variant → full|arc",
+          "icon": "changeIcon"
+        }
+      }
+    },
+    {
+      "id": "stepbar",
+      "name": "StepBar",
+      "figma": {
+        "componentSetKey": "eba29fcead71f6b820bb0642f692105e06cdcac3",
+        "setName": "StepBar",
+        "library": "StepBar",
+        "masterFile": "uRSSqYXyAtTIetJEdV2hvv",
+        "masterUrl": "https://www.figma.com/design/uRSSqYXyAtTIetJEdV2hvv?node-id=3033-127",
+        "publishedVariants": 4,
+        "variantAxes": {
+          "Completed": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        "properties": {},
+        "related": [
+          {
+            "name": "StepBarStep",
+            "key": "e0377334d0a63574b7d7b7c49a5ece158c606826",
+            "note": "шаг; isCompleted No|Yes, Icon (swap)"
+          }
+        ]
+      },
+      "status": {
+        "design": "done",
+        "vue": "done",
+        "ios": "done",
+        "android": "done",
+        "qa": "done",
+        "readiness": "Готов для интеграции",
+        "tableName": "StepBar"
+      },
+      "code": {
+        "component": "StepBar",
+        "implemented": true,
+        "props": {
+          "completed": "Completed",
+          "icons": "Icon каждого StepBarStep"
+        }
+      }
+    },
+    {
+      "id": "tooltip",
+      "name": "Tooltip",
+      "figma": {
+        "componentSetKey": "b58e650c3378b68fffb2cd101e74b1f033dbed61",
+        "setName": "Tooltip",
+        "library": "Tooltip",
+        "masterFile": "8iRRhupuyE6FAvuKkgEa0c",
+        "masterUrl": "https://www.figma.com/design/8iRRhupuyE6FAvuKkgEa0c?node-id=4153-66",
+        "publishedVariants": 16,
+        "variantAxes": {
+          "Color": [
+            "Default",
+            "Dark"
+          ],
+          "Tail Position": [
+            "Top",
+            "Top-start",
+            "Top-end",
+            "Left",
+            "Right",
+            "Bottom",
+            "Bottom-start",
+            "Bottom-end"
+          ]
+        },
+        "properties": {
+          "Title": "text",
+          "Description": "text",
+          "hasTitle": "boolean",
+          "closable": "boolean"
+        }
+      },
+      "status": {
+        "design": "done",
+        "vue": "done",
+        "ios": "done",
+        "android": "done",
+        "qa": "done",
+        "readiness": "Готов для интеграции",
+        "tableName": "Tooltip"
+      },
+      "code": {
+        "component": "Tooltip",
+        "implemented": true,
+        "props": {
+          "title": "Title (если hasTitle)",
+          "description": "Description",
+          "closable": "closable",
+          "color": "Color → default|dark",
+          "tailPosition": "Tail Position → top|top-start|…|right (lowercase)"
+        }
+      }
+    },
+    {
+      "id": "rating",
+      "name": "Rating",
+      "figma": {
+        "componentSetKey": "a6910f6a2cee347dedebd07fd3fccdd20b5b237c",
+        "setName": "Rating",
+        "library": "Rating",
+        "masterFile": "5YkRJH30U2WT3gzY3v5ZMs",
+        "masterUrl": "https://www.figma.com/design/5YkRJH30U2WT3gzY3v5ZMs?node-id=740-174",
+        "publishedVariants": 10,
+        "variantAxes": {
+          "Size": [
+            "S",
+            "M",
+            "L"
+          ],
+          "variant": [
+            "full",
+            "compact"
+          ],
+          "isLink": [
+            "true",
+            "false"
+          ]
+        },
+        "properties": {
+          "hasText": "boolean",
+          "hasValue": "boolean",
+          "text": "text",
+          "Value": "text"
+        }
+      },
+      "status": {
+        "design": "done",
+        "vue": "done",
+        "ios": "backlog",
+        "android": "backlog",
+        "readiness": "Не готов",
+        "tableName": "Rating"
+      },
+      "code": {
+        "component": "Rating",
+        "implemented": true,
+        "props": {
+          "value": "Value",
+          "text": "text (если hasText)",
+          "variant": "variant",
+          "size": "Size → s|m|l",
+          "isLink": "isLink"
+        }
+      }
+    },
+    {
+      "id": "paidiconsgroup",
+      "name": "PaidIconsGroup",
+      "figma": {
+        "componentSetKey": "6e933b117824e69e86f0bf483444bebf60aa8df0",
+        "setName": "PaidIconsGroup",
+        "library": "PaidIconsGroup",
+        "masterFile": "gItmmvXt01UToQ6WJCpwNd",
+        "masterUrl": "https://www.figma.com/design/gItmmvXt01UToQ6WJCpwNd?node-id=31-374",
+        "publishedVariants": 2,
+        "variantAxes": {
+          "Size": [
+            "S",
+            "M"
+          ]
+        },
+        "properties": {
+          "hasSlot-2…10": "boolean",
+          "slot-N-400/500": "instance_swap"
+        }
+      },
+      "status": {
+        "design": "done",
+        "vue": "done",
+        "ios": "done",
+        "android": "done",
+        "readiness": "Не готов",
+        "tableName": "PaidIconsGroup"
+      },
+      "code": {
+        "component": "PaidIconsGroup",
+        "implemented": true,
+        "props": {
+          "items": "видимые слоты по порядку: crystal|crown|fire|top|rocket|extend|brush|cup|dollar|tenge (по имени иконки Pay/round-<x>-…)",
+          "size": "Size → s|m"
+        }
+      }
+    },
+    {
+      "id": "logo",
+      "name": "Logo",
+      "figma": {
+        "componentSetKey": "b6f909e063a95fa32e59141b3a6cc6e642afeb36",
+        "setName": "Logo",
+        "library": "Logo",
+        "masterFile": "ZTM6V7DitaiEAQ94Zkxb2h",
+        "masterUrl": "https://www.figma.com/design/ZTM6V7DitaiEAQ94Zkxb2h?node-id=11063-7",
+        "publishedVariants": 3,
+        "variantAxes": {
+          "Product": [
+            "kolesa.kz",
+            "krisha.kz",
+            "avtoelon.uz"
+          ]
+        },
+        "properties": {}
+      },
+      "status": {
+        "design": "done",
+        "vue": "no need",
+        "ios": "done",
+        "android": "done",
+        "readiness": "Не готов",
+        "tableName": "Logo"
+      },
+      "code": {
+        "component": "Logo",
+        "implemented": true,
+        "props": {
+          "product": "Product",
+          "height": "высота (по умолчанию 18)",
+          "color": "цвет (на тёмном фоне — белый)"
+        }
+      }
+    },
+    {
+      "id": "badgeplus",
+      "name": "BadgePlus",
+      "figma": {
+        "componentSetKey": "c11d984846ed79b95b42c07646b5f50622fd07a6",
+        "setName": "BadgePlus",
+        "library": "Badge",
+        "masterFile": "s91JSl6Dh12DdW3xWvSn0z",
+        "masterUrl": "https://www.figma.com/design/s91JSl6Dh12DdW3xWvSn0z?node-id=21339-124",
+        "publishedVariants": 6,
+        "variantAxes": {
+          "color": [
+            "blue",
+            "white"
+          ],
+          "size": [
+            "M",
+            "L",
+            "S"
+          ]
+        },
+        "properties": {}
+      },
+      "status": {
+        "design": "done",
+        "vue": "done",
+        "ios": "done",
+        "android": "done",
+        "qa": "done",
+        "readiness": "Готов для интеграции",
+        "tableName": "BadgePlus"
+      },
+      "code": {
+        "component": "BadgePlus",
+        "implemented": true,
+        "props": {
+          "color": "color",
+          "size": "size → s|m|l"
+        }
+      }
+    },
+    {
+      "id": "image",
+      "name": "Image",
+      "figma": {
+        "componentSetKey": "e66ecb4b5aae989c4fdc0e295d4a468ccd4e8289",
+        "setName": "Image",
+        "library": "Image",
+        "masterFile": "Oh6DMCJBZbrnLvMIGEQfZ3",
+        "masterUrl": "https://www.figma.com/design/Oh6DMCJBZbrnLvMIGEQfZ3?node-id=1-2",
+        "publishedVariants": 3,
+        "variantAxes": {
+          "State": [
+            "Default",
+            "Loading",
+            "Empty"
+          ]
+        },
+        "properties": {}
+      },
+      "status": {
+        "design": "done",
+        "vue": "no need",
+        "ios": "done",
+        "android": "done",
+        "qa": "done",
+        "readiness": "Готов для интеграции",
+        "tableName": "Image"
+      },
+      "code": {
+        "component": "Image",
+        "implemented": true,
+        "props": {
+          "state": "State → default|loading|empty",
+          "src": "картинка (заливки-картинки из Figma не переносятся — бери из флоу или оставь empty)",
+          "fit": "fill|fit",
+          "width": "ширина",
+          "height": "высота",
+          "radius": "скругление от родителя"
+        }
+      }
+    },
+    {
+      "id": "fab",
+      "name": "FAB",
+      "figma": {
+        "componentSetKey": "70dfe9eec152381e8f3cd20eb82a915a3bede6d6",
+        "setName": "FAB",
+        "library": "Button",
+        "masterFile": "uZ8L6Xp79f7SPJewPL9eKd",
+        "masterUrl": "https://www.figma.com/design/uZ8L6Xp79f7SPJewPL9eKd?node-id=22955-1529",
+        "publishedVariants": 9,
+        "variantAxes": {
+          "Icon": [
+            "on",
+            "off"
+          ],
+          "State": [
+            "Default",
+            "Hover",
+            "Pressed"
+          ],
+          "hasIcon": [
+            "False",
+            "True"
+          ],
+          "hasLabel": [
+            "False",
+            "True"
+          ]
+        },
+        "properties": {
+          "changeIcon": "instance_swap"
+        }
+      },
+      "status": {
+        "vue": "backlog",
+        "ios": "done",
+        "android": "done",
+        "readiness": "Не готов",
+        "tableName": "FAB"
+      },
+      "code": {
+        "component": "FAB",
+        "implemented": true,
+        "props": {
+          "label": "текст Label (если hasLabel)",
+          "icon": "changeIcon (если hasIcon)"
+        }
+      },
+      "notes": [
+        "State Hover/Pressed — поведение, не проп."
+      ]
+    },
+    {
       "id": "checkbox",
       "name": "Checkbox",
       "figma": {

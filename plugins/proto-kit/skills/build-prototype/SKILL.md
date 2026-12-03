@@ -71,7 +71,7 @@ description: Собирает кликабельный прототип из Fig
 
 ## Ограничения пилота
 - Новая ДС: 8 компонентов — Cell, Button, NavBar, Input, ButtonBar, TabBar, Badge, ChipGroup.
-- Новая ДС, вне пилота: ProductCard (Kolesa и Krisha, мастер «ProductCard» 081VRwdQR1IDM3Co9W7FWN); формы — Checkbox, RadioButton, Toggle, Select, SearchBar/InputSearch, Link. Полный актуальный список — в `manifest/components.json`.
+- Новая ДС, вне пилота: ProductCard (Kolesa и Krisha, мастер «ProductCard» 081VRwdQR1IDM3Co9W7FWN); формы — Checkbox, RadioButton, Toggle, Select, SearchBar/InputSearch, Link; мелкие — Divider, Spinner, ProgressBar, ProgressCircle, StepBar, Tooltip, Rating, PaidIconsGroup, Logo, BadgePlus, Image, FAB. Полный актуальный список — в `manifest/components.json`.
 - Steppe (Android library): Button, Label, Chips, Search field, Table cell, Navigation bar, Bottom app bar, Status bar. Из «Templates 2.0» (шаблоны на Steppe): Card и ColumnCard.
 - Steppe-версия для iOS пока не снята: на iOS-макетах ключи Steppe могут не совпасть — тогда верстай по макету и отметь в отчёте.
 - Стек кита (React + Vite) — допущение. Когда появится доступ к коду ДС, меняется только кит и поле `code` манифеста; этот скилл остаётся.

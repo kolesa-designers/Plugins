@@ -2,7 +2,8 @@
 // Открывается по адресу /#kit — удобно сверять с Figma.
 import { useState, type ReactNode } from 'react'
 import { Badge, Button, ButtonBar, Cell, CellImage, ChipGroup, Chip, ChipSelect, Input, NavBar, ProductCard, TabBar, type BadgeColor,
-  Checkbox, RadioButton, RadioGroup, Toggle, Select, SearchBar, InputSearch, Link } from '../components'
+  Checkbox, RadioButton, RadioGroup, Toggle, Select, SearchBar, InputSearch, Link,
+  Divider, Spinner, ProgressBar, ProgressCircle, StepBar, Tooltip, Rating, PaidIconsGroup, Logo, BadgePlus, Image, FAB } from '../components'
 
 function Section({ id, title, children, pad = true }: { id: string; title: string; children: ReactNode; pad?: boolean }) {
   return (
@@ -137,6 +138,52 @@ export default function Showcase() {
         <Row><Link size="s" text="Link S" iconLeft="placeholder" iconRight="placeholder" /><Link size="s" text="Link S" /></Row>
         <Row><Link size="m" text="Link M" iconLeft="placeholder" iconRight="placeholder" /><Link size="m" text="Link M" /></Row>
         <Row><Link size="l" text="Link L" iconLeft="placeholder" iconRight="placeholder" /><Link size="l" text="Все объявления" iconRight="chevron-right" /></Row>
+      </Section>
+
+      <Section id="indicators" title="Spinner · ProgressBar · ProgressCircle · StepBar">
+        <Row>
+          {(['xxs', 'xs', 's', 'm', 'l'] as const).map((z) => <Spinner key={z} size={z} />)}
+          <Spinner color="green" /><Spinner color="black" /><Spinner color="gray" />
+          <span style={{ background: '#1a7beb', borderRadius: 8, padding: 4, display: 'flex' }}><Spinner color="white" /></span>
+        </Row>
+        <div className="sc-col">
+          <ProgressBar value={33} size="s" /><ProgressBar value={50} /><ProgressBar value={75} size="l" color="graph-purple" />
+        </div>
+        <Row>
+          <ProgressCircle value={0} /><ProgressCircle value={75} /><ProgressCircle value={100} />
+          <ProgressCircle variant="arc" value={0} /><ProgressCircle variant="arc" value={75} /><ProgressCircle variant="arc" value={100} />
+        </Row>
+        <div className="sc-col">
+          <StepBar completed={0} /><StepBar completed={1} /><StepBar completed={3} />
+        </div>
+      </Section>
+
+      <Section id="tooltip" title="Tooltip">
+        <div className="sc-col" style={{ alignItems: 'flex-start', gap: 20 }}>
+          <Tooltip title="Title" description="Description" />
+          <Tooltip color="dark" description="Подсказка без заголовка" tailPosition="top" />
+          <Tooltip title="Новое" description="Здесь можно сравнить объявления и сохранить подборку" closable={false} tailPosition="bottom-end" />
+        </div>
+      </Section>
+
+      <Section id="rating" title="Rating · PaidIconsGroup · BadgePlus · Logo">
+        <Row><Rating value={4.9} text="128 отзывов" /><Rating value={4.9} text="128" size="m" /><Rating value={4.9} text="128 отзывов" size="l" isLink /></Row>
+        <Row><Rating variant="full" value={4.5} text="128 отзывов" /><Rating variant="full" size="m" value={4.5} text="128 отзывов" isLink /></Row>
+        <Row><PaidIconsGroup /><PaidIconsGroup size="s" items={['crystal', 'fire', 'top']} /></Row>
+        <Row>
+          <BadgePlus size="s" /><BadgePlus /><BadgePlus size="l" />
+          <span style={{ background: '#1a7beb', padding: 4, borderRadius: 8, display: 'flex', gap: 4 }}><BadgePlus color="white" size="s" /><BadgePlus color="white" /></span>
+        </Row>
+        <div className="sc-col"><Logo /><Logo product="krisha.kz" /><Logo product="avtoelon.uz" /></div>
+      </Section>
+
+      <Section id="image" title="Image · Divider · FAB">
+        <Row>
+          <Image width={100} height={100} state="loading" /><Image width={100} height={100} state="empty" />
+        </Row>
+        <Divider /><Divider style="secondary" />
+        <Row><span>Слева</span><Divider type="vertical" length={24} /><span>Справа</span></Row>
+        <Row><FAB label="Label" /><FAB label="На карте" icon="placeholder" /><FAB icon="placeholder" /></Row>
       </Section>
 
       <Section id="chips" title="ChipGroup" pad={false}>
