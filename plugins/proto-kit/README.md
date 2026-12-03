@@ -35,7 +35,7 @@ Cell, Button, NavBar, Input, ButtonBar, TabBar, Badge, ChipGroup. Для каж�
 Нужен Claude Code (CLI, десктоп или VS Code) и доступ к этому репозиторию на GitHub.
 
 ```
-/plugin marketplace add eclechenza/proto-kit
+/plugin marketplace add eclechenza/prototype-kit
 /plugin install proto-kit@kolesa-proto-kit
 ```
 
