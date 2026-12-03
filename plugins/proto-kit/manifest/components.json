@@ -743,6 +743,323 @@
       ]
     },
     {
+      "id": "checkbox",
+      "name": "Checkbox",
+      "figma": {
+        "componentSetKey": "a615502455869b3e3500b93ddff86c793e9f14e3",
+        "setName": "Checkbox",
+        "library": "Checkbox",
+        "masterFile": "HoJZTHyJMVB0woMkoNMZ88",
+        "masterUrl": "https://www.figma.com/design/HoJZTHyJMVB0woMkoNMZ88?node-id=1-9",
+        "publishedVariants": 4,
+        "variantAxes": {
+          "Active": [
+            "True",
+            "False"
+          ],
+          "Disabled": [
+            "False",
+            "True"
+          ]
+        },
+        "properties": {}
+      },
+      "status": {
+        "design": "done",
+        "vue": "done",
+        "ios": "done",
+        "android": "done",
+        "qa": "test",
+        "readiness": "Не готов",
+        "tableName": "CheckBox"
+      },
+      "code": {
+        "component": "Checkbox",
+        "implemented": true,
+        "props": {
+          "checked": "Active=True",
+          "disabled": "Disabled=True",
+          "label": "текст рядом (в ДС — соседний текст/Cell, не часть компонента)"
+        }
+      }
+    },
+    {
+      "id": "radiobutton",
+      "name": "RadioButton",
+      "figma": {
+        "componentSetKey": "b99e81cdc3a9df8d34bf0d1b1e049ea7e253a7d9",
+        "setName": "RadioButton",
+        "library": "RadioButton",
+        "masterFile": "8SN7DxZ2lV4gy0GIoWhpj9",
+        "masterUrl": "https://www.figma.com/design/8SN7DxZ2lV4gy0GIoWhpj9?node-id=1-2",
+        "publishedVariants": 4,
+        "variantAxes": {
+          "Active": [
+            "true",
+            "false"
+          ],
+          "Disabled": [
+            "true",
+            "false"
+          ]
+        },
+        "properties": {}
+      },
+      "status": {
+        "design": "done",
+        "vue": "done",
+        "ios": "done",
+        "android": "done",
+        "readiness": "Не готов",
+        "tableName": "RadioButton"
+      },
+      "code": {
+        "component": "RadioButton",
+        "implemented": true,
+        "props": {
+          "checked": "Active=true",
+          "disabled": "Disabled=true",
+          "label": "текст рядом"
+        },
+        "helpers": {
+          "RadioGroup": "options + value + onChange — столбик радио с подписями"
+        }
+      }
+    },
+    {
+      "id": "toggle",
+      "name": "Toggle",
+      "figma": {
+        "componentSetKey": "ef91604375c9568202d974fa61d2c8761e69262f",
+        "setName": "Toggle",
+        "library": "Toggle",
+        "masterFile": "Vl1nPcFSx8OJNCr7ZScvVL",
+        "masterUrl": "https://www.figma.com/design/Vl1nPcFSx8OJNCr7ZScvVL?node-id=1-20",
+        "publishedVariants": 4,
+        "variantAxes": {
+          "Active": [
+            "True",
+            "False"
+          ],
+          "Disabled": [
+            "True",
+            "False"
+          ]
+        },
+        "properties": {}
+      },
+      "status": {
+        "design": "done",
+        "vue": "done",
+        "ios": "done",
+        "android": "done",
+        "qa": "test",
+        "readiness": "Не готов",
+        "tableName": "Toggle"
+      },
+      "code": {
+        "component": "Toggle",
+        "implemented": true,
+        "props": {
+          "checked": "Active=True",
+          "disabled": "Disabled=True"
+        }
+      }
+    },
+    {
+      "id": "select",
+      "name": "Select",
+      "figma": {
+        "componentSetKey": "2fd7bb02887dc4209c81811ea60625ce4810d09f",
+        "setName": "Select",
+        "library": "Select",
+        "masterFile": "ZbzKq8hTupV1XXFLYvWz5C",
+        "masterUrl": "https://www.figma.com/design/ZbzKq8hTupV1XXFLYvWz5C?node-id=1-12",
+        "publishedVariants": 32,
+        "variantAxes": {
+          "Size": [
+            "M",
+            "S"
+          ],
+          "State": [
+            "Default",
+            "Active",
+            "Error",
+            "Disabled"
+          ],
+          "Filled": [
+            "on",
+            "off"
+          ],
+          "Platform": [
+            "App",
+            "Web"
+          ]
+        },
+        "properties": {
+          "hasLabel": "boolean",
+          "Hint": "boolean",
+          "Required": "boolean",
+          "Label": "text",
+          "Value": "text"
+        },
+        "related": [
+          {
+            "name": "SelectRow",
+            "key": "2e65b810eda3bf40e991d47ac6f11b93c737beba",
+            "note": "строка списка вариантов (обычно в BottomSheet) — в ките это меню Select"
+          }
+        ],
+        "nestedParts": [
+          {
+            "name": "Hint",
+            "key": "4d2e761574e3b088277191f0cd0e86e77bfcb3b6",
+            "role": "подсказка/ошибка под полем"
+          }
+        ]
+      },
+      "status": {
+        "design": "done",
+        "vue": "backlog",
+        "ios": "done",
+        "android": "done",
+        "qa": "backlog",
+        "readiness": "Не готов",
+        "tableName": "Select"
+      },
+      "code": {
+        "component": "Select",
+        "implemented": true,
+        "props": {
+          "label": "Label",
+          "value": "Value, если Filled=on (иначе не передавать)",
+          "size": "Size → m|s (56/48)",
+          "required": "Required",
+          "hint": "текст Hint (если Hint)",
+          "error": "State=Error (строка — текст ошибки)",
+          "disabled": "State=Disabled",
+          "forceActive": "State=Active как в макете",
+          "options": "варианты для выпадающего меню (из флоу)"
+        }
+      },
+      "notes": [
+        "Platform App|Web различается только отступом контента и иконки — в ките не различаем."
+      ]
+    },
+    {
+      "id": "searchbar",
+      "name": "SearchBar",
+      "figma": {
+        "componentSetKey": "a9f093ee2ca21c9a8a66e7b26b210be935063266",
+        "setName": "SearchBar",
+        "library": "SearchBar",
+        "masterFile": "3PtquCNIGCdjUfbN2bc3iR",
+        "masterUrl": "https://www.figma.com/design/3PtquCNIGCdjUfbN2bc3iR?node-id=3-96",
+        "publishedVariants": 8,
+        "variantAxes": {
+          "Compact": [
+            "False",
+            "True"
+          ],
+          "State": [
+            "Default",
+            "Active"
+          ],
+          "Filled": [
+            "False",
+            "True"
+          ]
+        },
+        "properties": {},
+        "related": [
+          {
+            "name": "InputSearch",
+            "key": "58b6664f75f950ec81962abbe4f203c0c42e9898",
+            "note": "само поле поиска без панели; в ките — InputSearch (те же оси + Cursor)"
+          }
+        ]
+      },
+      "status": {
+        "design": "done",
+        "vue": "done",
+        "ios": "done",
+        "android": "done",
+        "qa": "test",
+        "readiness": "Не готов",
+        "tableName": "SearchBar (поле — SearchInput: Готов для интеграции)"
+      },
+      "code": {
+        "component": "SearchBar",
+        "implemented": true,
+        "props": {
+          "compact": "Compact=True (поле 40, панель 44)",
+          "defaultValue": "Filled=True → текст из макета",
+          "forceActive": "State=Active как в макете (обводка + «Отмена»)",
+          "placeholder": "текст плейсхолдера",
+          "cancelLabel": "текст кнопки в Active",
+          "onCancel": "нажатие «Отмена»"
+        },
+        "helpers": {
+          "InputSearch": "инстанс InputSearch (58b6664f…) → <InputSearch> с теми же пропсами, без панели и «Отмены»"
+        }
+      }
+    },
+    {
+      "id": "link",
+      "name": "Link",
+      "figma": {
+        "componentSetKey": "9376b87a30ecdffa12dc6aba7a3e2bb62e0d1fc3",
+        "setName": "Link",
+        "library": "Link",
+        "masterFile": "kkFqwGwAPd8IStdWjzzgtG",
+        "masterUrl": "https://www.figma.com/design/kkFqwGwAPd8IStdWjzzgtG?node-id=109-21",
+        "publishedVariants": 9,
+        "variantAxes": {
+          "Size": [
+            "S – 12 pt",
+            "M – 14 pt",
+            "L – 16 pt"
+          ],
+          "State": [
+            "Default",
+            "Hover",
+            "Pressed"
+          ]
+        },
+        "properties": {
+          "hasIconLeft": "boolean",
+          "hasIconRight": "boolean",
+          "Text": "text",
+          "iconLeft400": "instance_swap",
+          "iconLeft500": "instance_swap",
+          "iconRight400": "instance_swap",
+          "iconRight500": "instance_swap"
+        }
+      },
+      "status": {
+        "design": "done",
+        "vue": "done",
+        "ios": "done",
+        "android": "test",
+        "qa": "test",
+        "readiness": "Не готов",
+        "tableName": "Link"
+      },
+      "code": {
+        "component": "Link",
+        "implemented": true,
+        "props": {
+          "text": "Text",
+          "size": "Size → s|m|l",
+          "iconLeft": "iconLeft400/500 (если hasIconLeft)",
+          "iconRight": "iconRight400/500 (если hasIconRight)"
+        }
+      },
+      "notes": [
+        "State Hover/Pressed — поведение (:hover/:active), не проп."
+      ]
+    },
+    {
       "id": "productcard",
       "name": "ProductCard",
       "figma": {

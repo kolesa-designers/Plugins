@@ -29,6 +29,7 @@
 
   /* icon */
   --colors-icon-main: #242933;
+  --colors-icon-light: #b2b8c6;
   --colors-icon-accent: #808a9c; /* допущение: значение не снято */
   --colors-icon-inverse: #ffffff;
 
@@ -63,6 +64,9 @@
   --colors-element-fill-light: #f0f2f5;
   --colors-element-fill-inverse: #ffffff;
   --colors-element-border-light: #f0f2f5;
+  --colors-element-border-dark: #c4c9d5;
+  --colors-element-fill-dark: #d5d9e3;
+  --colors-element-fill-dark-disabled: #f0f2f5;
 
   /* status */
   --colors-error-validation: #c92522;

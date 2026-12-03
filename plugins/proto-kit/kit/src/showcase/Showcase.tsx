@@ -1,7 +1,8 @@
 // Витрина кита: все пилотные компоненты и их основные варианты.
 // Открывается по адресу /#kit — удобно сверять с Figma.
-import type { ReactNode } from 'react'
-import { Badge, Button, ButtonBar, Cell, CellImage, ChipGroup, Chip, ChipSelect, Input, NavBar, ProductCard, TabBar, type BadgeColor } from '../components'
+import { useState, type ReactNode } from 'react'
+import { Badge, Button, ButtonBar, Cell, CellImage, ChipGroup, Chip, ChipSelect, Input, NavBar, ProductCard, TabBar, type BadgeColor,
+  Checkbox, RadioButton, RadioGroup, Toggle, Select, SearchBar, InputSearch, Link } from '../components'
 
 function Section({ id, title, children, pad = true }: { id: string; title: string; children: ReactNode; pad?: boolean }) {
   return (
@@ -14,6 +15,11 @@ function Section({ id, title, children, pad = true }: { id: string; title: strin
 const Row = ({ children }: { children: ReactNode }) => <div className="sc-row">{children}</div>
 
 const colors: BadgeColor[] = ['gray', 'dark-gray', 'green', 'green-soft', 'blue-soft', 'blue-light', 'blue-alt', 'yellow', 'red', 'orange', 'dark-transparent', 'white', 'red-soft']
+
+function RadioDemo() {
+  const [v, setV] = useState('Любой')
+  return <RadioGroup options={['Любой', 'Новый', 'С пробегом']} value={v} onChange={setV} />
+}
 
 export default function Showcase() {
   return (
@@ -93,6 +99,44 @@ export default function Showcase() {
           <Input label="Disabled" defaultValue="Value" disabled required hint="Hint" />
           <Input size="s" label="Size S" leftIcon="search" rightIcon="placeholder" />
         </div>
+      </Section>
+
+      <Section id="checkbox" title="Checkbox · RadioButton · Toggle">
+        <Row>
+          <Checkbox defaultChecked /><Checkbox /><Checkbox checked disabled /><Checkbox disabled />
+          <RadioButton checked /><RadioButton /><RadioButton checked disabled /><RadioButton disabled />
+        </Row>
+        <Row>
+          <Toggle defaultChecked /><Toggle /><Toggle checked disabled /><Toggle disabled />
+        </Row>
+        <div className="sc-col">
+          <Checkbox label="Только с фото" defaultChecked />
+          <RadioDemo />
+        </div>
+      </Section>
+
+      <Section id="select" title="Select">
+        <div className="sc-col">
+          <Select label="Марка" required hint="Hint" options={['Toyota', 'Hyundai', 'Kia', 'Chevrolet']} />
+          <Select label="Марка" value="Toyota" hint="Hint" />
+          <Select label="Марка" value="Toyota" forceActive />
+          <Select label="Марка" required error="Выберите марку" />
+          <Select label="Disabled" disabled hint="Hint" />
+          <Select size="s" label="Size S" value="Алматы" />
+        </div>
+      </Section>
+
+      <Section id="searchbar" title="SearchBar · InputSearch" pad={false}>
+        <SearchBar placeholder="Поиск" />
+        <SearchBar defaultValue="Toyota Camry" forceActive />
+        <SearchBar compact placeholder="Compact" />
+        <div className="sc-body"><InputSearch placeholder="InputSearch отдельно" /></div>
+      </Section>
+
+      <Section id="link" title="Link">
+        <Row><Link size="s" text="Link S" iconLeft="placeholder" iconRight="placeholder" /><Link size="s" text="Link S" /></Row>
+        <Row><Link size="m" text="Link M" iconLeft="placeholder" iconRight="placeholder" /><Link size="m" text="Link M" /></Row>
+        <Row><Link size="l" text="Link L" iconLeft="placeholder" iconRight="placeholder" /><Link size="l" text="Все объявления" iconRight="chevron-right" /></Row>
       </Section>
 
       <Section id="chips" title="ChipGroup" pad={false}>

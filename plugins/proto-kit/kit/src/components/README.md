@@ -16,6 +16,12 @@
 | NavBar | iOS 44 / Android 56 / web 56, title/logo/none, description, inverse, back/close, иконки, текст-действие, фильтр со счётчиком | Лого — упрощённый текстовый знак вместо компонента Logo. Слот Language не сделан |
 | ProductCard | Kolesa и Krisha; recipe standard/empty-image/archive/skeleton; size S/M/L; color default/yellow/blue; цена, изменение цены, платёж, плашка лизинга, фото, строки, бейджи, кнопки, заметка, футер. Krisha: цена за м², рейтинг, теги | По мастеру «ProductCard» (081VRwdQR1IDM3Co9W7FWN). Иконки в .top-icons — заглушки в мастере, в ките только лайк. Иконки услуг — кружки |
 | TabBar | 2–5 вкладок, Default/Selected/Accent, подпись, счётчик | Цвет иконок взят из цвета подписи (переменные иконок не сняты) |
+| Checkbox | Active/Disabled, 24×24, опц. подпись | Подпись не входит в компонент ДС — добавлена для удобства |
+| RadioButton | Active/Disabled, `RadioGroup` для списка | То же про подпись |
+| Toggle | Active/Disabled, анимация ручки | — |
+| Select | M/S, Default/Active/Error/Disabled, пусто/выбрано, required, hint, сброс, меню вариантов | Platform App/Web не различаем. Меню — упрощённый список вместо BottomSheet + SelectRow |
+| SearchBar | панель + поле, Compact, Active с «Отмена», Filled с очисткой; `InputSearch` — поле отдельно | Курсор из макета (Cursor) — настоящий курсор ввода |
+| Link | S/M/L, иконки слева/справа, hover/pressed | — |
 
 Общее:
 - **Иконки** (`Icon`) — упрощённый набор, похожий на Core Icons. Настоящие SVG из библиотеки иконок ещё не перенесены.
