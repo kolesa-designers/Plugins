@@ -624,15 +624,6 @@
        "Price drop"
       ],
       "published": true,
-      "publishedVariants": {
-       "Property 1": [
-        "Главная",
-        "Skeleton",
-        "Что-то пошло не так"
-       ]
-      },
-      "unpublishedChanges": true,
-      "publishedBooleans": [],
       "figmaSection": "Главная"
      },
      "ds": "new+steppe",
@@ -1185,13 +1176,6 @@
       },
       "defaultVariant": "Messages=есть сообщения",
       "published": true,
-      "publishedVariants": {
-       "Messages": [
-        "есть сообщения",
-        "Empty State"
-       ]
-      },
-      "unpublishedChanges": true,
       "figmaSection": "Личные сообщения"
      },
      "ds": "steppe",
@@ -4333,19 +4317,7 @@
        ]
       },
       "defaultVariant": "Chapter=Объявления, Empty=True",
-      "published": true,
-      "publishedVariants": {
-       "Chapter": [
-        "Объявления",
-        "Поиски",
-        "Продавцы"
-       ],
-       "Empty": [
-        "False",
-        "True"
-       ]
-      },
-      "unpublishedChanges": true
+      "published": true
      },
      "ds": "steppe",
      "code": {
