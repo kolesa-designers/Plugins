@@ -670,7 +670,7 @@ manifest = {
         {"name": "_deprecated/ProductCardCompact", "key": "f0c901c6af33cab7c7e9269f12e002a231a8100b", "replacedBy": None,
          "where": fig("081VRwdQR1IDM3Co9W7FWN"), "note": "замена — ProductCardCompact (в ките ещё нет)"},
         {"name": "Button (старая версия, Variant=Accent…)", "key": "2862c6eb9c72698dbf58e010dc28f67a7c508a82", "replacedBy": "button",
-         "note": "обёртка над .Button c8861642…; во флоу «ИИ-ассистент» — «Смотреть объявления» (M, Accent, Primary)"},
+         "note": "обёртка над .Button c8861642…; встречается в старых макетах (напр. «Смотреть объявления», M, Accent, Primary)"},
         {"name": ".Button (старая версия)", "key": "c8861642f1cb8abe5554d89dbc7d107b954d15a8", "replacedBy": "button"},
     ],
 }

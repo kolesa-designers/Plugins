@@ -2,7 +2,28 @@
 
 Плагин Claude Code для дизайнеров: собирает кликабельный прототип из Figma-флоу, **переиспользуя готовые компоненты дизайн-системы**, а не верстая их каждый раз заново.
 
-> Статус: тестовый репозиторий. В ките две отдельные библиотеки: **новая ДС** (36 компонентов: пилотные 8, ProductCard, формы, мелкие элементы, баннеры, состояния и карточки, витрина `/#kit`) и **легаси Steppe** (8 компонентов + карточка объявления из Templates 2.0, витрина `/#kit-steppe`). Скилл — черновик.
+## Для дизайнера
+
+### 1. Установить (один раз)
+Нужны Claude Code (десктоп, CLI или VS Code), подключённый Figma MCP и доступ к этому репозиторию на GitHub. В Claude Code выполни:
+```
+/plugin marketplace add eclechenza/prototype-kit
+/plugin install proto-kit@kolesa-proto-kit
+```
+
+### 2. Обновлять
+Проще всего включить автообновление: `/plugin` → вкладка **Marketplaces** → `kolesa-proto-kit` → включи автообновление. Вручную: `/plugin marketplace update kolesa-proto-kit`, затем перезапусти Claude Code.
+Пока репозиторий приватный, для фонового автообновления нужен токен GitHub в переменной `GITHUB_TOKEN`.
+
+### 3. Собрать прототип
+Открой Claude Code в папке, где хочешь хранить прототипы, и напиши:
+> Собери прототип по флоу https://www.figma.com/design/…?node-id=…
+
+Claude прочитает макет, соберёт прототип из готовых компонентов кита в папке `prototype-<название>/` рядом (не в репозитории плагина), запустит его и пришлёт отчёт: что взято из кита, что свёрстано заново и какие устаревшие компоненты стоит заменить в макете.
+
+---
+
+В ките две отдельные библиотеки: **новая ДС** (36 компонентов, 551 Core Icons, 39 Core Illustrations, витрина `/#kit`) и **легаси Steppe** (все актуальные компоненты Steppe UI Android library, 528 иконок Tanba, типографика и тени, витрина `/#kit-steppe`).
 
 ## Что внутри
 
@@ -31,7 +52,7 @@ scripts/build_steppe_manifest.py       генератор steppe.json
 Cell, Button, NavBar, Input, ButtonBar, TabBar, Badge, ChipGroup. Для каждого в манифесте: ключ набора из опубликованной библиотеки, оси вариантов, свойства, вложенные части, статусы по платформам (из таблицы «DS-Компоненты» на 03.12.2026) и предложенный API в коде.
 
 ### Steppe
-Button, Label, Chips, Search field, Table cell, Navigation bar, Bottom app bar, Status bar — из «Steppe UI – Android library», самые частые во флоу «ИИ-ассистент». Card и ColumnCard — из «Templates 2.0» (продуктовые шаблоны на Steppe). Подробности и расхождения — `plugins/proto-kit/kit/src/steppe/README.md`.
+Все актуальные компоненты «Steppe UI – Android library» (список — `manifest/steppe.json`), Card и ColumnCard из «Templates 2.0». Подробности и расхождения — `plugins/proto-kit/kit/src/steppe/README.md`.
 
 ![Steppe](docs/steppe-showcase.png)
 
@@ -40,22 +61,7 @@ Button, Label, Chips, Search field, Table cell, Navigation bar, Bottom app bar, 
 - **API в коде (`code.props`) — наше предложение**, не контракт ДС.
 - Ключи взяты из **опубликованных** библиотек. Мастера местами ушли вперёд (ButtonBar → ButtonGroup, у Badge новый цвет Blue-alt) — после публикации ключи и оси нужно перечитать.
 
-## Подключение (для дизайнера)
-
-Нужен Claude Code (CLI, десктоп или VS Code) и доступ к этому репозиторию на GitHub.
-
-```
-/plugin marketplace add eclechenza/prototype-kit
-/plugin install proto-kit@kolesa-proto-kit
-```
-
-Обновления: в `/plugin` → вкладка Marketplaces → `kolesa-proto-kit` → включить автообновление. Или вручную: `/plugin marketplace update kolesa-proto-kit`.
-
-Пока репозиторий приватный, подключиться могут только те, у кого есть доступ к нему на GitHub (для фонового автообновления приватного репо Claude Code нужен токен в переменной `GITHUB_TOKEN`).
-
-Для работы скилла также нужен подключённый Figma MCP.
-
-## Как обновлять
+## Как обновлять кит (для мейнтейнера)
 
 - Манифест новой ДС: правка в `scripts/build_manifest.py` → `python3 scripts/build_manifest.py` → коммит.
 - Манифест Steppe: правка в `scripts/build_steppe_manifest.py` → `python3 scripts/build_steppe_manifest.py`.

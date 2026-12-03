@@ -53,7 +53,9 @@ description: Собирает кликабельный прототип из Fig
 Не выдумывай пропсы, которых нет в манифесте. Если значения не хватает — бери из макета как есть и отметь в отчёте.
 
 ### 4. Собрать прототип
-- Скопируй `kit/` в новую папку проекта (например `prototype-<название-флоу>/`), если её ещё нет. Компоненты кита в копии не правь: если чего-то не хватает, оберни или сверстай рядом и отметь в отчёте.
+- **Прототип создавай в рабочей папке дизайнера** (текущая папка сессии), а не внутри папки плагина: папка плагина — только источник, Claude Code перезаписывает её при обновлении. Скопируй `kit/` (без `node_modules`/`dist`) в `./prototype-<название-флоу>/`, если её ещё нет. Если дизайнер назвал другую папку — используй её.
+- Ничего не коммить и не пушь в репозиторий плагина: прототип — работа дизайнера, а не часть инструмента.
+- Компоненты кита в копии не правь: если чего-то не хватает, оберни или сверстай рядом и отметь в отчёте.
 - Один экран = один компонент-страница в `src/screens/`. Навигация между экранами — по связям из флоу через хеш (`#screen-1`, `#screen-2`…) в `App.tsx`; ветку `#kit` с витриной оставь. Экран рисуй в `<div className="device">` (360 px).
 - Иконки: `Icon` с именем иконки из макета — имя мастера в Core Icons без группы и суффикса `-500` (`Arrow/chevron-right-500` → `chevron-right`). Кит содержит все 551 Core Icons; если имени нет (deprecated или чужая библиотека) — ближайшая по смыслу или `icon-place`. Steppe-макеты используют иконки Tanba: `<Steppe.Icon name=…/>`, все 528 актуальных; имя — без группы, нижний регистр (`Transport/moto=fill` → `moto-fill`).
 - Цвета, шрифты и отступы — только токены: для новой ДС `kit/src/tokens/`, для Steppe `kit/src/steppe/tokens.css` (текст — классы `.st-text-<стиль>-<semibold|regular>`, тени — `--st-shadow-<цвет>-<blur>-<%>`). Токены библиотек не смешивай. Не вставляй хексы из макета, если для них есть токен.
@@ -73,6 +75,6 @@ description: Собирает кликабельный прототип из Fig
 ## Ограничения пилота
 - Новая ДС: 8 компонентов — Cell, Button, NavBar, Input, ButtonBar, TabBar, Badge, ChipGroup.
 - Новая ДС, вне пилота: ProductCard (Kolesa и Krisha, мастер «ProductCard» 081VRwdQR1IDM3Co9W7FWN); формы — Checkbox, RadioButton, Toggle, Select, SearchBar/InputSearch, Link; мелкие — Divider, Spinner, ProgressBar, ProgressCircle, StepBar, Tooltip, Rating, PaidIconsGroup, Logo, BadgePlus, Image, FAB; баннеры и состояния — NoticeBanner, ResultState/ResultBanner, EmptyState, UnavailableState; карточки — CellCard, CategoryCard, StoriesItem/StoriesGroup, CabinetCard, ServiceCard. Полный актуальный список — в `manifest/components.json`.
-- Steppe (Android library): Button, Label, Chips, Search field, Table cell, Navigation bar, Bottom app bar, Status bar. Из «Templates 2.0» (шаблоны на Steppe): Card и ColumnCard.
+- Steppe (Android library): все актуальные компоненты, список — в `manifest/steppe.json`. Из «Templates 2.0» (шаблоны на Steppe): Card и ColumnCard. Не сделаны варианты Navigation bar для avtoelon (Settings/Search/Dropdown).
 - Steppe-версия для iOS пока не снята: на iOS-макетах ключи Steppe могут не совпасть — тогда верстай по макету и отметь в отчёте.
 - Стек кита (React + Vite) — допущение. Когда появится доступ к коду ДС, меняется только кит и поле `code` манифеста; этот скилл остаётся.
