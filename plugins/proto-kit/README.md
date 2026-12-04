@@ -9,12 +9,22 @@
 Нужны Claude Code (десктоп, CLI или VS Code), подключённый Figma MCP и доступ к этому репозиторию на GitHub. В Claude Code выполни:
 ```
 /plugin marketplace add eclechenza/prototype-kit
-/plugin install proto-kit@kolesa-proto-kit
+/plugin install proto-kit@kolesa-prototype-kit
 ```
 
 ### 2. Обновлять
-Проще всего включить автообновление: `/plugin` → вкладка **Marketplaces** → `kolesa-proto-kit` → включи автообновление. Вручную: `/plugin marketplace update kolesa-proto-kit`, затем перезапусти Claude Code.
+Проще всего включить автообновление: `/plugin` → вкладка **Marketplaces** → `kolesa-prototype-kit` → включи автообновление. Вручную: `/plugin marketplace update kolesa-prototype-kit`, затем перезапусти Claude Code.
 Пока репозиторий приватный, для фонового автообновления нужен токен GitHub в переменной `GITHUB_TOKEN`.
+
+### Если плагин уже стоял под маркетплейсом `kolesa-proto-kit`
+Маркетплейс переименован в `kolesa-prototype-kit`, старое подключение больше не обновляется. Один раз выполни:
+```
+/plugin uninstall proto-kit@kolesa-proto-kit
+/plugin marketplace remove kolesa-proto-kit
+/plugin marketplace add eclechenza/prototype-kit
+/plugin install proto-kit@kolesa-prototype-kit
+```
+Затем снова включи автообновление (шаг 2) и перезапусти Claude Code. То же можно сделать в приложении: Customize → Plugins — удалить старый маркетплейс и добавить `eclechenza/prototype-kit` заново.
 
 ### 3. Собрать прототип
 Открой Claude Code в папке, где хочешь хранить прототипы, и напиши:
