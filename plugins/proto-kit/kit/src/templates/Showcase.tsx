@@ -5,6 +5,10 @@ import * as T from '.'
 const Item = ({ title, children }: { title: string; children: ReactNode }) => (
   <figure className="tplsc__item"><figcaption>{title}</figcaption><div className="tplsc__frame">{children}</div></figure>
 )
+/** Блок (сабкомпонент) — рамка по высоте содержимого; wrap — класс экрана, чьи стили нужны блоку. */
+const Blk = ({ title, wrap = '', children }: { title: string; wrap?: string; children: ReactNode }) => (
+  <figure className="tplsc__item"><figcaption>{title}</figcaption><div className={`tplsc__frame tplsc__frame--block st ${wrap}`}>{children}</div></figure>
+)
 
 export default function TemplatesShowcase() {
   return (
@@ -21,6 +25,38 @@ export default function TemplatesShowcase() {
       <div className="tplsc__row">
         <Item title="Default"><T.Ad /></Item>
         <Item title="Backdrop call"><T.Ad backdropCall /></Item>
+        <Item title="Объявление_Resale"><T.Ad type="resale" /></Item>
+        <Item title="Объявление_Новые авто"><T.Ad type="new" /></Item>
+        <Item title="Объявление_Мототехника"><T.Ad type="moto" /></Item>
+        <Item title="Объявление_Комтранс — Дилер"><T.Ad type="commercial-dealer" /></Item>
+        <Item title="Объявление_Комтранс — Частник"><T.Ad type="commercial" /></Item>
+        <Item title="Объявление_Водный транспорт"><T.Ad type="water" /></Item>
+        <Item title="Объявление_Предпросмотр из ЛК"><T.Ad type="preview-cabinet" /></Item>
+        <Item title="Объявление_Предпросмотр из Избранное"><T.Ad type="preview-favorites" /></Item>
+      </div>
+      <h2 className="sc-h">Блоки страницы объявления · ad/*</h2>
+      <div className="tplsc__row">
+        <Blk title="_Top main" wrap="tpl-ad"><T.AdTopMain /></Blk>
+        <Blk title="_Авто / _Category, Resale" wrap="tpl-ad"><T.AdCategory title="Cadillac XT5 Sport, 2023 года" price="38 000 000 ₸" badge="resale" priceDrop="−500 000 ₸" /></Blk>
+        <Blk title="_Автокредит, Рассчитать кредит" wrap="tpl-ad"><T.AdLoan /></Blk>
+        <Blk title="_Автокредит, Kaspi" wrap="tpl-ad"><T.AdLoan state="kaspi" /></Blk>
+        <Blk title="_Автокредит, Авто в залоге" wrap="tpl-ad"><T.AdLoan state="owner" /></Blk>
+        <Blk title="_Автокредит, New калькулятор" wrap="tpl-ad"><T.AdLoan state="calculator" /></Blk>
+        <Blk title="_Автокредит, Одобрен" wrap="tpl-ad"><T.AdLoan state="approved" /></Blk>
+        <Blk title="_Автокредит, Записан" wrap="tpl-ad"><T.AdLoan state="booked" /></Blk>
+        <Blk title="Авто доступно в кредит" wrap="tpl-ad"><T.AdLoanAvailable pledge /></Blk>
+        <Blk title="Преимущества Resale, Image" wrap="tpl-ad"><T.AdResaleBenefits image /></Blk>
+        <Blk title="_Акт проверки" wrap="tpl-ad"><T.AdInspection /></Blk>
+        <Blk title="_Комментарий дилера + «О новом авто»" wrap="tpl-ad"><T.AdComment who="dealer" newCar="Toyota Camry" /></Blk>
+        <Blk title="_Предложения дилера" wrap="tpl-ad"><T.AdDealerOffers /></Blk>
+        <Blk title="_Тип карточки продавца" wrap="tpl-ad"><div className="tpl-ad__block"><T.AdSellerType type="parts" /><T.AdSellerType type="dealer" /><T.AdSellerType type="kolesa" /><T.AdSellerType type="resale" /></div></Blk>
+        <Blk title="_Seller card, Owner" wrap="tpl-ad"><T.AdSellerCard /></Blk>
+        <Blk title="_для запчастей" wrap="tpl-ad"><T.AdPartsFit /></Blk>
+        <Blk title="_Контакт" wrap="tpl-ad"><T.AdContact type="dealer" /><T.AdContact /><T.AdContact type="protected" /></Blk>
+        <Blk title="Платные услуги" wrap="tpl-ad"><T.AdPaidServices /></Blk>
+        <Blk title="_Рекомендации" wrap="tpl-ad"><T.AdRecsGrid /></Blk>
+        <Blk title="_Футер / Футер ЛК" wrap="tpl-ad"><T.AdFooter /><T.AdFooter cabinet /></Blk>
+        <Blk title="_Кнопки CTA" wrap="tpl-ad"><T.AdCta /><T.AdCta type="call" /><T.AdCta type="dealer" /><T.AdCta type="owner" /></Blk>
       </div>
       <h2 className="sc-h">Фильтр- легковые · filter/filtr-legkovye</h2>
       <div className="tplsc__row">

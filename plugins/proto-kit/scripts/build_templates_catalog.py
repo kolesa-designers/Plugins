@@ -133,6 +133,10 @@ ID_OVERRIDE = {
 
 # Ключ шаблона → компонент кита (заполняется по мере вёрстки, партиями).
 # "code" как в манифестах ДС: component — экспорт из kit/src/templates, props — Figma → пропсы.
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+from templates_blocks import BY_ID as BLOCKS_BY_ID  # noqa: E402  код блоков по id каталога
+
 IMPLEMENTED = {
     # Партия 1
     "92869b7b7f4da23014a1de73eb51fa6ea45615b2": {  # Главная
@@ -369,11 +373,15 @@ def build_library(lib_id, lib):
                 t["description"] = it["d"].replace("\n", " ").strip()
             if dep_reason:
                 t["deprecated"] = dep_reason
-            code = IMPLEMENTED.get(it["k"])
+            code = IMPLEMENTED.get(it["k"]) or BLOCKS_BY_ID.get(tid)
             t["code"] = code if code else {"implemented": False}
             templates.append(t)
 
     ids = {t["id"] for t in templates}
+    if lib_id == "kolesa":
+        unknown = sorted(set(BLOCKS_BY_ID) - ids)
+        if unknown:
+            raise SystemExit(f"templates_blocks.py: нет таких id в каталоге {unknown}")
     for f in FLOWS:
         missing = [s for s in f["steps"] if s not in ids]
         if missing:

@@ -1,6 +1,6 @@
 {
  "$schema_version": 1,
- "generatedAt": "2026-12-03",
+ "generatedAt": "2026-12-04",
  "about": "Каталог шаблонов экранов (Templates). Отдельный слой поверх ДС: шаблоны собраны из компонентов Steppe и новой ДС. Ищи по sections[].synonyms, flows[] и templates[].name; вставка в Figma — по figma.key (опубликованная библиотека), в прототипе — code.component.",
  "matching": {
   "rule": "Ключ = ключ набора (COMPONENT_SET), если мастер инстанса — вариант, иначе ключ компонента. Сначала ищи в templates[].figma.key, потом в манифестах ДС.",
@@ -2221,7 +2221,15 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Ad",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/index.tsx",
+      "props": {
+       "Backdrop call": {
+        "prop": "backdropCall"
+       }
+      },
+      "data": "type=\"resale\""
      }
     },
     {
@@ -2242,7 +2250,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Ad",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/index.tsx",
+      "data": "type=\"moto\""
      }
     },
     {
@@ -2263,7 +2274,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Ad",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/index.tsx",
+      "data": "type=\"commercial-dealer\""
      }
     },
     {
@@ -2284,7 +2298,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Ad",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/index.tsx",
+      "data": "type=\"commercial\""
      }
     },
     {
@@ -2305,7 +2322,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Ad",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/index.tsx",
+      "data": "type=\"water\""
      }
     },
     {
@@ -2361,7 +2381,15 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Ad",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/index.tsx",
+      "props": {
+       "Автокредит доступен": {
+        "prop": "loanAvailable"
+       }
+      },
+      "data": "type=\"preview-cabinet\""
      }
     },
     {
@@ -2385,7 +2413,15 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Ad",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/index.tsx",
+      "props": {
+       "Автокредит доступен": {
+        "prop": "loanAvailable"
+       }
+      },
+      "data": "type=\"preview-favorites\""
      }
     },
     {
@@ -2406,7 +2442,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Ad",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/index.tsx",
+      "data": "type=\"new\""
      }
     },
     {
@@ -2444,7 +2483,26 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdLoan",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "props": {
+       "Состояние": {
+        "prop": "state",
+        "map": {
+         "Рассчитать кредит": "calc",
+         "New калькулятор": "calculator",
+         "OLD Кредитный калькулятор": "calculator",
+         "Авто в залоге": "owner",
+         "Частник Автокредит одобрен": "approved",
+         "Resale Автокредит одобрен": "approved-visit",
+         "Частник Запись в отделение": "booked",
+         "Resale Запись в отделение": "booked",
+         "Спецсегмент": "kaspi"
+        }
+       }
+      },
+      "data": "monthly, downPayment, price"
      }
     },
     {
@@ -2481,7 +2539,15 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdSpecs",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "props": {
+       "История авто": {
+        "prop": "history"
+       }
+      },
+      "data": "specs — по категории из adSpecsByCategory (cars, moto, commercial, water) или свои пары [название, значение]"
      }
     },
     {
@@ -2515,7 +2581,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdDealerInfo",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "data": "address, hours, link, button, stock — показываются те, что переданы"
      }
     },
     {
@@ -2544,7 +2613,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdRecsGrid",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "data": "title: Похожие объявления | Другие объявления дилера | Похожие авто от Kolesa.kz"
      }
     },
     {
@@ -2578,7 +2650,15 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdCarHistory",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "unsupported": [
+       "Вариант=Недоступна",
+       "Вариант=запрос отправлен",
+       "Вариант=Есть пакет",
+       "Язык=kz"
+      ]
      }
     },
     {
@@ -2607,7 +2687,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdSellerType",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "data": "плашка над именем дилера: business.tag («Дилер», «Официальный дилер», «Проверенный дилер»)"
      }
     },
     {
@@ -2635,7 +2718,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdScale",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "data": "position — положение точки в % (меньше 50 — дешевле средней)"
      }
     },
     {
@@ -2665,7 +2751,20 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdCta",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "props": {
+       "Тип": {
+        "prop": "type",
+        "map": {
+         "Частник": "private",
+         "Resale": "call",
+         "Дилер": "dealer",
+         "Часное из ЛК": "owner"
+        }
+       }
+      }
      }
     },
     {
@@ -2693,7 +2792,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdPartsFit",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "props": {
+       "Состояние": {
+        "prop": "expanded",
+        "map": {
+         "Сокращенный": false,
+         "Полный": true
+        }
+       }
+      }
      }
     },
     {
@@ -2724,7 +2834,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdRecommendations",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "data": "title=\"Похожие объявления\""
      }
     },
     {
@@ -2755,7 +2868,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdRecommendations",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "data": "title=\"Похожие авто от Kolesa.kz\""
      }
     },
     {
@@ -2786,7 +2902,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdRecommendations",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "data": "title=\"Другие объявления дилера\""
      }
     },
     {
@@ -2815,7 +2934,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdLabel",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "props": {
+       "State": {
+        "prop": "type",
+        "map": {
+         "Авто от Kolesa.kz": "resale",
+         "История авто": "history",
+         "Новая": "new"
+        }
+       }
+      }
      }
     },
     {
@@ -2847,7 +2978,22 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdComment",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "props": {
+       "Комментарий": {
+        "prop": "who",
+        "map": {
+         "Дилера": "dealer",
+         "Продавца": "seller"
+        }
+       },
+       "Ещё": {
+        "prop": "more"
+       }
+      },
+      "data": "newCar — модель для «Баннер «О новом авто»» (пусто — без баннера)"
      }
     },
     {
@@ -2875,7 +3021,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdSpecsLink",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx"
      }
     },
     {
@@ -2903,7 +3051,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdSpecsLink",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx"
      }
     },
     {
@@ -2931,7 +3081,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdSpecsLink",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "data": "label=\"Технические характеристики\""
      }
     },
     {
@@ -2959,7 +3112,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdReview",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "props": {
+       "Состояние": {
+        "prop": "photo",
+        "map": {
+         "С фото": true,
+         "Без фото": false
+        }
+       }
+      }
      }
     },
     {
@@ -2987,7 +3151,12 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdCategory",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "unsupported": [
+       "State=Ремонт и услуги"
+      ]
      }
     },
     {
@@ -3021,7 +3190,20 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdSellerType",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "props": {
+       "Тип": {
+        "prop": "type",
+        "map": {
+         "Дилер": "dealer",
+         "Профи": "parts",
+         "Resale": "resale",
+         "NEW Resale": "kolesa"
+        }
+       }
+      }
      }
     },
     {
@@ -3049,7 +3231,12 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdHistoryButtons",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "unsupported": [
+       "State=Куплено"
+      ]
      }
     },
     {
@@ -3077,7 +3264,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdBenefit",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "data": "type=\"checked\""
      }
     },
     {
@@ -3105,7 +3295,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdBenefit",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "data": "type=\"warranty\""
      }
     },
     {
@@ -3133,7 +3326,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdBenefit",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "data": "type=\"down-payment\""
      }
     },
     {
@@ -3165,7 +3361,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdFooter",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "cabinet",
+        "map": {
+         "Футер": false,
+         "Футер ЛК": true
+        }
+       }
+      }
      }
     },
     {
@@ -3193,7 +3400,12 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdHeader",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "unsupported": [
+       "Состояние=Scroll"
+      ]
      }
     },
     {
@@ -3221,7 +3433,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdLoanAvailable",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "props": {
+       "В залоге": {
+        "prop": "pledge",
+        "map": {
+         "Yes": true,
+         "No": false
+        }
+       }
+      }
      }
     },
     {
@@ -3249,7 +3472,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdCallSheet",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "type",
+        "map": {
+         "_Backdrop call": "seller",
+         "_Backdrop call resale": "dealer"
+        }
+       }
+      }
      }
     },
     {
@@ -3278,7 +3512,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdContact",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "type",
+        "map": {
+         "Owner": "seller",
+         "Resale": "dealer",
+         "Security number": "protected"
+        }
+       }
+      }
      }
     },
     {
@@ -3307,7 +3553,13 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdPriceChange",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "data": "drop — сумма снижения (State=down); без drop — «Изменение цены PLUS»",
+      "unsupported": [
+       "State=up"
+      ]
      }
     },
     {
@@ -3335,7 +3587,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdResaleBenefits",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "props": {
+       "Image + Subtitle": {
+        "prop": "image",
+        "map": {
+         "Yes": true,
+         "No": false
+        }
+       }
+      }
      }
     },
     {
@@ -3363,7 +3626,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdSellerCard",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "props": {
+       "Option": {
+        "prop": "option",
+        "map": {
+         "Business": "business",
+         "Owner": "owner"
+        }
+       }
+      }
      }
     },
     {
@@ -3397,7 +3671,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdTopMain",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "props": {
+       "Logo": {
+        "prop": "brandLogo",
+        "map": {
+         "Show": true,
+         "Hide": false
+        }
+       }
+      },
+      "data": "badge, priceDrop (Resale скидка)"
      }
     },
     {
@@ -3425,7 +3711,12 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdPriceChange",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "unsupported": [
+       "State=Up"
+      ]
      }
     },
     {
@@ -3446,7 +3737,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdAveragePrice",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx"
      }
     },
     {
@@ -3467,7 +3760,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdNewCarBanner",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx"
      }
     },
     {
@@ -3493,7 +3788,20 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdReviews",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "props": {
+       "2 отзыва": {
+        "prop": "two"
+       },
+       "Кнопка «Все отзывы»": {
+        "prop": "button"
+       },
+       "Link (N отзыва)": {
+        "prop": "link"
+       }
+      }
      }
     },
     {
@@ -3514,7 +3822,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdDealerOffers",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx"
      }
     },
     {
@@ -3539,7 +3849,14 @@
      "ds": "steppe",
      "description": "Блок «Вас могут заинтересовать», является инструментом продвижения Resale.   И отображается на экране только в объявлени",
      "code": {
-      "implemented": false
+      "component": "T.AdLoanRecs",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "props": {
+       "Кнопка": {
+        "prop": "button"
+       }
+      }
      }
     },
     {
@@ -3560,7 +3877,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdTopMain",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx"
      }
     },
     {
@@ -3581,7 +3900,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdDivider",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx"
      }
     },
     {
@@ -3602,7 +3923,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdInspection",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx"
      }
     },
     {
@@ -3624,7 +3947,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdPaidServices",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx"
      }
     },
     {

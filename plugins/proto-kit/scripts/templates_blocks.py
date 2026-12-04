@@ -1,0 +1,87 @@
+"""Код в ките для шаблонов по id каталога (в основном блоки-сабкомпоненты).
+
+Дополняет IMPLEMENTED из build_templates_catalog.py (там — по ключу Figma). Формат записи:
+  "id": C("T.Component", "Папка", props={...}, data="...", unsupported=[...])
+props: ось/свойство Figma → {"prop": имя пропа, "map": {значение Figma: значение пропа}}; без map — boolean как есть.
+unsupported: значения вариантов, которые в ките рисуются вариантом по умолчанию (сказать дизайнеру в отчёте).
+"""
+
+
+def C(component, folder, props=None, data=None, unsupported=None, file=None):
+    d = {"component": component, "implemented": True, "file": file or f"kit/src/templates/{folder}/index.tsx"}
+    if props:
+        d["props"] = props
+    if data:
+        d["data"] = data
+    if unsupported:
+        d["unsupported"] = unsupported
+    return d
+
+
+def P(prop, mapping=None):
+    return {"prop": prop, "map": mapping} if mapping else {"prop": prop}
+
+
+AD = "Ad"
+ADB = "kit/src/templates/Ad/blocks.tsx"
+
+BY_ID = {
+    # ── Страница объявления: экраны
+    "ad/obyavlenie-resale": C("T.Ad", AD, props={"Backdrop call": P("backdropCall")}, data='type="resale"'),
+    "ad/obyavlenie-novye-avto": C("T.Ad", AD, data='type="new"'),
+    "ad/obyavlenie-mototekhnika": C("T.Ad", AD, data='type="moto"'),
+    "ad/obyavlenie-komtrans-diler": C("T.Ad", AD, data='type="commercial-dealer"'),
+    "ad/obyavlenie-komtrans-chastnik": C("T.Ad", AD, data='type="commercial"'),
+    "ad/obyavlenie-vodnyy-transport": C("T.Ad", AD, data='type="water"'),
+    "ad/obyavlenie-predprosmotr-iz-lk": C("T.Ad", AD, props={"Автокредит доступен": P("loanAvailable")}, data='type="preview-cabinet"'),
+    "ad/obyavlenie-predprosmotr-iz-izbrannoe": C("T.Ad", AD, props={"Автокредит доступен": P("loanAvailable")}, data='type="preview-favorites"'),
+    # ── Страница объявления: блоки
+    "ad/avtokredit": C("T.AdLoan", AD, file=ADB, props={"Состояние": P("state", {
+        "Рассчитать кредит": "calc", "New калькулятор": "calculator", "OLD Кредитный калькулятор": "calculator", "Авто в залоге": "owner",
+        "Частник Автокредит одобрен": "approved", "Resale Автокредит одобрен": "approved-visit",
+        "Частник Запись в отделение": "booked", "Resale Запись в отделение": "booked", "Спецсегмент": "kaspi"})}, data="monthly, downPayment, price"),
+    "ad/kharakteristiki": C("T.AdSpecs", AD, file=ADB, props={"История авто": P("history")},
+                            data="specs — по категории из adSpecsByCategory (cars, moto, commercial, water) или свои пары [название, значение]"),
+    "ad/optsii-i-kharakteristiki": C("T.AdSpecsLink", AD, file=ADB),
+    "ad/optsii-i-kharakteristiki-set": C("T.AdSpecsLink", AD, file=ADB),
+    "ad/tekhnicheskie-kharakteristiki": C("T.AdSpecsLink", AD, file=ADB, data='label="Технические характеристики"'),
+    "ad/est-stranitsa-dilera": C("T.AdDealerInfo", AD, file=ADB, data="address, hours, link, button, stock — показываются те, что переданы"),
+    "ad/tip-kartochki-prodavtsa": C("T.AdSellerType", AD, file=ADB, props={"Тип": P("type", {"Дилер": "dealer", "Профи": "parts", "Resale": "resale", "NEW Resale": "kolesa"})}),
+    "ad/seller-card": C("T.AdSellerCard", AD, file=ADB, props={"Option": P("option", {"Business": "business", "Owner": "owner"})}),
+    "ad/label": C("T.AdSellerType", AD, file=ADB, data="плашка над именем дилера: business.tag («Дилер», «Официальный дилер», «Проверенный дилер»)"),
+    "ad/lable": C("T.AdLabel", AD, file=ADB, props={"State": P("type", {"Авто от Kolesa.kz": "resale", "История авто": "history", "Новая": "new"})}),
+    "ad/rekomendatsii": C("T.AdRecsGrid", AD, file=ADB, data="title: Похожие объявления | Другие объявления дилера | Похожие авто от Kolesa.kz"),
+    "ad/pokhozhie-obyavleniya": C("T.AdRecommendations", AD, file=ADB, data='title="Похожие объявления"'),
+    "ad/pokhozhie-avto-ot-kolesa-kz": C("T.AdRecommendations", AD, file=ADB, data='title="Похожие авто от Kolesa.kz"'),
+    "ad/drugie-obyavleniya-dilera": C("T.AdRecommendations", AD, file=ADB, data='title="Другие объявления дилера"'),
+    "ad/istoriya-avto": C("T.AdCarHistory", AD, file=ADB, unsupported=["Вариант=Недоступна", "Вариант=запрос отправлен", "Вариант=Есть пакет", "Язык=kz"]),
+    "ad/knopki-istoriya-avto": C("T.AdHistoryButtons", AD, file=ADB, unsupported=["State=Куплено"]),
+    "ad/shkala": C("T.AdScale", AD, file=ADB, data="position — положение точки в % (меньше 50 — дешевле средней)"),
+    "ad/srednyaya-tsena": C("T.AdAveragePrice", AD, file=ADB),
+    "ad/knopki-cta": C("T.AdCta", AD, file=ADB, props={"Тип": P("type", {"Частник": "private", "Resale": "call", "Дилер": "dealer", "Часное из ЛК": "owner"})}),
+    "ad/dlya-zapchastey": C("T.AdPartsFit", AD, file=ADB, props={"Состояние": P("expanded", {"Сокращенный": False, "Полный": True})}),
+    "ad/kommentariy": C("T.AdComment", AD, file=ADB, props={"Комментарий": P("who", {"Дилера": "dealer", "Продавца": "seller"}), "Ещё": P("more")},
+                        data="newCar — модель для «Баннер «О новом авто»» (пусто — без баннера)"),
+    "ad/banner-o-novom-avto": C("T.AdNewCarBanner", AD, file=ADB),
+    "ad/otzyv": C("T.AdReview", AD, file=ADB, props={"Состояние": P("photo", {"С фото": True, "Без фото": False})}),
+    "ad/otzyvy-vladeltsev": C("T.AdReviews", AD, file=ADB, props={"2 отзыва": P("two"), "Кнопка «Все отзывы»": P("button"), "Link (N отзыва)": P("link")}),
+    "ad/category": C("T.AdCategory", AD, file=ADB, unsupported=["State=Ремонт и услуги"]),
+    "ad/avto": C("T.AdTopMain", AD, file=ADB, props={"Logo": P("brandLogo", {"Show": True, "Hide": False})}, data="badge, priceDrop (Resale скидка)"),
+    "ad/top-main": C("T.AdTopMain", AD, file=ADB),
+    "ad/proverennye-avto": C("T.AdBenefit", AD, file=ADB, data='type="checked"'),
+    "ad/garantiya-ot-kolesa-kz": C("T.AdBenefit", AD, file=ADB, data='type="warranty"'),
+    "ad/pervonachalnyy-vznos-ot-5": C("T.AdBenefit", AD, file=ADB, data='type="down-payment"'),
+    "ad/preimushchestva-resale": C("T.AdResaleBenefits", AD, file=ADB, props={"Image + Subtitle": P("image", {"Yes": True, "No": False})}),
+    "ad/futer": C("T.AdFooter", AD, file=ADB, props={"Property 1": P("cabinet", {"Футер": False, "Футер ЛК": True})}),
+    "ad/shapka": C("T.AdHeader", AD, file=ADB, unsupported=["Состояние=Scroll"]),
+    "ad/avto-dostupno-v-kredit": C("T.AdLoanAvailable", AD, file=ADB, props={"В залоге": P("pledge", {"Yes": True, "No": False})}),
+    "ad/call": C("T.AdCallSheet", AD, file=ADB, props={"Property 1": P("type", {"_Backdrop call": "seller", "_Backdrop call resale": "dealer"})}),
+    "ad/kontakt": C("T.AdContact", AD, file=ADB, props={"Property 1": P("type", {"Owner": "seller", "Resale": "dealer", "Security number": "protected"})}),
+    "ad/izmenenie-tseny": C("T.AdPriceChange", AD, file=ADB, data="drop — сумма снижения (State=down); без drop — «Изменение цены PLUS»", unsupported=["State=up"]),
+    "ad/resale-price-change": C("T.AdPriceChange", AD, file=ADB, unsupported=["State=Up"]),
+    "ad/predlozheniya-dilera": C("T.AdDealerOffers", AD, file=ADB),
+    "ad/avtokredit-rekomendatsii": C("T.AdLoanRecs", AD, file=ADB, props={"Кнопка": P("button")}),
+    "ad/divayder": C("T.AdDivider", AD, file=ADB),
+    "ad/akt-proverki": C("T.AdInspection", AD, file=ADB),
+    "ad/platnye-uslugi": C("T.AdPaidServices", AD, file=ADB),
+}
