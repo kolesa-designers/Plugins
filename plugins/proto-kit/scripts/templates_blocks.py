@@ -30,6 +30,9 @@ FB = "kit/src/templates/Filter/blocks.tsx"
 MB = "kit/src/templates/Messages/blocks.tsx"
 FAB = "kit/src/templates/Favorites/blocks.tsx"
 CB = "kit/src/templates/Cabinet/blocks.tsx"
+GB = "kit/src/templates/Gallery/blocks.tsx"
+AB = "kit/src/templates/Auth/blocks.tsx"
+SPB = "kit/src/templates/SuccessPosting/blocks.tsx"
 PWB = "kit/src/templates/Paywalls/blocks.tsx"
 MOB = "kit/src/templates/Monetization/blocks.tsx"
 BN_CONTENT = {"Desctiption": P("*", {"True": 'description="Онлайн-одобрение за 10 минут и минимум документов"', "False": ""}), "Button": P("*", {"True": 'button="Смотреть технику"', "False": ""}),
@@ -206,6 +209,39 @@ BY_ID = {
     "kolesa-plus/dots": C("T.PlusDots", "Monetization", file=MOB, props={"State": P("current", {"Current": True, "Default": False})}),
     "kolesa-plus/bg": C("T.PlusBg", "Monetization", file=MOB),
     "kolesa-plus/preimushchestva": C("T.PlusAdvantage", "Monetization", file=MOB, props={"Label": P("label")}, data="icon, text"),
+    # ── Сторис, галерея, авторизация, онбординг
+    "stories/horisontal-steps": C("T.StorySteps", "Stories", props={"кол-во степов": P("*", {str(i): "count={%d}" % i for i in range(1, 6)})}, data="current"),
+    "stories/step": C("T.StoryStep", "Stories", props={"Состояние": P("on", {"on": True, "off": False})}),
+    "stories/navigation-bar": C("T.StoryNavBar", "Stories", data="count, current"),
+    "stories/text-content": C("T.StoryText", "Stories", data="label, title, points"),
+    "stories/image": C("T.StoryImage", "Stories", data="src"),
+    "stories/bottom-bar": C("T.StoryBottomBar", "Stories", data="button"),
+    "gallery/knopki": C("T.GalleryButtons", "Gallery", file=GB, props={"Состояние": P("type", {"Позвонить": "call", "Написать и позвонить": "write-call", "Рассчитать кредит": "credit"})}),
+    "gallery/kontent": C("T.GalleryContent", "Gallery", file=GB, props={"Состояние": P("type", {"Обратный звонок": "callback", "Калькулятор": "calculator", "Часный продавец": "private"}), "З/П проект в Kaspi.kz": P("kaspiSalary")}),
+    "gallery/backdrop": C("T.GalleryBackdrop", "Gallery", file=GB, props={"Вариант": P("variant", {"Калькулятор": "calculator", "Контакты": "contacts", "Обратный звонок": "callback"})}),
+    "gallery/navigation-bar": C("T.GalleryNavBar", "Gallery", file=GB, data="index, total"),
+    "gallery/kontakty": C("T.GalleryContacts", "Gallery", file=GB, props={"Кнопки": P("buttons"), "Платёж в месяц": P("showMonthly"), "Цена": P("showPrice"), "Год выпуска": P("showYear")}, data="title, year, price, monthly"),
+    "auth/smena-parolya": C("T.AuthPasswordChange", "Auth", file=AB, props={"Property 1": P("state", {"Пустой": "empty", "Ошибки": "errors", "Надежность низкая": "weak", "Надежность высокая": "strong"})}),
+    "auth/pole-koda": C("T.AuthCodeField", "Auth", file=AB, props={"Property 1": P("state", {"Пусто": "empty", "Ввод": "typing", "Отправить повторно": "resend", "Ввод нового пароля": "new-password"})}, data="phone, resendIn"),
+    "auth/input-container": C("T.AuthInputContainer", "Auth", file=AB, props={"Property 1": P("state", {"Пустой": "empty", "Активный": "focus", "Ввод": "typing", "Variant4": "password", "Variant5": "password-filled"})}, data="phone"),
+    "auth/vvod-nomera": C("T.AuthKeyboard", "Auth", file=AB, props={"error": P("error", {"no": False, "yes": True})}, data="message"),
+    "auth/vvod-parolya": C("T.AuthKeyboard", "Auth", file=AB, props={"Error": P("error", {"no": False, "yes": True})}, data="message"),
+    "auth/vvod-koda": C("T.AuthKeyboard", "Auth", file=AB, props={"Error": P("error", {"no": False, "yes": True})}, data="message"),
+    "onboarding/screen": C("T.OnboardingScreen", "Onboarding", props={"State": P("state", {"Search": "search", "Cars from Kolesa.kz": "kolesa-cars", "Car loan online": "loan", "Reviews": "reviews", "News and stories": "news"}),
+        "Language": P("lang", {"RU": "ru", "KZ": "kz", "EN": "en"})}),
+    # ── Саксессы, результат, ошибки, промо, карточки
+    "success-posting/card-preview": C("T.SuccessCardPreview", "SuccessPosting", file=SPB, props={"Type": P("tier", {"Start": "start", "Gold": "gold", "Premium": "premium"}), "Promo icon": P("promoIcon"), "favorites": P("favorites")}, data="title, price, city, image"),
+    "success-posting/imageplaceholder": C("T.SuccessImagePlaceholder", "SuccessPosting", file=SPB, props={"size": P("size", {"s": "s", "m": "m", "l": "l"})}),
+    "success-posting/miniatuyura": C("T.SuccessMiniature", "SuccessPosting", file=SPB, props={"Type": P("type", {"Авто": "cars", "Запчасть": "parts", "Мототехника": "moto", "Коммерческая": "commercial", "Водный транспорт": "water", "Услуги": "services"}), "Service icon": P("serviceIcon")}),
+    "success-posting/image": C("T.SuccessImage", "SuccessPosting", file=SPB, data="src"),
+    "result/image": C("T.ResultImage", "SuccessScreen", props={"Property 1": P("kind", {"Check": "check", "Error": "error", "Warring": "warning"})}),
+    "result/tip-oshibki": C("T.ResultContent", "SuccessScreen", props={"Subtitle": P("subtitle")}, data="kind, title, text"),
+    "errors/tip-oshibki": C("T.ErrorContent", "ErrorScreen", props={"State": P("type", {"Нет интернета": "no-internet", "500": "500", "404": "404", "403": "403"}), "Adaptive-space": P("adaptive")}, unsupported=["State=Legasy (старая иллюстрация) — используйте 500"]),
+    "promo/promo": C("T.PromoCard", "Monetization", data="price"),
+    "promo/function-description": C("T.PromoDescription", "Monetization", data="price, title, text"),
+    "cards/top-content": C("Steppe.CardTopContent", None, file=SC, props={"Property 1": P("photos", {"Default": "many", "1 photo": "one", "No photo": "none", ".Photo": "one"}),
+        "Stete": P("position", {"First photo": "first", "Middle photo": "middle", "Last photo": "last", "Default": "first", "No photo": "first"}), "Type": P("type", {"Start": "start", "Gold": "gold", "Premium": "premium"})}, data="images"),
+    "cards/image": C("Steppe.CardImage", None, file=SC, props={"Size": P("size", {"Start": "start", "Gold": "gold", "Premium": "premium"})}, data="src (без src — заглушка)", unsupported=["Type Place holder / Full screen / Small place holder / Full holder — все дают заглушку"]),
     # ── Карточка объявления (Steppe.Card) и её саб-компоненты
     "cards/card": C("Steppe.Card", None, file=SC, props={
         "Type": P("type", {"Base": "base", "Gold": "gold", "Premium": "premium", "VIP": "vip"}), "Skeleton": P("skeleton", {"Yes": True, "No": False}),

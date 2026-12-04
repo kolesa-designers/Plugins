@@ -5,6 +5,8 @@ import { ScreenFrame } from '../shared'
 import '../shared.css'
 import '../ErrorScreen/styles.css'
 import check from '../assets/success-check.png'
+import errorImg from '../assets/res-error.png'
+import warnImg from '../assets/res-warning.png'
 
 export interface SuccessScreenProps {
   title?: string
@@ -36,4 +38,15 @@ export function SuccessScreen({ title = 'Заголовок', text = 'Описа
       </div>
     </ScreenFrame>
   )
+}
+
+export type ResultKind = 'check' | 'error' | 'warning'
+const resultImg: Record<ResultKind, string> = { check, error: errorImg, warning: warnImg }
+
+/** _image — 3D-иконка результата 108×108 (Check | Error | Warring) */
+export const ResultImage = ({ kind = 'check' }: { kind?: ResultKind }) => <img src={resultImg[kind]} alt="" width={108} height={108} />
+
+/** _Тип ошибки (Результат) — тело экрана результата: иконка, заголовок, описание (булево Subtitle) */
+export function ResultContent({ kind = 'check', title = 'Заголовок', text = 'Описание, которое поддерживает смысл заголовка', subtitle = true }: { kind?: ResultKind; title?: string; text?: string; subtitle?: boolean }) {
+  return <div className="st tpl-err tpl-res"><div className="tpl-err__body"><ResultImage kind={kind} /><h2>{title}</h2>{subtitle && <p>{text}</p>}</div></div>
 }

@@ -61,3 +61,4 @@ export function Gallery({ orientation = 'vertical', hideUi = false, backdrop = t
     </div>
   )
 }
+export * from './blocks'

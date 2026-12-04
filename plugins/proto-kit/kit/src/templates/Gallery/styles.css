@@ -9,3 +9,25 @@
 .tpl-gal:not(.tpl-gal--h) .tpl-gal__stage { align-items: flex-start; padding-top: 182px; }
 .tpl-gal__sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; color: var(--st-fg-default); border-radius: 16px 16px 0 0; padding: 20px 16px 24px; display: flex; flex-direction: column; gap: 16px; }
 .tpl-gal__grip { position: absolute; top: 6px; left: 50%; width: 32px; height: 4px; margin-left: -16px; border-radius: 2px; background: #c9ced6; }
+/* Саб-компоненты галереи */
+.tpl-galb__bar { width: 360px; box-sizing: border-box; color: #fff; }
+.tpl-galb__btns { display: flex; gap: 8px; width: 328px; }
+.tpl-galb__btns > * { flex: 1; }
+.tpl-galb__contacts { width: 360px; box-sizing: border-box; padding: 12px 16px 16px; background: #1f2329; color: #fff; display: flex; flex-direction: column; gap: 4px; font: 400 15px/20px var(--st-font); }
+.tpl-galb__contacts .tpl-galb__btns { margin-top: 16px; }
+.tpl-galb__price { display: flex; align-items: center; gap: 8px; }
+.tpl-galb__price b { font: 500 20px/28px var(--st-font); }
+.tpl-galb__price i { width: 1px; height: 14px; background: rgba(255,255,255,.4); }
+.tpl-galb__monthly { padding: 0 6px; border-radius: 4px; background: #ffd338; color: #1e2329; font: 500 13px/20px var(--st-font); }
+.tpl-galb__price small { font: 400 11px/14px var(--st-font); color: rgba(255,255,255,.6); }
+.tpl-galb__content { width: 360px; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; gap: 16px; background: #fff; color: var(--st-fg-default); font-family: var(--st-font); }
+.tpl-galb__content p { margin: 0; font: 400 15px/20px var(--st-font); }
+.tpl-galb__head { display: flex; justify-content: space-between; align-items: center; font: 500 17px/24px var(--st-font); }
+.tpl-galb__close { border: 0; background: none; padding: 0; cursor: pointer; display: flex; }
+.tpl-galb__warn { padding: 12px; border-radius: 8px; background: #fff6d9; font: 400 13px/20px var(--st-font); }
+.tpl-galb__warn span { color: var(--st-accent-default); }
+.tpl-galb__salary { display: flex; justify-content: space-between; align-items: center; font: 400 15px/20px var(--st-font); }
+.tpl-galb__backdrop { position: relative; width: 360px; height: 800px; background: #2a2843; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
+.tpl-galb__sheet { position: relative; border-radius: 16px 16px 0 0; overflow: hidden; background: #fff; padding-top: 12px; }
+.tpl-galb__kbd { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 8px 40px 16px; background: #eef1f6; }
+.tpl-galb__kbd span { height: 44px; display: grid; place-items: center; font: 400 26px/1 var(--st-font); color: #4b5a7a; }

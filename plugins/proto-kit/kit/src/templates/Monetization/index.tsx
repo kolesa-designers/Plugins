@@ -117,15 +117,33 @@ export function PaymentMethodsSheet({ value = 'kaspi', onChange }: { value?: str
   )
 }
 
+/** Promo — карточка пакета 3 в 1 на голубом фоне (объявление, цена, иконки услуг) */
+export function PromoCard({ price = '850 ₸' }: { price?: string }) {
+  return (
+    <div className="tpl-promo__card">
+      <AdChip />
+      <div className="tpl-pay__sum"><b>VIP + В горячие + ТОП</b><b>{price}</b></div>
+      <div className="tpl-promo__icons"><Steppe.Icon name="round-crown" size={18} color="#f04438" /><Steppe.Icon name="round-top" size={18} color="#ff8a00" /><Steppe.Icon name="round-fire" size={18} color="#f04438" /><span>3 услуги на 72 часа</span></div>
+    </div>
+  )
+}
+
+/** .Function Description — верх шита акции: карточка Promo и текст «Акция на продвижение» */
+export function PromoDescription({ price = '850 ₸', title = 'Акция на продвижение', text = 'Пакет 3 в 1 с выгодой 60% – подключите услугу и продавайте в кратчайшие сроки!' }: { price?: string; title?: string; text?: string }) {
+  return (
+    <div className="st tpl-pay tpl-promo tpl-promo--desc">
+      <PromoCard price={price} />
+      <h3>{title}</h3>
+      <p className="tpl-promo__text">{text}</p>
+    </div>
+  )
+}
+
 /** Боттомшит «Акция на продвижение» (пакет 3 в 1). */
 export function PromoSheet({ price = '850 ₸', onAction }: { price?: string; onAction?: () => void }) {
   return (
     <div className="st tpl-pay tpl-promo"><span className="tpl-pay__grip" />
-      <div className="tpl-promo__card">
-        <AdChip />
-        <div className="tpl-pay__sum"><b>VIP + В горячие + ТОП</b><b>{price}</b></div>
-        <div className="tpl-promo__icons"><Steppe.Icon name="round-crown" size={18} color="#f04438" /><Steppe.Icon name="round-top" size={18} color="#ff8a00" /><Steppe.Icon name="round-fire" size={18} color="#f04438" /><span>3 услуги на 72 часа</span></div>
-      </div>
+      <PromoCard price={price} />
       <h3>Акция на продвижение</h3>
       <p className="tpl-promo__text">Пакет 3 в 1 с выгодой 60% – подключите услугу и продавайте в кратчайшие сроки!</p>
       <Steppe.Button label="Рекламировать" size="l" fill onClick={onAction} />

@@ -228,3 +228,25 @@ export function ColumnCard({ title, price, monthly, image, description, city, su
     </article>
   )
 }
+
+/** _Image — фото карточки (Size Start 152×108 | Gold 200×136 | Premium 320×224; без src — заглушка с машинкой) */
+export function CardImage({ size = 'premium', src }: { size?: 'start' | 'gold' | 'premium'; src?: string }) {
+  const cls = `st-card__img st-card__img--${size === 'start' ? 'base' : size === 'gold' ? 'gold' : 'big'}`
+  return src ? <img className={cls} src={src} alt="" /> : <span className={`${cls} st-card__ph st-card__ph--car`}><Icon name="cars" size={size === 'premium' ? 64 : 40} color="#d6dbe1" /></span>
+}
+
+/** _Top content — галерея карточки (Type Start | Gold | Premium; фото: many — 3+ | one — 1 | none; Stete — прокрутка first | middle | last) */
+export function CardTopContent({ type = 'premium', photos = 'many', position = 'first', images = [] }: {
+  type?: 'start' | 'gold' | 'premium'; photos?: 'many' | 'one' | 'none'; position?: 'first' | 'middle' | 'last'; images?: string[]
+}) {
+  const n = photos === 'many' ? Math.max(3, images.length) : 1
+  const w = type === 'gold' ? 204 : type === 'premium' ? 324 : 156
+  const shift = photos !== 'many' || position === 'first' ? 0 : position === 'middle' ? w - 24 : (n - 1) * w - (360 - 32 - w)
+  return (
+    <div className="st st-card__top">
+      <div className="st-card__gallery st-card__gallery--static" style={{ transform: `translateX(${-shift}px)` }}>
+        {Array.from({ length: n }, (_, i) => <CardImage key={i} size={type} src={photos === 'none' ? undefined : images[i] ?? images[0]} />)}
+      </div>
+    </div>
+  )
+}

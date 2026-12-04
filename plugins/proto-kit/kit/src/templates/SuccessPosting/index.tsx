@@ -47,3 +47,4 @@ export function SuccessPosting({ title = 'Toyota Camry, 2021', price = '12 000 0
     </ScreenFrame>
   )
 }
+export * from './blocks'

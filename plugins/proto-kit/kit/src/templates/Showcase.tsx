@@ -1,5 +1,6 @@
 // Витрина шаблонов экранов (/#kit-templates): каждый шаблон во всех вариантах — сверять с Templates 2.0.
 import type { ReactNode } from 'react'
+import * as Steppe from '../steppe'
 import * as T from '.'
 
 const Item = ({ title, children }: { title: string; children: ReactNode }) => (
@@ -184,6 +185,48 @@ export default function TemplatesShowcase() {
         <Item title="Мои объявления iOS, Chapter=Черновик"><T.MyAdsIOS chapter="draft" /></Item>
         <Item title="Мои объявления iOS, Chapter=Удалённые"><T.MyAdsIOS chapter="deleted" /></Item>
         <Item title="О приложении"><T.AboutApp /></Item>
+      </div>
+      <h2 className="sc-h">Результат, ошибки, саксессы, промо, карточки · остальные блоки</h2>
+      <div className="tplsc__row">
+        <Blk title="result/_image: Check / Warring / Error"><div style={{ display: 'flex', gap: 8, padding: 16 }}><T.ResultImage /><T.ResultImage kind="warning" /><T.ResultImage kind="error" /></div></Blk>
+        <Blk title="result/_Тип ошибки"><T.ResultContent kind="warning" /></Blk>
+        <Blk title="errors/_Тип ошибки, 404"><T.ErrorContent type="404" /></Blk>
+        <Blk title="_Card preview: Start / Gold"><div style={{ padding: '16px 50px', display: 'flex', flexDirection: 'column', gap: 24 }}><T.SuccessCardPreview /><T.SuccessCardPreview tier="gold" /></div></Blk>
+        <Blk title="_Card preview: Premium + favorites"><div style={{ padding: '16px 60px' }}><T.SuccessCardPreview tier="premium" favorites /></div></Blk>
+        <Blk title="_Миниатюра: Мототехника · _imageplaceholder s/m/l"><div style={{ padding: '16px 55px', display: 'flex', flexDirection: 'column', gap: 16, alignItems: 'flex-start' }}><T.SuccessMiniature type="moto" /><T.SuccessImagePlaceholder size="s" /><T.SuccessImagePlaceholder /><T.SuccessImagePlaceholder size="l" /></div></Blk>
+        <Blk title="promo/Promo · .Function Description"><div style={{ padding: 16 }}><T.PromoCard /></div><T.PromoDescription /></Blk>
+        <Blk title="cards/_Top content: Premium middle / Gold last / 1 photo"><Steppe.CardTopContent position="middle" /><Steppe.CardTopContent type="gold" position="last" /><Steppe.CardTopContent type="gold" photos="one" /></Blk>
+        <Blk title="cards/_Image: Start / Gold"><div style={{ display: 'flex', gap: 8, padding: 16 }}><Steppe.CardImage size="start" /><Steppe.CardImage size="gold" /></div></Blk>
+      </div>
+      <h2 className="sc-h">Сторис · stories/*</h2>
+      <div className="tplsc__row">
+        <Blk title="_Navigation bar"><div className="tpl-story__blk"><T.StoryNavBar current={1} /></div></Blk>
+        <Blk title="_Horisontal steps 5 / _.Step"><div className="tpl-story__blk tpl-story__blk--steps"><T.StorySteps count={5} current={2} /></div></Blk>
+        <Blk title="_Text content"><div className="tpl-story__blk"><T.StoryText /></div></Blk>
+        <Blk title="_image / _bottom bar"><div className="tpl-story__blk"><T.StoryImage /><T.StoryBottomBar /></div></Blk>
+      </div>
+      <h2 className="sc-h">Галерея · gallery/*</h2>
+      <div className="tplsc__row">
+        <Blk title="Navigation bar / Контакты"><T.GalleryNavBar /><T.GalleryContacts /></Blk>
+        <Blk title="Кнопки: Позвонить / Рассчитать кредит"><div style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 8 }}><T.GalleryButtons type="call" /><T.GalleryButtons type="credit" /></div></Blk>
+        <Blk title="Контент: Калькулятор + З/П Kaspi"><T.GalleryContent kaspiSalary /></Blk>
+        <Blk title="Контент: Частный продавец"><T.GalleryContent type="private" /></Blk>
+        <Blk title="Backdrop: Обратный звонок"><T.GalleryBackdrop variant="callback" /></Blk>
+      </div>
+      <h2 className="sc-h">Авторизация · auth/*</h2>
+      <div className="tplsc__row">
+        <Blk title="Input Container: Ввод / Пароль введён"><T.AuthInputContainer state="typing" /><T.AuthInputContainer state="password-filled" /></Blk>
+        <Blk title="Поле кода: Ввод / Отправить повторно"><T.AuthCodeField state="typing" /><T.AuthCodeField state="resend" /></Blk>
+        <Blk title="Смена пароля: Ошибки"><T.AuthPasswordChange state="errors" /></Blk>
+        <Blk title="Смена пароля: Надёжность низкая"><T.AuthPasswordChange state="weak" /></Blk>
+        <Blk title="Ввод номера, error"><T.AuthKeyboard error /></Blk>
+      </div>
+      <h2 className="sc-h">Онбординг · onboarding/screen</h2>
+      <div className="tplsc__row">
+        <Item title="_Screen, Cars from Kolesa.kz"><T.OnboardingScreen state="kolesa-cars" /></Item>
+        <Item title="_Screen, Car loan online, KZ"><T.OnboardingScreen state="loan" lang="kz" /></Item>
+        <Item title="_Screen, Reviews, EN"><T.OnboardingScreen state="reviews" lang="en" /></Item>
+        <Item title="_Screen, News and stories"><T.OnboardingScreen state="news" /></Item>
       </div>
       <h2 className="sc-h">Боттомшиты · bottom-sheets/*</h2>
       <div className="tplsc__row">

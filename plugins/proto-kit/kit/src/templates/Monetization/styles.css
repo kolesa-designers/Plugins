@@ -112,3 +112,4 @@
 .tpl-plusb__banner.is-active { background: #eaf3fb; color: #1a7beb; }
 .tpl-plusb__banner.is-active i { background: linear-gradient(90deg, #7b2ff7, #1aa3f5); color: #fff; }
 .tpl-plusb__banner.is-web { border-radius: 12px; }
+.tpl-promo--desc { box-shadow: none; border-radius: 0; }
