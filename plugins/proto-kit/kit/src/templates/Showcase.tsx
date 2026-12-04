@@ -48,6 +48,30 @@ export default function TemplatesShowcase() {
         <Blk title="_Мотоциклы + _Блок" wrap="tpl-filter"><T.FilterMotoHeader /><T.FilterSeparator /><T.FilterMotoBlock /></Blk>
         <Blk title="_Sticked" wrap="tpl-filter"><T.FilterSticky /></Blk>
       </div>
+      <h2 className="sc-h">Блоки ЛС · messages/*</h2>
+      <div className="tplsc__row">
+        <Blk title="_Чаты: Сообщение / Чат-бот" wrap="tpl-msg"><T.ChatRow c={T.messagesChats[2]} /><T.ChatRow c={T.messagesChats[4]} /></Blk>
+        <Blk title="_Chat bot: все виды" wrap="tpl-msg"><div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, padding: 8 }}>{(['kolesa', 'car-history', 'support', 'reviews', 'ads-check', 'search', 'my-ads', 'loan', 'kolesa-auto', 'buyout'] as const).map((k) => <T.MsgBotAvatar key={k} kind={k} />)}</div></Blk>
+        <Blk title="_Left: Default / Long tap / Select / Бот" wrap="tpl-msg"><T.MsgAvatar /><T.MsgAvatar state="long-tap" /><T.MsgAvatar state="select" /><T.MsgAvatar type="bot" /></Blk>
+        <Blk title="_Right + _Контент" wrap="tpl-msg"><div style={{ display: 'flex' }}><T.MsgRight /><T.MsgRight status="pinned" /><T.MsgRight status="none" /></div>{(['text', 'photo', 'audio', 'geo', 'file', 'link'] as const).map((k) => <div key={k} style={{ padding: '4px 16px' }}><T.MsgPreview kind={k} /></div>)}</Blk>
+        <Blk title="_Чат-бот: Текст / Объявление" wrap="tpl-chat"><T.ChatBotMessage /><T.ChatBotMessage type="ad" /></Blk>
+        <Blk title="_Чат-бот: Resale / Подборки" wrap="tpl-chat"><T.ChatBotMessage type="resale" /><T.ChatBotMessage type="selection" /></Blk>
+        <Blk title="_Чат-бот: Кредит одобрен" wrap="tpl-chat"><T.ChatBotMessage type="loan-approved" /></Blk>
+        <Blk title="_Автокредит: resale / Одобрение" wrap="tpl-chat"><T.ChatLoanCard from="resale" /><T.ChatLoanCard from="booked" /></Blk>
+        <Blk title="_Превью объявления в закрепе + _Объявка" wrap="tpl-chat"><T.PinnedAdPreview /><T.PinnedAdPreview removed /><div style={{ padding: 8 }}><T.MsgAdMini /></div></Blk>
+        <Blk title="_Типы кнопок в ЛС" wrap="tpl-chat"><div className="tpl-chat__bot" style={{ margin: 8 }}><T.MsgButtons /><T.MsgButtons type="no-app" /><T.MsgButtons type="two" /></div></Blk>
+        <Blk title="_Content" wrap="tpl-chat"><T.ChatFeed /></Blk>
+        <Blk title="_Empty state: Обмен" wrap="tpl-msg"><T.MessagesEmpty tab="exchange" /></Blk>
+        <Blk title="Navigation Tabs + _Tab (поле ввода)" wrap="tpl-msg"><T.MessagesTabs /><T.ChatInput /></Blk>
+      </div>
+      <h2 className="sc-h">Блоки избранного · favorites/*</h2>
+      <div className="tplsc__row">
+        <Blk title="_Image / _vector" wrap="tpl-fav"><div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, padding: 8 }}>{(['ads', 'searches', 'sellers', 'news'] as const).map((k) => <T.FavIllustration key={k} kind={k} />)}</div></Blk>
+        <Blk title="_Table cell_favourites + _Badge" wrap="tpl-fav"><T.FavSearchCell /><T.FavSearchCell notification /><div style={{ padding: 16, display: 'flex', gap: 8 }}><T.FavBadge active /><T.FavBadge /></div></Blk>
+        <Blk title="_Уведомления: On / off" wrap="tpl-fav"><T.FavNotifications on /><T.FavNotifications /></Blk>
+        <Blk title="_Favorite search item" wrap="tpl-fav"><T.FavSearchItem /></Blk>
+        <Blk title="_Empty state" wrap="tpl-fav"><T.FavEmpty /></Blk>
+      </div>
       <h2 className="sc-h">Выдача и разделы · listing/*</h2>
       <div className="tplsc__row">
         <Item title="Раздел Машины (Хотлистинг)"><T.Listing /></Item>

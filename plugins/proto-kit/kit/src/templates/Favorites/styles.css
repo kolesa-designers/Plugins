@@ -17,3 +17,7 @@
 .tpl-fav__news-meta { display: flex; align-items: center; gap: 16px; font: 400 13px/18px var(--st-font); color: var(--st-fg-muted); }
 .tpl-fav__news-meta span { display: inline-flex; align-items: center; gap: 4px; }
 .tpl-fav__news-meta > :last-child { margin-left: auto; }
+/* Сабкомпоненты избранного */
+.tpl-fav__badge { display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 8px; color: #fff; font: 500 11px/1 var(--st-font); vertical-align: 1px; }
+.tpl-fav__cell { padding: 8px 8px 8px 16px; }
+.tpl-fav__dots { all: unset; cursor: pointer; width: 32px; height: 32px; border-radius: 50%; background: var(--st-neutral-container-default); display: flex; align-items: center; justify-content: center; }

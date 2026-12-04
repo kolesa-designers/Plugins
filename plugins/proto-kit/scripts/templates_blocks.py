@@ -27,6 +27,8 @@ AD = "Ad"
 ADB = "kit/src/templates/Ad/blocks.tsx"
 SC = "kit/src/steppe/Card/index.tsx"
 FB = "kit/src/templates/Filter/blocks.tsx"
+MB = "kit/src/templates/Messages/blocks.tsx"
+FAB = "kit/src/templates/Favorites/blocks.tsx"
 
 BY_ID = {
     # ── Страница объявления: экраны
@@ -164,4 +166,29 @@ BY_ID = {
     "filter/chastniki-rastomozhka": C("T.FilterPrivate", "Filter", file=FB),
     "filter/separator": C("T.FilterSeparator", "Filter", file=FB),
     "filter/sticked": C("T.FilterSticky", "Filter", file=FB, data="count"),
+    # ── ЛС: блоки (kit/src/templates/Messages/blocks.tsx; строка чата и поле ввода — index.tsx)
+    "messages/chat-bot-set": C("T.MsgBotAvatar", "Messages", file=MB, props={"Вид бота": P("kind", {"Kolesa": "kolesa", "История авто": "car-history", "Служба заобты": "support", "Проверка отзывов": "reviews",
+        "Проверка объявлений": "ads-check", "Подписка на поиск": "search", "Мои объявления": "my-ads", "Автокредит": "loan", "Авто от колеса": "kolesa-auto", "Выкуп": "buyout"})}),
+    "messages/chat-bot-86-65094": C("T.ChatBotMessage", "Messages", file=MB, props={"Тип сообщения": P("type", {"Текст": "text", "Объявление": "ad", "Resale": "resale", "Подборки": "selection", "Кредит одобрен": "loan-approved"}),
+        "Image": P("image"), "Заголовок": P("title"), "Описание": P("description")}, unsupported=["Тип сообщения8"]),
+    "messages/left": C("T.MsgAvatar", "Messages", file=MB, props={"Online": P("online"), "State": P("state", {"Default": "default", "Long tap": "long-tap", "Select": "select"}), "Тип сообщения": P("type", {"Бот": "bot", "Сообщения": "messages"})}),
+    "messages/right": C("T.MsgRight", "Messages", file=MB, props={"статус": P("status", {"Непрочитанное": "unread", "Закреплено": "pinned", "None": "none"})}),
+    "messages/avtokredit": C("T.ChatLoanCard", "Messages", file=MB, props={"Одобрение от": P("from", {"частник": "private", "resale": "resale", "Одобрение": "booked"})}),
+    "messages/chaty": C("T.ChatRow", "Messages", data="c: ChatPreview (Сообщение=Чат-бот → verified, avatar бота)"),
+    "messages/empty-state": C("T.MessagesEmpty", "Messages", file=MB, props={"Property 1": P("tab", {"Основные": "main", "Обмен": "exchange", "Спам": "spam"}), "Show Button": P("button")}),
+    "messages/kontent": C("T.MsgPreview", "Messages", file=MB, props={"Сообщение": P("kind", {"Text": "text", "Photo": "photo", "Audio": "audio", "Geo": "geo", "File": "file", "Link": "link"}), "2 строки": P("twoLines"), "Непрочитанное": P("read")}),
+    "messages/prevyu-obyavleniya-v-zakrepe": C("T.PinnedAdPreview", "Messages", file=MB, props={"В архиве": P("archived"), "Тип объявления": P("removed", {"Default": False, "removed": True})}),
+    "messages/tipy-knopok-v-ls": C("T.MsgButtons", "Messages", file=MB, props={"кнопки": P("type", {"active": "active", "no app": "no-app", "2 кнопки": "two"})}),
+    "messages/obyavka": C("T.MsgAdMini", "Messages", file=MB, props={"Show Line": P("line"), "В архиве": P("archived"), "Описание": P("description", {"true": "строка описания", "false": "не передавать"})}, data="price={false} — без цены"),
+    "messages/content": C("T.ChatFeed", "Messages", file=MB, data="warning, items"),
+    "messages/navigation-tabs": C("T.MessagesTabs", "Messages", file=MB),
+    "messages/tab": C("T.ChatInput", "Messages", data="placeholder"),
+    # ── Избранное: блоки
+    "favorites/image": C("T.FavIllustration", "Favorites", file=FAB, props={"Property 1": P("kind", {"Объявления": "ads", "Поиски": "searches", "Продавцы": "sellers", "Новости": "news"})}),
+    "favorites/vector": C("T.FavIllustration", "Favorites", file=FAB, props={"Property 1": P("kind", {"Ad": "ads", "Search": "searches", "Store": "sellers", "Novosti": "news"})}),
+    "favorites/badge": C("T.FavBadge", "Favorites", file=FAB, props={"Property 1": P("active", {"Default": False, "active": True})}),
+    "favorites/uvedomleniya": C("T.FavNotifications", "Favorites", file=FAB, props={"Notification": P("on", {"On": True, "off": False})}),
+    "favorites/empty-state": C("T.FavEmpty", "Favorites", file=FAB, props={"Show Button": P("button")}),
+    "favorites/table-cell-favourites": C("T.FavSearchCell", "Favorites", file=FAB, props={"notification": P("notification")}),
+    "favorites/favorite-search-item": C("T.FavSearchItem", "Favorites", file=FAB),
 }

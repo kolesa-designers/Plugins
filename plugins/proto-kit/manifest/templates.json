@@ -1417,7 +1417,26 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.MsgBotAvatar",
+      "implemented": true,
+      "file": "kit/src/templates/Messages/blocks.tsx",
+      "props": {
+       "Вид бота": {
+        "prop": "kind",
+        "map": {
+         "Kolesa": "kolesa",
+         "История авто": "car-history",
+         "Служба заобты": "support",
+         "Проверка отзывов": "reviews",
+         "Проверка объявлений": "ads-check",
+         "Подписка на поиск": "search",
+         "Мои объявления": "my-ads",
+         "Автокредит": "loan",
+         "Авто от колеса": "kolesa-auto",
+         "Выкуп": "buyout"
+        }
+       }
+      }
      }
     },
     {
@@ -1455,7 +1474,33 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.ChatBotMessage",
+      "implemented": true,
+      "file": "kit/src/templates/Messages/blocks.tsx",
+      "props": {
+       "Тип сообщения": {
+        "prop": "type",
+        "map": {
+         "Текст": "text",
+         "Объявление": "ad",
+         "Resale": "resale",
+         "Подборки": "selection",
+         "Кредит одобрен": "loan-approved"
+        }
+       },
+       "Image": {
+        "prop": "image"
+       },
+       "Заголовок": {
+        "prop": "title"
+       },
+       "Описание": {
+        "prop": "description"
+       }
+      },
+      "unsupported": [
+       "Тип сообщения8"
+      ]
      }
     },
     {
@@ -1492,7 +1537,29 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.MsgAvatar",
+      "implemented": true,
+      "file": "kit/src/templates/Messages/blocks.tsx",
+      "props": {
+       "Online": {
+        "prop": "online"
+       },
+       "State": {
+        "prop": "state",
+        "map": {
+         "Default": "default",
+         "Long tap": "long-tap",
+         "Select": "select"
+        }
+       },
+       "Тип сообщения": {
+        "prop": "type",
+        "map": {
+         "Бот": "bot",
+         "Сообщения": "messages"
+        }
+       }
+      }
      }
     },
     {
@@ -1522,7 +1589,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.MsgRight",
+      "implemented": true,
+      "file": "kit/src/templates/Messages/blocks.tsx",
+      "props": {
+       "статус": {
+        "prop": "status",
+        "map": {
+         "Непрочитанное": "unread",
+         "Закреплено": "pinned",
+         "None": "none"
+        }
+       }
+      }
      }
     },
     {
@@ -1552,7 +1631,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.ChatLoanCard",
+      "implemented": true,
+      "file": "kit/src/templates/Messages/blocks.tsx",
+      "props": {
+       "Одобрение от": {
+        "prop": "from",
+        "map": {
+         "частник": "private",
+         "resale": "resale",
+         "Одобрение": "booked"
+        }
+       }
+      }
      }
     },
     {
@@ -1581,7 +1672,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.ChatRow",
+      "implemented": true,
+      "file": "kit/src/templates/Messages/index.tsx",
+      "data": "c: ChatPreview (Сообщение=Чат-бот → verified, avatar бота)"
      }
     },
     {
@@ -1615,7 +1709,22 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.MessagesEmpty",
+      "implemented": true,
+      "file": "kit/src/templates/Messages/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "tab",
+        "map": {
+         "Основные": "main",
+         "Обмен": "exchange",
+         "Спам": "spam"
+        }
+       },
+       "Show Button": {
+        "prop": "button"
+       }
+      }
      }
     },
     {
@@ -1652,7 +1761,28 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.MsgPreview",
+      "implemented": true,
+      "file": "kit/src/templates/Messages/blocks.tsx",
+      "props": {
+       "Сообщение": {
+        "prop": "kind",
+        "map": {
+         "Text": "text",
+         "Photo": "photo",
+         "Audio": "audio",
+         "Geo": "geo",
+         "File": "file",
+         "Link": "link"
+        }
+       },
+       "2 строки": {
+        "prop": "twoLines"
+       },
+       "Непрочитанное": {
+        "prop": "read"
+       }
+      }
      }
     },
     {
@@ -1684,7 +1814,21 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PinnedAdPreview",
+      "implemented": true,
+      "file": "kit/src/templates/Messages/blocks.tsx",
+      "props": {
+       "В архиве": {
+        "prop": "archived"
+       },
+       "Тип объявления": {
+        "prop": "removed",
+        "map": {
+         "Default": false,
+         "removed": true
+        }
+       }
+      }
      }
     },
     {
@@ -1717,7 +1861,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.MsgButtons",
+      "implemented": true,
+      "file": "kit/src/templates/Messages/blocks.tsx",
+      "props": {
+       "кнопки": {
+        "prop": "type",
+        "map": {
+         "active": "active",
+         "no app": "no-app",
+         "2 кнопки": "two"
+        }
+       }
+      }
      }
     },
     {
@@ -1745,7 +1901,25 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.MsgAdMini",
+      "implemented": true,
+      "file": "kit/src/templates/Messages/blocks.tsx",
+      "props": {
+       "Show Line": {
+        "prop": "line"
+       },
+       "В архиве": {
+        "prop": "archived"
+       },
+       "Описание": {
+        "prop": "description",
+        "map": {
+         "true": "строка описания",
+         "false": "не передавать"
+        }
+       }
+      },
+      "data": "price={false} — без цены"
      }
     },
     {
@@ -1767,7 +1941,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.ChatFeed",
+      "implemented": true,
+      "file": "kit/src/templates/Messages/blocks.tsx",
+      "data": "warning, items"
      }
     },
     {
@@ -1789,7 +1966,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.MessagesTabs",
+      "implemented": true,
+      "file": "kit/src/templates/Messages/blocks.tsx"
      }
     },
     {
@@ -1811,7 +1990,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.ChatInput",
+      "implemented": true,
+      "file": "kit/src/templates/Messages/index.tsx",
+      "data": "placeholder"
      }
     },
     {
@@ -5137,7 +5319,20 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FavIllustration",
+      "implemented": true,
+      "file": "kit/src/templates/Favorites/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "kind",
+        "map": {
+         "Объявления": "ads",
+         "Поиски": "searches",
+         "Продавцы": "sellers",
+         "Новости": "news"
+        }
+       }
+      }
      }
     },
     {
@@ -5167,7 +5362,20 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FavIllustration",
+      "implemented": true,
+      "file": "kit/src/templates/Favorites/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "kind",
+        "map": {
+         "Ad": "ads",
+         "Search": "searches",
+         "Store": "sellers",
+         "Novosti": "news"
+        }
+       }
+      }
      }
     },
     {
@@ -5195,7 +5403,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FavBadge",
+      "implemented": true,
+      "file": "kit/src/templates/Favorites/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "active",
+        "map": {
+         "Default": false,
+         "active": true
+        }
+       }
+      }
      }
     },
     {
@@ -5223,7 +5442,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FavNotifications",
+      "implemented": true,
+      "file": "kit/src/templates/Favorites/blocks.tsx",
+      "props": {
+       "Notification": {
+        "prop": "on",
+        "map": {
+         "On": true,
+         "off": false
+        }
+       }
+      }
      }
     },
     {
@@ -5254,7 +5484,14 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FavEmpty",
+      "implemented": true,
+      "file": "kit/src/templates/Favorites/blocks.tsx",
+      "props": {
+       "Show Button": {
+        "prop": "button"
+       }
+      }
      }
     },
     {
@@ -5278,7 +5515,14 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FavSearchCell",
+      "implemented": true,
+      "file": "kit/src/templates/Favorites/blocks.tsx",
+      "props": {
+       "notification": {
+        "prop": "notification"
+       }
+      }
      }
     },
     {
@@ -5299,7 +5543,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FavSearchItem",
+      "implemented": true,
+      "file": "kit/src/templates/Favorites/blocks.tsx"
      }
     },
     {
