@@ -159,11 +159,13 @@ body {
 
 button { font: inherit; }
 
+/* Экран прототипа: по умолчанию на всю ширину и высоту окна, без рамки телефона и полей вокруг */
 .device {
-  width: 360px;
-  min-height: 760px;
-  margin: 24px auto;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
   background: var(--colors-back-layer2);
-  overflow: hidden;
+  overflow-x: hidden;
   position: relative;
 }
