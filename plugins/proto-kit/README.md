@@ -1,10 +1,11 @@
-# Прото-кит Kolesa DS
+# Prototype Kit — Kolesa DS
 
 Плагин Claude Code для дизайнеров: собирает кликабельный прототип из Figma-флоу, **переиспользуя готовые компоненты дизайн-системы**, а не верстая их каждый раз заново.
 
 ## Для дизайнера
 
 ### 1. Установить (один раз)
+В списке плагинов он называется **Prototype Kit** (технический id — `proto-kit`).
 Нужны Claude Code (десктоп, CLI или VS Code), подключённый Figma MCP и доступ к этому репозиторию на GitHub. В Claude Code выполни:
 ```
 /plugin marketplace add eclechenza/prototype-kit
