@@ -4536,7 +4536,25 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FilterBrand",
+      "implemented": true,
+      "file": "kit/src/templates/Filter/blocks.tsx",
+      "props": {
+       "Статус": {
+        "prop": "status",
+        "map": {
+         "Default": "empty",
+         "с поколением": "generation",
+         "Марка+модель": "brand"
+        }
+       },
+       "поколение": {
+        "prop": "showGeneration"
+       },
+       "ресейл button": {
+        "prop": "resaleButton"
+       }
+      }
      }
     },
     {
@@ -4566,7 +4584,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FilterBelowAvg",
+      "implemented": true,
+      "file": "kit/src/templates/Filter/blocks.tsx",
+      "props": {
+       "статус": {
+        "prop": "status",
+        "map": {
+         "Default": "default",
+         "Selected": "selected",
+         "от частных продавцов": "private"
+        }
+       }
+      }
      }
     },
     {
@@ -4594,7 +4624,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FilterExtendedResale",
+      "implemented": true,
+      "file": "kit/src/templates/Filter/blocks.tsx",
+      "props": {
+       "Расширенный": {
+        "prop": "open",
+        "map": {
+         "Скрыть": false,
+         "Показать": true
+        }
+       }
+      }
      }
     },
     {
@@ -4623,7 +4664,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FilterExtendedMoto",
+      "implemented": true,
+      "file": "kit/src/templates/Filter/blocks.tsx",
+      "props": {
+       "Расширенные": {
+        "prop": "open",
+        "map": {
+         "скрыть": false,
+         "Показать": true
+        }
+       }
+      }
      }
     },
     {
@@ -4651,7 +4703,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FilterResaleChips",
+      "implemented": true,
+      "file": "kit/src/templates/Filter/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "type",
+        "map": {
+         "Город": "city",
+         "Коробка/ кузов": "gearbox-body"
+        }
+       }
+      }
      }
     },
     {
@@ -4680,7 +4743,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FilterPriceChips",
+      "implemented": true,
+      "file": "kit/src/templates/Filter/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "skeleton",
+        "map": {
+         "Skeleton": true,
+         "Default": false
+        }
+       }
+      }
      }
     },
     {
@@ -4709,7 +4783,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FilterCredit",
+      "implemented": true,
+      "file": "kit/src/templates/Filter/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "selected",
+        "map": {
+         "Default": false,
+         "selected": true
+        }
+       }
+      }
      }
     },
     {
@@ -4738,7 +4823,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FilterHistory",
+      "implemented": true,
+      "file": "kit/src/templates/Filter/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "open",
+        "map": {
+         "Default": false,
+         "open": true
+        }
+       }
+      }
      }
     },
     {
@@ -4759,7 +4855,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FilterMonthlyDown",
+      "implemented": true,
+      "file": "kit/src/templates/Filter/blocks.tsx"
      }
     },
     {
@@ -4781,7 +4879,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FilterMotoHeader",
+      "implemented": true,
+      "file": "kit/src/templates/Filter/blocks.tsx",
+      "data": "region"
      }
     },
     {
@@ -4803,7 +4904,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FilterMotoBlock",
+      "implemented": true,
+      "file": "kit/src/templates/Filter/blocks.tsx"
      }
     },
     {
@@ -4825,7 +4928,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FilterKolesaAuto",
+      "implemented": true,
+      "file": "kit/src/templates/Filter/blocks.tsx"
      }
     },
     {
@@ -4847,7 +4952,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FilterYearPrice",
+      "implemented": true,
+      "file": "kit/src/templates/Filter/blocks.tsx"
      }
     },
     {
@@ -4869,7 +4976,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FilterCondition",
+      "implemented": true,
+      "file": "kit/src/templates/Filter/blocks.tsx",
+      "data": "region"
      }
     },
     {
@@ -4891,7 +5001,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FilterPrivate",
+      "implemented": true,
+      "file": "kit/src/templates/Filter/blocks.tsx"
      }
     },
     {
@@ -4913,7 +5025,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FilterSeparator",
+      "implemented": true,
+      "file": "kit/src/templates/Filter/blocks.tsx"
      }
     },
     {
@@ -4935,7 +5049,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FilterSticky",
+      "implemented": true,
+      "file": "kit/src/templates/Filter/blocks.tsx",
+      "data": "count"
      }
     },
     {

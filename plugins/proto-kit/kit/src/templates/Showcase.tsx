@@ -32,6 +32,22 @@ export default function TemplatesShowcase() {
         <Blk title="_add, banner / text" wrap="tpl-home"><div style={{ display: 'grid', gap: 8, padding: '8px 0', background: '#f3f6f8' }}><T.HomeAd /><T.HomeAd type="text" /></div></Blk>
         <Blk title="_нет интернета, IOS / Android" wrap="tpl-home"><T.HomeOffline platform="ios" /><T.HomeOffline /></Blk>
       </div>
+      <h2 className="sc-h">Блоки фильтра · filter/*</h2>
+      <div className="tplsc__row">
+        <Blk title="_Состояние" wrap="tpl-filter"><T.FilterCondition /></Blk>
+        <Blk title="_Марка/модель/поколение: Марка+модель / с поколением / Default" wrap="tpl-filter"><T.FilterBrand status="empty" /><T.FilterBrand /><T.FilterBrand status="generation" /></Blk>
+        <Blk title="_Год/цена/кредит" wrap="tpl-filter"><T.FilterYearPrice /></Blk>
+        <Blk title="_доступны в кредит, selected" wrap="tpl-filter"><div className="st tpl-filter__block"><T.FilterCredit selected /></div></Blk>
+        <Blk title="_Ниже средней цены: Default / Selected / частные" wrap="tpl-filter"><T.FilterBelowAvg /><T.FilterBelowAvg status="selected" /><T.FilterBelowAvg status="private" /></Blk>
+        <Blk title="_Чипсы: Default / Skeleton" wrap="tpl-filter"><div className="st tpl-filter__block"><T.FilterPriceChips /><T.FilterPriceChips skeleton /></div></Blk>
+        <Blk title="_История авто / расширенные, open" wrap="tpl-filter"><T.FilterHistory open /></Blk>
+        <Blk title="_Расширенные фильтры_Ресейл, Показать" wrap="tpl-filter"><T.FilterExtendedResale open /></Blk>
+        <Blk title="_Расширенные фильтры_мотоциклы, Показать" wrap="tpl-filter"><T.FilterExtendedMoto open /></Blk>
+        <Blk title="_Авто от Kolesa.kz + _Частники/ Растоможка" wrap="tpl-filter"><T.FilterKolesaAuto /><T.FilterSeparator /><T.FilterPrivate /></Blk>
+        <Blk title="_Чипсы-ресейл: Город / Коробка, кузов" wrap="tpl-filter"><T.FilterResaleChips /><T.FilterSeparator /><T.FilterResaleChips type="gearbox-body" /></Blk>
+        <Blk title="_Мотоциклы + _Блок" wrap="tpl-filter"><T.FilterMotoHeader /><T.FilterSeparator /><T.FilterMotoBlock /></Blk>
+        <Blk title="_Sticked" wrap="tpl-filter"><T.FilterSticky /></Blk>
+      </div>
       <h2 className="sc-h">Выдача и разделы · listing/*</h2>
       <div className="tplsc__row">
         <Item title="Раздел Машины (Хотлистинг)"><T.Listing /></Item>

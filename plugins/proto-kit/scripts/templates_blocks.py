@@ -26,6 +26,7 @@ def P(prop, mapping=None):
 AD = "Ad"
 ADB = "kit/src/templates/Ad/blocks.tsx"
 SC = "kit/src/steppe/Card/index.tsx"
+FB = "kit/src/templates/Filter/blocks.tsx"
 
 BY_ID = {
     # ── Страница объявления: экраны
@@ -144,4 +145,23 @@ BY_ID = {
     "home/add": C("T.HomeAd", "Home", props={"Property 1": P("type", {"banner": "banner", "text": "text"})}),
     "home/kredit": C("T.HomeCreditBanner", "Home", props={"Property 1": P("lang", {"ru": "ru", "kz": "kz", "eng": "eng"})}),
     "home/net-interneta-snizhenie-tseny": C("T.HomePriceDrop", "Home"),
+    # ── Фильтр: блоки (kit/src/templates/Filter/blocks.tsx)
+    "filter/marka-model-pokolenie": C("T.FilterBrand", "Filter", file=FB, props={"Статус": P("status", {"Default": "empty", "с поколением": "generation", "Марка+модель": "brand"}),
+        "поколение": P("showGeneration"), "ресейл button": P("resaleButton")}),
+    "filter/nizhe-sredney-tseny-chastnye-prodavtsy": C("T.FilterBelowAvg", "Filter", file=FB, props={"статус": P("status", {"Default": "default", "Selected": "selected", "от частных продавцов": "private"})}),
+    "filter/rasshirennye-filtry-reseyl": C("T.FilterExtendedResale", "Filter", file=FB, props={"Расширенный": P("open", {"Скрыть": False, "Показать": True})}),
+    "filter/rasshirennye-filtry-mototsikly": C("T.FilterExtendedMoto", "Filter", file=FB, props={"Расширенные": P("open", {"скрыть": False, "Показать": True})}),
+    "filter/chipsy-reseyl": C("T.FilterResaleChips", "Filter", file=FB, props={"Property 1": P("type", {"Город": "city", "Коробка/ кузов": "gearbox-body"})}),
+    "filter/chipsy": C("T.FilterPriceChips", "Filter", file=FB, props={"Property 1": P("skeleton", {"Skeleton": True, "Default": False})}),
+    "filter/dostupny-v-kredit": C("T.FilterCredit", "Filter", file=FB, props={"Property 1": P("selected", {"Default": False, "selected": True})}),
+    "filter/istoriya-avto-rasshirennye": C("T.FilterHistory", "Filter", file=FB, props={"Property 1": P("open", {"Default": False, "open": True})}),
+    "filter/ezhemesyachnyy-pervonachalnyy": C("T.FilterMonthlyDown", "Filter", file=FB),
+    "filter/mototsikly": C("T.FilterMotoHeader", "Filter", file=FB, data="region"),
+    "filter/blok": C("T.FilterMotoBlock", "Filter", file=FB),
+    "filter/avto-ot-kolesa-kz": C("T.FilterKolesaAuto", "Filter", file=FB),
+    "filter/god-tsena-kredit": C("T.FilterYearPrice", "Filter", file=FB),
+    "filter/sostoyanie": C("T.FilterCondition", "Filter", file=FB, data="region"),
+    "filter/chastniki-rastomozhka": C("T.FilterPrivate", "Filter", file=FB),
+    "filter/separator": C("T.FilterSeparator", "Filter", file=FB),
+    "filter/sticked": C("T.FilterSticky", "Filter", file=FB, data="count"),
 }
