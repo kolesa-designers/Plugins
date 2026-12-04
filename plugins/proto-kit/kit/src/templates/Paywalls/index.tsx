@@ -26,7 +26,7 @@ const periods = ['30 дней / 60 ТОПов', '15 дней / 30 ТОПов', '
 const tierLabel: Record<PaywallTier, string> = { start: 'Start', gold: 'Gold', premium: 'Premium' }
 
 /** Мокап карточки объявления на герое пейвола: Start — одно фото, Gold — два, Premium — большое фото и кнопки. */
-function TierMock({ tier }: { tier: PaywallTier }) {
+export function TierMock({ tier }: { tier: PaywallTier }) {
   const ghost = <div className="tpl-pw__ghost"><span>Марка, модель</span><b>20 000 000 ₸</b></div>
   return (
     <div className="tpl-pw__phone">
@@ -89,31 +89,67 @@ export function Paywall({ tier: tierProp, options, title = 'Сделайте о�
 
 export interface PaywallCabinetProps { onBack?: () => void; onBuy?: (id: string) => void; autoRenew?: boolean }
 
+const lkTops: [string, string][] = [['30 дней / 60 ТОПов', '4 раза в день вверху поиска'], ['15 дней / 30 ТОПов', '2 раза в день вверху поиска'],
+  ['7 дней / 14 ТОПов', '2 раза в день вверху поиска'], ['1 день / 2 ТОПа', '2 раза в неделю вверху поиска']]
+
+/** _item (Пейвол в ЛК) — строка услуги: название, подпись, кнопка цены (Separator — линия сверху) */
+export function PaywallLkItem({ title = '30 дней / 60 ТОПов', subtitle = '4 раза в день вверху поиска', price = '100 ₸', icon, separator, onBuy }: {
+  title?: string; subtitle?: string; price?: string; icon?: { name: string; color: string }; separator?: boolean; onBuy?: () => void
+}) {
+  return (
+    <div className={`tpl-pwl__item${separator ? ' tpl-pwl__item--sep' : ''}`}>
+      {icon && <Steppe.Icon name={icon.name} size={20} color={icon.color} />}
+      <div><b>{title}</b><span>{subtitle}</span></div><Steppe.Button label={price} size="s" onClick={onBuy} />
+    </div>
+  )
+}
+
+/** _TOP — группа пакетов ТОП (булево «7 дней / 14 топов») */
+export function PaywallLkTop({ sevenDays = true, onBuy }: { sevenDays?: boolean; onBuy?: (id: string) => void }) {
+  return <div className="st tpl-pwl__group">{lkTops.filter((_, i) => sevenDays || i !== 2).map(([t, s], i) => <PaywallLkItem key={t} title={t} subtitle={s} separator={i > 0} onBuy={() => onBuy?.('top-' + i)} />)}</div>
+}
+
+/** _3 in 1 — акция «VIP + В горячие + ТОП» */
+export function PaywallLk3in1({ onBuy }: { onBuy?: () => void }) {
+  return (
+    <div className="st tpl-pwl__promo">
+      <div className="tpl-pwl__promohead">
+        <span className="tpl-pwl__icons"><Steppe.Icon name="round-crown" size={18} /><Steppe.Icon name="round-top" size={18} /><Steppe.Icon name="round-fire" size={18} /></span>
+        <b>VIP + В горячие + ТОП</b><span className="tpl-pwl__off">-90%</span>
+      </div>
+      <div className="tpl-pwl__promosub"><span className="tpl-pwl__tag">Акция</span>150 ₸ за три услуги на 72 часа</div>
+      <Steppe.Button label="Подключить три услуги за 150" size="s" color="yellow" fill onClick={onBuy} />
+    </div>
+  )
+}
+
+/** _VIP and Hot — «Стать VIP на 3 дня», «Отправить в горячие» */
+export function PaywallLkVipHot({ onBuy }: { onBuy?: (id: string) => void }) {
+  return (
+    <div className="st tpl-pwl__group">
+      <PaywallLkItem icon={{ name: 'round-crown', color: '#f04438' }} title="Стать VIP на 3 дня" subtitle="Выше и заметнее всех" onBuy={() => onBuy?.('vip')} />
+      <PaywallLkItem icon={{ name: 'round-fire', color: '#f04438' }} title="Отправить в горячие" subtitle="На главной Kolesa.kz" separator onBuy={() => onBuy?.('hot')} />
+    </div>
+  )
+}
+
+/** _Auto — автопродление с тумблером */
+export function PaywallLkAuto({ on = false, price = '210 ₸', onChange }: { on?: boolean; price?: string; onChange?: (v: boolean) => void }) {
+  return (
+    <div className="st tpl-pwl__group">
+      <div className="tpl-pwl__item"><Steppe.Icon name="round-extend" size={20} color="var(--st-accent-default)" /><div><b>Автопродление за {price}</b><span>Объявление будет продлеваться каждые 7 дней</span></div><Steppe.Toggle selected={on} onChange={onChange} /></div>
+    </div>
+  )
+}
+
 /** Шаблон «Пейвол _ лк» — услуги продвижения из кабинета (Steppe). */
 export function PaywallCabinet({ onBack, onBuy, autoRenew = false }: PaywallCabinetProps) {
-  const tops: [string, string][] = [['30 дней / 60 ТОПов', '4 раза в день вверху поиска'], ['15 дней / 30 ТОПов', '2 раза в день вверху поиска'],
-    ['7 дней / 14 ТОПов', '2 раза в день вверху поиска'], ['1 день / 2 ТОПа', '2 раза в неделю вверху поиска']]
-  const price = (id: string) => <Steppe.Button label="100 ₸" size="s" onClick={() => onBuy?.(id)} />
   return (
     <ScreenFrame className="st tpl-pwl" top={<Steppe.NavigationBar title="Рекламируйте объявление" onNavigation={onBack} />}>
-      <div className="tpl-pwl__group">
-        {tops.map(([t, s], i) => <div key={i} className="tpl-pwl__item"><div><b>{t}</b><span>{s}</span></div>{price('top-' + i)}</div>)}
-      </div>
-      <div className="tpl-pwl__promo">
-        <div className="tpl-pwl__promohead">
-          <span className="tpl-pwl__icons"><Steppe.Icon name="round-crown" size={18} /><Steppe.Icon name="round-top" size={18} /><Steppe.Icon name="round-fire" size={18} /></span>
-          <b>VIP + В горячие + ТОП</b><span className="tpl-pwl__off">-90%</span>
-        </div>
-        <div className="tpl-pwl__promosub"><span className="tpl-pwl__tag">Акция</span>150 ₸ за три услуги на 72 часа</div>
-        <Steppe.Button label="Подключить три услуги за 150" size="s" color="yellow" fill onClick={() => onBuy?.('combo')} />
-      </div>
-      <div className="tpl-pwl__group">
-        <div className="tpl-pwl__item"><Steppe.Icon name="round-crown" size={20} color="#f04438" /><div><b>Стать VIP на 3 дня</b><span>Выше и заметнее всех</span></div>{price('vip')}</div>
-        <div className="tpl-pwl__item"><Steppe.Icon name="round-fire" size={20} color="#f04438" /><div><b>Отправить в горячие</b><span>На главной Kolesa.kz</span></div>{price('hot')}</div>
-      </div>
-      <div className="tpl-pwl__group">
-        <div className="tpl-pwl__item"><Steppe.Icon name="round-extend" size={20} color="var(--st-accent-default)" /><div><b>Автопродление за 210 ₸</b><span>Объявление будет продлеваться каждые 7 дней</span></div><Steppe.Toggle selected={autoRenew} /></div>
-      </div>
+      <PaywallLkTop onBuy={onBuy} />
+      <PaywallLk3in1 onBuy={() => onBuy?.('combo')} />
+      <PaywallLkVipHot onBuy={onBuy} />
+      <PaywallLkAuto on={autoRenew} />
     </ScreenFrame>
   )
 }
@@ -137,32 +173,39 @@ export function OverLimit({ price = '500 ₸', onClose, onDiscount, onPay, onMor
 
 export interface CabinetOfferProps { onBack?: () => void; onClose?: () => void; onChoose?: (type: 'seller' | 'dealer') => void }
 
-/** Шаблон «Выбор кабинета» — предложения для профессионалов (карусель карточек Продавец / Дилер). */
-export function CabinetOffer({ onBack, onClose, onChoose }: CabinetOfferProps) {
-  const cards = [
+const offerCards = [
     { id: 'seller' as const, icon: 'cars-history', name: 'Продавец', price: '480 ₸', hint: 'Рекомендуется тем, у кого до 10 объявлений',
       perks: [<><b>Сброс счетчика</b> просмотров</>, <>Публикация объявлений на <b>59% дешевле</b></>], note: 'Цена без кабинета Продавца — 500 ₸', cta: 'Стать Продавцом' },
     { id: 'dealer' as const, icon: 'round-crown', name: 'Дилер', price: '305 ₸', hint: 'Рекомендуется тем, у кого больше 10 объявлений',
       perks: [<>Узнаваемость бренда <span className="tpl-co__chip">От дилера</span></>, <>Подробная статистика</>, <>Кабинет с расширенными функциями</>], link: 'Больше преимуществ', cta: 'Стать Дилером' },
-  ]
+]
+
+/** _Card (Сверхлимит) — карточка предложения кабинета: Продавец (Frame 27299) | Дилер (Frame 27306) */
+export function CabinetOfferCard({ type = 'seller', onChoose }: { type?: 'seller' | 'dealer'; onChoose?: (type: 'seller' | 'dealer') => void }) {
+  const c = offerCards.find((x) => x.id === type)!
+  return (
+    <div className="tpl-co__card">
+      <div className="tpl-co__head">
+        <Steppe.Icon name={c.icon} size={24} color="var(--st-accent-default)" />
+        <b>{c.name}</b>
+        <span className="tpl-co__price"><b>{c.price}</b><small>за объявление</small></span>
+      </div>
+      <p className="tpl-co__hint">{c.hint}</p>
+      <ul>{c.perks.map((p, i) => <li key={i}><Steppe.Icon name="checkmark" size={16} color="#2fb344" /><span>{p}</span></li>)}</ul>
+      {c.note && <p className="tpl-co__hint">{c.note}</p>}
+      {c.link && <span className="tpl-co__link">{c.link}</span>}
+      <div className="tpl-co__cta"><Steppe.Button label={c.cta} size="l" fill onClick={() => onChoose?.(c.id)} /></div>
+    </div>
+  )
+}
+
+/** Шаблон «Выбор кабинета» — предложения для профессионалов (карусель карточек Продавец / Дилер). */
+export function CabinetOffer({ onBack, onClose, onChoose }: CabinetOfferProps) {
   return (
     <ScreenFrame className="st tpl-co" top={<Steppe.NavigationBar title="" separator={false} onNavigation={onBack} right={{ link: 'Закрыть', onClick: onClose }} />}>
       <h2 className="tpl-co__title">Предложения для профессионалов:</h2>
       <div className="tpl-co__cards">
-        {cards.map(c => (
-          <div key={c.id} className="tpl-co__card">
-            <div className="tpl-co__head">
-              <Steppe.Icon name={c.icon} size={24} color="var(--st-accent-default)" />
-              <b>{c.name}</b>
-              <span className="tpl-co__price"><b>{c.price}</b><small>за объявление</small></span>
-            </div>
-            <p className="tpl-co__hint">{c.hint}</p>
-            <ul>{c.perks.map((p, i) => <li key={i}><Steppe.Icon name="checkmark" size={16} color="#2fb344" /><span>{p}</span></li>)}</ul>
-            {c.note && <p className="tpl-co__hint">{c.note}</p>}
-            {c.link && <span className="tpl-co__link">{c.link}</span>}
-            <div className="tpl-co__cta"><Steppe.Button label={c.cta} size="l" fill onClick={() => onChoose?.(c.id)} /></div>
-          </div>
-        ))}
+        {offerCards.map(c => <CabinetOfferCard key={c.id} type={c.id} onChoose={onChoose} />)}
       </div>
       <p className="tpl-co__terms">Публикуя объявление,<br />вы соглашаетесь <span>с условиями</span></p>
     </ScreenFrame>
@@ -195,3 +238,5 @@ export function PublishCabinet({ type = 'seller', ad = { title: 'Hyundai Accent'
     </ScreenFrame>
   )
 }
+
+export * from './blocks'

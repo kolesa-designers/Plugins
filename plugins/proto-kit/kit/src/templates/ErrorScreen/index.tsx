@@ -51,3 +51,9 @@ export function ErrorScreen({ type = 'no-internet', title, text, button = 'Об�
     </ScreenFrame>
   )
 }
+
+/** _Тип ошибки — тело экрана ошибки: иллюстрация, заголовок, текст (State Нет интернета | 500 | 404 | 403; Adaptive-space — растянуть по высоте) */
+export function ErrorContent({ type = 'no-internet', title, text, adaptive }: { type?: ErrorType; title?: string; text?: string; adaptive?: boolean }) {
+  const e = errorTexts[type]
+  return <div className={`st tpl-err tpl-res${adaptive ? ' tpl-res--fill' : ''}`}><div className="tpl-err__body"><img src={e.image} alt="" width={186} /><h2>{title ?? e.title}</h2><p>{text ?? e.text}</p></div></div>
+}

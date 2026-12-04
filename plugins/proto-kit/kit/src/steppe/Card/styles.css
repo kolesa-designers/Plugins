@@ -43,9 +43,15 @@
   border-top: 1px solid var(--st-stroke-neutral-muted);
 }
 .st-card__meta { flex: 1; display: flex; gap: 12px; font: var(--st-caption-lh18); color: var(--st-fg-muted); }
+.st-card__meta > * { white-space: nowrap; }
 .st-card__stat { display: inline-flex; align-items: center; gap: 4px; }
 .st-card__promo { display: flex; }
-.st-card__promo span { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid #fff; margin-left: -6px; }
+.st-card__promo { gap: 2px; }
+.st-card__down { display: inline-flex; align-items: center; gap: 4px; padding: 8px; border-radius: 8px; }
+.st-card__down--gray { background: var(--st-neutral-container-default); }
+.st-card__params b { font-weight: 500; }
+.st-card__labels--gray { padding: 8px 16px; background: var(--st-neutral-container-default); }
+.st-card__labels--gray .st-card__label--history { background: var(--st-bg-page-primary); }
 
 .st-card--skeleton { height: 253px; padding: 16px; gap: 12px; cursor: default; }
 .st-card--skeleton span { display: block; border-radius: 8px; background: var(--st-neutral-container-default); }
@@ -69,3 +75,6 @@
 .st-ccard__monthly-amount { height: 18px; padding: 0 4px; border-radius: 4px; background: var(--st-alt-accent-default); color: var(--st-alt-accent-on-alt-accent); font: var(--st-caption-lh18); }
 .st-ccard__monthly-term { font: var(--st-caption-2); color: var(--st-fg-muted); }
 .st-ccard__desc { font: var(--st-caption-lh18); color: var(--st-fg-muted); }
+.st-card__ph--car { display: flex; align-items: center; justify-content: center; background: #f2f5f8; }
+.st-card__top { width: 360px; overflow: hidden; padding: 4px 0; background: #fff; }
+.st-card__gallery--static { overflow: visible; transition: transform .2s; }

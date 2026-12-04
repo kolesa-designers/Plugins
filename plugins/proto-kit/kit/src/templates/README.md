@@ -42,10 +42,19 @@ import * as T from './templates'
 | Акция на продвижение | `promo/promo-sheet` | `T.PromoSheet` | — |
 | Подписка Kolesa Plus | `kolesa-plus/podpiska-kolesa-plus` | `T.KolesaPlus` | Plus active → `active`; Button → `button` |
 | Преимущества Plus | `kolesa-plus/bottom-sheet-preimushestva` | `T.PlusFeatureSheet` | вид → `feature`; Button → `button` |
+| ЛК iOS / Мои объявления iOS | `cabinet/lk-ios`, `cabinet/moi-obyavleniya-ios` | `T.CabinetIOS`, `T.MyAdsIOS` | Resale баннер → `resaleBanner`; Chapter → `chapter` |
+| Листинг (разделы) | `listing/*` | `T.Listing` | Chapter → `preset`, `results`, `state` |
+| Bottom sheet layout | `bottom-sheets/bottom-sheet-layout` | `T.BottomSheetLayout` | Выравнивание → `align`; Тип изображения → `image`; Carousel, Close icon |
+| Баннер | `banners/banner` | `T.Banner` | Brand Label Top, Content Absolute, Illustration Size |
+| Онбординг _Screen | `onboarding/screen` | `T.OnboardingScreen` | State → `state`; Language → `lang` |
+
+### Блоки и саб-компоненты
+
+Каждый блок шаблона (`_Header`, `_Card`, `_Tabs`, `Кнопки`…) — отдельный компонент, из них же собраны экраны. Файлы `blocks.tsx` в папках шаблонов (Cabinet, Filter, Home, Messages, Favorites, Paywalls, Monetization, Gallery, Auth, SuccessPosting) и новые папки BottomSheets, Banners. Точное соответствие «id каталога → компонент и пропсы» — в `manifest/templates.json` (`code.component`, `code.props`); все блоки видны на витрине `/#kit-templates`. Части карточки объявления (`_Top content`, `_Image`, `_Labels`…) — в `Steppe.Card*`.
 
 - Данные из макета подставлены по умолчанию; тексты, карточки и блоки меняются пропами.
 - Фото объявлений в Templates — заглушки, в шаблонах тоже заглушки (передай свои через пропсы `photos`, `image`).
 - Иллюстрации категорий и баннеров выгружены из Figma в `assets/`.
 - Шаблоны собраны из той ДС, что и в Figma: Главная — новая ДС (+ кнопки Steppe в промо-блоках), остальные — Steppe.
 - Витрина: `/#kit-templates`. Полный список шаблонов и что уже свёрстано — `manifest/templates.json` (`code.implemented`).
-- Отличия от макета: в «Избранных» карточки объявлений — актуальная `Steppe.Card` (в Figma устаревшие «_Карточки объявления OLD»); в «Авторизации» нет системной клавиатуры; в «ЛК» карточка объявления кабинета свёрстана локально (в Steppe её нет), фото — заглушки.
+- Отличия от макета: в «Избранных» карточки объявлений — актуальная `Steppe.Card` (в Figma устаревшие «_Карточки объявления OLD»); в «Авторизации» системная клавиатура — упрощённый `T.AuthKeyboard`; карточка объявления кабинета — `T.MyAdIOSCard` (`platform="android"` для ЛК Android), фото — заглушки.

@@ -74,3 +74,4 @@ export function Auth({ step = 'start', phone: phone0, password: pass0, resendIn 
     </ScreenFrame>
   )
 }
+export * from './blocks'

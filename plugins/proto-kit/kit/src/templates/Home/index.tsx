@@ -118,35 +118,41 @@ function Categories({ items, carousel, onCategory, skeleton }: { items: HomeCate
   )
 }
 
-function LoanBanner({ onClick }: { onClick?: () => void }) {
+/** сar loan — «Вам одобрен Автокредит» (State Default | Recording) */
+export function HomeLoanBanner({ state = 'default', onClick }: { state?: 'default' | 'recording'; onClick?: () => void }) {
+  const rec = state === 'recording'
   return (
     <div className="tpl-home__loan" onClick={onClick} role={onClick ? 'button' : undefined}>
       <div className="tpl-home__loan-head">
         <div>
-          <div className="tpl-home__loan-title">Вам одобрен Автокредит</div>
-          <div className="tpl-home__loan-text">Запишитесь в отделение Kolesa.kz до 30 ноября для оформления</div>
+          <div className="tpl-home__loan-title">{rec ? 'Вы записаны в отделение Kolesa.kz' : 'Вам одобрен Автокредит'}</div>
+          <div className="tpl-home__loan-text">{rec ? 'Подойдите с продавцом в отделение Kolesa.kz: 30 ноября, 12:00' : 'Запишитесь в отделение Kolesa.kz до 30 ноября для оформления сделки'}</div>
         </div>
         <Icon name="chevron-right" size={24} color="#b2b8c6" />
       </div>
-      <StepBar completed={1} icons={['checkmark', 'calendar-clock-fill', 'maps-point']} />
+      <StepBar completed={rec ? 2 : 1} icons={['checkmark', 'calendar-clock-fill', 'maps-point']} />
     </div>
   )
 }
+const LoanBanner = HomeLoanBanner
 
-function Promo({ onClick }: { onClick?: () => void }) {
+/** _Promo — своё объявление «Увеличить просмотры» (cостояние photo | no photo) */
+export function HomePromo({ photo = true, title = 'Hyundai Accent', price = '7 831 461 ₸', views = '9 просмотров', image, onClick }: { photo?: boolean; title?: string; price?: string; views?: string; image?: string; onClick?: () => void }) {
   return (
-    <div className="tpl-home__promo">
-      <Photo height={204} />
+    <div className={`tpl-home__promo${photo ? '' : ' tpl-home__promo--nophoto'}`}>
+      {photo && <Photo src={image} height={204} />}
       <div className="tpl-home__promo-content">
-        <div className="tpl-home__promo-title">Hyundai Accent</div>
-        <div className="tpl-home__promo-line"><span>7 831 461 ₸</span><span>•</span><span>9 просмотров</span></div>
+        <div className="tpl-home__promo-title">{title}</div>
+        <div className="tpl-home__promo-line"><span>{price}</span><span>•</span><span>{views}</span></div>
         <div className="st tpl-home__promo-btn"><Steppe.Button label="Увеличить просмотры" size="m" color="white" fill onClick={onClick} /></div>
       </div>
     </div>
   )
 }
+const Promo = HomePromo
 
-function PriceDrop({ onClick }: { onClick?: () => void }) {
+/** _снижение цены — тултип «Продавец снизил цену авто» */
+export function HomePriceDrop({ onClick }: { onClick?: () => void }) {
   return (
     <div className="tpl-home__tip">
       <div className="tpl-home__tip-box">
@@ -181,16 +187,70 @@ function Recommendations({ items }: { items: HomeRecommendation[] }) {
   )
 }
 
-function Podborka({ onClick }: { onClick?: () => void }) {
+const podborkaTexts = {
+  ru: ['Подборка с Историей авто', 'ДТП, утильсбор, юридическая чистота — узнайте всё перед покупкой', 'Перейти к подборке'],
+  kz: ['Көлік тарихы бар топтама', 'ЖКО, утиль алымы, заң тұрғысынан тазалығы – сатып алмай тұрып біліңіз', 'Топтамаға өту'],
+  eng: ['Selection with vehicle history', 'Accidents, utilization fee, and legal status — find out everything before buying', 'Go to selection'],
+}
+export type HomeLang = 'ru' | 'kz' | 'eng'
+/** _Podborka — «Подборка с Историей авто» (ru | kz | eng) */
+export function HomePodborka({ lang = 'ru', onClick }: { lang?: HomeLang; onClick?: () => void }) {
+  const [t, d, b] = podborkaTexts[lang]
   return (
     <Island className="tpl-home__pad">
       <div className="tpl-home__podborka st">
-        <div className="tpl-home__podborka-title">Подборка с Историей авто</div>
-        <div className="tpl-home__podborka-text">ДТП, утильсбор, юридическая чистота — узнайте всё перед покупкой</div>
-        <Steppe.Button label="Перейти к подборке" size="m" onClick={onClick} />
+        <div className="tpl-home__podborka-title">{t}</div>
+        <div className="tpl-home__podborka-text">{d}</div>
+        <Steppe.Button label={b} size="m" onClick={onClick} />
         <img className="tpl-home__podborka-ill" src={clipboard} alt="" />
       </div>
     </Island>
+  )
+}
+const Podborka = HomePodborka
+
+const creditTexts = { ru: ['Купить авто в кредит', 'Одобрение за 1 минуту', 'Выбрать авто'], kz: ['Несиеге көлік алу', '1 минутада мақұлдау', 'Көлік таңдау'], eng: ['Buy a car on credit', 'Approval in 1 minute', 'Choose a car'] }
+/** _kredit — баннер «Купить авто в кредит» (ru | kz | eng) */
+export function HomeCreditBanner({ lang = 'ru', image, onClick }: { lang?: HomeLang; image?: string; onClick?: () => void }) {
+  const [t, d, b] = creditTexts[lang]
+  return (
+    <div className="st tpl-home__credit">
+      <div className="tpl-home__credit-text"><b>{t}</b><span>{d}</span><Steppe.Button label={b} size="s" color="white" onClick={onClick} /></div>
+      <span className="tpl-home__credit-pct" aria-hidden>%</span>
+      {image ? <img className="tpl-home__credit-car" src={image} alt="" /> : <Photo className="tpl-home__credit-car" width={150} height={70} radius={8} />}
+    </div>
+  )
+}
+
+/** _add — рекламный блок (banner — крупный баннер с кнопкой «Открыть», text — объявление-тизер «Реклама») */
+export function HomeAd({ type = 'banner', image }: { type?: 'banner' | 'text'; image?: string }) {
+  if (type === 'text') {
+    return (
+      <div className="tpl-home__adtext">
+        <div className="tpl-home__adtext-title">Chery Arrizo 8 от 91 513 тг/мес<Icon name="menu-point-vertical" size={20} color="#b2b8c6" /></div>
+        <div className="tpl-home__adtext-row"><Photo src={image} width={162} height={110} radius={6} /><div><span>Первоначальный взнос 0% и выгода 1 000 000 тенге на Chery Arizzo</span><small>Chery.kz</small></div></div>
+        <div className="tpl-home__adtext-foot"><i>Реклама</i><a>Перейти на сайт</a></div>
+      </div>
+    )
+  }
+  return (
+    <div className="tpl-home__adbanner">
+      <Photo src={image} height={172} />
+      <b>Исключительный уровень стандартного оснащения</b>
+      <div className="tpl-home__adbanner-foot"><span>TOYOTA</span><a>Открыть <Icon name="chevron-right" size={16} /></a></div>
+    </div>
+  )
+}
+
+/** _нет интернета — ошибка блока (Платформа IOS: «Что-то пошло не так» + кнопка; Android: текст и ссылка) */
+export function HomeOffline({ platform = 'android', onRetry }: { platform?: 'ios' | 'android'; onRetry?: () => void }) {
+  return platform === 'ios' ? (
+    <div className="st tpl-home__offline tpl-home__offline--ios">
+      <Icon name="update" size={28} /><span>Что-то пошло не так</span>
+      <div style={{ width: "100%" }}><Steppe.Button label="Попробовать снова" size="m" fill onClick={onRetry} /></div>
+    </div>
+  ) : (
+    <div className="tpl-home__offline"><span>Нет подключения к интернету</span><button type="button" onClick={onRetry}>Попробовать снова</button></div>
   )
 }
 
@@ -238,7 +298,7 @@ export function Home({
         {loanBanner && <LoanBanner onClick={onLoan} />}
         {card(0)}{card(1)}
         {mtzPromo && <Promo onClick={onPromo} />}
-        {priceDrop && <PriceDrop onClick={onPriceDrop} />}
+        {priceDrop && <HomePriceDrop onClick={onPriceDrop} />}
         {card(2)}
         <Recommendations items={recommendations} />
         <Podborka onClick={onPodborka} />

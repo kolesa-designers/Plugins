@@ -10,3 +10,9 @@
 .tpl-filter__sticky { background: #fff; box-shadow: 0 -1px 0 var(--st-stroke-neutral-soft); }
 .tpl-filter__show { padding-bottom: 16px; }
 .tpl-filter .st-chips { padding: 4px 16px 8px; }
+
+/* Блоки фильтра */
+.tpl-filter__more { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 12px 16px; color: var(--st-accent-default); font: var(--st-type-body-1-regular); }
+.tpl-filter__chips-sk { display: flex; flex-wrap: wrap; gap: 8px; }
+.tpl-filter__chips-sk span { width: 118px; height: 36px; border-radius: 18px; background: var(--st-neutral-container-default); }
+.tpl-filter__sep { height: 8px; background: var(--st-neutral-container-default); }

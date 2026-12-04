@@ -13,4 +13,6 @@
 .tplsc__item { margin: 0; flex: none; }
 .tplsc__item figcaption { font: 500 13px/20px system-ui, sans-serif; color: #666; margin-bottom: 8px; }
 .tplsc__frame { width: 360px; height: 760px; overflow-y: auto; border-radius: 16px; box-shadow: 0 0 0 1px #e4e8ee; }
+.tplsc__frame--block { height: auto; max-height: 760px; background: #fff; }
 .tplsc__frame:has(.tpl-gal--h) { width: 812px; height: 360px; }
+.tplsc__frame:has(.tpl-ios:not(.tpl-ios--card)) { width: 375px; }

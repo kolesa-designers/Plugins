@@ -1,6 +1,6 @@
 {
  "$schema_version": 1,
- "generatedAt": "2026-12-03",
+ "generatedAt": "2026-12-04",
  "about": "Каталог шаблонов экранов (Templates). Отдельный слой поверх ДС: шаблоны собраны из компонентов Steppe и новой ДС. Ищи по sections[].synonyms, flows[] и templates[].name; вставка в Figma — по figma.key (опубликованная библиотека), в прототипе — code.component.",
  "matching": {
   "rule": "Ключ = ключ набора (COMPONENT_SET), если мастер инстанса — вариант, иначе ключ компонента. Сначала ищи в templates[].figma.key, потом в манифестах ДС.",
@@ -687,7 +687,18 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.HomeOffline",
+      "implemented": true,
+      "file": "kit/src/templates/Home/index.tsx",
+      "props": {
+       "Платформа": {
+        "prop": "platform",
+        "map": {
+         "IOS": "ios",
+         "Android": "android"
+        }
+       }
+      }
      }
     },
     {
@@ -716,7 +727,18 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.HomePromo",
+      "implemented": true,
+      "file": "kit/src/templates/Home/index.tsx",
+      "props": {
+       "cостояние": {
+        "prop": "photo",
+        "map": {
+         "photo": true,
+         "no photo": false
+        }
+       }
+      }
      }
     },
     {
@@ -751,7 +773,31 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.ListingRecommendations",
+      "implemented": true,
+      "file": "kit/src/templates/Listing/index.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "variant",
+        "map": {
+         "Autocredit": "autocredit",
+         "Resale": "resale",
+         "Resale accent": "resale-accent"
+        }
+       },
+       "больше 8": {
+        "prop": "button"
+       },
+       "Subtitle": {
+        "prop": "subtitle",
+        "map": {
+         "false": "false"
+        }
+       },
+       "Icon left": {
+        "prop": "iconLeft"
+       }
+      }
      }
     },
     {
@@ -781,7 +827,19 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.ListingSeeAll",
+      "implemented": true,
+      "file": "kit/src/templates/Listing/index.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "variant",
+        "map": {
+         "Blue": "blue",
+         "Gray": "gray",
+         "Transparent": "transparent"
+        }
+       }
+      }
      }
     },
     {
@@ -811,7 +869,19 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.HomePodborka",
+      "implemented": true,
+      "file": "kit/src/templates/Home/index.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "lang",
+        "map": {
+         "ru": "ru",
+         "kz": "kz",
+         "eng": "eng"
+        }
+       }
+      }
      }
     },
     {
@@ -840,7 +910,18 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.HomeLoanBanner",
+      "implemented": true,
+      "file": "kit/src/templates/Home/index.tsx",
+      "props": {
+       "State": {
+        "prop": "state",
+        "map": {
+         "Default": "default",
+         "Recording": "recording"
+        }
+       }
+      }
      }
     },
     {
@@ -869,7 +950,18 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.HomeAd",
+      "implemented": true,
+      "file": "kit/src/templates/Home/index.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "type",
+        "map": {
+         "banner": "banner",
+         "text": "text"
+        }
+       }
+      }
      }
     },
     {
@@ -898,7 +990,19 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.HomeCreditBanner",
+      "implemented": true,
+      "file": "kit/src/templates/Home/index.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "lang",
+        "map": {
+         "ru": "ru",
+         "kz": "kz",
+         "eng": "eng"
+        }
+       }
+      }
      }
     },
     {
@@ -920,7 +1024,9 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.HomePriceDrop",
+      "implemented": true,
+      "file": "kit/src/templates/Home/index.tsx"
      }
     },
     {
@@ -981,7 +1087,29 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.OnboardingScreen",
+      "implemented": true,
+      "file": "kit/src/templates/Onboarding/index.tsx",
+      "props": {
+       "State": {
+        "prop": "state",
+        "map": {
+         "Search": "search",
+         "Cars from Kolesa.kz": "kolesa-cars",
+         "Car loan online": "loan",
+         "Reviews": "reviews",
+         "News and stories": "news"
+        }
+       },
+       "Language": {
+        "prop": "lang",
+        "map": {
+         "RU": "ru",
+         "KZ": "kz",
+         "EN": "en"
+        }
+       }
+      }
      }
     },
     {
@@ -1037,7 +1165,22 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.StorySteps",
+      "implemented": true,
+      "file": "kit/src/templates/Stories/index.tsx",
+      "props": {
+       "кол-во степов": {
+        "prop": "*",
+        "map": {
+         "1": "count={1}",
+         "2": "count={2}",
+         "3": "count={3}",
+         "4": "count={4}",
+         "5": "count={5}"
+        }
+       }
+      },
+      "data": "current"
      }
     },
     {
@@ -1065,7 +1208,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.StoryStep",
+      "implemented": true,
+      "file": "kit/src/templates/Stories/index.tsx",
+      "props": {
+       "Состояние": {
+        "prop": "on",
+        "map": {
+         "on": true,
+         "off": false
+        }
+       }
+      }
      }
     },
     {
@@ -1086,7 +1240,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.StoryNavBar",
+      "implemented": true,
+      "file": "kit/src/templates/Stories/index.tsx",
+      "data": "count, current"
      }
     },
     {
@@ -1107,7 +1264,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.StoryText",
+      "implemented": true,
+      "file": "kit/src/templates/Stories/index.tsx",
+      "data": "label, title, points"
      }
     },
     {
@@ -1128,7 +1288,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.StoryImage",
+      "implemented": true,
+      "file": "kit/src/templates/Stories/index.tsx",
+      "data": "src"
      }
     },
     {
@@ -1149,7 +1312,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.StoryBottomBar",
+      "implemented": true,
+      "file": "kit/src/templates/Stories/index.tsx",
+      "data": "button"
      }
     },
     {
@@ -1311,7 +1477,26 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.MsgBotAvatar",
+      "implemented": true,
+      "file": "kit/src/templates/Messages/blocks.tsx",
+      "props": {
+       "Вид бота": {
+        "prop": "kind",
+        "map": {
+         "Kolesa": "kolesa",
+         "История авто": "car-history",
+         "Служба заобты": "support",
+         "Проверка отзывов": "reviews",
+         "Проверка объявлений": "ads-check",
+         "Подписка на поиск": "search",
+         "Мои объявления": "my-ads",
+         "Автокредит": "loan",
+         "Авто от колеса": "kolesa-auto",
+         "Выкуп": "buyout"
+        }
+       }
+      }
      }
     },
     {
@@ -1349,7 +1534,33 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.ChatBotMessage",
+      "implemented": true,
+      "file": "kit/src/templates/Messages/blocks.tsx",
+      "props": {
+       "Тип сообщения": {
+        "prop": "type",
+        "map": {
+         "Текст": "text",
+         "Объявление": "ad",
+         "Resale": "resale",
+         "Подборки": "selection",
+         "Кредит одобрен": "loan-approved"
+        }
+       },
+       "Image": {
+        "prop": "image"
+       },
+       "Заголовок": {
+        "prop": "title"
+       },
+       "Описание": {
+        "prop": "description"
+       }
+      },
+      "unsupported": [
+       "Тип сообщения8"
+      ]
      }
     },
     {
@@ -1386,7 +1597,29 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.MsgAvatar",
+      "implemented": true,
+      "file": "kit/src/templates/Messages/blocks.tsx",
+      "props": {
+       "Online": {
+        "prop": "online"
+       },
+       "State": {
+        "prop": "state",
+        "map": {
+         "Default": "default",
+         "Long tap": "long-tap",
+         "Select": "select"
+        }
+       },
+       "Тип сообщения": {
+        "prop": "type",
+        "map": {
+         "Бот": "bot",
+         "Сообщения": "messages"
+        }
+       }
+      }
      }
     },
     {
@@ -1416,7 +1649,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.MsgRight",
+      "implemented": true,
+      "file": "kit/src/templates/Messages/blocks.tsx",
+      "props": {
+       "статус": {
+        "prop": "status",
+        "map": {
+         "Непрочитанное": "unread",
+         "Закреплено": "pinned",
+         "None": "none"
+        }
+       }
+      }
      }
     },
     {
@@ -1446,7 +1691,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.ChatLoanCard",
+      "implemented": true,
+      "file": "kit/src/templates/Messages/blocks.tsx",
+      "props": {
+       "Одобрение от": {
+        "prop": "from",
+        "map": {
+         "частник": "private",
+         "resale": "resale",
+         "Одобрение": "booked"
+        }
+       }
+      }
      }
     },
     {
@@ -1475,7 +1732,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.ChatRow",
+      "implemented": true,
+      "file": "kit/src/templates/Messages/index.tsx",
+      "data": "c: ChatPreview (Сообщение=Чат-бот → verified, avatar бота)"
      }
     },
     {
@@ -1509,7 +1769,22 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.MessagesEmpty",
+      "implemented": true,
+      "file": "kit/src/templates/Messages/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "tab",
+        "map": {
+         "Основные": "main",
+         "Обмен": "exchange",
+         "Спам": "spam"
+        }
+       },
+       "Show Button": {
+        "prop": "button"
+       }
+      }
      }
     },
     {
@@ -1546,7 +1821,28 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.MsgPreview",
+      "implemented": true,
+      "file": "kit/src/templates/Messages/blocks.tsx",
+      "props": {
+       "Сообщение": {
+        "prop": "kind",
+        "map": {
+         "Text": "text",
+         "Photo": "photo",
+         "Audio": "audio",
+         "Geo": "geo",
+         "File": "file",
+         "Link": "link"
+        }
+       },
+       "2 строки": {
+        "prop": "twoLines"
+       },
+       "Непрочитанное": {
+        "prop": "read"
+       }
+      }
      }
     },
     {
@@ -1578,7 +1874,21 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PinnedAdPreview",
+      "implemented": true,
+      "file": "kit/src/templates/Messages/blocks.tsx",
+      "props": {
+       "В архиве": {
+        "prop": "archived"
+       },
+       "Тип объявления": {
+        "prop": "removed",
+        "map": {
+         "Default": false,
+         "removed": true
+        }
+       }
+      }
      }
     },
     {
@@ -1611,7 +1921,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.MsgButtons",
+      "implemented": true,
+      "file": "kit/src/templates/Messages/blocks.tsx",
+      "props": {
+       "кнопки": {
+        "prop": "type",
+        "map": {
+         "active": "active",
+         "no app": "no-app",
+         "2 кнопки": "two"
+        }
+       }
+      }
      }
     },
     {
@@ -1639,7 +1961,25 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.MsgAdMini",
+      "implemented": true,
+      "file": "kit/src/templates/Messages/blocks.tsx",
+      "props": {
+       "Show Line": {
+        "prop": "line"
+       },
+       "В архиве": {
+        "prop": "archived"
+       },
+       "Описание": {
+        "prop": "description",
+        "map": {
+         "true": "строка описания",
+         "false": "не передавать"
+        }
+       }
+      },
+      "data": "price={false} — без цены"
      }
     },
     {
@@ -1661,7 +2001,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.ChatFeed",
+      "implemented": true,
+      "file": "kit/src/templates/Messages/blocks.tsx",
+      "data": "warning, items"
      }
     },
     {
@@ -1683,7 +2026,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.MessagesTabs",
+      "implemented": true,
+      "file": "kit/src/templates/Messages/blocks.tsx"
      }
     },
     {
@@ -1705,7 +2050,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.ChatInput",
+      "implemented": true,
+      "file": "kit/src/templates/Messages/index.tsx",
+      "data": "placeholder"
      }
     },
     {
@@ -1741,7 +2089,25 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Listing",
+      "implemented": true,
+      "file": "kit/src/templates/Listing/index.tsx",
+      "props": {
+       "Categories": {
+        "prop": "*",
+        "map": {
+         "Категории": "preset=\"parts\"",
+         "No internet connection": "preset=\"parts\" state=\"offline\"",
+         "Skeleton": "preset=\"parts\" state=\"skeleton\"",
+         "Запчасти": "preset=\"parts-category\"",
+         "Шины": "preset=\"tires\"",
+         "Авто на разбор": "preset=\"dismantle\"",
+         "Магазины и авторазборы": "preset=\"shops\"",
+         "Аксессуары и мультмедиа": "preset=\"accessories\"",
+         "Масла и автохимия": "preset=\"oils\""
+        }
+       }
+      }
      }
     },
     {
@@ -1775,7 +2141,23 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Listing",
+      "implemented": true,
+      "file": "kit/src/templates/Listing/index.tsx",
+      "props": {
+       "Categories 2": {
+        "prop": "*",
+        "map": {
+         "Запчасти": "preset=\"parts-category\"",
+         "Автозапчасти": "preset=\"parts-category\" title=\"Автозапчасти\"",
+         "Автозапчасти 2": "preset=\"parts-category\" title=\"Автозапчасти\"",
+         "Хотлистинг": "preset=\"parts-category\"",
+         "С фильтрами": "preset=\"parts-category\" results=\"filters\"",
+         "Запчасти на коммерческие": "preset=\"parts-category\" title=\"Запчасти на коммерческие\"",
+         "Мотозапчасти": "preset=\"parts-category\" title=\"Мотозапчасти\""
+        }
+       }
+      }
      }
     },
     {
@@ -1809,7 +2191,26 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Listing",
+      "implemented": true,
+      "file": "kit/src/templates/Listing/index.tsx",
+      "props": {
+       "Chapter": {
+        "prop": "*",
+        "map": {
+         "Комм-ская техника": "preset=\"commercial\"",
+         "Хотлистинг": "preset=\"commercial\"",
+         "С фильтрами": "preset=\"commercial\" results=\"filters\"",
+         "Комм-ская техника полная": "preset=\"commercial\"",
+         "Комм-ская техника половина": "preset=\"commercial\"",
+         "No internet connection": "preset=\"commercial\" state=\"offline\"",
+         "Skeleton": "preset=\"commercial\" state=\"skeleton\""
+        }
+       }
+      },
+      "unsupported": [
+       "карточки «в кредит · 351 077 ₸/мес» (полная/половина) рисуются обычными карточками"
+      ]
      }
     },
     {
@@ -1840,7 +2241,21 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Listing",
+      "implemented": true,
+      "file": "kit/src/templates/Listing/index.tsx",
+      "props": {
+       "Sections": {
+        "prop": "preset",
+        "map": {
+         "Машины": "cars",
+         "Ремонт и услуги": "services",
+         "Запчасти": "parts",
+         "Коммерческие": "commercial",
+         "Мототехника": "moto"
+        }
+       }
+      }
      }
     },
     {
@@ -1870,7 +2285,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Listing",
+      "implemented": true,
+      "file": "kit/src/templates/Listing/index.tsx",
+      "props": {
+       "Categories 5": {
+        "prop": "*",
+        "map": {
+         "Магазины и авторазборы": "preset=\"shops\"",
+         "Хотлистинг": "preset=\"shops\"",
+         "С Фильтрами": "preset=\"shops\" results=\"filters\""
+        }
+       }
+      }
      }
     },
     {
@@ -1902,7 +2329,21 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Listing",
+      "implemented": true,
+      "file": "kit/src/templates/Listing/index.tsx",
+      "props": {
+       "Chapter": {
+        "prop": "*",
+        "map": {
+         "Ремонт и услуги": "preset=\"services\"",
+         "Хотлистинг": "preset=\"services\"",
+         "С фильтрами": "preset=\"services\" results=\"filters\"",
+         "No internet connection": "preset=\"services\" state=\"offline\"",
+         "Skeleton": "preset=\"services\" state=\"skeleton\""
+        }
+       }
+      }
      }
     },
     {
@@ -1934,7 +2375,21 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Listing",
+      "implemented": true,
+      "file": "kit/src/templates/Listing/index.tsx",
+      "props": {
+       "Chapter": {
+        "prop": "*",
+        "map": {
+         "Раздел Машины": "preset=\"cars\"",
+         "Skeleton": "state=\"skeleton\"",
+         "No internet connection": "state=\"offline\"",
+         "Новое авто": "preset=\"new-cars\"",
+         "Авто в кредит": "preset=\"loan\""
+        }
+       }
+      }
      }
     },
     {
@@ -1964,7 +2419,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Listing",
+      "implemented": true,
+      "file": "kit/src/templates/Listing/index.tsx",
+      "props": {
+       "Categories 3": {
+        "prop": "*",
+        "map": {
+         "Шины и диски": "preset=\"tires\"",
+         "Хотлистинг": "preset=\"tires\"",
+         "С фильтрами": "preset=\"tires\" results=\"filters\""
+        }
+       }
+      }
      }
     },
     {
@@ -1996,7 +2463,21 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Listing",
+      "implemented": true,
+      "file": "kit/src/templates/Listing/index.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "*",
+        "map": {
+         "Default": "preset=\"moto\"",
+         "Хотлистинг": "preset=\"moto\"",
+         "С фильтрами": "preset=\"moto\" results=\"filters\"",
+         "No internet connection": "preset=\"moto\" state=\"offline\"",
+         "Skeleton": "preset=\"moto\" state=\"skeleton\""
+        }
+       }
+      }
      }
     },
     {
@@ -2024,7 +2505,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Listing",
+      "implemented": true,
+      "file": "kit/src/templates/Listing/index.tsx",
+      "props": {
+       "Тип": {
+        "prop": "results",
+        "map": {
+         "Хотлистинг": "hot",
+         "С фильтрами": "filters"
+        }
+       }
+      },
+      "data": "preset=\"cars\""
      }
     },
     {
@@ -2053,7 +2546,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Listing",
+      "implemented": true,
+      "file": "kit/src/templates/Listing/index.tsx",
+      "props": {
+       "Categories 4": {
+        "prop": "*",
+        "map": {
+         "Хотлистинг": "preset=\"dismantle\"",
+         "С фильтрами": "preset=\"dismantle\" results=\"filters\""
+        }
+       }
+      }
      }
     },
     {
@@ -2082,7 +2586,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Listing",
+      "implemented": true,
+      "file": "kit/src/templates/Listing/index.tsx",
+      "props": {
+       "Categories 6": {
+        "prop": "*",
+        "map": {
+         "Хотлистинг": "preset=\"accessories\"",
+         "С фильтрами": "preset=\"accessories\" results=\"filters\""
+        }
+       }
+      }
      }
     },
     {
@@ -2111,7 +2626,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Listing",
+      "implemented": true,
+      "file": "kit/src/templates/Listing/index.tsx",
+      "props": {
+       "Categories 7": {
+        "prop": "*",
+        "map": {
+         "Хотлистинг": "preset=\"oils\"",
+         "С фильтрами": "preset=\"oils\" results=\"filters\""
+        }
+       }
+      }
      }
     },
     {
@@ -2146,7 +2672,34 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.ListingRecommendations",
+      "implemented": true,
+      "file": "kit/src/templates/Listing/index.tsx",
+      "props": {
+       "State": {
+        "prop": "variant",
+        "map": {
+         "Autocredit": "autocredit",
+         "Resale": "resale",
+         "Resale accent": "resale-accent"
+        }
+       },
+       "Subtitle": {
+        "prop": "subtitle",
+        "map": {
+         "false": "false"
+        }
+       },
+       "Button": {
+        "prop": "button"
+       },
+       "Icon left": {
+        "prop": "iconLeft"
+       },
+       "Icon right": {
+        "prop": "iconRight"
+       }
+      }
      }
     },
     {
@@ -2175,7 +2728,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.ListingSeeAll",
+      "implemented": true,
+      "file": "kit/src/templates/Listing/index.tsx",
+      "props": {
+       "State": {
+        "prop": "variant",
+        "map": {
+         "Blue": "blue",
+         "Gray": "gray",
+         "Transparent": "transparent"
+        }
+       }
+      }
      }
     },
     {
@@ -2221,7 +2786,15 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Ad",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/index.tsx",
+      "props": {
+       "Backdrop call": {
+        "prop": "backdropCall"
+       }
+      },
+      "data": "type=\"resale\""
      }
     },
     {
@@ -2242,7 +2815,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Ad",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/index.tsx",
+      "data": "type=\"moto\""
      }
     },
     {
@@ -2263,7 +2839,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Ad",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/index.tsx",
+      "data": "type=\"commercial-dealer\""
      }
     },
     {
@@ -2284,7 +2863,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Ad",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/index.tsx",
+      "data": "type=\"commercial\""
      }
     },
     {
@@ -2305,7 +2887,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Ad",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/index.tsx",
+      "data": "type=\"water\""
      }
     },
     {
@@ -2361,7 +2946,15 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Ad",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/index.tsx",
+      "props": {
+       "Автокредит доступен": {
+        "prop": "loanAvailable"
+       }
+      },
+      "data": "type=\"preview-cabinet\""
      }
     },
     {
@@ -2385,7 +2978,15 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Ad",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/index.tsx",
+      "props": {
+       "Автокредит доступен": {
+        "prop": "loanAvailable"
+       }
+      },
+      "data": "type=\"preview-favorites\""
      }
     },
     {
@@ -2406,7 +3007,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Ad",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/index.tsx",
+      "data": "type=\"new\""
      }
     },
     {
@@ -2444,7 +3048,26 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdLoan",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "props": {
+       "Состояние": {
+        "prop": "state",
+        "map": {
+         "Рассчитать кредит": "calc",
+         "New калькулятор": "calculator",
+         "OLD Кредитный калькулятор": "calculator",
+         "Авто в залоге": "owner",
+         "Частник Автокредит одобрен": "approved",
+         "Resale Автокредит одобрен": "approved-visit",
+         "Частник Запись в отделение": "booked",
+         "Resale Запись в отделение": "booked",
+         "Спецсегмент": "kaspi"
+        }
+       }
+      },
+      "data": "monthly, downPayment, price"
      }
     },
     {
@@ -2481,7 +3104,15 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdSpecs",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "props": {
+       "История авто": {
+        "prop": "history"
+       }
+      },
+      "data": "specs — по категории из adSpecsByCategory (cars, moto, commercial, water) или свои пары [название, значение]"
      }
     },
     {
@@ -2515,7 +3146,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdDealerInfo",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "data": "address, hours, link, button, stock — показываются те, что переданы"
      }
     },
     {
@@ -2544,7 +3178,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdRecsGrid",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "data": "title: Похожие объявления | Другие объявления дилера | Похожие авто от Kolesa.kz"
      }
     },
     {
@@ -2578,7 +3215,15 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdCarHistory",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "unsupported": [
+       "Вариант=Недоступна",
+       "Вариант=запрос отправлен",
+       "Вариант=Есть пакет",
+       "Язык=kz"
+      ]
      }
     },
     {
@@ -2607,7 +3252,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdSellerType",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "data": "плашка над именем дилера: business.tag («Дилер», «Официальный дилер», «Проверенный дилер»)"
      }
     },
     {
@@ -2635,7 +3283,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdScale",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "data": "position — положение точки в % (меньше 50 — дешевле средней)"
      }
     },
     {
@@ -2665,7 +3316,20 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdCta",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "props": {
+       "Тип": {
+        "prop": "type",
+        "map": {
+         "Частник": "private",
+         "Resale": "call",
+         "Дилер": "dealer",
+         "Часное из ЛК": "owner"
+        }
+       }
+      }
      }
     },
     {
@@ -2693,7 +3357,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdPartsFit",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "props": {
+       "Состояние": {
+        "prop": "expanded",
+        "map": {
+         "Сокращенный": false,
+         "Полный": true
+        }
+       }
+      }
      }
     },
     {
@@ -2724,7 +3399,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdRecommendations",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "data": "title=\"Похожие объявления\""
      }
     },
     {
@@ -2755,7 +3433,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdRecommendations",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "data": "title=\"Похожие авто от Kolesa.kz\""
      }
     },
     {
@@ -2786,7 +3467,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdRecommendations",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "data": "title=\"Другие объявления дилера\""
      }
     },
     {
@@ -2815,7 +3499,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdLabel",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "props": {
+       "State": {
+        "prop": "type",
+        "map": {
+         "Авто от Kolesa.kz": "resale",
+         "История авто": "history",
+         "Новая": "new"
+        }
+       }
+      }
      }
     },
     {
@@ -2847,7 +3543,22 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdComment",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "props": {
+       "Комментарий": {
+        "prop": "who",
+        "map": {
+         "Дилера": "dealer",
+         "Продавца": "seller"
+        }
+       },
+       "Ещё": {
+        "prop": "more"
+       }
+      },
+      "data": "newCar — модель для «Баннер «О новом авто»» (пусто — без баннера)"
      }
     },
     {
@@ -2875,7 +3586,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdSpecsLink",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx"
      }
     },
     {
@@ -2903,7 +3616,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdSpecsLink",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx"
      }
     },
     {
@@ -2931,7 +3646,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdSpecsLink",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "data": "label=\"Технические характеристики\""
      }
     },
     {
@@ -2959,7 +3677,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdReview",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "props": {
+       "Состояние": {
+        "prop": "photo",
+        "map": {
+         "С фото": true,
+         "Без фото": false
+        }
+       }
+      }
      }
     },
     {
@@ -2987,7 +3716,12 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdCategory",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "unsupported": [
+       "State=Ремонт и услуги"
+      ]
      }
     },
     {
@@ -3021,7 +3755,20 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdSellerType",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "props": {
+       "Тип": {
+        "prop": "type",
+        "map": {
+         "Дилер": "dealer",
+         "Профи": "parts",
+         "Resale": "resale",
+         "NEW Resale": "kolesa"
+        }
+       }
+      }
      }
     },
     {
@@ -3049,7 +3796,12 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdHistoryButtons",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "unsupported": [
+       "State=Куплено"
+      ]
      }
     },
     {
@@ -3077,7 +3829,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdBenefit",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "data": "type=\"checked\""
      }
     },
     {
@@ -3105,7 +3860,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdBenefit",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "data": "type=\"warranty\""
      }
     },
     {
@@ -3133,7 +3891,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdBenefit",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "data": "type=\"down-payment\""
      }
     },
     {
@@ -3165,7 +3926,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdFooter",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "cabinet",
+        "map": {
+         "Футер": false,
+         "Футер ЛК": true
+        }
+       }
+      }
      }
     },
     {
@@ -3193,7 +3965,12 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdHeader",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "unsupported": [
+       "Состояние=Scroll"
+      ]
      }
     },
     {
@@ -3221,7 +3998,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdLoanAvailable",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "props": {
+       "В залоге": {
+        "prop": "pledge",
+        "map": {
+         "Yes": true,
+         "No": false
+        }
+       }
+      }
      }
     },
     {
@@ -3249,7 +4037,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdCallSheet",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "type",
+        "map": {
+         "_Backdrop call": "seller",
+         "_Backdrop call resale": "dealer"
+        }
+       }
+      }
      }
     },
     {
@@ -3278,7 +4077,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdContact",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "type",
+        "map": {
+         "Owner": "seller",
+         "Resale": "dealer",
+         "Security number": "protected"
+        }
+       }
+      }
      }
     },
     {
@@ -3307,7 +4118,13 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdPriceChange",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "data": "drop — сумма снижения (State=down); без drop — «Изменение цены PLUS»",
+      "unsupported": [
+       "State=up"
+      ]
      }
     },
     {
@@ -3335,7 +4152,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdResaleBenefits",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "props": {
+       "Image + Subtitle": {
+        "prop": "image",
+        "map": {
+         "Yes": true,
+         "No": false
+        }
+       }
+      }
      }
     },
     {
@@ -3363,7 +4191,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdSellerCard",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "props": {
+       "Option": {
+        "prop": "option",
+        "map": {
+         "Business": "business",
+         "Owner": "owner"
+        }
+       }
+      }
      }
     },
     {
@@ -3397,7 +4236,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdTopMain",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "props": {
+       "Logo": {
+        "prop": "brandLogo",
+        "map": {
+         "Show": true,
+         "Hide": false
+        }
+       }
+      },
+      "data": "badge, priceDrop (Resale скидка)"
      }
     },
     {
@@ -3425,7 +4276,12 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdPriceChange",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "unsupported": [
+       "State=Up"
+      ]
      }
     },
     {
@@ -3446,7 +4302,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdAveragePrice",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx"
      }
     },
     {
@@ -3467,7 +4325,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdNewCarBanner",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx"
      }
     },
     {
@@ -3493,7 +4353,20 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdReviews",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "props": {
+       "2 отзыва": {
+        "prop": "two"
+       },
+       "Кнопка «Все отзывы»": {
+        "prop": "button"
+       },
+       "Link (N отзыва)": {
+        "prop": "link"
+       }
+      }
      }
     },
     {
@@ -3514,7 +4387,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdDealerOffers",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx"
      }
     },
     {
@@ -3539,7 +4414,14 @@
      "ds": "steppe",
      "description": "Блок «Вас могут заинтересовать», является инструментом продвижения Resale.   И отображается на экране только в объявлени",
      "code": {
-      "implemented": false
+      "component": "T.AdLoanRecs",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx",
+      "props": {
+       "Кнопка": {
+        "prop": "button"
+       }
+      }
      }
     },
     {
@@ -3560,7 +4442,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdTopMain",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx"
      }
     },
     {
@@ -3581,7 +4465,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdDivider",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx"
      }
     },
     {
@@ -3602,7 +4488,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdInspection",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx"
      }
     },
     {
@@ -3624,7 +4512,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AdPaidServices",
+      "implemented": true,
+      "file": "kit/src/templates/Ad/blocks.tsx"
      }
     },
     {
@@ -3703,7 +4593,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.GalleryButtons",
+      "implemented": true,
+      "file": "kit/src/templates/Gallery/blocks.tsx",
+      "props": {
+       "Состояние": {
+        "prop": "type",
+        "map": {
+         "Позвонить": "call",
+         "Написать и позвонить": "write-call",
+         "Рассчитать кредит": "credit"
+        }
+       }
+      }
      }
     },
     {
@@ -3735,7 +4637,22 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.GalleryContent",
+      "implemented": true,
+      "file": "kit/src/templates/Gallery/blocks.tsx",
+      "props": {
+       "Состояние": {
+        "prop": "type",
+        "map": {
+         "Обратный звонок": "callback",
+         "Калькулятор": "calculator",
+         "Часный продавец": "private"
+        }
+       },
+       "З/П проект в Kaspi.kz": {
+        "prop": "kaspiSalary"
+       }
+      }
      }
     },
     {
@@ -3764,7 +4681,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.GalleryBackdrop",
+      "implemented": true,
+      "file": "kit/src/templates/Gallery/blocks.tsx",
+      "props": {
+       "Вариант": {
+        "prop": "variant",
+        "map": {
+         "Калькулятор": "calculator",
+         "Контакты": "contacts",
+         "Обратный звонок": "callback"
+        }
+       }
+      }
      }
     },
     {
@@ -3785,7 +4714,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.GalleryNavBar",
+      "implemented": true,
+      "file": "kit/src/templates/Gallery/blocks.tsx",
+      "data": "index, total"
      }
     },
     {
@@ -3812,7 +4744,24 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.GalleryContacts",
+      "implemented": true,
+      "file": "kit/src/templates/Gallery/blocks.tsx",
+      "props": {
+       "Кнопки": {
+        "prop": "buttons"
+       },
+       "Платёж в месяц": {
+        "prop": "showMonthly"
+       },
+       "Цена": {
+        "prop": "showPrice"
+       },
+       "Год выпуска": {
+        "prop": "showYear"
+       }
+      },
+      "data": "title, year, price, monthly"
      }
     },
     {
@@ -3888,7 +4837,25 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FilterBrand",
+      "implemented": true,
+      "file": "kit/src/templates/Filter/blocks.tsx",
+      "props": {
+       "Статус": {
+        "prop": "status",
+        "map": {
+         "Default": "empty",
+         "с поколением": "generation",
+         "Марка+модель": "brand"
+        }
+       },
+       "поколение": {
+        "prop": "showGeneration"
+       },
+       "ресейл button": {
+        "prop": "resaleButton"
+       }
+      }
      }
     },
     {
@@ -3918,7 +4885,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FilterBelowAvg",
+      "implemented": true,
+      "file": "kit/src/templates/Filter/blocks.tsx",
+      "props": {
+       "статус": {
+        "prop": "status",
+        "map": {
+         "Default": "default",
+         "Selected": "selected",
+         "от частных продавцов": "private"
+        }
+       }
+      }
      }
     },
     {
@@ -3946,7 +4925,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FilterExtendedResale",
+      "implemented": true,
+      "file": "kit/src/templates/Filter/blocks.tsx",
+      "props": {
+       "Расширенный": {
+        "prop": "open",
+        "map": {
+         "Скрыть": false,
+         "Показать": true
+        }
+       }
+      }
      }
     },
     {
@@ -3975,7 +4965,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FilterExtendedMoto",
+      "implemented": true,
+      "file": "kit/src/templates/Filter/blocks.tsx",
+      "props": {
+       "Расширенные": {
+        "prop": "open",
+        "map": {
+         "скрыть": false,
+         "Показать": true
+        }
+       }
+      }
      }
     },
     {
@@ -4003,7 +5004,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FilterResaleChips",
+      "implemented": true,
+      "file": "kit/src/templates/Filter/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "type",
+        "map": {
+         "Город": "city",
+         "Коробка/ кузов": "gearbox-body"
+        }
+       }
+      }
      }
     },
     {
@@ -4032,7 +5044,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FilterPriceChips",
+      "implemented": true,
+      "file": "kit/src/templates/Filter/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "skeleton",
+        "map": {
+         "Skeleton": true,
+         "Default": false
+        }
+       }
+      }
      }
     },
     {
@@ -4061,7 +5084,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FilterCredit",
+      "implemented": true,
+      "file": "kit/src/templates/Filter/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "selected",
+        "map": {
+         "Default": false,
+         "selected": true
+        }
+       }
+      }
      }
     },
     {
@@ -4090,7 +5124,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FilterHistory",
+      "implemented": true,
+      "file": "kit/src/templates/Filter/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "open",
+        "map": {
+         "Default": false,
+         "open": true
+        }
+       }
+      }
      }
     },
     {
@@ -4111,7 +5156,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FilterMonthlyDown",
+      "implemented": true,
+      "file": "kit/src/templates/Filter/blocks.tsx"
      }
     },
     {
@@ -4133,7 +5180,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FilterMotoHeader",
+      "implemented": true,
+      "file": "kit/src/templates/Filter/blocks.tsx",
+      "data": "region"
      }
     },
     {
@@ -4155,7 +5205,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FilterMotoBlock",
+      "implemented": true,
+      "file": "kit/src/templates/Filter/blocks.tsx"
      }
     },
     {
@@ -4177,7 +5229,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FilterKolesaAuto",
+      "implemented": true,
+      "file": "kit/src/templates/Filter/blocks.tsx"
      }
     },
     {
@@ -4199,7 +5253,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FilterYearPrice",
+      "implemented": true,
+      "file": "kit/src/templates/Filter/blocks.tsx"
      }
     },
     {
@@ -4221,7 +5277,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FilterCondition",
+      "implemented": true,
+      "file": "kit/src/templates/Filter/blocks.tsx",
+      "data": "region"
      }
     },
     {
@@ -4243,7 +5302,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FilterPrivate",
+      "implemented": true,
+      "file": "kit/src/templates/Filter/blocks.tsx"
      }
     },
     {
@@ -4265,7 +5326,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FilterSeparator",
+      "implemented": true,
+      "file": "kit/src/templates/Filter/blocks.tsx"
      }
     },
     {
@@ -4287,7 +5350,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FilterSticky",
+      "implemented": true,
+      "file": "kit/src/templates/Filter/blocks.tsx",
+      "data": "count"
      }
     },
     {
@@ -4372,7 +5438,20 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FavIllustration",
+      "implemented": true,
+      "file": "kit/src/templates/Favorites/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "kind",
+        "map": {
+         "Объявления": "ads",
+         "Поиски": "searches",
+         "Продавцы": "sellers",
+         "Новости": "news"
+        }
+       }
+      }
      }
     },
     {
@@ -4402,7 +5481,20 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FavIllustration",
+      "implemented": true,
+      "file": "kit/src/templates/Favorites/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "kind",
+        "map": {
+         "Ad": "ads",
+         "Search": "searches",
+         "Store": "sellers",
+         "Novosti": "news"
+        }
+       }
+      }
      }
     },
     {
@@ -4430,7 +5522,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FavBadge",
+      "implemented": true,
+      "file": "kit/src/templates/Favorites/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "active",
+        "map": {
+         "Default": false,
+         "active": true
+        }
+       }
+      }
      }
     },
     {
@@ -4458,7 +5561,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FavNotifications",
+      "implemented": true,
+      "file": "kit/src/templates/Favorites/blocks.tsx",
+      "props": {
+       "Notification": {
+        "prop": "on",
+        "map": {
+         "On": true,
+         "off": false
+        }
+       }
+      }
      }
     },
     {
@@ -4489,7 +5603,14 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FavEmpty",
+      "implemented": true,
+      "file": "kit/src/templates/Favorites/blocks.tsx",
+      "props": {
+       "Show Button": {
+        "prop": "button"
+       }
+      }
      }
     },
     {
@@ -4513,7 +5634,14 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FavSearchCell",
+      "implemented": true,
+      "file": "kit/src/templates/Favorites/blocks.tsx",
+      "props": {
+       "notification": {
+        "prop": "notification"
+       }
+      }
      }
     },
     {
@@ -4534,7 +5662,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.FavSearchItem",
+      "implemented": true,
+      "file": "kit/src/templates/Favorites/blocks.tsx"
      }
     },
     {
@@ -4611,7 +5741,22 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.MyAdsIOS",
+      "implemented": true,
+      "file": "kit/src/templates/CabinetIOS/index.tsx",
+      "props": {
+       "Chapter": {
+        "prop": "chapter",
+        "map": {
+         "На сайте": "site",
+         "У модератора": "moderation",
+         "В архиве": "archive",
+         "В неоплаченных": "unpaid",
+         "Черновик": "draft",
+         "Удалённые": "deleted"
+        }
+       }
+      }
      }
     },
     {
@@ -4685,7 +5830,14 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetIOS",
+      "implemented": true,
+      "file": "kit/src/templates/CabinetIOS/index.tsx",
+      "props": {
+       "Show Resale Реактивационный баннер": {
+        "prop": "resaleBanner"
+       }
+      }
      }
     },
     {
@@ -4731,7 +5883,38 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.MyAdIOSCard",
+      "implemented": true,
+      "file": "kit/src/templates/CabinetIOS/index.tsx",
+      "props": {
+       "Category": {
+        "prop": "category",
+        "map": {
+         "Легковые": "cars",
+         "Мототехника": "moto",
+         "Водный транспорт": "water",
+         "Запчасти": "parts",
+         "Коммерческие": "commercial",
+         "Ремонт и услуги": "services"
+        }
+       },
+       "Chapter": {
+        "prop": "chapter",
+        "map": {
+         "Удаленные": "deleted",
+         "На сайте S": "site-s",
+         "На сайте XL": "site-xl",
+         "У модератора": "moderation",
+         "В архиве (лимит)": "archive-limit",
+         "В архиве": "archive",
+         "В неоплаченых": "unpaid",
+         "Черновик (full)": "draft-full",
+         "Черновик (min)": "draft-min",
+         "Черновик (year)": "draft-year",
+         "Черновик (price)": "draft-price"
+        }
+       }
+      }
      }
     },
     {
@@ -4785,7 +5968,38 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.MyAdIOSCard",
+      "implemented": true,
+      "file": "kit/src/templates/CabinetIOS/index.tsx",
+      "props": {
+       "Type": {
+        "prop": "category",
+        "map": {
+         "Авто": "cars",
+         "Авто/пу снаружи": "cars",
+         "Мототехника": "moto",
+         "Водный транспорт": "water",
+         "Запчасти": "parts",
+         "Коммерческие": "commercial",
+         "Ремонт и услуги": "services"
+        }
+       },
+       "Section": {
+        "prop": "*",
+        "map": {
+         "На сайте": "platform=\"android\" chapter=\"site-s\"",
+         "У модератора": "platform=\"android\" chapter=\"moderation\"",
+         "В архиве": "platform=\"android\" chapter=\"archive\"",
+         "В неоплаченных": "platform=\"android\" chapter=\"unpaid\"",
+         "В черновиках": "platform=\"android\" chapter=\"draft-full\"",
+         "Удалённые": "platform=\"android\" chapter=\"deleted\""
+        }
+       }
+      },
+      "unsupported": [
+       "Fill у черновика — задайте chapter draft-min | draft-year | draft-price вручную",
+       "Banners / Paychart / Promotion's icons / Limit reached (на сайте XL — chapter site-xl)"
+      ]
      }
     },
     {
@@ -4830,7 +6044,25 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetAdImage",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "props": {
+       "Photo": {
+        "prop": "photo",
+        "map": {
+         "Yes": true,
+         "No": false
+        }
+       },
+       "Price": {
+        "prop": "price"
+       }
+      },
+      "unsupported": [
+       "Type заглушки (без фото всегда иконка авто)",
+       "Version"
+      ]
      }
     },
     {
@@ -4867,7 +6099,29 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetAdverts",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "props": {
+       "Section": {
+        "prop": "section",
+        "map": {
+         "На сайте": "site",
+         "У модератора": "moderation",
+         "В архиве": "archive",
+         "В неоплаченных": "unpaid",
+         "В черновиках": "drafts",
+         "Удалённые": "deleted"
+        }
+       },
+       "Content": {
+        "prop": "content",
+        "map": {
+         "Yes": true,
+         "No": false
+        }
+       }
+      }
      }
     },
     {
@@ -4905,7 +6159,32 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetTabs",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "props": {
+       "Selecred": {
+        "prop": "selected",
+        "map": {
+         "На сайте": "site",
+         "У модератора": "moderation",
+         "В архиве": "archive",
+         "В неоплаченных": "unpaid",
+         "В черновиках": "drafts",
+         "Удалённые": "deleted"
+        }
+       },
+       "В черновиках": {
+        "prop": "drafts"
+       },
+       "В неоплаченных": {
+        "prop": "unpaid"
+       },
+       "У модератора": {
+        "prop": "moderation"
+       }
+      },
+      "data": "counts"
      }
     },
     {
@@ -4946,7 +6225,33 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetPromotion",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "props": {
+       "Type": {
+        "prop": "type",
+        "map": {
+         "Hot": "hot",
+         "Renewal": "renewal",
+         "Top": "top",
+         "VIP": "vip",
+         "Auto-renewal": "auto-renewal",
+         "Пакет x5": "pack-x5",
+         "Пакет x10": "pack-x10"
+        }
+       },
+       "Stroke": {
+        "prop": "stroke",
+        "map": {
+         "No": false,
+         "Yes": true
+        }
+       },
+       "Сбросить просмотры": {
+        "prop": "resetViews"
+       }
+      }
      }
     },
     {
@@ -4984,7 +6289,30 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetPromotion",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "props": {
+       "Type": {
+        "prop": "type",
+        "map": {
+         "Hot": "hot",
+         "Renewal": "renewal",
+         "Top": "top",
+         "VIP": "vip",
+         "Auto-renewal": "auto-renewal",
+         "Пакет x5": "pack-x5",
+         "Пакет x10": "pack-x10"
+        }
+       },
+       "Stroke": {
+        "prop": "stroke",
+        "map": {
+         "No": false,
+         "Yes": true
+        }
+       }
+      }
      }
     },
     {
@@ -5019,7 +6347,15 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetIOSTop",
+      "implemented": true,
+      "file": "kit/src/templates/CabinetIOS/index.tsx",
+      "data": "name, phone",
+      "unsupported": [
+       "User type Seller/Dealer/Professional",
+       "Companies",
+       "Resale block"
+      ]
      }
     },
     {
@@ -5051,7 +6387,21 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetUserLabel",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "props": {
+       "Type": {
+        "prop": "type",
+        "map": {
+         "Privat": "private",
+         "Seller": "seller",
+         "Professional": "professional",
+         "Dealer": "dealer",
+         "Profi": "profi"
+        }
+       }
+      }
      }
     },
     {
@@ -5084,7 +6434,23 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetIOSUserBlock",
+      "implemented": true,
+      "file": "kit/src/templates/CabinetIOS/index.tsx",
+      "props": {
+       "User type": {
+        "prop": "type",
+        "map": {
+         "Profi/dealer": "dealer",
+         "Default user": "default",
+         "Seller": "seller"
+        }
+       },
+       "Мои компании": {
+        "prop": "companies"
+       }
+      },
+      "data": "phone"
      }
     },
     {
@@ -5118,7 +6484,23 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetPaychart",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "*",
+        "map": {
+         "1": "step={1}",
+         "2": "step={2}",
+         "3": "step={3}",
+         "4": "step={4}",
+         "5": "step={5}",
+         "6": "step={6}",
+         "7": "step={7}"
+        }
+       }
+      }
      }
     },
     {
@@ -5148,7 +6530,20 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetPlusBusiness",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "props": {
+       "Type": {
+        "prop": "type",
+        "map": {
+         "Disabled": "disabled",
+         "Promo": "promo",
+         "Active": "active"
+        }
+       }
+      },
+      "data": "until"
      }
     },
     {
@@ -5183,7 +6578,29 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetTop",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "props": {
+       "Type": {
+        "prop": "type",
+        "map": {
+         "Privat": "private",
+         "Seller": "seller",
+         "Dealer": "dealer"
+        }
+       },
+       "Plus business": {
+        "prop": "plusBusiness"
+       },
+       "Special offers": {
+        "prop": "specialOffers"
+       },
+       "Companies": {
+        "prop": "companies"
+       }
+      },
+      "data": "name, phone, promocodes"
      }
     },
     {
@@ -5212,7 +6629,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetSearchPlace",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "props": {
+       "Placement": {
+        "prop": "low",
+        "map": {
+         "Default": false,
+         "Very down": true
+        }
+       }
+      }
      }
     },
     {
@@ -5241,7 +6669,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetHead",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "props": {
+       "Type": {
+        "prop": "resale",
+        "map": {
+         "Default": false,
+         "Resale": true
+        }
+       }
+      }
      }
     },
     {
@@ -5270,7 +6709,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetIOSPlusBlock",
+      "implemented": true,
+      "file": "kit/src/templates/CabinetIOS/index.tsx",
+      "props": {
+       "State": {
+        "prop": "active",
+        "map": {
+         "Promo": false,
+         "Active": true
+        }
+       }
+      },
+      "data": "until"
      }
     },
     {
@@ -5299,7 +6750,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetIOSUsername",
+      "implemented": true,
+      "file": "kit/src/templates/CabinetIOS/index.tsx",
+      "props": {
+       "State": {
+        "prop": "empty",
+        "map": {
+         "Empty": true,
+         "Filled": false
+        }
+       }
+      },
+      "data": "name"
      }
     },
     {
@@ -5328,7 +6791,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetIcons",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "props": {
+       "Number": {
+        "prop": "many",
+        "map": {
+         "Many": true,
+         "One": false
+        }
+       }
+      }
      }
     },
     {
@@ -5357,7 +6831,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetBanners",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "props": {
+       "Number": {
+        "prop": "many",
+        "map": {
+         "Many": true,
+         "One": false
+        }
+       }
+      }
      }
     },
     {
@@ -5386,7 +6871,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetTitle",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "props": {
+       "Type": {
+        "prop": "edit",
+        "map": {
+         "Name": false,
+         "Edit": true
+        }
+       }
+      },
+      "data": "name"
      }
     },
     {
@@ -5415,7 +6912,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetTechPassport",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "props": {
+       "step": {
+        "prop": "done",
+        "map": {
+         "Add": false,
+         "Done": true
+        }
+       }
+      }
      }
     },
     {
@@ -5441,7 +6949,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetMainInfo",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "props": {
+       "Label and experience": {
+        "prop": "label"
+       },
+       "Experience": {
+        "prop": "experience"
+       }
+      },
+      "data": "name, type"
      }
     },
     {
@@ -5463,7 +6982,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetWallet",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "data": "balance, account"
      }
     },
     {
@@ -5488,7 +7010,14 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetControls",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "props": {
+       "Search": {
+        "prop": "search"
+       }
+      }
      }
     },
     {
@@ -5510,7 +7039,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetResaleBanner",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "data": "image"
      }
     },
     {
@@ -5532,7 +7064,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetBanner",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "data": "kind: expiring | low-views"
      }
     },
     {
@@ -5554,7 +7089,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetIOSResaleStatus",
+      "implemented": true,
+      "file": "kit/src/templates/CabinetIOS/index.tsx",
+      "data": "image"
      }
     },
     {
@@ -5584,7 +7122,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetIOSAdverts",
+      "implemented": true,
+      "file": "kit/src/templates/CabinetIOS/index.tsx",
+      "data": "counts — счётчики разделов (булевы разделов показываются все)"
      }
     },
     {
@@ -5606,7 +7147,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetIOSWallet",
+      "implemented": true,
+      "file": "kit/src/templates/CabinetIOS/index.tsx",
+      "data": "balance, account"
      }
     },
     {
@@ -5628,7 +7172,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetIOSResaleBanner",
+      "implemented": true,
+      "file": "kit/src/templates/CabinetIOS/index.tsx",
+      "data": "title, price, image"
      }
     },
     {
@@ -5677,7 +7224,43 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "Steppe.Card",
+      "implemented": true,
+      "file": "kit/src/steppe/Card/index.tsx",
+      "props": {
+       "Type": {
+        "prop": "type",
+        "map": {
+         "Base": "base",
+         "Gold": "gold",
+         "Premium": "premium",
+         "VIP": "vip"
+        }
+       },
+       "Skeleton": {
+        "prop": "skeleton",
+        "map": {
+         "Yes": true,
+         "No": false
+        }
+       },
+       "Price change": {
+        "prop": "priceDown"
+       },
+       "City": {
+        "prop": "city"
+       },
+       "Buttons": {
+        "prop": "buttons"
+       },
+       "Labels": {
+        "prop": "labels"
+       },
+       "Monthly payment": {
+        "prop": "monthly"
+       }
+      },
+      "data": "Type=Column card → Steppe.ColumnCard (Subtype Default | Default invers | With backing → subtype default | inverse | backing)"
      }
     },
     {
@@ -5720,7 +7303,39 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "Steppe.CardTopContent",
+      "implemented": true,
+      "file": "kit/src/steppe/Card/index.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "photos",
+        "map": {
+         "Default": "many",
+         "1 photo": "one",
+         "No photo": "none",
+         ".Photo": "one"
+        }
+       },
+       "Stete": {
+        "prop": "position",
+        "map": {
+         "First photo": "first",
+         "Middle photo": "middle",
+         "Last photo": "last",
+         "Default": "first",
+         "No photo": "first"
+        }
+       },
+       "Type": {
+        "prop": "type",
+        "map": {
+         "Start": "start",
+         "Gold": "gold",
+         "Premium": "premium"
+        }
+       }
+      },
+      "data": "images"
      }
     },
     {
@@ -5757,7 +7372,23 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "Steppe.CardImage",
+      "implemented": true,
+      "file": "kit/src/steppe/Card/index.tsx",
+      "props": {
+       "Size": {
+        "prop": "size",
+        "map": {
+         "Start": "start",
+         "Gold": "gold",
+         "Premium": "premium"
+        }
+       }
+      },
+      "data": "src (без src — заглушка)",
+      "unsupported": [
+       "Type Place holder / Full screen / Small place holder / Full holder — все дают заглушку"
+      ]
      }
     },
     {
@@ -5799,7 +7430,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "Steppe.CardLabels",
+      "implemented": true,
+      "file": "kit/src/steppe/Card/index.tsx",
+      "props": {
+       "Белые лейблы": {
+        "prop": "background",
+        "map": {
+         "Yes": "gray",
+         "No": "white"
+        }
+       }
+      },
+      "data": "labels: [{text, kind: new | dealer | history}] — булевы лейблов задают список"
      }
     },
     {
@@ -5828,7 +7471,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "Steppe.CardDownPayment",
+      "implemented": true,
+      "file": "kit/src/steppe/Card/index.tsx",
+      "props": {
+       "Белый лейбл": {
+        "prop": "background",
+        "map": {
+         "Yes": "gray",
+         "No": "white"
+        }
+       }
+      }
      }
     },
     {
@@ -5861,7 +7515,25 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "Steppe.CardParameters",
+      "implemented": true,
+      "file": "kit/src/steppe/Card/index.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "onOrder",
+        "map": {
+         "To order": true,
+         "Default": false
+        }
+       },
+       "Type": {
+        "prop": "oneLine",
+        "map": {
+         "Bottom": true,
+         "Right": false
+        }
+       }
+      }
      }
     },
     {
@@ -5891,7 +7563,13 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "Steppe.CardButtons",
+      "implemented": true,
+      "file": "kit/src/steppe/Card/index.tsx",
+      "unsupported": [
+       "Type Dealer",
+       "Type Resale"
+      ]
      }
     },
     {
@@ -5920,7 +7598,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "Steppe.CardLike",
+      "implemented": true,
+      "file": "kit/src/steppe/Card/index.tsx",
+      "props": {
+       "State": {
+        "prop": "liked",
+        "map": {
+         "Active": true,
+         "Default": false
+        }
+       }
+      }
      }
     },
     {
@@ -5949,7 +7638,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "Steppe.CardIcons",
+      "implemented": true,
+      "file": "kit/src/steppe/Card/index.tsx",
+      "props": {
+       "Number": {
+        "prop": "services",
+        "map": {
+         "Many": "['crystal','crown','cup','top','fire']",
+         "One": "['up']"
+        }
+       }
+      }
      }
     },
     {
@@ -5977,7 +7677,21 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "Steppe.CardMainInfo",
+      "implemented": true,
+      "file": "kit/src/steppe/Card/index.tsx",
+      "props": {
+       "Изменение цены": {
+        "prop": "priceDown"
+       },
+       "Кредит": {
+        "prop": "monthly"
+       }
+      },
+      "unsupported": [
+       "В архиве",
+       "Первый взнос"
+      ]
      }
     },
     {
@@ -6003,7 +7717,13 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "Steppe.CardBottom",
+      "implemented": true,
+      "file": "kit/src/steppe/Card/index.tsx",
+      "data": "Promotion=false → services={false}",
+      "unsupported": [
+       "Separator off"
+      ]
      }
     },
     {
@@ -6079,7 +7799,20 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AuthPasswordChange",
+      "implemented": true,
+      "file": "kit/src/templates/Auth/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "state",
+        "map": {
+         "Пустой": "empty",
+         "Ошибки": "errors",
+         "Надежность низкая": "weak",
+         "Надежность высокая": "strong"
+        }
+       }
+      }
      }
     },
     {
@@ -6109,7 +7842,21 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AuthCodeField",
+      "implemented": true,
+      "file": "kit/src/templates/Auth/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "state",
+        "map": {
+         "Пусто": "empty",
+         "Ввод": "typing",
+         "Отправить повторно": "resend",
+         "Ввод нового пароля": "new-password"
+        }
+       }
+      },
+      "data": "phone, resendIn"
      }
     },
     {
@@ -6140,7 +7887,22 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AuthInputContainer",
+      "implemented": true,
+      "file": "kit/src/templates/Auth/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "state",
+        "map": {
+         "Пустой": "empty",
+         "Активный": "focus",
+         "Ввод": "typing",
+         "Variant4": "password",
+         "Variant5": "password-filled"
+        }
+       }
+      },
+      "data": "phone"
      }
     },
     {
@@ -6168,7 +7930,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AuthKeyboard",
+      "implemented": true,
+      "file": "kit/src/templates/Auth/blocks.tsx",
+      "props": {
+       "error": {
+        "prop": "error",
+        "map": {
+         "no": false,
+         "yes": true
+        }
+       }
+      },
+      "data": "message"
      }
     },
     {
@@ -6196,7 +7970,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AuthKeyboard",
+      "implemented": true,
+      "file": "kit/src/templates/Auth/blocks.tsx",
+      "props": {
+       "Error": {
+        "prop": "error",
+        "map": {
+         "no": false,
+         "yes": true
+        }
+       }
+      },
+      "data": "message"
      }
     },
     {
@@ -6224,7 +8010,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.AuthKeyboard",
+      "implemented": true,
+      "file": "kit/src/templates/Auth/blocks.tsx",
+      "props": {
+       "Error": {
+        "prop": "error",
+        "map": {
+         "no": false,
+         "yes": true
+        }
+       }
+      },
+      "data": "message"
      }
     },
     {
@@ -6495,7 +8293,27 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.PaywallMockup",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/blocks.tsx",
+      "props": {
+       "Type": {
+        "prop": "tier",
+        "map": {
+         "Start": "start",
+         "Basic": "start",
+         "Gold": "gold",
+         "Premium": "premium"
+        }
+       },
+       "Size": {
+        "prop": "small",
+        "map": {
+         "Big": false,
+         "Small": true
+        }
+       }
+      }
      }
     },
     {
@@ -6529,7 +8347,20 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.PaywallItem",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/blocks.tsx",
+      "props": {
+       "State": {
+        "prop": "*",
+        "map": {
+         "Default": "",
+         "Pressed": "pressed",
+         "Selected": "selected"
+        }
+       }
+      },
+      "data": "title, price, note"
      }
     },
     {
@@ -6558,7 +8389,19 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.PaywallHeader",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "type",
+        "map": {
+         "Подача": "posting",
+         "Лк": "cabinet"
+        }
+       }
+      },
+      "data": "tier — цвет фона, title"
      }
     },
     {
@@ -6596,7 +8439,31 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.PaywallPackage",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/blocks.tsx",
+      "props": {
+       "Selected": {
+        "prop": "*",
+        "map": {
+         "1": "selected={0}",
+         "2": "selected={1}",
+         "3": "selected={3}"
+        }
+       },
+       "Type": {
+        "prop": "tier",
+        "map": {
+         "Start": "start",
+         "Basic": "start",
+         "Gold": "gold",
+         "Premium": "premium"
+        }
+       },
+       "7 дней": {
+        "prop": "sevenDays"
+       }
+      }
      }
     },
     {
@@ -6627,7 +8494,20 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.PaywallCards",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "*",
+        "map": {
+         "Basic": "tier=\"start\"",
+         "Gold": "tier=\"gold\"",
+         "Premium": "tier=\"premium\"",
+         "Muted": "muted"
+        }
+       }
+      }
      }
     },
     {
@@ -6690,7 +8570,18 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.CabinetOfferCard",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/index.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "type",
+        "map": {
+         "Frame 27299": "seller",
+         "Frame 27306": "dealer"
+        }
+       }
+      }
      }
     },
     {
@@ -6720,7 +8611,20 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.PaywallBg",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "tier",
+        "map": {
+         "Start": "start",
+         "Basic": "start",
+         "Gold": "gold",
+         "Premium": "premium"
+        }
+       }
+      }
      }
     },
     {
@@ -6750,7 +8654,19 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.PaywallTypeSelect",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/blocks.tsx",
+      "props": {
+       "Selected": {
+        "prop": "tier",
+        "map": {
+         "1": "start",
+         "2": "gold",
+         "3": "premium"
+        }
+       }
+      }
      }
     },
     {
@@ -6779,7 +8695,19 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.PaywallButton",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/blocks.tsx",
+      "props": {
+       "Buttons": {
+        "prop": "two",
+        "map": {
+         "One": false,
+         "Two": true
+        }
+       }
+      },
+      "data": "tier — текст кнопки"
      }
     },
     {
@@ -6861,7 +8789,10 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.PaywallBlock",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/blocks.tsx",
+      "data": "tier, selected"
      }
     },
     {
@@ -6883,7 +8814,9 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.PaywallShadow",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/blocks.tsx"
      }
     },
     {
@@ -6905,7 +8838,9 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.PaywallLk3in1",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/index.tsx"
      }
     },
     {
@@ -6930,7 +8865,14 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.PaywallLkTop",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/index.tsx",
+      "props": {
+       "7 дней / 14 топов": {
+        "prop": "sevenDays"
+       }
+      }
      }
     },
     {
@@ -6955,7 +8897,15 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.PaywallLkItem",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/index.tsx",
+      "props": {
+       "Separator": {
+        "prop": "separator"
+       }
+      },
+      "data": "title, subtitle, price"
      }
     },
     {
@@ -6977,7 +8927,9 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.PaywallLkVipHot",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/index.tsx"
      }
     },
     {
@@ -6999,7 +8951,10 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.PaywallLkAuto",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/index.tsx",
+      "data": "on, price"
      }
     },
     {
@@ -7208,7 +9163,25 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PayTopContent",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/blocks.tsx",
+      "props": {
+       "Type": {
+        "prop": "type",
+        "map": {
+         "Сверхлимит оплачен": "overlimit-paid",
+         "Услуга подключена": "service-on",
+         "Объявление продлено": "renewed",
+         "Способы оплаты": "methods",
+         "Пополнение": "top-up",
+         "Предчек и оплата": "precheck"
+        }
+       }
+      },
+      "unsupported": [
+       "булево «Способы оплаты» (список показывается всегда)"
+      ]
      }
     },
     {
@@ -7318,7 +9291,21 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PayService",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/blocks.tsx",
+      "props": {
+       "Type": {
+        "prop": "type",
+        "map": {
+         "Описание": "description",
+         "Описание + чекбокс": "checkbox",
+         "Плашка": "bubble",
+         "Сверхлимит": "overlimit"
+        }
+       }
+      },
+      "data": "title, price, description"
      }
     },
     {
@@ -7347,7 +9334,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PayExternal",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "kaspi",
+        "map": {
+         "Оплата выбранным способом": false,
+         "Каспи": true
+        }
+       }
+      }
      }
     },
     {
@@ -7379,7 +9377,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PayBubble",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/blocks.tsx",
+      "props": {
+       "Type": {
+        "prop": "icons",
+        "map": {
+         "With icons": true,
+         "Without icons": false
+        }
+       }
+      },
+      "data": "subtitle, items"
      }
     },
     {
@@ -7411,7 +9421,22 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PayButtonSet",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/blocks.tsx",
+      "props": {
+       "Type": {
+        "prop": "kaspi",
+        "map": {
+         "Kaspi": true,
+         "Primary": false
+        }
+       },
+       "2 button": {
+        "prop": "two"
+       }
+      },
+      "data": "price"
      }
     },
     {
@@ -7440,7 +9465,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PayIcons",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/blocks.tsx",
+      "props": {
+       "Number": {
+        "prop": "many",
+        "map": {
+         "Many": true,
+         "One": false
+        }
+       }
+      }
      }
     },
     {
@@ -7472,7 +9508,22 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PayLine",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/blocks.tsx",
+      "props": {
+       "Icon": {
+        "prop": "icon",
+        "map": {
+         "Yes": true,
+         "No": false
+        }
+       },
+       "Price": {
+        "prop": "showPrice"
+       }
+      },
+      "data": "text, price"
      }
     },
     {
@@ -7504,7 +9555,22 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PayAdCard",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/blocks.tsx",
+      "props": {
+       "Size": {
+        "prop": "size",
+        "map": {
+         "M": "m",
+         "S": "s"
+        }
+       },
+       "Icon": {
+        "prop": "icon"
+       }
+      },
+      "data": "title, image"
      }
     },
     {
@@ -7526,7 +9592,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PayMethods",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/blocks.tsx",
+      "data": "value"
      }
     },
     {
@@ -7548,7 +9617,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PayPlaceholder",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/blocks.tsx"
      }
     },
     {
@@ -7570,7 +9641,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PayBanner",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/blocks.tsx",
+      "data": "price"
      }
     },
     {
@@ -7726,7 +9800,10 @@
      },
      "ds": "new",
      "code": {
-      "implemented": false
+      "component": "T.PromoCard",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/index.tsx",
+      "data": "price"
      }
     },
     {
@@ -7748,7 +9825,10 @@
      },
      "ds": "new",
      "code": {
-      "implemented": false
+      "component": "T.PromoDescription",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/index.tsx",
+      "data": "price, title, text"
      }
     },
     {
@@ -7840,7 +9920,25 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.SuccessMiniature",
+      "implemented": true,
+      "file": "kit/src/templates/SuccessPosting/blocks.tsx",
+      "props": {
+       "Type": {
+        "prop": "type",
+        "map": {
+         "Авто": "cars",
+         "Запчасть": "parts",
+         "Мототехника": "moto",
+         "Коммерческая": "commercial",
+         "Водный транспорт": "water",
+         "Услуги": "services"
+        }
+       },
+       "Service icon": {
+        "prop": "serviceIcon"
+       }
+      }
      }
     },
     {
@@ -7874,7 +9972,26 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.SuccessCardPreview",
+      "implemented": true,
+      "file": "kit/src/templates/SuccessPosting/blocks.tsx",
+      "props": {
+       "Type": {
+        "prop": "tier",
+        "map": {
+         "Start": "start",
+         "Gold": "gold",
+         "Premium": "premium"
+        }
+       },
+       "Promo icon": {
+        "prop": "promoIcon"
+       },
+       "favorites": {
+        "prop": "favorites"
+       }
+      },
+      "data": "title, price, city, image"
      }
     },
     {
@@ -7904,7 +10021,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.SuccessImagePlaceholder",
+      "implemented": true,
+      "file": "kit/src/templates/SuccessPosting/blocks.tsx",
+      "props": {
+       "size": {
+        "prop": "size",
+        "map": {
+         "s": "s",
+         "m": "m",
+         "l": "l"
+        }
+       }
+      }
      }
     },
     {
@@ -7926,7 +10055,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.SuccessImage",
+      "implemented": true,
+      "file": "kit/src/templates/SuccessPosting/blocks.tsx",
+      "data": "src"
      }
     },
     {
@@ -7987,7 +10119,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.ResultImage",
+      "implemented": true,
+      "file": "kit/src/templates/SuccessScreen/index.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "kind",
+        "map": {
+         "Check": "check",
+         "Error": "error",
+         "Warring": "warning"
+        }
+       }
+      }
      }
     },
     {
@@ -8011,7 +10155,15 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.ResultContent",
+      "implemented": true,
+      "file": "kit/src/templates/SuccessScreen/index.tsx",
+      "props": {
+       "Subtitle": {
+        "prop": "subtitle"
+       }
+      },
+      "data": "kind, title, text"
      }
     },
     {
@@ -8086,7 +10238,26 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.ErrorContent",
+      "implemented": true,
+      "file": "kit/src/templates/ErrorScreen/index.tsx",
+      "props": {
+       "State": {
+        "prop": "type",
+        "map": {
+         "Нет интернета": "no-internet",
+         "500": "500",
+         "404": "404",
+         "403": "403"
+        }
+       },
+       "Adaptive-space": {
+        "prop": "adaptive"
+       }
+      },
+      "unsupported": [
+       "State=Legasy (старая иллюстрация) — используйте 500"
+      ]
      }
     },
     {
@@ -8187,7 +10358,24 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PlusFunctionDescription",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/blocks.tsx",
+      "props": {
+       "вид": {
+        "prop": "feature",
+        "map": {
+         "Изменение цены": "price-history",
+         "Ниже средней": "below-average",
+         "От частных": "private-sellers",
+         "Реклама": "no-ads",
+         "Скрытие объявлений": "hide-ads-count",
+         "Уведомления": "notifications",
+         "свежие объявления": "fresh-ads",
+         "отчёты": "reports"
+        }
+       }
+      }
      }
     },
     {
@@ -8219,7 +10407,26 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PlusBanner",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/blocks.tsx",
+      "props": {
+       "Статус": {
+        "prop": "active",
+        "map": {
+         "active": true,
+         "inactive": false
+        }
+       },
+       "Платформа": {
+        "prop": "web",
+        "map": {
+         "Android": false,
+         "web": true
+        }
+       }
+      },
+      "data": "until"
      }
     },
     {
@@ -8254,7 +10461,25 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PlusImageContent",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "feature",
+        "map": {
+         "1": "below-average",
+         "2": "private-sellers",
+         "3": "hide-ads-count",
+         "4": "fresh-ads",
+         "5": "notifications",
+         "6": "price-history",
+         "7": "no-ads",
+         "8": "price-history",
+         "История авто": "reports"
+        }
+       }
+      }
      }
     },
     {
@@ -8288,7 +10513,24 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PlusCarousel",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/blocks.tsx",
+      "props": {
+       "Selected": {
+        "prop": "*",
+        "map": {
+         "1": "selected={1}",
+         "2": "selected={2}",
+         "3": "selected={3}",
+         "4": "selected={4}",
+         "5": "selected={5}",
+         "6": "selected={6}",
+         "7": "selected={7}",
+         "8": "selected={8}"
+        }
+       }
+      }
      }
     },
     {
@@ -8316,7 +10558,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PlusDots",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/blocks.tsx",
+      "props": {
+       "State": {
+        "prop": "current",
+        "map": {
+         "Current": true,
+         "Default": false
+        }
+       }
+      }
      }
     },
     {
@@ -8337,7 +10590,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PlusBg",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/blocks.tsx"
      }
     },
     {
@@ -8361,7 +10616,15 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PlusAdvantage",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/blocks.tsx",
+      "props": {
+       "Label": {
+        "prop": "label"
+       }
+      },
+      "data": "icon, text"
      }
     },
     {
@@ -8404,7 +10667,37 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.BottomSheetLayout",
+      "implemented": true,
+      "file": "kit/src/templates/BottomSheets/index.tsx",
+      "props": {
+       "Выравнивание": {
+        "prop": "align",
+        "map": {
+         "Центр": "center",
+         "Слева": "left"
+        }
+       },
+       "Тип изображения": {
+        "prop": "*",
+        "map": {
+         "Сверху": "image=\"top\"",
+         "Снизу": "image=\"bottom\"",
+         "Сверху full": "image=\"top-full\"",
+         "—": ""
+        }
+       },
+       "Carousel": {
+        "prop": "carousel"
+       },
+       "Close icon": {
+        "prop": "close"
+       }
+      },
+      "data": "title, description, media (своё изображение), button, children",
+      "unsupported": [
+       "Изображение=No — просто не передавайте image"
+      ]
      }
     },
     {
@@ -8438,7 +10731,23 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.SheetCarousel",
+      "implemented": true,
+      "file": "kit/src/templates/BottomSheets/index.tsx",
+      "props": {
+       "Selected": {
+        "prop": "*",
+        "map": {
+         "1": "selected={1}",
+         "2": "selected={2}",
+         "3": "selected={3}",
+         "4": "selected={4}",
+         "5": "selected={5}",
+         "6": "selected={6}",
+         "7": "selected={7}"
+        }
+       }
+      }
      }
     },
     {
@@ -8467,7 +10776,18 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.SheetDots",
+      "implemented": true,
+      "file": "kit/src/templates/BottomSheets/index.tsx",
+      "props": {
+       "State": {
+        "prop": "current",
+        "map": {
+         "Current": true,
+         "Default": false
+        }
+       }
+      }
      }
     },
     {
@@ -8489,7 +10809,10 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.SheetAdPreview",
+      "implemented": true,
+      "file": "kit/src/templates/BottomSheets/index.tsx",
+      "data": "status, title, price, image"
      }
     },
     {
@@ -8511,7 +10834,10 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.SheetRestoreHero",
+      "implemented": true,
+      "file": "kit/src/templates/BottomSheets/index.tsx",
+      "data": "title, price, image"
      }
     },
     {
@@ -8533,7 +10859,9 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.SheetImage",
+      "implemented": true,
+      "file": "kit/src/templates/BottomSheets/index.tsx"
      }
     },
     {
@@ -8555,7 +10883,9 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.SheetLeasing",
+      "implemented": true,
+      "file": "kit/src/templates/BottomSheets/index.tsx"
      }
     },
     {
@@ -8577,7 +10907,10 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.SheetTrust",
+      "implemented": true,
+      "file": "kit/src/templates/BottomSheets/index.tsx",
+      "data": "title, price"
      }
     },
     {
@@ -8599,7 +10932,10 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.Sheet3in1",
+      "implemented": true,
+      "file": "kit/src/templates/BottomSheets/index.tsx",
+      "data": "price"
      }
     },
     {
@@ -8621,7 +10957,10 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.SheetPriceHistory",
+      "implemented": true,
+      "file": "kit/src/templates/BottomSheets/index.tsx",
+      "data": "title, subtitle"
      }
     },
     {
@@ -8643,7 +10982,10 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.SheetNotifications",
+      "implemented": true,
+      "file": "kit/src/templates/BottomSheets/index.tsx",
+      "data": "value, night"
      }
     },
     {
@@ -8684,7 +11026,39 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.BannerContent",
+      "implemented": true,
+      "file": "kit/src/templates/Banners/index.tsx",
+      "props": {
+       "Desctiption": {
+        "prop": "*",
+        "map": {
+         "True": "description=\"Онлайн-одобрение за 10 минут и минимум документов\"",
+         "False": ""
+        }
+       },
+       "Button": {
+        "prop": "*",
+        "map": {
+         "True": "button=\"Смотреть технику\"",
+         "False": ""
+        }
+       },
+       "Brand Label Bottom": {
+        "prop": "brandBottom",
+        "map": {
+         "True": true,
+         "False": false
+        }
+       },
+       "Inverse": {
+        "prop": "inverse",
+        "map": {
+         "True": true,
+         "False": false
+        }
+       }
+      }
      }
     },
     {
@@ -8725,7 +11099,40 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.BannerContent",
+      "implemented": true,
+      "file": "kit/src/templates/Banners/index.tsx",
+      "props": {
+       "Desctiption": {
+        "prop": "*",
+        "map": {
+         "True": "description=\"Онлайн-одобрение за 10 минут и минимум документов\"",
+         "False": ""
+        }
+       },
+       "Button": {
+        "prop": "*",
+        "map": {
+         "True": "button=\"Смотреть технику\"",
+         "False": ""
+        }
+       },
+       "Brand Label Bottom": {
+        "prop": "brandBottom",
+        "map": {
+         "True": true,
+         "False": false
+        }
+       },
+       "Inverse": {
+        "prop": "inverse",
+        "map": {
+         "True": true,
+         "False": false
+        }
+       }
+      },
+      "data": "title; side=\"right\""
      }
     },
     {
@@ -8763,7 +11170,34 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Banner",
+      "implemented": true,
+      "file": "kit/src/templates/Banners/index.tsx",
+      "props": {
+       "Brand Label Top": {
+        "prop": "brandTop",
+        "map": {
+         "True": true,
+         "False": false
+        }
+       },
+       "Content Absolute": {
+        "prop": "absolute",
+        "map": {
+         "True": true,
+         "False": false
+        }
+       },
+       "Illustration Size": {
+        "prop": "illustration",
+        "map": {
+         "Small": "small",
+         "Medium": "medium",
+         "Large": "large"
+        }
+       }
+      },
+      "data": "title, description, button, image, background"
      }
     },
     {
@@ -8793,7 +11227,20 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.BannerIllustration",
+      "implemented": true,
+      "file": "kit/src/templates/Banners/index.tsx",
+      "props": {
+       "Size": {
+        "prop": "size",
+        "map": {
+         "Small": "small",
+         "Medium": "medium",
+         "Large": "large"
+        }
+       }
+      },
+      "data": "src"
      }
     },
     {
@@ -8823,7 +11270,20 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.BannerIllustration",
+      "implemented": true,
+      "file": "kit/src/templates/Banners/index.tsx",
+      "props": {
+       "Size": {
+        "prop": "size",
+        "map": {
+         "Small": "small",
+         "Medium": "medium",
+         "Large": "large"
+        }
+       }
+      },
+      "data": "src"
      }
     },
     {
@@ -8857,7 +11317,25 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.BannerSaleContent",
+      "implemented": true,
+      "file": "kit/src/templates/Banners/index.tsx",
+      "props": {
+       "Language": {
+        "prop": "lang",
+        "map": {
+         "RU": "ru",
+         "KZ": "kz",
+         "EN": "en"
+        }
+       },
+       "Subtitle": {
+        "prop": "subtitle"
+       },
+       "Button": {
+        "prop": "button"
+       }
+      }
      }
     },
     {
@@ -8879,7 +11357,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.BannerSale",
+      "implemented": true,
+      "file": "kit/src/templates/Banners/index.tsx"
      }
     },
     {
@@ -8901,7 +11381,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.BannerPromo",
+      "implemented": true,
+      "file": "kit/src/templates/Banners/index.tsx",
+      "data": "title, button, image"
      }
     },
     {
@@ -8923,7 +11406,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.BannerBrandLabel",
+      "implemented": true,
+      "file": "kit/src/templates/Banners/index.tsx",
+      "data": "name"
      }
     },
     {
@@ -8945,7 +11431,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Banner",
+      "implemented": true,
+      "file": "kit/src/templates/Banners/index.tsx",
+      "data": "title, description, button, image"
      }
     }
    ]

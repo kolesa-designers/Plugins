@@ -1,0 +1,29 @@
+/* Баннеры */
+.tpl-bn { position: relative; width: 328px; min-height: 80px; box-sizing: border-box; display: flex; align-items: stretch; border-radius: 12px; overflow: hidden; background: #f2f5f8; font-family: var(--st-font); color: var(--st-fg-default); }
+.tpl-bn.is-inv { background: #1e2a3d; }
+.tpl-bn__left { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 12px 0 12px 12px; position: relative; z-index: 1; }
+.tpl-bn--abs .tpl-bn__left { padding-right: 0; margin-right: -60px; }
+.tpl-bn__content { display: flex; flex-direction: column; gap: 4px; max-width: 296px; font-family: var(--st-font); }
+.tpl-bn__content > b { font: 500 13px/18px var(--st-font); }
+.tpl-bn__content > span { font: 400 12px/16px var(--st-font); color: var(--st-fg-muted); }
+.tpl-bn__content > div { margin-top: 4px; }
+.tpl-bn__content.is-inv { color: #fff; }
+.tpl-bn__content.is-inv > span { color: rgba(255,255,255,.7); }
+.tpl-bn__brand { display: inline-flex; align-items: center; gap: 4px; font: 600 11px/16px var(--st-font); color: var(--st-fg-default); margin-top: 4px; }
+.tpl-bn__brand i { width: 16px; height: 16px; border-radius: 4px; background: #f14635; display: grid; place-items: center; }
+.tpl-bn__brand.is-inv { color: #fff; }
+.tpl-bn__ill { flex: none; height: 80px; align-self: flex-end; display: flex; align-items: flex-end; justify-content: flex-end; overflow: hidden; }
+.tpl-bn__ill img { height: 100%; object-fit: cover; object-position: left bottom; }
+.tpl-bn__ill--small { width: 80px; }
+.tpl-bn__ill--medium { width: 120px; }
+.tpl-bn__ill--large { width: 160px; }
+.tpl-bn__promo { position: relative; width: 328px; height: 157px; box-sizing: border-box; padding: 16px; border-radius: 12px; overflow: hidden; background: #f2f5f8; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; font-family: var(--st-font); }
+.tpl-bn__promo > b { position: relative; z-index: 1; font: 500 17px/22px var(--st-font); max-width: 260px; }
+.tpl-bn__promo > div, .tpl-bn__promo > .tpl-bn__brand { position: relative; z-index: 1; }
+.tpl-bn__promo > img { position: absolute; right: -16px; bottom: 0; width: 180px; }
+.tpl-bn__sale { position: relative; width: 328px; height: 118px; box-sizing: border-box; padding: 16px; border-radius: 12px; overflow: hidden; background: radial-gradient(120% 140% at 100% 50%, #0d4fae 0%, #0a1a33 60%, #070d18 100%); display: flex; align-items: center; }
+.tpl-bn__sale > img { position: absolute; right: 8px; top: 0; width: 118px; }
+.tpl-bn__sale-c { position: relative; z-index: 1; max-width: 207px; display: flex; flex-direction: column; gap: 4px; color: #fff; font-family: var(--st-font); }
+.tpl-bn__sale-c b { font: 500 17px/22px var(--st-font); }
+.tpl-bn__sale-c span { font: 400 13px/18px var(--st-font); color: rgba(255,255,255,.85); }
+.tpl-bn__sale-c button { align-self: flex-start; margin-top: 8px; border: 0; border-radius: 8px; padding: 6px 16px; background: #fff; color: var(--st-fg-default); font: 400 15px/20px var(--st-font); cursor: pointer; }
