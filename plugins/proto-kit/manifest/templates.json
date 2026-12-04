@@ -5849,7 +5849,38 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.MyAdIOSCard",
+      "implemented": true,
+      "file": "kit/src/templates/CabinetIOS/index.tsx",
+      "props": {
+       "Type": {
+        "prop": "category",
+        "map": {
+         "Авто": "cars",
+         "Авто/пу снаружи": "cars",
+         "Мототехника": "moto",
+         "Водный транспорт": "water",
+         "Запчасти": "parts",
+         "Коммерческие": "commercial",
+         "Ремонт и услуги": "services"
+        }
+       },
+       "Section": {
+        "prop": "*",
+        "map": {
+         "На сайте": "platform=\"android\" chapter=\"site-s\"",
+         "У модератора": "platform=\"android\" chapter=\"moderation\"",
+         "В архиве": "platform=\"android\" chapter=\"archive\"",
+         "В неоплаченных": "platform=\"android\" chapter=\"unpaid\"",
+         "В черновиках": "platform=\"android\" chapter=\"draft-full\"",
+         "Удалённые": "platform=\"android\" chapter=\"deleted\""
+        }
+       }
+      },
+      "unsupported": [
+       "Fill у черновика — задайте chapter draft-min | draft-year | draft-price вручную",
+       "Banners / Paychart / Promotion's icons / Limit reached (на сайте XL — chapter site-xl)"
+      ]
      }
     },
     {
@@ -5894,7 +5925,25 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetAdImage",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "props": {
+       "Photo": {
+        "prop": "photo",
+        "map": {
+         "Yes": true,
+         "No": false
+        }
+       },
+       "Price": {
+        "prop": "price"
+       }
+      },
+      "unsupported": [
+       "Type заглушки (без фото всегда иконка авто)",
+       "Version"
+      ]
      }
     },
     {
@@ -5931,7 +5980,29 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetAdverts",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "props": {
+       "Section": {
+        "prop": "section",
+        "map": {
+         "На сайте": "site",
+         "У модератора": "moderation",
+         "В архиве": "archive",
+         "В неоплаченных": "unpaid",
+         "В черновиках": "drafts",
+         "Удалённые": "deleted"
+        }
+       },
+       "Content": {
+        "prop": "content",
+        "map": {
+         "Yes": true,
+         "No": false
+        }
+       }
+      }
      }
     },
     {
@@ -5969,7 +6040,32 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetTabs",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "props": {
+       "Selecred": {
+        "prop": "selected",
+        "map": {
+         "На сайте": "site",
+         "У модератора": "moderation",
+         "В архиве": "archive",
+         "В неоплаченных": "unpaid",
+         "В черновиках": "drafts",
+         "Удалённые": "deleted"
+        }
+       },
+       "В черновиках": {
+        "prop": "drafts"
+       },
+       "В неоплаченных": {
+        "prop": "unpaid"
+       },
+       "У модератора": {
+        "prop": "moderation"
+       }
+      },
+      "data": "counts"
      }
     },
     {
@@ -6010,7 +6106,33 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetPromotion",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "props": {
+       "Type": {
+        "prop": "type",
+        "map": {
+         "Hot": "hot",
+         "Renewal": "renewal",
+         "Top": "top",
+         "VIP": "vip",
+         "Auto-renewal": "auto-renewal",
+         "Пакет x5": "pack-x5",
+         "Пакет x10": "pack-x10"
+        }
+       },
+       "Stroke": {
+        "prop": "stroke",
+        "map": {
+         "No": false,
+         "Yes": true
+        }
+       },
+       "Сбросить просмотры": {
+        "prop": "resetViews"
+       }
+      }
      }
     },
     {
@@ -6048,7 +6170,30 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetPromotion",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "props": {
+       "Type": {
+        "prop": "type",
+        "map": {
+         "Hot": "hot",
+         "Renewal": "renewal",
+         "Top": "top",
+         "VIP": "vip",
+         "Auto-renewal": "auto-renewal",
+         "Пакет x5": "pack-x5",
+         "Пакет x10": "pack-x10"
+        }
+       },
+       "Stroke": {
+        "prop": "stroke",
+        "map": {
+         "No": false,
+         "Yes": true
+        }
+       }
+      }
      }
     },
     {
@@ -6123,7 +6268,21 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetUserLabel",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "props": {
+       "Type": {
+        "prop": "type",
+        "map": {
+         "Privat": "private",
+         "Seller": "seller",
+         "Professional": "professional",
+         "Dealer": "dealer",
+         "Profi": "profi"
+        }
+       }
+      }
      }
     },
     {
@@ -6156,7 +6315,23 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetIOSUserBlock",
+      "implemented": true,
+      "file": "kit/src/templates/CabinetIOS/index.tsx",
+      "props": {
+       "User type": {
+        "prop": "type",
+        "map": {
+         "Profi/dealer": "dealer",
+         "Default user": "default",
+         "Seller": "seller"
+        }
+       },
+       "Мои компании": {
+        "prop": "companies"
+       }
+      },
+      "data": "phone"
      }
     },
     {
@@ -6190,7 +6365,23 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetPaychart",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "*",
+        "map": {
+         "1": "step={1}",
+         "2": "step={2}",
+         "3": "step={3}",
+         "4": "step={4}",
+         "5": "step={5}",
+         "6": "step={6}",
+         "7": "step={7}"
+        }
+       }
+      }
      }
     },
     {
@@ -6220,7 +6411,20 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetPlusBusiness",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "props": {
+       "Type": {
+        "prop": "type",
+        "map": {
+         "Disabled": "disabled",
+         "Promo": "promo",
+         "Active": "active"
+        }
+       }
+      },
+      "data": "until"
      }
     },
     {
@@ -6255,7 +6459,29 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetTop",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "props": {
+       "Type": {
+        "prop": "type",
+        "map": {
+         "Privat": "private",
+         "Seller": "seller",
+         "Dealer": "dealer"
+        }
+       },
+       "Plus business": {
+        "prop": "plusBusiness"
+       },
+       "Special offers": {
+        "prop": "specialOffers"
+       },
+       "Companies": {
+        "prop": "companies"
+       }
+      },
+      "data": "name, phone, promocodes"
      }
     },
     {
@@ -6284,7 +6510,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetSearchPlace",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "props": {
+       "Placement": {
+        "prop": "low",
+        "map": {
+         "Default": false,
+         "Very down": true
+        }
+       }
+      }
      }
     },
     {
@@ -6313,7 +6550,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetHead",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "props": {
+       "Type": {
+        "prop": "resale",
+        "map": {
+         "Default": false,
+         "Resale": true
+        }
+       }
+      }
      }
     },
     {
@@ -6342,7 +6590,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetIOSPlusBlock",
+      "implemented": true,
+      "file": "kit/src/templates/CabinetIOS/index.tsx",
+      "props": {
+       "State": {
+        "prop": "active",
+        "map": {
+         "Promo": false,
+         "Active": true
+        }
+       }
+      },
+      "data": "until"
      }
     },
     {
@@ -6371,7 +6631,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetIOSUsername",
+      "implemented": true,
+      "file": "kit/src/templates/CabinetIOS/index.tsx",
+      "props": {
+       "State": {
+        "prop": "empty",
+        "map": {
+         "Empty": true,
+         "Filled": false
+        }
+       }
+      },
+      "data": "name"
      }
     },
     {
@@ -6400,7 +6672,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetIcons",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "props": {
+       "Number": {
+        "prop": "many",
+        "map": {
+         "Many": true,
+         "One": false
+        }
+       }
+      }
      }
     },
     {
@@ -6429,7 +6712,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetBanners",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "props": {
+       "Number": {
+        "prop": "many",
+        "map": {
+         "Many": true,
+         "One": false
+        }
+       }
+      }
      }
     },
     {
@@ -6458,7 +6752,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetTitle",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "props": {
+       "Type": {
+        "prop": "edit",
+        "map": {
+         "Name": false,
+         "Edit": true
+        }
+       }
+      },
+      "data": "name"
      }
     },
     {
@@ -6487,7 +6793,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetTechPassport",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "props": {
+       "step": {
+        "prop": "done",
+        "map": {
+         "Add": false,
+         "Done": true
+        }
+       }
+      }
      }
     },
     {
@@ -6513,7 +6830,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetMainInfo",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "props": {
+       "Label and experience": {
+        "prop": "label"
+       },
+       "Experience": {
+        "prop": "experience"
+       }
+      },
+      "data": "name, type"
      }
     },
     {
@@ -6535,7 +6863,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetWallet",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "data": "balance, account"
      }
     },
     {
@@ -6560,7 +6891,14 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetControls",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "props": {
+       "Search": {
+        "prop": "search"
+       }
+      }
      }
     },
     {
@@ -6582,7 +6920,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetResaleBanner",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "data": "image"
      }
     },
     {
@@ -6604,7 +6945,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetBanner",
+      "implemented": true,
+      "file": "kit/src/templates/Cabinet/blocks.tsx",
+      "data": "kind: expiring | low-views"
      }
     },
     {
@@ -6626,7 +6970,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.CabinetIOSResaleStatus",
+      "implemented": true,
+      "file": "kit/src/templates/CabinetIOS/index.tsx",
+      "data": "image"
      }
     },
     {

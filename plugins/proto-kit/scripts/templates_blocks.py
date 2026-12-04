@@ -29,6 +29,9 @@ SC = "kit/src/steppe/Card/index.tsx"
 FB = "kit/src/templates/Filter/blocks.tsx"
 MB = "kit/src/templates/Messages/blocks.tsx"
 FAB = "kit/src/templates/Favorites/blocks.tsx"
+CB = "kit/src/templates/Cabinet/blocks.tsx"
+PROMO = {"Hot": "hot", "Renewal": "renewal", "Top": "top", "VIP": "vip", "Auto-renewal": "auto-renewal", "Пакет x5": "pack-x5", "Пакет x10": "pack-x10"}
+SECT = {"На сайте": "site", "У модератора": "moderation", "В архиве": "archive", "В неоплаченных": "unpaid", "В черновиках": "drafts", "Удалённые": "deleted"}
 
 BY_ID = {
     # ── Страница объявления: экраны
@@ -101,6 +104,36 @@ BY_ID = {
     "cabinet/adverts-comp": C("T.CabinetIOSAdverts", "CabinetIOS", data="counts — счётчики разделов (булевы разделов показываются все)"),
     "cabinet/wallet-comp": C("T.CabinetIOSWallet", "CabinetIOS", data="balance, account"),
     "cabinet/resale-reaktivatsionnye-bannery": C("T.CabinetIOSResaleBanner", "CabinetIOS", data="title, price, image"),
+    "cabinet/user-block": C("T.CabinetIOSUserBlock", "CabinetIOS", props={"User type": P("type", {"Profi/dealer": "dealer", "Default user": "default", "Seller": "seller"}), "Мои компании": P("companies")}, data="phone"),
+    "cabinet/plus-block": C("T.CabinetIOSPlusBlock", "CabinetIOS", props={"State": P("active", {"Promo": False, "Active": True})}, data="until"),
+    "cabinet/username": C("T.CabinetIOSUsername", "CabinetIOS", props={"State": P("empty", {"Empty": True, "Filled": False})}, data="name"),
+    "cabinet/resale-status-banner": C("T.CabinetIOSResaleStatus", "CabinetIOS", data="image"),
+    "cabinet/promotion-ios": C("T.CabinetPromotion", "Cabinet", file=CB, props={"Type": P("type", PROMO), "Stroke": P("stroke", {"No": False, "Yes": True})}),
+    # ── ЛК Android: саб-компоненты (Cabinet/blocks.tsx)
+    "cabinet/card-set": C("T.MyAdIOSCard", "CabinetIOS", props={
+        "Type": P("category", {"Авто": "cars", "Авто/пу снаружи": "cars", "Мототехника": "moto", "Водный транспорт": "water", "Запчасти": "parts", "Коммерческие": "commercial", "Ремонт и услуги": "services"}),
+        "Section": P("*", {"На сайте": 'platform="android" chapter="site-s"', "У модератора": 'platform="android" chapter="moderation"', "В архиве": 'platform="android" chapter="archive"',
+                           "В неоплаченных": 'platform="android" chapter="unpaid"', "В черновиках": 'platform="android" chapter="draft-full"', "Удалённые": 'platform="android" chapter="deleted"'})},
+        unsupported=["Fill у черновика — задайте chapter draft-min | draft-year | draft-price вручную", "Banners / Paychart / Promotion's icons / Limit reached (на сайте XL — chapter site-xl)"]),
+    "cabinet/image": C("T.CabinetAdImage", "Cabinet", file=CB, props={"Photo": P("photo", {"Yes": True, "No": False}), "Price": P("price")}, unsupported=["Type заглушки (без фото всегда иконка авто)", "Version"]),
+    "cabinet/adverts": C("T.CabinetAdverts", "Cabinet", file=CB, props={"Section": P("section", SECT), "Content": P("content", {"Yes": True, "No": False})}),
+    "cabinet/tabs": C("T.CabinetTabs", "Cabinet", file=CB, props={"Selecred": P("selected", SECT), "В черновиках": P("drafts"), "В неоплаченных": P("unpaid"), "У модератора": P("moderation")}, data="counts"),
+    "cabinet/promotion": C("T.CabinetPromotion", "Cabinet", file=CB, props={"Type": P("type", PROMO), "Stroke": P("stroke", {"No": False, "Yes": True}), "Сбросить просмотры": P("resetViews")}),
+    "cabinet/label": C("T.CabinetUserLabel", "Cabinet", file=CB, props={"Type": P("type", {"Privat": "private", "Seller": "seller", "Professional": "professional", "Dealer": "dealer", "Profi": "profi"})}),
+    "cabinet/paychart": C("T.CabinetPaychart", "Cabinet", file=CB, props={"Property 1": P("*", {str(i): "step={%d}" % i for i in range(1, 8)})}),
+    "cabinet/paychart-set": C("T.CabinetTechPassport", "Cabinet", file=CB, props={"step": P("done", {"Add": False, "Done": True})}),
+    "cabinet/plus-business": C("T.CabinetPlusBusiness", "Cabinet", file=CB, props={"Type": P("type", {"Disabled": "disabled", "Promo": "promo", "Active": "active"})}, data="until"),
+    "cabinet/top-block-set": C("T.CabinetTop", "Cabinet", file=CB, props={"Type": P("type", {"Privat": "private", "Seller": "seller", "Dealer": "dealer"}), "Plus business": P("plusBusiness"), "Special offers": P("specialOffers"), "Companies": P("companies")}, data="name, phone, promocodes"),
+    "cabinet/search-place": C("T.CabinetSearchPlace", "Cabinet", file=CB, props={"Placement": P("low", {"Default": False, "Very down": True})}),
+    "cabinet/head": C("T.CabinetHead", "Cabinet", file=CB, props={"Type": P("resale", {"Default": False, "Resale": True})}),
+    "cabinet/icons": C("T.CabinetIcons", "Cabinet", file=CB, props={"Number": P("many", {"Many": True, "One": False})}),
+    "cabinet/banners": C("T.CabinetBanners", "Cabinet", file=CB, props={"Number": P("many", {"Many": True, "One": False})}),
+    "cabinet/banner": C("T.CabinetBanner", "Cabinet", file=CB, data="kind: expiring | low-views"),
+    "cabinet/title": C("T.CabinetTitle", "Cabinet", file=CB, props={"Type": P("edit", {"Name": False, "Edit": True})}, data="name"),
+    "cabinet/main-info": C("T.CabinetMainInfo", "Cabinet", file=CB, props={"Label and experience": P("label"), "Experience": P("experience")}, data="name, type"),
+    "cabinet/wallet": C("T.CabinetWallet", "Cabinet", file=CB, data="balance, account"),
+    "cabinet/controls": C("T.CabinetControls", "Cabinet", file=CB, props={"Search": P("search")}),
+    "cabinet/resale-banner": C("T.CabinetResaleBanner", "Cabinet", file=CB, data="image"),
     # ── Карточка объявления (Steppe.Card) и её саб-компоненты
     "cards/card": C("Steppe.Card", None, file=SC, props={
         "Type": P("type", {"Base": "base", "Gold": "gold", "Premium": "premium", "VIP": "vip"}), "Skeleton": P("skeleton", {"Yes": True, "No": False}),

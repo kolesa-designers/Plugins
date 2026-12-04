@@ -71,6 +71,50 @@ export function CabinetIOSTop({ name = 'Имя пользователя', phone 
 }
 
 /** _Wallet: баланс, номер счёта, «Пополнить счёт» */
+/** _Plus block (iOS) — плашка PLUS: Promo («Подробнее», градиент) | Active («Активен до …», светлая) */
+export function CabinetIOSPlusBlock({ active, until = '23.09.24', onClick }: { active?: boolean; until?: string; onClick?: () => void }) {
+  return active
+    ? <button type="button" className="tpl-ios__plus tpl-ios__plus--active" onClick={onClick}><i>PLUS</i><span>Активен до {until}</span></button>
+    : <button type="button" className="tpl-ios__plus" onClick={onClick}><i>PLUS</i><span>Подробнее</span></button>
+}
+
+/** _Username (iOS) — имя (Filled) или «Напишите имя ✎» (Empty) */
+export function CabinetIOSUsername({ name = 'Имя пользователя', empty, onEdit }: { name?: string; empty?: boolean; onEdit?: () => void }) {
+  return (
+    <div className="tpl-ios__card">
+      {empty ? <button type="button" className="tpl-ios__editname" onClick={onEdit}>Напишите имя <Steppe.Icon name="edit" size={18} color="currentColor" /></button> : <h2 className="tpl-ios__name">{name}</h2>}
+    </div>
+  )
+}
+
+/** _User block (iOS) — телефон, PLUS, История авто; Profi/dealer — ещё «Мои компании», «Спецпредложения», PLUS Business */
+export function CabinetIOSUserBlock({ type = 'default', phone = '+7 777 123 45 67', companies = true, plusActive, onItem }: {
+  type?: 'default' | 'seller' | 'dealer'; phone?: string; companies?: boolean; plusActive?: boolean; onItem?: (k: string) => void
+}) {
+  const go = (k: string) => () => onItem?.(k)
+  const dealer = type === 'dealer'
+  return (
+    <section className="tpl-ios__card tpl-ios__top">
+      <button type="button" className="tpl-ios__row" onClick={go('phone')}><Steppe.Icon name="phone" size={24} color="var(--st-fg-muted)" /><span>{phone}</span><Chevron /></button>
+      <CabinetIOSPlusBlock active={plusActive} onClick={go('kolesa-plus')} />
+      {dealer && companies && <button type="button" className="tpl-ios__row" onClick={go('companies')}><Steppe.Icon name="shop-parts" size={24} color="var(--st-fg-muted)" /><span>Мои компании</span><Chevron /></button>}
+      {dealer && <button type="button" className="tpl-ios__row" onClick={go('offers')}><Steppe.Icon name="price-tag" size={24} color="var(--st-fg-muted)" /><span>Спецпредложения</span><Chevron /></button>}
+      <button type="button" className="tpl-ios__row" onClick={go('car-history')}><Steppe.Icon name="sheet" size={24} color="var(--st-fg-muted)" /><span>История авто</span><Chevron /></button>
+      {dealer && <button type="button" className="tpl-ios__row tpl-ios__row--top" onClick={go('plus-business')}><span className="tpl-ios__pb">+</span><span><b>Перейти на PLUS Business</b><small>Новые функции для эффективных продаж</small></span><Chevron /></button>}
+    </section>
+  )
+}
+
+/** _Resale status banner (iOS) — «Выкуп авто от Kolesa.kz», ожидание звонка */
+export function CabinetIOSResaleStatus({ image, onClick }: { image?: string; onClick?: () => void }) {
+  return (
+    <section className="tpl-ios__resale">
+      <div className="tpl-ios__resale-row"><div><b>Выкуп авто от Kolesa.kz</b><span>Ожидайте звонка от Kolesa.kz в течение <b>15 минут</b></span></div><Photo src={image} width={48} height={48} radius={6} /></div>
+      <button type="button" className="tpl-ios__btn tpl-ios__btn--white" onClick={onClick}>Узнать подробнее</button>
+    </section>
+  )
+}
+
 export function CabinetIOSWallet({ balance = '20 583 ед.', account = '№1293043', onItem }: { balance?: string; account?: string; onItem?: (k: string) => void }) {
   return (
     <section className="tpl-ios__card tpl-ios__wallet">
@@ -179,10 +223,19 @@ export interface MyAdIOSCardProps {
   params?: string
   image?: string
   onAction?: (a: string) => void
+  /** android — та же карточка в Android-кабинете (Roboto, 360 px); оборачивается в .tpl-ios сама */
+  platform?: 'ios' | 'android'
+}
+
+/** _Card (iOS / Android) — карточка объявления в «Мои объявления»: оси Category × Chapter */
+export function MyAdIOSCard({ platform = 'ios', ...p }: MyAdIOSCardProps) {
+  return platform === 'android'
+    ? <div className="tpl-ios tpl-ios--card tpl-ios--android"><MyAdCardBody {...p} /></div>
+    : <MyAdCardBody {...p} />
 }
 
 /** _Card (iOS) — карточка объявления в «Мои объявления»: оси Category × Chapter */
-export function MyAdIOSCard({ chapter = 'site-s', category = 'cars', title, params, image, onAction }: MyAdIOSCardProps) {
+function MyAdCardBody({ chapter = 'site-s', category = 'cars', title, params, image, onAction }: MyAdIOSCardProps) {
   const act = (a: string) => () => onAction?.(a)
   const [t0, p0] = catTitle[category]
   const name = title ?? t0

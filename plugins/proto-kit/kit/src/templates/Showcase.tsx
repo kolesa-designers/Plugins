@@ -185,6 +185,24 @@ export default function TemplatesShowcase() {
         <Item title="Мои объявления iOS, Chapter=Удалённые"><T.MyAdsIOS chapter="deleted" /></Item>
         <Item title="О приложении"><T.AboutApp /></Item>
       </div>
+      <h2 className="sc-h">Блоки ЛК Android · cabinet/*</h2>
+      <div className="tplsc__row">
+        <Blk title="_Head, Resale"><T.CabinetHead resale /></Blk>
+        <Blk title="_Main info / _Title Edit / _Label"><T.CabinetMainInfo /><T.CabinetTitle edit /><div style={{ display: 'flex', gap: 4, padding: 8 }}><T.CabinetUserLabel type="private" /><T.CabinetUserLabel type="seller" /><T.CabinetUserLabel type="professional" /><T.CabinetUserLabel type="profi" /></div></Blk>
+        <Blk title="_Top block, Dealer + Plus business"><T.CabinetTop type="dealer" plusBusiness /></Blk>
+        <Blk title="_Plus business, Disabled / Promo / Active"><T.CabinetPlusBusiness type="disabled" /><T.CabinetPlusBusiness /><T.CabinetPlusBusiness type="active" /></Blk>
+        <Blk title="_Wallet"><T.CabinetWallet /></Blk>
+        <Blk title="_Resale banner"><T.CabinetResaleBanner /></Blk>
+        <Blk title="_Controls / _Tabs (В архиве)"><T.CabinetControls /><T.CabinetTabs selected="archive" /></Blk>
+        <Blk title="paychart 1–7 / набор Add, Done"><div style={{ display: 'flex', gap: 4, padding: 8 }}>{([1, 2, 3, 4, 5, 6, 7] as const).map((n) => <T.CabinetPaychart key={n} step={n} />)}</div><T.CabinetTechPassport /><T.CabinetTechPassport done /></Blk>
+        <Blk title="_search place / _Icons"><T.CabinetSearchPlace /><T.CabinetSearchPlace low /><T.CabinetIcons /><T.CabinetIcons many={false} /></Blk>
+        <Blk title="_Banners, Many"><T.CabinetBanners many /></Blk>
+        <Blk title="_Promotion, все типы"><T.CabinetPromotion type="hot" /><T.CabinetPromotion /><T.CabinetPromotion type="top" /><T.CabinetPromotion type="vip" /><T.CabinetPromotion type="auto-renewal" /><T.CabinetPromotion type="pack-x5" /><T.CabinetPromotion type="pack-x10" stroke /></Blk>
+        <Blk title="_Image, Photo / No photo"><T.CabinetAdImage /><T.CabinetAdImage photo={false} /></Blk>
+        <Blk title="_Card Android, На сайте"><T.MyAdIOSCard platform="android" chapter="site-s" /></Blk>
+        <Blk title="_Card Android, В черновиках"><T.MyAdIOSCard platform="android" chapter="draft-full" /></Blk>
+        <Blk title="_Adverts, У модератора / пусто"><T.CabinetAdverts section="moderation" /><T.CabinetAdverts content={false} /></Blk>
+      </div>
       <h2 className="sc-h">Блоки ЛК iOS · cabinet/*</h2>
       <div className="tplsc__row">
         <Blk title="_Top block" wrap="tpl-ios"><T.CabinetIOSTop /></Blk>
@@ -197,6 +215,11 @@ export default function TemplatesShowcase() {
         <Blk title="_Card iOS, В архиве" wrap="tpl-ios"><T.MyAdIOSCard chapter="archive" /></Blk>
         <Blk title="_Card iOS, Черновик (year)" wrap="tpl-ios"><T.MyAdIOSCard chapter="draft-year" /></Blk>
         <Blk title="_Card iOS, Запчасти, Удаленные" wrap="tpl-ios"><T.MyAdIOSCard chapter="deleted" category="parts" params="Свеча зажигания NGK" /></Blk>
+        <Blk title="_User block, Profi/dealer" wrap="tpl-ios"><T.CabinetIOSUserBlock type="dealer" /></Blk>
+        <Blk title="_Plus block, Promo / Active" wrap="tpl-ios"><T.CabinetIOSPlusBlock /><T.CabinetIOSPlusBlock active /></Blk>
+        <Blk title="_Username, Filled / Empty" wrap="tpl-ios"><T.CabinetIOSUsername /><T.CabinetIOSUsername empty /></Blk>
+        <Blk title="_Resale status banner" wrap="tpl-ios"><T.CabinetIOSResaleStatus /></Blk>
+        <Blk title="_Promotion iOS, все типы" wrap="tpl-ios"><T.CabinetPromotion type="hot" /><T.CabinetPromotion type="renewal" /><T.CabinetPromotion type="pack-x5" /></Blk>
         <Blk title="Navigation bar / Bottom app bar iOS" wrap="tpl-ios"><T.IOSNavBar title="Мой кабинет" /><T.IOSTabBar /></Blk>
       </div>
       <h2 className="sc-h">Ошибки · errors/error-screen</h2>

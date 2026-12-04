@@ -8,6 +8,7 @@ import * as Steppe from '../../steppe'
 import { ScreenFrame, Photo } from '../shared'
 import '../shared.css'
 import './styles.css'
+export * from './blocks'
 
 export type CabinetType = 'private' | 'seller' | 'dealer'
 
