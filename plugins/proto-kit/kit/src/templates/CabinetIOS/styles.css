@@ -1,0 +1,97 @@
+/* iOS-шаблоны кабинета (ЛК iOS, Мои объявления iOS): 375 px, системный шрифт iOS */
+.tpl-ios { --ios-font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Roboto, sans-serif; position: relative; width: 375px; max-width: 100%; min-height: 640px; display: flex; flex-direction: column; background: #f3f6f8; color: var(--st-fg-default); font-family: var(--ios-font); }
+.tpl-ios button { font-family: var(--ios-font); }
+.tpl-ios__sticky { position: sticky; top: 0; z-index: 2; background: var(--st-bg-surface-1); }
+.tpl-ios__sticky--bottom { top: auto; bottom: 0; margin-top: auto; }
+.tpl-ios__body { display: flex; flex-direction: column; gap: 8px; padding-bottom: 8px; }
+.tpl-ios__status { display: flex; justify-content: space-between; align-items: center; height: 44px; padding: 0 20px 0 32px; font: 600 15px/20px var(--ios-font); }
+.tpl-ios__status-icons { display: flex; gap: 6px; align-items: center; }
+.tpl-ios__nav { background: var(--st-bg-surface-1); border-bottom: .5px solid #e4e8ee; }
+.tpl-ios__nav-row { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px 0 16px; }
+.tpl-ios__nav-row h1 { flex: 1; margin: 0; font: 600 17px/22px var(--ios-font); }
+.tpl-ios__icon-btn { all: unset; cursor: pointer; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; }
+.tpl-ios__tabs { background: var(--st-bg-surface-1); border-top: .5px solid #e4e8ee; }
+.tpl-ios__tabs-row { display: flex; padding-top: 6px; }
+.tpl-ios__tab { all: unset; cursor: pointer; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--st-fg-muted); font: 500 10px/12px var(--ios-font); }
+.tpl-ios__tab.is-on { color: var(--st-fg-default); }
+.tpl-ios__tab--add { color: var(--st-accent-default); }
+.tpl-ios__home { display: block; width: 134px; height: 5px; margin: 14px auto 8px; border-radius: 3px; background: #000; }
+.tpl-ios__card { background: var(--st-bg-surface-1); }
+.tpl-ios__name { margin: 0; padding: 20px 16px 8px; font: 600 20px/25px var(--ios-font); }
+.tpl-ios__row { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 0 12px 0 16px; font: 400 16px/21px var(--ios-font); }
+.tpl-ios__row > span { flex: 1; }
+.tpl-ios__row em { font-style: normal; color: var(--st-fg-muted); }
+.tpl-ios__row--line { border-bottom: .5px solid #e4e8ee; }
+.tpl-ios__plus { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; justify-content: space-between; margin: 8px 16px; width: calc(100% - 32px); height: 48px; padding: 0 12px; border-radius: 8px; color: #fff; font: 400 13px/18px var(--ios-font); background: linear-gradient(90deg, #7b2ff7 0%, #3d6cf5 60%, #1aa3f5 100%); }
+.tpl-ios__plus i { font: italic 800 13px/1 var(--ios-font); background: #fff; color: #5a3df5; padding: 4px 8px; border-radius: 10px; }
+.tpl-ios__top { padding-bottom: 4px; }
+.tpl-ios__wallet { padding: 20px 16px 16px; display: flex; flex-direction: column; gap: 4px; }
+.tpl-ios__wallet-row { display: flex; justify-content: space-between; align-items: center; }
+.tpl-ios__wallet-row b { font: 600 20px/25px var(--ios-font); }
+.tpl-ios__wallet-row button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font: 400 16px/21px var(--ios-font); color: var(--st-fg-muted); }
+.tpl-ios__acc { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 12px; font: 400 14px/19px var(--ios-font); color: var(--st-fg-muted); }
+.tpl-ios__btn { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; justify-content: center; width: 100%; height: 40px; padding: 0 12px; border-radius: 8px; font: 400 15px/20px var(--ios-font); text-align: center; }
+.tpl-ios__btn--primary { background: var(--st-accent-default); color: #fff; }
+.tpl-ios__btn--secondary { background: #dfeafb; color: var(--st-accent-default); }
+.tpl-ios__btn--white { background: #fff; color: var(--st-fg-default); height: 36px; font-size: 13px; }
+.tpl-ios__resale { padding: 16px; display: flex; flex-direction: column; gap: 16px; color: #fff; background: linear-gradient(110deg, #000 0%, #0b2f6b 55%, #1a7beb 100%); }
+.tpl-ios__resale-row { display: flex; gap: 16px; align-items: center; }
+.tpl-ios__resale-row > div { display: flex; flex-direction: column; gap: 4px; }
+.tpl-ios__resale-row > div > b { font: 600 16px/21px var(--ios-font); }
+.tpl-ios__resale-row span { font: 400 13px/18px var(--ios-font); }
+.tpl-ios__adverts { padding-bottom: 16px; }
+.tpl-ios__adverts h3 { margin: 0; padding: 20px 16px 8px; font: 600 16px/21px var(--ios-font); }
+.tpl-ios__adverts .tpl-ios__btn { width: calc(100% - 32px); margin: 12px 16px 0; height: 44px; font-size: 16px; }
+/* Мои объявления */
+.tpl-ios--ads { background: #f3f6f8; }
+.tpl-ios--ads .tpl-ios__nav { border-bottom: 0; }
+.tpl-ios__search { display: flex; align-items: center; gap: 8px; height: 36px; margin: 0 16px; padding: 0 10px; border-radius: 8px; background: #eef0f3; color: var(--st-fg-muted); font: 400 15px/20px var(--ios-font); position: relative; }
+.tpl-ios--ads .tpl-ios__search { margin: 0; padding: 8px 16px 10px; height: auto; background: var(--st-bg-surface-1); border-radius: 0; }
+.tpl-ios--ads .tpl-ios__search::before { content: ''; position: absolute; inset: 0 16px 8px; border-radius: 8px; background: #eef0f3; z-index: 0; }
+.tpl-ios--ads .tpl-ios__search > * { position: relative; z-index: 1; }
+.tpl-ios--ads .tpl-ios__search svg { margin-left: 10px; }
+.tpl-ios__ad { background: var(--st-bg-surface-1); padding: 12px 16px; display: flex; flex-direction: column; gap: 12px; }
+.tpl-ios__ad-head { position: relative; display: flex; gap: 10px; }
+.tpl-ios__ad-head > div { min-width: 0; flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; font: 400 13px/17px var(--ios-font); }
+.tpl-ios__ad-head > div > b { font: 600 15px/20px var(--ios-font); }
+.tpl-ios__ad-link { color: var(--st-accent-default); }
+.tpl-ios__muted { color: var(--st-fg-muted); }
+.tpl-ios__dark { color: var(--st-fg-default); }
+.tpl-ios__ellipsis { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tpl-ios__svcs { display: flex; gap: 1px; }
+.tpl-ios__price-tag { position: absolute; left: 116px; top: 62px; transform: translateX(-100%); padding: 1px 4px; border-radius: 4px; background: rgba(0,0,0,.7); color: #fff; font: 500 11px/16px var(--ios-font); }
+.tpl-ios__chip { margin-top: 6px; padding: 2px 8px; border-radius: 4px; background: #eef0f3; color: var(--st-fg-muted); font: 400 11px/16px var(--ios-font); }
+.tpl-ios__tp { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; background: #f3f6f8; }
+.tpl-ios__tp > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; }
+.tpl-ios__tp b { font: 600 14px/19px var(--ios-font); }
+.tpl-ios__tp small { font: 400 12px/16px var(--ios-font); color: var(--st-fg-muted); }
+.tpl-ios__ring { width: 36px; height: 36px; border-radius: 50%; border: 3px solid #d5dae3; border-top-color: var(--st-accent-default); border-right-color: var(--st-accent-default); box-sizing: border-box; display: flex; align-items: center; justify-content: center; flex: none; }
+.tpl-ios__stats { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+.tpl-ios__stats dt { font: 400 12px/16px var(--ios-font); color: var(--st-fg-muted); }
+.tpl-ios__stats dd { margin: 0; font: 400 12px/16px var(--ios-font); color: var(--st-fg-muted); }
+.tpl-ios__stats dd b { color: var(--st-fg-default); font-weight: 600; }
+.tpl-ios__btns { display: flex; gap: 8px; }
+.tpl-ios__btns > .tpl-ios__btn { flex: 1; }
+.tpl-ios__trash { all: unset; cursor: pointer; flex: none; width: 40px; height: 40px; border-radius: 8px; background: #dfeafb; display: flex; align-items: center; justify-content: center; }
+.tpl-ios__extend { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 12px; border-radius: 8px; border: 1px solid #e4e8ee; font: 400 15px/20px var(--ios-font); }
+.tpl-ios__extend > span:nth-child(2) { flex: 1; }
+.tpl-ios__pill { flex: none; padding: 2px 8px; border-radius: 6px; background: var(--st-accent-default); color: #fff; font: 500 13px/18px var(--ios-font); }
+.tpl-ios__limit { display: flex; align-items: center; gap: 6px; font: 400 12px/16px var(--ios-font); }
+.tpl-ios__warn { display: flex; gap: 8px; align-items: flex-start; padding: 12px; border-radius: 8px; background: #e9f2fd; }
+.tpl-ios__warn > div { flex: 1; display: flex; flex-direction: column; font: 400 12px/16px var(--ios-font); }
+.tpl-ios__warn b { font: 600 13px/18px var(--ios-font); }
+.tpl-ios__warn button { all: unset; cursor: pointer; color: var(--st-accent-default); font: 500 13px/18px var(--ios-font); }
+.tpl-ios__auto { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; border: 1px solid #e4e8ee; }
+.tpl-ios__auto > div { flex: 1; display: flex; flex-direction: column; font: 400 12px/16px var(--ios-font); color: var(--st-fg-muted); }
+.tpl-ios__auto b { font: 600 14px/19px var(--ios-font); color: var(--st-fg-default); }
+.tpl-ios__promo { display: flex; flex-direction: column; gap: 8px; }
+.tpl-ios__promo h4 { margin: 8px 0 0; font: 600 17px/22px var(--ios-font); }
+.tpl-ios__svc { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 8px; }
+.tpl-ios__svc > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; }
+.tpl-ios__svc b { font: 600 14px/19px var(--ios-font); }
+.tpl-ios__svc b em { font-style: normal; margin-left: 4px; padding: 0 4px; border-radius: 4px; background: #f23d3d; color: #fff; font: 600 11px/16px var(--ios-font); }
+.tpl-ios__svc small { font: 400 12px/16px var(--ios-font); color: var(--st-fg-muted); }
+.tpl-ios__svc--pack { border: 1px solid #e4e8ee; align-items: flex-start; }
+.tpl-ios__svc-price { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 6px; }
+.tpl-ios__svc-price s { font: 400 12px/16px var(--ios-font); color: var(--st-fg-muted); }
+.tpl-ios__svc-price b { padding: 2px 8px; border-radius: 6px; background: var(--st-accent-default); color: #fff; font: 500 13px/18px var(--ios-font); }

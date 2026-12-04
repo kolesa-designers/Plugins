@@ -15,3 +15,4 @@
 .tplsc__frame { width: 360px; height: 760px; overflow-y: auto; border-radius: 16px; box-shadow: 0 0 0 1px #e4e8ee; }
 .tplsc__frame--block { height: auto; max-height: 760px; background: #fff; }
 .tplsc__frame:has(.tpl-gal--h) { width: 812px; height: 360px; }
+.tplsc__frame:has(.tpl-ios) { width: 375px; }

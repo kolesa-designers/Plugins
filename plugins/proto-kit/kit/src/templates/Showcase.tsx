@@ -94,7 +94,29 @@ export default function TemplatesShowcase() {
         <Item title="ЛК, Тип=Продавец"><T.Cabinet type="seller" /></Item>
         <Item title="ЛК, Тип=Дилер, без Resale banner"><T.Cabinet type="dealer" resaleBanner={false} /></Item>
         <Item title="Настройки кабинета"><T.CabinetSettings /></Item>
+        <Item title="ЛК iOS"><T.CabinetIOS /></Item>
+        <Item title="ЛК iOS, без Resale баннера"><T.CabinetIOS resaleBanner={false} /></Item>
+        <Item title="Мои объявления iOS, Chapter=На сайте"><T.MyAdsIOS /></Item>
+        <Item title="Мои объявления iOS, Chapter=У модератора"><T.MyAdsIOS chapter="moderation" /></Item>
+        <Item title="Мои объявления iOS, Chapter=В архиве"><T.MyAdsIOS chapter="archive" /></Item>
+        <Item title="Мои объявления iOS, Chapter=В неоплаченных"><T.MyAdsIOS chapter="unpaid" /></Item>
+        <Item title="Мои объявления iOS, Chapter=Черновик"><T.MyAdsIOS chapter="draft" /></Item>
+        <Item title="Мои объявления iOS, Chapter=Удалённые"><T.MyAdsIOS chapter="deleted" /></Item>
         <Item title="О приложении"><T.AboutApp /></Item>
+      </div>
+      <h2 className="sc-h">Блоки ЛК iOS · cabinet/*</h2>
+      <div className="tplsc__row">
+        <Blk title="_Top block" wrap="tpl-ios"><T.CabinetIOSTop /></Blk>
+        <Blk title="_Wallet" wrap="tpl-ios"><T.CabinetIOSWallet /></Blk>
+        <Blk title="_Resale Реактивационные баннеры" wrap="tpl-ios"><T.CabinetIOSResaleBanner /></Blk>
+        <Blk title="_Adverts" wrap="tpl-ios"><T.CabinetIOSAdverts /></Blk>
+        <Blk title="_Card iOS, Chapter=На сайте S" wrap="tpl-ios"><T.MyAdIOSCard chapter="site-s" /></Blk>
+        <Blk title="_Card iOS, Chapter=На сайте XL" wrap="tpl-ios"><T.MyAdIOSCard chapter="site-xl" /></Blk>
+        <Blk title="_Card iOS, Мототехника, У модератора" wrap="tpl-ios"><T.MyAdIOSCard chapter="moderation" category="moto" /></Blk>
+        <Blk title="_Card iOS, В архиве" wrap="tpl-ios"><T.MyAdIOSCard chapter="archive" /></Blk>
+        <Blk title="_Card iOS, Черновик (year)" wrap="tpl-ios"><T.MyAdIOSCard chapter="draft-year" /></Blk>
+        <Blk title="_Card iOS, Запчасти, Удаленные" wrap="tpl-ios"><T.MyAdIOSCard chapter="deleted" category="parts" params="Свеча зажигания NGK" /></Blk>
+        <Blk title="Navigation bar / Bottom app bar iOS" wrap="tpl-ios"><T.IOSNavBar title="Мой кабинет" /><T.IOSTabBar /></Blk>
       </div>
       <h2 className="sc-h">Ошибки · errors/error-screen</h2>
       <div className="tplsc__row">

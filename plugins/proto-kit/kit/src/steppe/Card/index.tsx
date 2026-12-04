@@ -55,24 +55,8 @@ export function Card({
   return (
     <article className={`st st-card st-card--${type}`} onClick={onClick}>
       <div className="st-card__main">
-        <div className="st-card__info">
-          <span className="st-card__title">{title}</span>
-          <span className="st-card__price-line">
-            <span className="st-card__price">
-              {priceDown && <svg width="16" height="16" viewBox="0 0 16 16" fill="var(--st-success-default)" aria-hidden><path d="M8 2 14 9H10v5H6V9H2l6-7Z" /></svg>}
-              {price}
-            </span>
-            {monthly && (
-              <span className="st-card__monthly">
-                <span className="st-card__monthly-amount">{monthly.amount}</span>
-                {monthly.term && <span className="st-card__monthly-term">{monthly.term}</span>}
-              </span>
-            )}
-          </span>
-        </div>
-        <button type="button" className="st-card__like" aria-label="В избранное" onClick={(e) => { e.stopPropagation(); onLike?.() }}>
-          <Icon name={liked ? 'like-fill' : 'like'} size={24} color="var(--st-accent-default)" />
-        </button>
+        <CardMainInfo title={title} price={price} priceDown={priceDown} monthly={monthly} />
+        <CardLike liked={liked} onLike={onLike} />
       </div>
 
       {type === 'base' ? (
@@ -96,32 +80,9 @@ export function Card({
         </>
       )}
 
-      {labels.length > 0 && (
-        <div className="st-card__labels">
-          {labels.map((l, i) => (
-            <span key={i} className={`st-card__label st-card__label--${l.kind ?? 'dealer'}`}>
-              {l.kind === 'history' && <Icon name="placeholder" size={16} color="var(--st-accent-default)" />}
-              {l.text}
-            </span>
-          ))}
-        </div>
-      )}
-
-      {buttons && (
-        <div className="st-card__buttons">
-          <Button label="Написать" priority="secondary-outline" fill onClick={(e) => { e.stopPropagation(); onWrite?.() }} />
-          <Button label="Позвонить" color="green" fill onClick={(e) => { e.stopPropagation(); onCall?.() }} />
-        </div>
-      )}
-
-      <div className="st-card__bottom">
-        <span className="st-card__meta">
-          {date && <span>{date}</span>}
-          {views != null && <span className="st-card__stat"><EyeIcon />{views}</span>}
-          {likes != null && <span className="st-card__stat"><Icon name="like" size={16} />{likes}</span>}
-        </span>
-        {promo && <PromoIcons />}
-      </div>
+      {labels.length > 0 && <CardLabels labels={labels} />}
+      {buttons && <CardButtons onWrite={onWrite} onCall={onCall} />}
+      <CardBottom date={date} views={views} likes={likes} services={promo ? undefined : false} />
     </article>
   )
 }
@@ -132,10 +93,96 @@ const EyeIcon = () => (
   </svg>
 )
 
-/** Иконки услуг (бриллиант, корона, кубок, топ, огонь) — упрощены до цветных кружков */
-function PromoIcons() {
-  const colors = ['#1a7beb', '#ff6e00', '#fc2e2b', '#fc2e2b', '#fc2e2b']
-  return <span className="st-card__promo">{colors.map((c, i) => <span key={i} style={{ background: c }} />)}</span>
+/** _Icons — иконки платных услуг (бриллиант, корона, кубок, топ, огонь). up — оранжевая «Поднять» */
+export type CardService = 'crystal' | 'crown' | 'cup' | 'top' | 'fire' | 'up'
+const serviceIcon: Record<CardService, [string, string]> = {
+  crystal: ['round-crystal-fill', '#1a7beb'], crown: ['round-crown-fill', '#ff6e00'], cup: ['round-cup-fill', '#fc2e2b'],
+  top: ['round-top-fill', '#fc2e2b'], fire: ['round-fire-fill', '#fc2e2b'], up: ['round-extend-fill', '#ff6e00'],
+}
+export function CardIcons({ services = ['crystal', 'crown', 'cup', 'top', 'fire'] }: { services?: CardService[] }) {
+  return <span className="st-card__promo">{services.map((s, i) => <Icon key={i} name={serviceIcon[s][0]} size={16} color={serviceIcon[s][1]} />)}</span>
+}
+
+/** _Down payment — жёлтая плашка «5%» + «первый взнос» */
+export function CardDownPayment({ percent = '5%', text = 'первый взнос', background = 'white' }: { percent?: string; text?: string; background?: 'white' | 'gray' }) {
+  return (
+    <span className={`st st-card__down st-card__down--${background}`}>
+      <span className="st-card__monthly-amount">{percent}</span><span className="st-card__monthly-term">{text}</span>
+    </span>
+  )
+}
+
+/** _Parameters — строка характеристик; onOrder — жирный префикс «На заказ» */
+export function CardParameters({ params, onOrder, oneLine }: { params: string; onOrder?: boolean; oneLine?: boolean }) {
+  return <span className={`st st-card__params${oneLine ? ' st-card__params--one' : ''}`}>{onOrder && <b>На заказ • </b>}{params}</span>
+}
+
+/** _Labels — «Новая», «От дилера», «Проверенный дилер», «История авто» */
+export function CardLabels({ labels, background = 'white' }: { labels: SteppeCardLabel[]; background?: 'white' | 'gray' }) {
+  return (
+    <div className={`st st-card__labels st-card__labels--${background}`}>
+      {labels.map((l, i) => (
+        <span key={i} className={`st-card__label st-card__label--${l.kind ?? 'dealer'}`}>
+          {l.kind === 'history' && <Icon name="sheet-fill" size={16} color="var(--st-accent-default)" />}
+          {l.text}
+        </span>
+      ))}
+    </div>
+  )
+}
+
+/** _Like — сердечко карточки */
+export function CardLike({ liked, onLike }: { liked?: boolean; onLike?: () => void }) {
+  return (
+    <button type="button" className="st st-card__like" aria-label="В избранное" onClick={(e) => { e.stopPropagation(); onLike?.() }}>
+      <Icon name={liked ? 'like-fill' : 'like'} size={24} color="var(--st-accent-default)" />
+    </button>
+  )
+}
+
+/** _Main info — заголовок, цена, изменение цены, ежемесячный платёж */
+export function CardMainInfo({ title, price, priceDown, monthly }: Pick<SteppeCardProps, 'title' | 'price' | 'priceDown' | 'monthly'>) {
+  return (
+    <div className="st st-card__info">
+      <span className="st-card__title">{title}</span>
+      <span className="st-card__price-line">
+        <span className="st-card__price">
+          {priceDown && <svg width="16" height="16" viewBox="0 0 16 16" fill="var(--st-success-default)" aria-hidden><path d="M8 2 14 9H10v5H6V9H2l6-7Z" /></svg>}
+          {price}
+        </span>
+        {monthly && (
+          <span className="st-card__monthly">
+            <span className="st-card__monthly-amount">{monthly.amount}</span>
+            {monthly.term && <span className="st-card__monthly-term">{monthly.term}</span>}
+          </span>
+        )}
+      </span>
+    </div>
+  )
+}
+
+/** _Bottom content — дата, просмотры, лайки и иконки услуг */
+export function CardBottom({ date, views, likes, services }: { date?: string; views?: string | number; likes?: string | number; services?: CardService[] | false }) {
+  return (
+    <div className="st st-card__bottom">
+      <span className="st-card__meta">
+        {date && <span>{date}</span>}
+        {views != null && <span className="st-card__stat"><EyeIcon />{views}</span>}
+        {likes != null && <span className="st-card__stat"><Icon name="like" size={16} />{likes}</span>}
+      </span>
+      {services !== false && <CardIcons services={services || undefined} />}
+    </div>
+  )
+}
+
+/** _Buttons — «Написать» / «Позвонить» */
+export function CardButtons({ onWrite, onCall }: { onWrite?: () => void; onCall?: () => void }) {
+  return (
+    <div className="st st-card__buttons">
+      <Button label="Написать" priority="secondary-outline" fill onClick={(e) => { e.stopPropagation(); onWrite?.() }} />
+      <Button label="Позвонить" color="green" fill onClick={(e) => { e.stopPropagation(); onCall?.() }} />
+    </div>
+  )
 }
 
 /** Column card — маленькая карточка в две колонки (160 px). Subtype: default | inverse | backing */

@@ -24,6 +24,7 @@ def P(prop, mapping=None):
 
 AD = "Ad"
 ADB = "kit/src/templates/Ad/blocks.tsx"
+SC = "kit/src/steppe/Card/index.tsx"
 
 BY_ID = {
     # ── Страница объявления: экраны
@@ -84,4 +85,30 @@ BY_ID = {
     "ad/divayder": C("T.AdDivider", AD, file=ADB),
     "ad/akt-proverki": C("T.AdInspection", AD, file=ADB),
     "ad/platnye-uslugi": C("T.AdPaidServices", AD, file=ADB),
+    # ── ЛК iOS и «Мои объявления iOS»
+    "cabinet/lk-ios": C("T.CabinetIOS", "CabinetIOS", props={"Show Resale Реактивационный баннер": P("resaleBanner")}),
+    "cabinet/moi-obyavleniya-ios": C("T.MyAdsIOS", "CabinetIOS", props={"Chapter": P("chapter", {
+        "На сайте": "site", "У модератора": "moderation", "В архиве": "archive", "В неоплаченных": "unpaid", "Черновик": "draft", "Удалённые": "deleted"})}),
+    "cabinet/card": C("T.MyAdIOSCard", "CabinetIOS", props={
+        "Category": P("category", {"Легковые": "cars", "Мототехника": "moto", "Водный транспорт": "water", "Запчасти": "parts", "Коммерческие": "commercial", "Ремонт и услуги": "services"}),
+        "Chapter": P("chapter", {"Удаленные": "deleted", "На сайте S": "site-s", "На сайте XL": "site-xl", "У модератора": "moderation", "В архиве (лимит)": "archive-limit",
+                                 "В архиве": "archive", "В неоплаченых": "unpaid", "Черновик (full)": "draft-full", "Черновик (min)": "draft-min", "Черновик (year)": "draft-year", "Черновик (price)": "draft-price"})}),
+    "cabinet/top-block": C("T.CabinetIOSTop", "CabinetIOS", data="name, phone", unsupported=["User type Seller/Dealer/Professional", "Companies", "Resale block"]),
+    "cabinet/adverts-comp": C("T.CabinetIOSAdverts", "CabinetIOS", data="counts — счётчики разделов (булевы разделов показываются все)"),
+    "cabinet/wallet-comp": C("T.CabinetIOSWallet", "CabinetIOS", data="balance, account"),
+    "cabinet/resale-reaktivatsionnye-bannery": C("T.CabinetIOSResaleBanner", "CabinetIOS", data="title, price, image"),
+    # ── Карточка объявления (Steppe.Card) и её саб-компоненты
+    "cards/card": C("Steppe.Card", None, file=SC, props={
+        "Type": P("type", {"Base": "base", "Gold": "gold", "Premium": "premium", "VIP": "vip"}), "Skeleton": P("skeleton", {"Yes": True, "No": False}),
+        "Price change": P("priceDown"), "City": P("city"), "Buttons": P("buttons"), "Labels": P("labels"), "Monthly payment": P("monthly")},
+        data="Type=Column card → Steppe.ColumnCard (Subtype Default | Default invers | With backing → subtype default | inverse | backing)"),
+    "cards/main-info": C("Steppe.CardMainInfo", None, file=SC, props={"Изменение цены": P("priceDown"), "Кредит": P("monthly")}, unsupported=["В архиве", "Первый взнос"]),
+    "cards/parameters": C("Steppe.CardParameters", None, file=SC, props={"Property 1": P("onOrder", {"To order": True, "Default": False}), "Type": P("oneLine", {"Bottom": True, "Right": False})}),
+    "cards/labels": C("Steppe.CardLabels", None, file=SC, props={"Белые лейблы": P("background", {"Yes": "gray", "No": "white"})},
+        data="labels: [{text, kind: new | dealer | history}] — булевы лейблов задают список"),
+    "cards/down-payment": C("Steppe.CardDownPayment", None, file=SC, props={"Белый лейбл": P("background", {"Yes": "gray", "No": "white"})}),
+    "cards/buttons": C("Steppe.CardButtons", None, file=SC, unsupported=["Type Dealer", "Type Resale"]),
+    "cards/like": C("Steppe.CardLike", None, file=SC, props={"State": P("liked", {"Active": True, "Default": False})}),
+    "cards/icons": C("Steppe.CardIcons", None, file=SC, props={"Number": P("services", {"Many": "['crystal','crown','cup','top','fire']", "One": "['up']"})}),
+    "cards/bottom-content": C("Steppe.CardBottom", None, file=SC, data="Promotion=false → services={false}", unsupported=["Separator off"]),
 }

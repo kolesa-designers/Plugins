@@ -289,6 +289,18 @@ export default function SteppeShowcase() {
           </div>
         </div>
       </Section>
+      <Section title="Card: саб-компоненты (_Main info, _Parameters, _Labels, _Down payment, _Icons, _Bottom content, _Buttons)">
+        <div className="sc-col0" style={{ gap: 12 }}>
+          <Steppe.CardMainInfo title="Toyota Camry, 2021" price="12 000 000 ₸" priceDown monthly={{ amount: '453 303 ₸', term: 'x60' }} />
+          <Steppe.CardParameters params="2 л • Бензин • Автомат • 68 322 км • Передний привод" onOrder />
+          <Steppe.CardParameters params="2 л • Бензин • Автомат • 68 322 км • Передний привод" oneLine />
+          <Steppe.CardLabels labels={[{ text: 'Новая', kind: 'new' }, { text: 'От дилера' }, { text: 'Проверенный дилер' }, { text: 'История авто', kind: 'history' }]} />
+          <Steppe.CardLabels background="gray" labels={[{ text: 'От дилера' }, { text: 'История авто', kind: 'history' }]} />
+          <div className="sc-row"><Steppe.CardDownPayment /><Steppe.CardDownPayment background="gray" /><Steppe.CardIcons /><Steppe.CardIcons services={['up']} /></div>
+          <Steppe.CardBottom date="15 минут назад" views="1 095" likes={4} />
+          <Steppe.CardButtons />
+        </div>
+      </Section>
       <Section title="Bottom app bar + Status bar" pad={false}>
         <div className="sc-col0">
           <Steppe.BottomAppBar selected={tab} onSelect={setTab} badges={{ messages: 3, profile: 'dot' }} />
