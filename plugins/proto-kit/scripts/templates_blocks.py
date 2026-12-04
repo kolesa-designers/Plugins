@@ -32,6 +32,10 @@ FAB = "kit/src/templates/Favorites/blocks.tsx"
 CB = "kit/src/templates/Cabinet/blocks.tsx"
 PWB = "kit/src/templates/Paywalls/blocks.tsx"
 MOB = "kit/src/templates/Monetization/blocks.tsx"
+BN_CONTENT = {"Desctiption": P("*", {"True": 'description="Онлайн-одобрение за 10 минут и минимум документов"', "False": ""}), "Button": P("*", {"True": 'button="Смотреть технику"', "False": ""}),
+              "Brand Label Bottom": P("brandBottom", {"True": True, "False": False}), "Inverse": P("inverse", {"True": True, "False": False})}
+PLUS_F = {"Изменение цены": "price-history", "Ниже средней": "below-average", "От частных": "private-sellers", "Реклама": "no-ads", "Скрытие объявлений": "hide-ads-count",
+          "Уведомления": "notifications", "свежие объявления": "fresh-ads", "отчёты": "reports"}
 TIER = {"Start": "start", "Basic": "start", "Gold": "gold", "Premium": "premium"}
 PROMO = {"Hot": "hot", "Renewal": "renewal", "Top": "top", "VIP": "vip", "Auto-renewal": "auto-renewal", "Пакет x5": "pack-x5", "Пакет x10": "pack-x10"}
 SECT = {"На сайте": "site", "У модератора": "moderation", "В архиве": "archive", "В неоплаченных": "unpaid", "В черновиках": "drafts", "Удалённые": "deleted"}
@@ -167,6 +171,41 @@ BY_ID = {
     "payment-sheets/metody-oplaty": C("T.PayMethods", "Monetization", file=MOB, data="value"),
     "payment-sheets/placeholder": C("T.PayPlaceholder", "Monetization", file=MOB),
     "payment-sheets/banner": C("T.PayBanner", "Monetization", file=MOB, data="price"),
+    # ── Боттомшиты (BottomSheets)
+    "bottom-sheets/bottom-sheet-layout": C("T.BottomSheetLayout", "BottomSheets", props={"Выравнивание": P("align", {"Центр": "center", "Слева": "left"}),
+        "Тип изображения": P("*", {"Сверху": 'image="top"', "Снизу": 'image="bottom"', "Сверху full": 'image="top-full"', "—": ""}), "Carousel": P("carousel"), "Close icon": P("close")},
+        data="title, description, media (своё изображение), button, children", unsupported=["Изображение=No — просто не передавайте image"]),
+    "bottom-sheets/carousel": C("T.SheetCarousel", "BottomSheets", props={"Selected": P("*", {str(i): "selected={%d}" % i for i in range(1, 8)})}),
+    "bottom-sheets/dots": C("T.SheetDots", "BottomSheets", props={"State": P("current", {"Current": True, "Default": False})}),
+    "bottom-sheets/preview-frame-2": C("T.SheetAdPreview", "BottomSheets", data="status, title, price, image"),
+    "bottom-sheets/content-boto-4": C("T.SheetRestoreHero", "BottomSheets", data="title, price, image"),
+    "bottom-sheets/bottom-sheet-img": C("T.SheetImage", "BottomSheets"),
+    "bottom-sheets/content": C("T.SheetLeasing", "BottomSheets"),
+    "bottom-sheets/content-comp": C("T.SheetTrust", "BottomSheets", data="title, price"),
+    "bottom-sheets/3-v-1": C("T.Sheet3in1", "BottomSheets", data="price"),
+    "bottom-sheets/content-info": C("T.SheetPriceHistory", "BottomSheets", data="title, subtitle"),
+    "bottom-sheets/conten": C("T.SheetNotifications", "BottomSheets", data="value, night"),
+    # ── Баннеры (Banners)
+    "banners/left-content": C("T.BannerContent", "Banners", props=BN_CONTENT),
+    "banners/right-content": C("T.BannerContent", "Banners", props=BN_CONTENT, data='title; side="right"'),
+    "banners/banner": C("T.Banner", "Banners", props={"Brand Label Top": P("brandTop", {"True": True, "False": False}), "Content Absolute": P("absolute", {"True": True, "False": False}),
+        "Illustration Size": P("illustration", {"Small": "small", "Medium": "medium", "Large": "large"})}, data="title, description, button, image, background"),
+    "banners/banner-comp": C("T.Banner", "Banners", data="title, description, button, image"),
+    "banners/illustration": C("T.BannerIllustration", "Banners", props={"Size": P("size", {"Small": "small", "Medium": "medium", "Large": "large"})}, data="src"),
+    "banners/illustration-set": C("T.BannerIllustration", "Banners", props={"Size": P("size", {"Small": "small", "Medium": "medium", "Large": "large"})}, data="src"),
+    "banners/brand-label": C("T.BannerBrandLabel", "Banners", data="name"),
+    "banners/content": C("T.BannerSaleContent", "Banners", props={"Language": P("lang", {"RU": "ru", "KZ": "kz", "EN": "en"}), "Subtitle": P("subtitle"), "Button": P("button")}),
+    "banners/sale": C("T.BannerSale", "Banners"),
+    "banners/with-button": C("T.BannerPromo", "Banners", data="title, button, image"),
+    # ── Kolesa Plus: саб-компоненты (Monetization/blocks.tsx)
+    "kolesa-plus/function-description": C("T.PlusFunctionDescription", "Monetization", file=MOB, props={"вид": P("feature", PLUS_F)}),
+    "kolesa-plus/banner-plus": C("T.PlusBanner", "Monetization", file=MOB, props={"Статус": P("active", {"active": True, "inactive": False}), "Платформа": P("web", {"Android": False, "web": True})}, data="until"),
+    "kolesa-plus/image-content": C("T.PlusImageContent", "Monetization", file=MOB, props={"Property 1": P("feature", {"1": "below-average", "2": "private-sellers", "3": "hide-ads-count", "4": "fresh-ads",
+        "5": "notifications", "6": "price-history", "7": "no-ads", "8": "price-history", "История авто": "reports"})}),
+    "kolesa-plus/carousel": C("T.PlusCarousel", "Monetization", file=MOB, props={"Selected": P("*", {str(i): "selected={%d}" % i for i in range(1, 9)})}),
+    "kolesa-plus/dots": C("T.PlusDots", "Monetization", file=MOB, props={"State": P("current", {"Current": True, "Default": False})}),
+    "kolesa-plus/bg": C("T.PlusBg", "Monetization", file=MOB),
+    "kolesa-plus/preimushchestva": C("T.PlusAdvantage", "Monetization", file=MOB, props={"Label": P("label")}, data="icon, text"),
     # ── Карточка объявления (Steppe.Card) и её саб-компоненты
     "cards/card": C("Steppe.Card", None, file=SC, props={
         "Type": P("type", {"Base": "base", "Gold": "gold", "Premium": "premium", "VIP": "vip"}), "Skeleton": P("skeleton", {"Yes": True, "No": False}),

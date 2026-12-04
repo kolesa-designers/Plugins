@@ -10016,7 +10016,24 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PlusFunctionDescription",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/blocks.tsx",
+      "props": {
+       "вид": {
+        "prop": "feature",
+        "map": {
+         "Изменение цены": "price-history",
+         "Ниже средней": "below-average",
+         "От частных": "private-sellers",
+         "Реклама": "no-ads",
+         "Скрытие объявлений": "hide-ads-count",
+         "Уведомления": "notifications",
+         "свежие объявления": "fresh-ads",
+         "отчёты": "reports"
+        }
+       }
+      }
      }
     },
     {
@@ -10048,7 +10065,26 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PlusBanner",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/blocks.tsx",
+      "props": {
+       "Статус": {
+        "prop": "active",
+        "map": {
+         "active": true,
+         "inactive": false
+        }
+       },
+       "Платформа": {
+        "prop": "web",
+        "map": {
+         "Android": false,
+         "web": true
+        }
+       }
+      },
+      "data": "until"
      }
     },
     {
@@ -10083,7 +10119,25 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PlusImageContent",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "feature",
+        "map": {
+         "1": "below-average",
+         "2": "private-sellers",
+         "3": "hide-ads-count",
+         "4": "fresh-ads",
+         "5": "notifications",
+         "6": "price-history",
+         "7": "no-ads",
+         "8": "price-history",
+         "История авто": "reports"
+        }
+       }
+      }
      }
     },
     {
@@ -10117,7 +10171,24 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PlusCarousel",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/blocks.tsx",
+      "props": {
+       "Selected": {
+        "prop": "*",
+        "map": {
+         "1": "selected={1}",
+         "2": "selected={2}",
+         "3": "selected={3}",
+         "4": "selected={4}",
+         "5": "selected={5}",
+         "6": "selected={6}",
+         "7": "selected={7}",
+         "8": "selected={8}"
+        }
+       }
+      }
      }
     },
     {
@@ -10145,7 +10216,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PlusDots",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/blocks.tsx",
+      "props": {
+       "State": {
+        "prop": "current",
+        "map": {
+         "Current": true,
+         "Default": false
+        }
+       }
+      }
      }
     },
     {
@@ -10166,7 +10248,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PlusBg",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/blocks.tsx"
      }
     },
     {
@@ -10190,7 +10274,15 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PlusAdvantage",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/blocks.tsx",
+      "props": {
+       "Label": {
+        "prop": "label"
+       }
+      },
+      "data": "icon, text"
      }
     },
     {
@@ -10233,7 +10325,37 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.BottomSheetLayout",
+      "implemented": true,
+      "file": "kit/src/templates/BottomSheets/index.tsx",
+      "props": {
+       "Выравнивание": {
+        "prop": "align",
+        "map": {
+         "Центр": "center",
+         "Слева": "left"
+        }
+       },
+       "Тип изображения": {
+        "prop": "*",
+        "map": {
+         "Сверху": "image=\"top\"",
+         "Снизу": "image=\"bottom\"",
+         "Сверху full": "image=\"top-full\"",
+         "—": ""
+        }
+       },
+       "Carousel": {
+        "prop": "carousel"
+       },
+       "Close icon": {
+        "prop": "close"
+       }
+      },
+      "data": "title, description, media (своё изображение), button, children",
+      "unsupported": [
+       "Изображение=No — просто не передавайте image"
+      ]
      }
     },
     {
@@ -10267,7 +10389,23 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.SheetCarousel",
+      "implemented": true,
+      "file": "kit/src/templates/BottomSheets/index.tsx",
+      "props": {
+       "Selected": {
+        "prop": "*",
+        "map": {
+         "1": "selected={1}",
+         "2": "selected={2}",
+         "3": "selected={3}",
+         "4": "selected={4}",
+         "5": "selected={5}",
+         "6": "selected={6}",
+         "7": "selected={7}"
+        }
+       }
+      }
      }
     },
     {
@@ -10296,7 +10434,18 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.SheetDots",
+      "implemented": true,
+      "file": "kit/src/templates/BottomSheets/index.tsx",
+      "props": {
+       "State": {
+        "prop": "current",
+        "map": {
+         "Current": true,
+         "Default": false
+        }
+       }
+      }
      }
     },
     {
@@ -10318,7 +10467,10 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.SheetAdPreview",
+      "implemented": true,
+      "file": "kit/src/templates/BottomSheets/index.tsx",
+      "data": "status, title, price, image"
      }
     },
     {
@@ -10340,7 +10492,10 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.SheetRestoreHero",
+      "implemented": true,
+      "file": "kit/src/templates/BottomSheets/index.tsx",
+      "data": "title, price, image"
      }
     },
     {
@@ -10362,7 +10517,9 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.SheetImage",
+      "implemented": true,
+      "file": "kit/src/templates/BottomSheets/index.tsx"
      }
     },
     {
@@ -10384,7 +10541,9 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.SheetLeasing",
+      "implemented": true,
+      "file": "kit/src/templates/BottomSheets/index.tsx"
      }
     },
     {
@@ -10406,7 +10565,10 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.SheetTrust",
+      "implemented": true,
+      "file": "kit/src/templates/BottomSheets/index.tsx",
+      "data": "title, price"
      }
     },
     {
@@ -10428,7 +10590,10 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.Sheet3in1",
+      "implemented": true,
+      "file": "kit/src/templates/BottomSheets/index.tsx",
+      "data": "price"
      }
     },
     {
@@ -10450,7 +10615,10 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.SheetPriceHistory",
+      "implemented": true,
+      "file": "kit/src/templates/BottomSheets/index.tsx",
+      "data": "title, subtitle"
      }
     },
     {
@@ -10472,7 +10640,10 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.SheetNotifications",
+      "implemented": true,
+      "file": "kit/src/templates/BottomSheets/index.tsx",
+      "data": "value, night"
      }
     },
     {
@@ -10513,7 +10684,39 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.BannerContent",
+      "implemented": true,
+      "file": "kit/src/templates/Banners/index.tsx",
+      "props": {
+       "Desctiption": {
+        "prop": "*",
+        "map": {
+         "True": "description=\"Онлайн-одобрение за 10 минут и минимум документов\"",
+         "False": ""
+        }
+       },
+       "Button": {
+        "prop": "*",
+        "map": {
+         "True": "button=\"Смотреть технику\"",
+         "False": ""
+        }
+       },
+       "Brand Label Bottom": {
+        "prop": "brandBottom",
+        "map": {
+         "True": true,
+         "False": false
+        }
+       },
+       "Inverse": {
+        "prop": "inverse",
+        "map": {
+         "True": true,
+         "False": false
+        }
+       }
+      }
      }
     },
     {
@@ -10554,7 +10757,40 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.BannerContent",
+      "implemented": true,
+      "file": "kit/src/templates/Banners/index.tsx",
+      "props": {
+       "Desctiption": {
+        "prop": "*",
+        "map": {
+         "True": "description=\"Онлайн-одобрение за 10 минут и минимум документов\"",
+         "False": ""
+        }
+       },
+       "Button": {
+        "prop": "*",
+        "map": {
+         "True": "button=\"Смотреть технику\"",
+         "False": ""
+        }
+       },
+       "Brand Label Bottom": {
+        "prop": "brandBottom",
+        "map": {
+         "True": true,
+         "False": false
+        }
+       },
+       "Inverse": {
+        "prop": "inverse",
+        "map": {
+         "True": true,
+         "False": false
+        }
+       }
+      },
+      "data": "title; side=\"right\""
      }
     },
     {
@@ -10592,7 +10828,34 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Banner",
+      "implemented": true,
+      "file": "kit/src/templates/Banners/index.tsx",
+      "props": {
+       "Brand Label Top": {
+        "prop": "brandTop",
+        "map": {
+         "True": true,
+         "False": false
+        }
+       },
+       "Content Absolute": {
+        "prop": "absolute",
+        "map": {
+         "True": true,
+         "False": false
+        }
+       },
+       "Illustration Size": {
+        "prop": "illustration",
+        "map": {
+         "Small": "small",
+         "Medium": "medium",
+         "Large": "large"
+        }
+       }
+      },
+      "data": "title, description, button, image, background"
      }
     },
     {
@@ -10622,7 +10885,20 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.BannerIllustration",
+      "implemented": true,
+      "file": "kit/src/templates/Banners/index.tsx",
+      "props": {
+       "Size": {
+        "prop": "size",
+        "map": {
+         "Small": "small",
+         "Medium": "medium",
+         "Large": "large"
+        }
+       }
+      },
+      "data": "src"
      }
     },
     {
@@ -10652,7 +10928,20 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.BannerIllustration",
+      "implemented": true,
+      "file": "kit/src/templates/Banners/index.tsx",
+      "props": {
+       "Size": {
+        "prop": "size",
+        "map": {
+         "Small": "small",
+         "Medium": "medium",
+         "Large": "large"
+        }
+       }
+      },
+      "data": "src"
      }
     },
     {
@@ -10686,7 +10975,25 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.BannerSaleContent",
+      "implemented": true,
+      "file": "kit/src/templates/Banners/index.tsx",
+      "props": {
+       "Language": {
+        "prop": "lang",
+        "map": {
+         "RU": "ru",
+         "KZ": "kz",
+         "EN": "en"
+        }
+       },
+       "Subtitle": {
+        "prop": "subtitle"
+       },
+       "Button": {
+        "prop": "button"
+       }
+      }
      }
     },
     {
@@ -10708,7 +11015,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.BannerSale",
+      "implemented": true,
+      "file": "kit/src/templates/Banners/index.tsx"
      }
     },
     {
@@ -10730,7 +11039,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.BannerPromo",
+      "implemented": true,
+      "file": "kit/src/templates/Banners/index.tsx",
+      "data": "title, button, image"
      }
     },
     {
@@ -10752,7 +11064,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.BannerBrandLabel",
+      "implemented": true,
+      "file": "kit/src/templates/Banners/index.tsx",
+      "data": "name"
      }
     },
     {
@@ -10774,7 +11089,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Banner",
+      "implemented": true,
+      "file": "kit/src/templates/Banners/index.tsx",
+      "data": "title, description, button, image"
      }
     }
    ]

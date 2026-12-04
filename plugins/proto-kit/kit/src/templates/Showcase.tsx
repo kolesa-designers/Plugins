@@ -185,6 +185,33 @@ export default function TemplatesShowcase() {
         <Item title="Мои объявления iOS, Chapter=Удалённые"><T.MyAdsIOS chapter="deleted" /></Item>
         <Item title="О приложении"><T.AboutApp /></Item>
       </div>
+      <h2 className="sc-h">Боттомшиты · bottom-sheets/*</h2>
+      <div className="tplsc__row">
+        <Blk title="Bottom sheet layout, Центр, без картинки"><T.BottomSheetLayout /></Blk>
+        <Blk title="Bottom sheet layout, Сверху + Carousel"><T.BottomSheetLayout image="top" carousel /></Blk>
+        <Blk title="Bottom sheet layout, Слева, Сверху full"><T.BottomSheetLayout align="left" image="top-full" title="Заголовок" carousel /></Blk>
+        <Blk title="Bottom sheet layout, Снизу"><T.BottomSheetLayout image="bottom" /></Blk>
+        <Blk title="Carousel / Dots"><div style={{ padding: 16, display: 'flex', gap: 16 }}><T.SheetCarousel selected={3} /><T.SheetDots current /></div></Blk>
+        <Blk title="Preview frame 2 / Content-бото 4"><T.SheetAdPreview /><T.SheetRestoreHero /></Blk>
+        <Blk title="Content — Лизинг / Bottom sheet img"><T.SheetLeasing /></Blk>
+        <Blk title="Content — Покупают, когда доверяют"><T.SheetTrust /></Blk>
+        <Blk title="3 в 1 / Conten — уведомления"><T.Sheet3in1 /><T.SheetNotifications /></Blk>
+        <Blk title="Content info — История изменений"><T.SheetPriceHistory /></Blk>
+      </div>
+      <h2 className="sc-h">Баннеры · banners/*</h2>
+      <div className="tplsc__row">
+        <Blk title="banner, Small / Medium / Large"><div style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 8 }}><T.Banner illustration="small" /><T.Banner brandTop /><T.Banner illustration="large" description="Онлайн-одобрение за 10 минут и минимум документов" button="Смотреть технику" brandBottom /></div></Blk>
+        <Blk title="banner, Inverse / Content Absolute"><div style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 8 }}><T.Banner inverse description="Онлайн-одобрение за 10 минут" /><T.Banner absolute /></div></Blk>
+        <Blk title="left-content / right-content / brand-label / illustration"><div style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 8 }}><T.BannerContent description="Онлайн-одобрение за 10 минут и минимум документов" button="Смотреть технику" brandBottom /><T.BannerContent side="right" button="Смотреть технику" /><T.BannerBrandLabel /><T.BannerIllustration size="large" /></div></Blk>
+        <Blk title="With button / Sale / Content KZ"><div style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 8 }}><T.BannerPromo /><T.BannerSale /><div style={{ background: '#13294a', padding: 12, borderRadius: 12 }}><T.BannerSaleContent lang="kz" /></div></div></Blk>
+      </div>
+      <h2 className="sc-h">Kolesa Plus · kolesa-plus/*</h2>
+      <div className="tplsc__row">
+        <Blk title="_image/Content, Ниже средней"><T.PlusImageContent feature="below-average" /></Blk>
+        <Blk title="_Function Description, Уведомления"><T.PlusFunctionDescription feature="notifications" /></Blk>
+        <Blk title="_Carousel / _Dots / _BG"><div style={{ padding: 16 }}><T.PlusCarousel selected={4} /></div><T.PlusBg /></Blk>
+        <Blk title="_Преимущества, Label / _Banner_Plus"><T.PlusAdvantage label /><div style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 8 }}><T.PlusBanner /><T.PlusBanner active /><T.PlusBanner active web /></div></Blk>
+      </div>
       <h2 className="sc-h">Блоки пейвола · paywalls/*</h2>
       <div className="tplsc__row">
         <Blk title="_Header, Подача / Лк"><T.PaywallHeader /><T.PaywallHeader type="cabinet" tier="gold" /></Blk>

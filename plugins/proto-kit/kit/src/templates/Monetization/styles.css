@@ -49,7 +49,7 @@
 
 /* Боттомшит преимуществ Plus */
 .tpl-pf { width: 360px; border-radius: 16px 16px 0 0; overflow: hidden; font-family: var(--st-font); color: var(--st-fg-default); background: #fff; box-shadow: 0 -4px 24px rgba(0,0,0,.08); }
-.tpl-pf__top { padding: 8px 24px 24px; background: linear-gradient(180deg, #13294a 0%, #1e4b86 100%); display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.tpl-pf__top { padding: 8px 24px 24px; background: linear-gradient(135deg, #6a3df5 0%, #3d6cf5 55%, #1a8ff0 100%); display: flex; flex-direction: column; align-items: center; gap: 16px; }
 .tpl-pf__card { align-self: stretch; padding: 12px; border-radius: 12px; background: #fff; display: flex; flex-direction: column; gap: 8px; }
 .tpl-pf__cardhead { display: flex; align-items: center; gap: 8px; font: 400 13px/18px var(--st-font); color: var(--st-fg-muted); }
 .tpl-pf__cardhead b { flex: 1; font: 500 15px/20px var(--st-font); color: var(--st-fg-default); }
@@ -99,3 +99,16 @@
 .tpl-payb__extbody b { font: 500 20px/28px var(--st-font); }
 .tpl-payb__extbtn { padding: 16px; }
 .tpl-payb__ph { width: 360px; height: 800px; display: grid; place-items: center; background: #f2f5f8; color: var(--st-fg-muted); font: 400 15px/20px var(--st-font); }
+/* Kolesa Plus — саб-компоненты */
+.tpl-plusb { width: 360px; }
+.tpl-plusb__bg { width: 360px; min-height: 228px; box-sizing: border-box; }
+.tpl-plusb__dots { display: inline-flex; gap: 8px; align-self: center; }
+.tpl-plusb__dot { width: 8px; height: 8px; border-radius: 50%; background: #d6dbe1; display: inline-block; }
+.tpl-plusb__dot.is-active { background: var(--st-accent-default); }
+.tpl-plusb__row { width: 360px; box-sizing: border-box; padding: 10px 16px; background: #fff; }
+.tpl-plusb__new { margin-left: 8px; padding: 0 6px; border-radius: 4px; background: #2fb344; color: #fff; font: 400 11px/18px var(--st-font); font-style: normal; }
+.tpl-plusb__banner { width: 328px; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; border: 0; border-radius: 8px; cursor: pointer; color: #fff; font: 400 13px/18px var(--st-font); background: linear-gradient(90deg, #7b2ff7 0%, #3d6cf5 60%, #1aa3f5 100%); }
+.tpl-plusb__banner i { font: italic 800 13px/1 var(--st-font); background: #fff; color: #5a3df5; padding: 4px 8px; border-radius: 10px; }
+.tpl-plusb__banner.is-active { background: #eaf3fb; color: #1a7beb; }
+.tpl-plusb__banner.is-active i { background: linear-gradient(90deg, #7b2ff7, #1aa3f5); color: #fff; }
+.tpl-plusb__banner.is-web { border-radius: 12px; }

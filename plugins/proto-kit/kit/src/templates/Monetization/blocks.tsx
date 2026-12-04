@@ -2,7 +2,7 @@
 // Варианты «_Top content», «_Услуга», «_Item and price» со страницы «Архив» устарели и не переносятся.
 import type { ReactNode } from 'react'
 import * as Steppe from '../../steppe'
-import { paymentMethods, type PaymentMethod } from './index'
+import { paymentMethods, featureSlides, featureOrder, type PaymentMethod, type PlusFeature } from './index'
 import adPhoto from '../assets/msg-ava-car.png'
 import './styles.css'
 
@@ -121,3 +121,52 @@ export function PayExternal({ kaspi, button = 'Вернуться в Kolesa.kz',
 
 /** _Placeholder — заглушка экрана 360×800 под шитом */
 export const PayPlaceholder = ({ text = 'Placeholder' }: { text?: string }) => <div className="st tpl-payb__ph"><span>{text}</span></div>
+
+// ── Kolesa Plus: саб-компоненты шита преимуществ и экрана подписки
+
+/** _BG — фиолетово-синий градиент верха шита преимуществ */
+export const PlusBg = ({ children }: { children?: ReactNode }) => <div className="st tpl-pf__top tpl-plusb__bg">{children}</div>
+
+/** _image/Content — иллюстрация преимущества на градиенте (вид 1–8 / История авто → feature) */
+export const PlusImageContent = ({ feature = 'price-history' }: { feature?: PlusFeature }) => (
+  <div className="st tpl-pf tpl-plusb"><PlusBg><div className="tpl-pf__card">{featureSlides[feature].card}</div></PlusBg></div>
+)
+
+/** _Dots — точка (Current | Default); _Carousel — 8 точек (Selected 1–8) */
+export const PlusDots = ({ current }: { current?: boolean }) => <i className={`tpl-plusb__dot${current ? ' is-active' : ''}`} />
+export const PlusCarousel = ({ selected = 1 }: { selected?: number }) => (
+  <span className="st tpl-plusb__dots">{featureOrder.map((k, i) => <PlusDots key={k} current={i + 1 === selected} />)}</span>
+)
+
+/** _Function Description — заголовок и описание преимущества, точки, кнопка подключения */
+export function PlusFunctionDescription({ feature = 'price-history', button = true, price = '2 300 ₸', onBuy }: { feature?: PlusFeature; button?: boolean; price?: string; onBuy?: () => void }) {
+  const f = featureSlides[feature]
+  return (
+    <div className="st tpl-pf tpl-plusb">
+      <div className="tpl-pf__body">
+        <h3>{f.title}</h3><p>{f.text}</p>
+        <PlusCarousel selected={featureOrder.indexOf(feature) + 1} />
+        {button && <Steppe.Button label={`Подключить на 1 месяц / ${price}`} size="l" fill onClick={onBuy} />}
+      </div>
+    </div>
+  )
+}
+
+/** _Преимущества — строка преимущества в экране подписки (булево Label — плашка «Новое») */
+export function PlusAdvantage({ icon = 'tenge', text = 'Выгодные объявления ниже средней цены', label, onClick }: { icon?: string; text?: string; label?: boolean; onClick?: () => void }) {
+  return (
+    <button type="button" className="st tpl-plus__row tpl-plusb__row" onClick={onClick}>
+      <span className="tpl-plus__ic"><Steppe.Icon name={icon} size={20} color="var(--st-accent-default)" /></span>
+      <span>{text}{label && <em className="tpl-plusb__new">Новое</em>}</span><Steppe.Icon name="chevron-right" size={20} color="var(--st-fg-muted)" />
+    </button>
+  )
+}
+
+/** _Banner_Plus — плашка PLUS (Статус inactive — «Подробнее» на градиенте | active — «Активен до …»; Платформа Android | web) */
+export function PlusBanner({ active, web, until = '23.09.24', onClick }: { active?: boolean; web?: boolean; until?: string; onClick?: () => void }) {
+  return (
+    <button type="button" className={`st tpl-plusb__banner${active ? ' is-active' : ''}${web ? ' is-web' : ''}`} onClick={onClick}>
+      <i>PLUS</i><span>{active ? `Активен до ${until}` : 'Подробнее'}</span>
+    </button>
+  )
+}

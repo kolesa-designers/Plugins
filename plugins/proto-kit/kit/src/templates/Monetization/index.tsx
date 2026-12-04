@@ -168,7 +168,7 @@ export function KolesaPlus({ active = false, button = true, price = '2 300 ₸',
 }
 
 export type PlusFeature = 'price-history' | 'below-average' | 'private-sellers' | 'no-ads' | 'hide-ads-count' | 'notifications' | 'fresh-ads' | 'reports'
-const featureSlides: Record<PlusFeature, { title: string; text: string; card: ReactNode }> = {
+export const featureSlides: Record<PlusFeature, { title: string; text: string; card: ReactNode }> = {
   'price-history': { title: 'Изменение цены', text: 'Смотрите, как и когда менялась цена, и предлагайте справедливую цену', card: <>
     <div className="tpl-pf__cardhead"><b>Изменение цены</b><span className="tpl-pf__plus">PLUS</span><Steppe.Icon name="close" size={16} color="var(--st-fg-muted)" /></div>
     <div className="tpl-pf__price tpl-pf__price--hl"><span>12 февраля 2025</span><span><b>9 050 000 ₸</b><i className="is-down">−500 000 ₸</i></span></div>
@@ -186,7 +186,7 @@ const featureSlides: Record<PlusFeature, { title: string; text: string; card: Re
   'reports': { title: 'История авто со скидкой 30%', text: 'Подключите Plus и получите скидку на 3 отчёта. Проверяйте авто по выгодной цене', card: <>
     <div className="tpl-pf__cardhead"><b>3 отчёта</b><span>со скидкой</span></div><p className="tpl-pf__p">Kia Sportage · 15 000 000 ₸</p></> },
 }
-const featureOrder = Object.keys(featureSlides) as PlusFeature[]
+export const featureOrder = Object.keys(featureSlides) as PlusFeature[]
 
 /** Боттомшит преимущества Kolesa Plus (вид → feature). */
 export function PlusFeatureSheet({ feature = 'price-history', button = true, price = '2 300 ₸', onBuy }: { feature?: PlusFeature; button?: boolean; price?: string; onBuy?: () => void }) {
