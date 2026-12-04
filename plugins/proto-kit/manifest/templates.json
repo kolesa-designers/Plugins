@@ -1741,7 +1741,25 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Listing",
+      "implemented": true,
+      "file": "kit/src/templates/Listing/index.tsx",
+      "props": {
+       "Categories": {
+        "prop": "*",
+        "map": {
+         "Категории": "preset=\"parts\"",
+         "No internet connection": "preset=\"parts\" state=\"offline\"",
+         "Skeleton": "preset=\"parts\" state=\"skeleton\"",
+         "Запчасти": "preset=\"parts-category\"",
+         "Шины": "preset=\"tires\"",
+         "Авто на разбор": "preset=\"dismantle\"",
+         "Магазины и авторазборы": "preset=\"shops\"",
+         "Аксессуары и мультмедиа": "preset=\"accessories\"",
+         "Масла и автохимия": "preset=\"oils\""
+        }
+       }
+      }
      }
     },
     {
@@ -1775,7 +1793,23 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Listing",
+      "implemented": true,
+      "file": "kit/src/templates/Listing/index.tsx",
+      "props": {
+       "Categories 2": {
+        "prop": "*",
+        "map": {
+         "Запчасти": "preset=\"parts-category\"",
+         "Автозапчасти": "preset=\"parts-category\" title=\"Автозапчасти\"",
+         "Автозапчасти 2": "preset=\"parts-category\" title=\"Автозапчасти\"",
+         "Хотлистинг": "preset=\"parts-category\"",
+         "С фильтрами": "preset=\"parts-category\" results=\"filters\"",
+         "Запчасти на коммерческие": "preset=\"parts-category\" title=\"Запчасти на коммерческие\"",
+         "Мотозапчасти": "preset=\"parts-category\" title=\"Мотозапчасти\""
+        }
+       }
+      }
      }
     },
     {
@@ -1809,7 +1843,26 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Listing",
+      "implemented": true,
+      "file": "kit/src/templates/Listing/index.tsx",
+      "props": {
+       "Chapter": {
+        "prop": "*",
+        "map": {
+         "Комм-ская техника": "preset=\"commercial\"",
+         "Хотлистинг": "preset=\"commercial\"",
+         "С фильтрами": "preset=\"commercial\" results=\"filters\"",
+         "Комм-ская техника полная": "preset=\"commercial\"",
+         "Комм-ская техника половина": "preset=\"commercial\"",
+         "No internet connection": "preset=\"commercial\" state=\"offline\"",
+         "Skeleton": "preset=\"commercial\" state=\"skeleton\""
+        }
+       }
+      },
+      "unsupported": [
+       "карточки «в кредит · 351 077 ₸/мес» (полная/половина) рисуются обычными карточками"
+      ]
      }
     },
     {
@@ -1840,7 +1893,21 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Listing",
+      "implemented": true,
+      "file": "kit/src/templates/Listing/index.tsx",
+      "props": {
+       "Sections": {
+        "prop": "preset",
+        "map": {
+         "Машины": "cars",
+         "Ремонт и услуги": "services",
+         "Запчасти": "parts",
+         "Коммерческие": "commercial",
+         "Мототехника": "moto"
+        }
+       }
+      }
      }
     },
     {
@@ -1870,7 +1937,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Listing",
+      "implemented": true,
+      "file": "kit/src/templates/Listing/index.tsx",
+      "props": {
+       "Categories 5": {
+        "prop": "*",
+        "map": {
+         "Магазины и авторазборы": "preset=\"shops\"",
+         "Хотлистинг": "preset=\"shops\"",
+         "С Фильтрами": "preset=\"shops\" results=\"filters\""
+        }
+       }
+      }
      }
     },
     {
@@ -1902,7 +1981,21 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Listing",
+      "implemented": true,
+      "file": "kit/src/templates/Listing/index.tsx",
+      "props": {
+       "Chapter": {
+        "prop": "*",
+        "map": {
+         "Ремонт и услуги": "preset=\"services\"",
+         "Хотлистинг": "preset=\"services\"",
+         "С фильтрами": "preset=\"services\" results=\"filters\"",
+         "No internet connection": "preset=\"services\" state=\"offline\"",
+         "Skeleton": "preset=\"services\" state=\"skeleton\""
+        }
+       }
+      }
      }
     },
     {
@@ -1934,7 +2027,21 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Listing",
+      "implemented": true,
+      "file": "kit/src/templates/Listing/index.tsx",
+      "props": {
+       "Chapter": {
+        "prop": "*",
+        "map": {
+         "Раздел Машины": "preset=\"cars\"",
+         "Skeleton": "state=\"skeleton\"",
+         "No internet connection": "state=\"offline\"",
+         "Новое авто": "preset=\"new-cars\"",
+         "Авто в кредит": "preset=\"loan\""
+        }
+       }
+      }
      }
     },
     {
@@ -1964,7 +2071,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Listing",
+      "implemented": true,
+      "file": "kit/src/templates/Listing/index.tsx",
+      "props": {
+       "Categories 3": {
+        "prop": "*",
+        "map": {
+         "Шины и диски": "preset=\"tires\"",
+         "Хотлистинг": "preset=\"tires\"",
+         "С фильтрами": "preset=\"tires\" results=\"filters\""
+        }
+       }
+      }
      }
     },
     {
@@ -1996,7 +2115,21 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Listing",
+      "implemented": true,
+      "file": "kit/src/templates/Listing/index.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "*",
+        "map": {
+         "Default": "preset=\"moto\"",
+         "Хотлистинг": "preset=\"moto\"",
+         "С фильтрами": "preset=\"moto\" results=\"filters\"",
+         "No internet connection": "preset=\"moto\" state=\"offline\"",
+         "Skeleton": "preset=\"moto\" state=\"skeleton\""
+        }
+       }
+      }
      }
     },
     {
@@ -2024,7 +2157,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Listing",
+      "implemented": true,
+      "file": "kit/src/templates/Listing/index.tsx",
+      "props": {
+       "Тип": {
+        "prop": "results",
+        "map": {
+         "Хотлистинг": "hot",
+         "С фильтрами": "filters"
+        }
+       }
+      },
+      "data": "preset=\"cars\""
      }
     },
     {
@@ -2053,7 +2198,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Listing",
+      "implemented": true,
+      "file": "kit/src/templates/Listing/index.tsx",
+      "props": {
+       "Categories 4": {
+        "prop": "*",
+        "map": {
+         "Хотлистинг": "preset=\"dismantle\"",
+         "С фильтрами": "preset=\"dismantle\" results=\"filters\""
+        }
+       }
+      }
      }
     },
     {
@@ -2082,7 +2238,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Listing",
+      "implemented": true,
+      "file": "kit/src/templates/Listing/index.tsx",
+      "props": {
+       "Categories 6": {
+        "prop": "*",
+        "map": {
+         "Хотлистинг": "preset=\"accessories\"",
+         "С фильтрами": "preset=\"accessories\" results=\"filters\""
+        }
+       }
+      }
      }
     },
     {
@@ -2111,7 +2278,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.Listing",
+      "implemented": true,
+      "file": "kit/src/templates/Listing/index.tsx",
+      "props": {
+       "Categories 7": {
+        "prop": "*",
+        "map": {
+         "Хотлистинг": "preset=\"oils\"",
+         "С фильтрами": "preset=\"oils\" results=\"filters\""
+        }
+       }
+      }
      }
     },
     {
@@ -2146,7 +2324,34 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.ListingRecommendations",
+      "implemented": true,
+      "file": "kit/src/templates/Listing/index.tsx",
+      "props": {
+       "State": {
+        "prop": "variant",
+        "map": {
+         "Autocredit": "autocredit",
+         "Resale": "resale",
+         "Resale accent": "resale-accent"
+        }
+       },
+       "Subtitle": {
+        "prop": "subtitle",
+        "map": {
+         "false": "false"
+        }
+       },
+       "Button": {
+        "prop": "button"
+       },
+       "Icon left": {
+        "prop": "iconLeft"
+       },
+       "Icon right": {
+        "prop": "iconRight"
+       }
+      }
      }
     },
     {
@@ -2175,7 +2380,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.ListingSeeAll",
+      "implemented": true,
+      "file": "kit/src/templates/Listing/index.tsx",
+      "props": {
+       "State": {
+        "prop": "variant",
+        "map": {
+         "Blue": "blue",
+         "Gray": "gray",
+         "Transparent": "transparent"
+        }
+       }
+      }
      }
     },
     {

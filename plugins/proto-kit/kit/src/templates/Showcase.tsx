@@ -21,6 +21,36 @@ export default function TemplatesShowcase() {
         <Item title="State=Skeleton"><T.Home state="skeleton" /></Item>
         <Item title="State=Что-то пошло не так"><T.Home state="error" /></Item>
       </div>
+      <h2 className="sc-h">Выдача и разделы · listing/*</h2>
+      <div className="tplsc__row">
+        <Item title="Раздел Машины (Хотлистинг)"><T.Listing /></Item>
+        <Item title="Выдача легковых, С фильтрами"><T.Listing results="filters" /></Item>
+        <Item title="Раздел Машины, Авто в кредит"><T.Listing preset="loan" /></Item>
+        <Item title="Раздел Машины, Новое авто"><T.Listing preset="new-cars" /></Item>
+        <Item title="Раздел Машины, No internet connection"><T.Listing state="offline" /></Item>
+        <Item title="Раздел Машины, Skeleton"><T.Listing state="skeleton" /></Item>
+        <Item title="Раздел коммерческая техника"><T.Listing preset="commercial" /></Item>
+        <Item title="Раздел Ремонт и услуги"><T.Listing preset="services" /></Item>
+        <Item title="Раздел Мототехника"><T.Listing preset="moto" /></Item>
+        <Item title="Запчасти, Категории"><T.Listing preset="parts" /></Item>
+        <Item title="Выдача Запчасти категория"><T.Listing preset="parts-category" /></Item>
+        <Item title="Выдача Шины и диски"><T.Listing preset="tires" /></Item>
+        <Item title="Выдача Авто на разбор"><T.Listing preset="dismantle" /></Item>
+        <Item title="Выдача Магазины и авторазборы"><T.Listing preset="shops" /></Item>
+        <Item title="Выдача Аксессуары и мультимедиа"><T.Listing preset="accessories" /></Item>
+        <Item title="Выдача Масла и автохимия, С фильтрами"><T.Listing preset="oils" results="filters" /></Item>
+      </div>
+      <h2 className="sc-h">Блоки выдачи · listing/*</h2>
+      <div className="tplsc__row">
+        <Blk title="Recommendations, State=Autocredit" wrap="tpl-lst"><T.ListingRecommendations /></Blk>
+        <Blk title="Recommendations, State=Resale" wrap="tpl-lst"><T.ListingRecommendations variant="resale" /></Blk>
+        <Blk title="Recommendations, State=Resale accent" wrap="tpl-lst"><T.ListingRecommendations variant="resale-accent" /></Blk>
+        <Blk title="Button see all: Gray / Blue / Transparent" wrap="tpl-lst"><div style={{ display: 'flex', gap: 8, padding: 8, background: '#1d2129' }}><T.ListingSeeAll /><T.ListingSeeAll variant="blue" /><T.ListingSeeAll variant="transparent" /></div></Blk>
+        <Blk title="Разделы (строки)" wrap="tpl-lst"><T.ListingSections items={[{ title: 'Авто в кредит', badge: 'за 30 минут', count: '124 084' }, { title: 'Новые авто', count: '4 926' }]} /></Blk>
+        <Blk title="_Promo — своё объявление" wrap="tpl-lst"><T.ListingOwnAdPromo /></Blk>
+        <Blk title="Новые авто: карточка модели" wrap="tpl-lst"><T.ListingNewCarCard /></Blk>
+        <Blk title="Баннер Автокредит" wrap="tpl-lst"><div style={{ padding: '8px 0' }}><T.ListingLoanBanner /></div></Blk>
+      </div>
       <h2 className="sc-h">Объявление_Легковые · ad/obyavlenie-legkovye</h2>
       <div className="tplsc__row">
         <Item title="Default"><T.Ad /></Item>

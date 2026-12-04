@@ -1,0 +1,74 @@
+/* Выдача и разделы каталога (Steppe) */
+.tpl-lst { background: var(--st-neutral-container-default); color: var(--st-fg-default); font-family: var(--st-font); }
+.tpl-lst .tpl-screen__body { gap: 8px; }
+.tpl-lst__navr { display: flex; align-items: center; gap: 8px; }
+.tpl-lst__navr button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font: 400 15px/20px var(--st-font); color: var(--st-fg-default); }
+.tpl-lst__search { background: var(--st-bg-page-primary); padding: 0 0 8px; margin-top: -8px; }
+.tpl-lst__sections { background: var(--st-bg-page-primary); }
+.tpl-lst__sec { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; height: 48px; padding: 0 12px 0 16px; border-bottom: 1px solid var(--st-stroke-neutral-muted); font: 400 16px/22px var(--st-font); }
+.tpl-lst__sec:last-child { border-bottom: 0; }
+.tpl-lst__sec-title { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tpl-lst__sec-title i { font: 500 12px/16px var(--st-font); font-style: normal; color: #fff; background: var(--st-success-default); padding: 0 4px; border-radius: 4px; }
+.tpl-lst__sec-count { color: var(--st-fg-muted); }
+.tpl-lst__h { padding: 16px 16px 4px; font: 500 18px/24px var(--st-font); background: var(--st-neutral-container-default); margin: -8px 0; }
+.tpl-lst__h--row { display: flex; justify-content: space-between; align-items: center; background: var(--st-bg-page-primary); margin: -8px 0 -8px; padding: 12px 16px 0; font-size: 16px; }
+.tpl-lst__h--row button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 16px; border: 1px solid var(--st-stroke-neutral-muted); font: 400 13px/18px var(--st-font); }
+.tpl-lst__count { display: flex; align-items: center; justify-content: space-between; padding: 8px 16px; background: var(--st-bg-page-primary); margin-top: -8px; font: 400 13px/18px var(--st-font); color: var(--st-fg-muted); }
+.tpl-lst__count button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 16px; background: #e9f2fd; color: var(--st-accent-default); font: 400 14px/20px var(--st-font); }
+.tpl-lst__feed { display: flex; flex-direction: column; gap: 8px; }
+.tpl-lst__offline { display: flex; flex-direction: column; gap: 16px; padding: 4px 16px 16px; background: var(--st-neutral-container-default); font: 400 16px/22px var(--st-font); color: var(--st-fg-muted); }
+.tpl-lst__offline button { all: unset; cursor: pointer; align-self: flex-end; margin-right: 16px; color: var(--st-accent-default); }
+.tpl-lst__loanbanner { margin: 0 16px; padding: 16px; border-radius: 16px; display: flex; justify-content: space-between; color: #fff; background: linear-gradient(120deg, #1a7beb 0%, #4aa3ff 100%); overflow: hidden; }
+.tpl-lst__loanbanner > div { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.tpl-lst__loanbanner b { font: 500 16px/22px var(--st-font); }
+.tpl-lst__loanbanner > div > span { font: 400 13px/18px var(--st-font); margin-bottom: 10px; }
+.tpl-lst__loanbanner-ill { position: relative; width: 96px; }
+.tpl-lst__loanbanner-ill svg:first-child { position: absolute; left: 0; bottom: 0; }
+.tpl-lst__loanbanner-ill svg:last-child { position: absolute; right: -6px; top: -6px; }
+/* Recommendations */
+.tpl-lst__recs { padding: 16px 0; border-radius: 16px; background: #1d2129; color: #fff; }
+.tpl-lst__recs--resale { background: var(--st-bg-page-primary); color: var(--st-fg-default); }
+.tpl-lst__recs--resale-accent { background: linear-gradient(160deg, #0b1d3a 0%, #0b2f6b 55%, #1a7beb 100%); }
+.tpl-lst__recs-head { display: flex; flex-direction: column; gap: 2px; padding: 0 16px 12px; }
+.tpl-lst__recs-head b { display: inline-flex; align-items: center; gap: 6px; font: 500 18px/24px var(--st-font); }
+.tpl-lst__recs-head > span { font: 400 13px/18px var(--st-font); opacity: .7; }
+.tpl-lst__recs-go { display: inline-flex; width: 18px; height: 18px; border-radius: 50%; background: currentColor; align-items: center; justify-content: center; }
+.tpl-lst__recs-go svg { color: #1d2129; }
+.tpl-lst__recs--resale .tpl-lst__recs-go svg { color: #fff; }
+.tpl-lst__recs-list { display: flex; gap: 8px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
+.tpl-lst__rec { flex: none; width: 160px; display: flex; flex-direction: column; gap: 2px; font: 400 13px/18px var(--st-font); cursor: pointer; }
+.tpl-lst__recs--resale-accent .tpl-lst__rec { background: #fff; color: var(--st-fg-default); padding: 6px 6px 10px; border-radius: 10px; }
+.tpl-lst__rec-img { position: relative; margin-bottom: 6px; }
+.tpl-lst__rec-img svg { position: absolute; top: 8px; right: 8px; }
+.tpl-lst__rec-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tpl-lst__rec > b { font: 500 16px/22px var(--st-font); }
+.tpl-lst__rec-loan { display: flex; align-items: center; gap: 4px; font: 400 11px/16px var(--st-font); opacity: .8; }
+.tpl-lst__rec-loan i { font-style: normal; padding: 0 4px; border-radius: 4px; background: var(--st-alt-accent-default); color: var(--st-alt-accent-on-alt-accent); font: 500 12px/18px var(--st-font); }
+.tpl-lst__rec-muted { opacity: .6; font-size: 12px; line-height: 16px; }
+.tpl-lst__seeall { all: unset; box-sizing: border-box; cursor: pointer; flex: none; width: 160px; min-height: 258px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 0 16px; text-align: center; font: 400 14px/20px var(--st-font); }
+.tpl-lst__seeall--gray { background: #333a47; color: #fff; }
+.tpl-lst__seeall--blue { background: #e9f2fd; color: var(--st-accent-default); }
+.tpl-lst__seeall--transparent { background: transparent; color: rgba(255,255,255,.7); }
+.tpl-lst__seeall-ic { width: 48px; height: 48px; border-radius: 50%; background: #fff; color: var(--st-fg-default); display: flex; align-items: center; justify-content: center; }
+.tpl-lst__seeall--blue .tpl-lst__seeall-ic { color: var(--st-accent-default); }
+/* Own ad promo */
+.tpl-lst__own { position: relative; color: #fff; }
+.tpl-lst__own-content { position: absolute; inset: auto 0 0 0; padding: 40px 16px 12px; display: flex; flex-direction: column; gap: 2px; background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.75) 45%); }
+.tpl-lst__own-content b { font: 500 15px/20px var(--st-font); }
+.tpl-lst__own-content > span { display: flex; align-items: center; gap: 4px; font: 400 12px/16px var(--st-font); margin-bottom: 8px; }
+/* Новые авто */
+.tpl-lst__brand { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 12px; margin: -8px 0 0; padding: 12px 32px 16px; width: 100%; background: var(--st-bg-page-primary); }
+.tpl-lst__brand > span { flex: 1; display: flex; flex-direction: column; padding: 0; }
+.tpl-lst__brand b { font: 400 16px/22px var(--st-font); }
+.tpl-lst__brand small { font: 400 14px/20px var(--st-font); color: var(--st-fg-muted); }
+.tpl-lst__newcar { background: var(--st-bg-page-primary); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.tpl-lst__newcar-gallery { display: flex; gap: 8px; overflow: hidden; margin-right: -16px; }
+.tpl-lst__newcar h3 { margin: 0; font: 500 20px/26px var(--st-font); }
+.tpl-lst__newcar-specs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; font: 400 13px/18px var(--st-font); }
+.tpl-lst__newcar-specs > span { display: flex; align-items: center; gap: 8px; }
+.tpl-lst__colors i { width: 14px; height: 14px; border-radius: 50%; margin-left: -4px; border: 1px solid #e4e8ee; }
+.tpl-lst__newcar-h { font: 500 14px/20px var(--st-font); }
+.tpl-lst__chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.tpl-lst__chips span { padding: 2px 8px; border-radius: 4px; background: var(--st-neutral-container-default); font: 400 13px/18px var(--st-font); color: var(--st-fg-muted); }
+.tpl-lst__newcar-btn { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; align-items: center; padding: 8px; border-radius: 8px; background: var(--st-accent-default); color: #fff; font: 400 15px/20px var(--st-font); }
+.tpl-lst__newcar-btn small { font: 400 12px/16px var(--st-font); opacity: .85; }

@@ -3,6 +3,7 @@
 Дополняет IMPLEMENTED из build_templates_catalog.py (там — по ключу Figma). Формат записи:
   "id": C("T.Component", "Папка", props={...}, data="...", unsupported=[...])
 props: ось/свойство Figma → {"prop": имя пропа, "map": {значение Figma: значение пропа}}; без map — boolean как есть.
+prop "*": значение map — готовые JSX-атрибуты (одна ось Figma задаёт несколько пропов).
 unsupported: значения вариантов, которые в ките рисуются вариантом по умолчанию (сказать дизайнеру в отчёте).
 """
 
@@ -111,4 +112,25 @@ BY_ID = {
     "cards/like": C("Steppe.CardLike", None, file=SC, props={"State": P("liked", {"Active": True, "Default": False})}),
     "cards/icons": C("Steppe.CardIcons", None, file=SC, props={"Number": P("services", {"Many": "['crystal','crown','cup','top','fire']", "One": "['up']"})}),
     "cards/bottom-content": C("Steppe.CardBottom", None, file=SC, data="Promotion=false → services={false}", unsupported=["Separator off"]),
+    # ── Листинг: выдача и разделы (T.Listing) и блоки
+    "listing/vydacha-legkovykh": C("T.Listing", "Listing", props={"Тип": P("results", {"Хотлистинг": "hot", "С фильтрами": "filters"})}, data='preset="cars"'),
+    "listing/razdel-mashiny": C("T.Listing", "Listing", props={"Chapter": P("*", {"Раздел Машины": 'preset="cars"', "Skeleton": 'state="skeleton"', "No internet connection": 'state="offline"', "Новое авто": 'preset="new-cars"', "Авто в кредит": 'preset="loan"'})}),
+    "listing/razdely": C("T.Listing", "Listing", props={"Sections": P("preset", {"Машины": "cars", "Ремонт и услуги": "services", "Запчасти": "parts", "Коммерческие": "commercial", "Мототехника": "moto"})}),
+    "listing/razdel-kommercheskaya-tekhnika": C("T.Listing", "Listing", props={"Chapter": P("*", {"Комм-ская техника": 'preset="commercial"', "Хотлистинг": 'preset="commercial"', "С фильтрами": 'preset="commercial" results="filters"',
+        "Комм-ская техника полная": 'preset="commercial"', "Комм-ская техника половина": 'preset="commercial"', "No internet connection": 'preset="commercial" state="offline"', "Skeleton": 'preset="commercial" state="skeleton"'})},
+        unsupported=["карточки «в кредит · 351 077 ₸/мес» (полная/половина) рисуются обычными карточками"]),
+    "listing/razdel-remont-i-uslugi-vydacha": C("T.Listing", "Listing", props={"Chapter": P("*", {"Ремонт и услуги": 'preset="services"', "Хотлистинг": 'preset="services"', "С фильтрами": 'preset="services" results="filters"', "No internet connection": 'preset="services" state="offline"', "Skeleton": 'preset="services" state="skeleton"'})}),
+    "listing/razdel-mototekhnika-vydacha": C("T.Listing", "Listing", props={"Property 1": P("*", {"Default": 'preset="moto"', "Хотлистинг": 'preset="moto"', "С фильтрами": 'preset="moto" results="filters"', "No internet connection": 'preset="moto" state="offline"', "Skeleton": 'preset="moto" state="skeleton"'})}),
+    "listing/zapchasti": C("T.Listing", "Listing", props={"Categories": P("*", {"Категории": 'preset="parts"', "No internet connection": 'preset="parts" state="offline"', "Skeleton": 'preset="parts" state="skeleton"', "Запчасти": 'preset="parts-category"',
+        "Шины": 'preset="tires"', "Авто на разбор": 'preset="dismantle"', "Магазины и авторазборы": 'preset="shops"', "Аксессуары и мультмедиа": 'preset="accessories"', "Масла и автохимия": 'preset="oils"'})}),
+    "listing/vydacha-zapchasti-kategoriya": C("T.Listing", "Listing", props={"Categories 2": P("*", {"Запчасти": 'preset="parts-category"', "Автозапчасти": 'preset="parts-category" title="Автозапчасти"', "Автозапчасти 2": 'preset="parts-category" title="Автозапчасти"',
+        "Хотлистинг": 'preset="parts-category"', "С фильтрами": 'preset="parts-category" results="filters"', "Запчасти на коммерческие": 'preset="parts-category" title="Запчасти на коммерческие"', "Мотозапчасти": 'preset="parts-category" title="Мотозапчасти"'})}),
+    "listing/vydacha-shiny-i-diski-kategoriya": C("T.Listing", "Listing", props={"Categories 3": P("*", {"Шины и диски": 'preset="tires"', "Хотлистинг": 'preset="tires"', "С фильтрами": 'preset="tires" results="filters"'})}),
+    "listing/vydacha-magaziny-i-avtorazbory": C("T.Listing", "Listing", props={"Categories 5": P("*", {"Магазины и авторазборы": 'preset="shops"', "Хотлистинг": 'preset="shops"', "С Фильтрами": 'preset="shops" results="filters"'})}),
+    "listing/vydacha-avto-na-razbor": C("T.Listing", "Listing", props={"Categories 4": P("*", {"Хотлистинг": 'preset="dismantle"', "С фильтрами": 'preset="dismantle" results="filters"'})}),
+    "listing/vydacha-aksessuary-i-multmedia": C("T.Listing", "Listing", props={"Categories 6": P("*", {"Хотлистинг": 'preset="accessories"', "С фильтрами": 'preset="accessories" results="filters"'})}),
+    "listing/vydacha-masla-i-avtokhimiya": C("T.Listing", "Listing", props={"Categories 7": P("*", {"Хотлистинг": 'preset="oils"', "С фильтрами": 'preset="oils" results="filters"'})}),
+    "listing/recommendations": C("T.ListingRecommendations", "Listing", props={"State": P("variant", {"Autocredit": "autocredit", "Resale": "resale", "Resale accent": "resale-accent"}),
+        "Subtitle": P("subtitle", {"false": "false"}), "Button": P("button"), "Icon left": P("iconLeft"), "Icon right": P("iconRight")}),
+    "listing/button-see-all": C("T.ListingSeeAll", "Listing", props={"State": P("variant", {"Blue": "blue", "Gray": "gray", "Transparent": "transparent"})}),
 }
