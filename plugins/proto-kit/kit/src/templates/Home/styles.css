@@ -44,3 +44,28 @@
 .tpl-home__ad .tpl-photo { border-radius: 8px; }
 .tpl-home__ad-label { position: absolute; top: 16px; left: 24px; font: 400 11px/16px var(--font-family); color: #fff; background: rgba(0,0,0,.4); padding: 0 6px; border-radius: 4px; }
 .tpl-home__error { flex: 1; display: flex; align-items: center; justify-content: center; background: var(--colors-back-layer1); min-height: 500px; }
+
+/* Блоки главной */
+.tpl-home__promo--nophoto { height: auto; background: #2a2f38; }
+.tpl-home__promo--nophoto .tpl-home__promo-content { position: static; padding-top: 16px; }
+.tpl-home__credit { position: relative; display: flex; margin: 0 16px; padding: 16px; height: 120px; box-sizing: border-box; border-radius: 16px; background: var(--st-accent-default); color: #fff; overflow: hidden; }
+.tpl-home__credit-text { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.tpl-home__credit-text b { font: 500 18px/24px var(--st-font); }
+.tpl-home__credit-text > span { font: 400 13px/18px var(--st-font); margin-bottom: 12px; }
+.tpl-home__credit-pct { position: absolute; right: 40px; top: 10px; width: 52px; height: 52px; border-radius: 50%; background: #ffc400; color: #fff; font: 700 28px/52px var(--st-font); text-align: center; }
+.tpl-home__credit-car { position: absolute !important; right: -10px; bottom: 6px; }
+.tpl-home__adtext { background: #fff; padding: 16px; display: flex; flex-direction: column; gap: 12px; font-family: var(--st-font); }
+.tpl-home__adtext-title { display: flex; justify-content: space-between; color: var(--st-accent-default); font: 400 15px/20px var(--st-font); }
+.tpl-home__adtext-row { display: flex; gap: 12px; }
+.tpl-home__adtext-row > div { display: flex; flex-direction: column; gap: 8px; font: 400 13px/19px var(--st-font); }
+.tpl-home__adtext-row small { color: var(--st-fg-muted); font-size: 13px; }
+.tpl-home__adtext-foot { display: flex; justify-content: space-between; align-items: center; }
+.tpl-home__adtext-foot i { font-style: normal; padding: 2px 8px; border-radius: 4px; background: #ffd338; font: 400 13px/18px var(--st-font); }
+.tpl-home__adtext-foot a, .tpl-home__adbanner-foot a { color: var(--st-accent-default); font: 400 13px/18px var(--st-font); cursor: pointer; display: inline-flex; align-items: center; }
+.tpl-home__adbanner { background: #fff; margin: 0 16px; border: 1px solid #e4e8ee; border-radius: 4px; overflow: hidden; font-family: var(--st-font); }
+.tpl-home__adbanner > b { display: block; padding: 10px 12px; font: 500 17px/24px var(--st-font); border-bottom: 1px solid #e4e8ee; }
+.tpl-home__adbanner-foot { display: flex; justify-content: space-between; padding: 8px 12px; color: var(--st-fg-muted); font: 400 14px/20px var(--st-font); }
+.tpl-home__adbanner-foot a { color: var(--st-fg-default); font-weight: 500; }
+.tpl-home__offline { display: flex; flex-direction: column; gap: 16px; padding: 16px; font: 400 15px/20px var(--st-font); color: var(--st-fg-muted); }
+.tpl-home__offline > button { all: unset; cursor: pointer; align-self: center; color: var(--st-accent-default); }
+.tpl-home__offline--ios { align-items: center; color: var(--st-fg-default); gap: 12px; }

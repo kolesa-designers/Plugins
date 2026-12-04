@@ -21,6 +21,17 @@ export default function TemplatesShowcase() {
         <Item title="State=Skeleton"><T.Home state="skeleton" /></Item>
         <Item title="State=Что-то пошло не так"><T.Home state="error" /></Item>
       </div>
+      <h2 className="sc-h">Блоки главной · home/*</h2>
+      <div className="tplsc__row">
+        <Blk title="сar loan, State=Default" wrap="tpl-home"><div style={{ background: '#f3f6f8', padding: 8 }}><T.HomeLoanBanner /></div></Blk>
+        <Blk title="сar loan, State=Recording" wrap="tpl-home"><div style={{ background: '#f3f6f8', padding: 8 }}><T.HomeLoanBanner state="recording" /></div></Blk>
+        <Blk title="_Promo, photo / no photo" wrap="tpl-home"><T.HomePromo /><T.HomePromo photo={false} /></Blk>
+        <Blk title="_снижение цены" wrap="tpl-home"><div style={{ background: '#f3f6f8', paddingBottom: 8 }}><T.HomePriceDrop /></div></Blk>
+        <Blk title="_Podborka, ru / kz" wrap="tpl-home"><T.HomePodborka /><T.HomePodborka lang="kz" /></Blk>
+        <Blk title="_kredit, ru / eng" wrap="tpl-home"><div style={{ display: 'grid', gap: 8, padding: '8px 0' }}><T.HomeCreditBanner /><T.HomeCreditBanner lang="eng" /></div></Blk>
+        <Blk title="_add, banner / text" wrap="tpl-home"><div style={{ display: 'grid', gap: 8, padding: '8px 0', background: '#f3f6f8' }}><T.HomeAd /><T.HomeAd type="text" /></div></Blk>
+        <Blk title="_нет интернета, IOS / Android" wrap="tpl-home"><T.HomeOffline platform="ios" /><T.HomeOffline /></Blk>
+      </div>
       <h2 className="sc-h">Выдача и разделы · listing/*</h2>
       <div className="tplsc__row">
         <Item title="Раздел Машины (Хотлистинг)"><T.Listing /></Item>

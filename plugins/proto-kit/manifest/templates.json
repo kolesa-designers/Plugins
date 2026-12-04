@@ -687,7 +687,18 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.HomeOffline",
+      "implemented": true,
+      "file": "kit/src/templates/Home/index.tsx",
+      "props": {
+       "Платформа": {
+        "prop": "platform",
+        "map": {
+         "IOS": "ios",
+         "Android": "android"
+        }
+       }
+      }
      }
     },
     {
@@ -716,7 +727,18 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.HomePromo",
+      "implemented": true,
+      "file": "kit/src/templates/Home/index.tsx",
+      "props": {
+       "cостояние": {
+        "prop": "photo",
+        "map": {
+         "photo": true,
+         "no photo": false
+        }
+       }
+      }
      }
     },
     {
@@ -751,7 +773,31 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.ListingRecommendations",
+      "implemented": true,
+      "file": "kit/src/templates/Listing/index.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "variant",
+        "map": {
+         "Autocredit": "autocredit",
+         "Resale": "resale",
+         "Resale accent": "resale-accent"
+        }
+       },
+       "больше 8": {
+        "prop": "button"
+       },
+       "Subtitle": {
+        "prop": "subtitle",
+        "map": {
+         "false": "false"
+        }
+       },
+       "Icon left": {
+        "prop": "iconLeft"
+       }
+      }
      }
     },
     {
@@ -781,7 +827,19 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.ListingSeeAll",
+      "implemented": true,
+      "file": "kit/src/templates/Listing/index.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "variant",
+        "map": {
+         "Blue": "blue",
+         "Gray": "gray",
+         "Transparent": "transparent"
+        }
+       }
+      }
      }
     },
     {
@@ -811,7 +869,19 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.HomePodborka",
+      "implemented": true,
+      "file": "kit/src/templates/Home/index.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "lang",
+        "map": {
+         "ru": "ru",
+         "kz": "kz",
+         "eng": "eng"
+        }
+       }
+      }
      }
     },
     {
@@ -840,7 +910,18 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.HomeLoanBanner",
+      "implemented": true,
+      "file": "kit/src/templates/Home/index.tsx",
+      "props": {
+       "State": {
+        "prop": "state",
+        "map": {
+         "Default": "default",
+         "Recording": "recording"
+        }
+       }
+      }
      }
     },
     {
@@ -869,7 +950,18 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.HomeAd",
+      "implemented": true,
+      "file": "kit/src/templates/Home/index.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "type",
+        "map": {
+         "banner": "banner",
+         "text": "text"
+        }
+       }
+      }
      }
     },
     {
@@ -898,7 +990,19 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.HomeCreditBanner",
+      "implemented": true,
+      "file": "kit/src/templates/Home/index.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "lang",
+        "map": {
+         "ru": "ru",
+         "kz": "kz",
+         "eng": "eng"
+        }
+       }
+      }
      }
     },
     {
@@ -920,7 +1024,9 @@
      },
      "ds": "new+steppe",
      "code": {
-      "implemented": false
+      "component": "T.HomePriceDrop",
+      "implemented": true,
+      "file": "kit/src/templates/Home/index.tsx"
      }
     },
     {

@@ -133,4 +133,15 @@ BY_ID = {
     "listing/recommendations": C("T.ListingRecommendations", "Listing", props={"State": P("variant", {"Autocredit": "autocredit", "Resale": "resale", "Resale accent": "resale-accent"}),
         "Subtitle": P("subtitle", {"false": "false"}), "Button": P("button"), "Icon left": P("iconLeft"), "Icon right": P("iconRight")}),
     "listing/button-see-all": C("T.ListingSeeAll", "Listing", props={"State": P("variant", {"Blue": "blue", "Gray": "gray", "Transparent": "transparent"})}),
+    # ── Главная: блоки
+    "home/net-interneta": C("T.HomeOffline", "Home", props={"Платформа": P("platform", {"IOS": "ios", "Android": "android"})}),
+    "home/promo": C("T.HomePromo", "Home", props={"cостояние": P("photo", {"photo": True, "no photo": False})}),
+    "home/recommendations": C("T.ListingRecommendations", "Listing", props={"Property 1": P("variant", {"Autocredit": "autocredit", "Resale": "resale", "Resale accent": "resale-accent"}),
+        "больше 8": P("button"), "Subtitle": P("subtitle", {"false": "false"}), "Icon left": P("iconLeft")}),
+    "home/button-see-all": C("T.ListingSeeAll", "Listing", props={"Property 1": P("variant", {"Blue": "blue", "Gray": "gray", "Transparent": "transparent"})}),
+    "home/podborka": C("T.HomePodborka", "Home", props={"Property 1": P("lang", {"ru": "ru", "kz": "kz", "eng": "eng"})}),
+    "home/sar-loan": C("T.HomeLoanBanner", "Home", props={"State": P("state", {"Default": "default", "Recording": "recording"})}),
+    "home/add": C("T.HomeAd", "Home", props={"Property 1": P("type", {"banner": "banner", "text": "text"})}),
+    "home/kredit": C("T.HomeCreditBanner", "Home", props={"Property 1": P("lang", {"ru": "ru", "kz": "kz", "eng": "eng"})}),
+    "home/net-interneta-snizhenie-tseny": C("T.HomePriceDrop", "Home"),
 }
