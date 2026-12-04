@@ -1,6 +1,8 @@
 // Точка входа прототипа. Скилл build-prototype заменяет содержимое App:
 // экраны кладёт в src/screens/, навигацию между ними описывает здесь.
-// Пустой хеш открывает первый экран флоу на весь экран, без рамки телефона и легенды.
+// Пустой хеш открывает первый экран флоу. Каждый экран рисуется так:
+//   <div className="app-stage"><div className="device"><Screen1 /></div></div>
+// без рамки телефона, подложки и легенды (кадр описан в tokens/tokens.css).
 // Витрину кита (/#kit) оставляй — по ней удобно сверять компоненты с Figma.
 import { useEffect, useState } from 'react'
 import Showcase from './showcase/Showcase'
