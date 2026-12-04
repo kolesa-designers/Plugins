@@ -13,18 +13,33 @@
 ```
 
 ### 2. Обновлять
-Проще всего включить автообновление: `/plugin` → вкладка **Marketplaces** → `kolesa-prototype-kit` → включи автообновление. Вручную: `/plugin marketplace update kolesa-prototype-kit`, затем перезапусти Claude Code.
-Пока репозиторий приватный, для фонового автообновления нужен токен GitHub в переменной `GITHUB_TOKEN`.
+Приложение само не проверяет новые версии, пока у маркетплейса выключено автообновление (по умолчанию оно выключено). Поэтому кнопка «Обновить» у плагина неактивна, пока приложение не перечитает маркетплейс.
+
+**Обновить в приложении:**
+1. Customize → Plugins → меню маркетплейса `kolesa-prototype-kit` («⋯») → **Проверить обновления**.
+2. Открой плагин Prototype Kit — кнопка **Обновить** станет активной, нажми её.
+3. Начни новый чат или сессию.
+
+**Запасной способ — в Терминале** (нужен Claude Code CLI, команда `claude`; slash-команда `/plugin` в приложении открывает окно настроек, а не обновляет):
+```
+claude plugin marketplace update kolesa-prototype-kit
+claude plugin update proto-kit@kolesa-prototype-kit
+```
+Затем полностью перезапусти приложение Claude (Cmd+Q) и открой новый чат или сессию.
+
+**Если `claude` в Терминале нет**: Customize → Plugins → удали маркетплейс `kolesa-prototype-kit`, перезапусти приложение и добавь маркетплейс заново по полному адресу `https://github.com/eclechenza/prototype-kit.git`, затем установи Prototype Kit.
+
+**Чтобы дальше обновлялось само**: в окне настроек плагинов (или `/plugin` в Claude Code в Терминале) открой вкладку Marketplaces → `kolesa-prototype-kit` → включи автообновление. Новые версии будут подтягиваться в фоне после начала сессии.
 
 ### Если плагин уже стоял под маркетплейсом `kolesa-proto-kit`
-Маркетплейс переименован в `kolesa-prototype-kit`, старое подключение больше не обновляется. Один раз выполни:
+Маркетплейс переименован в `kolesa-prototype-kit`, старое подключение больше не обновляется. В приложении: Customize → Plugins — удали старый маркетплейс, перезапусти приложение и добавь `https://github.com/eclechenza/prototype-kit.git`. Или один раз в Терминале:
 ```
-/plugin uninstall proto-kit@kolesa-proto-kit
-/plugin marketplace remove kolesa-proto-kit
-/plugin marketplace add eclechenza/prototype-kit
-/plugin install proto-kit@kolesa-prototype-kit
+claude plugin uninstall proto-kit@kolesa-proto-kit
+claude plugin marketplace remove kolesa-proto-kit
+claude plugin marketplace add eclechenza/prototype-kit
+claude plugin install proto-kit@kolesa-prototype-kit
 ```
-Затем снова включи автообновление (шаг 2) и перезапусти Claude Code. То же можно сделать в приложении: Customize → Plugins — удалить старый маркетплейс и добавить `eclechenza/prototype-kit` заново.
+Затем включи автообновление (шаг 2) и перезапусти приложение.
 
 ### 3. Собрать прототип
 Открой Claude Code в папке, где хочешь хранить прототипы, и напиши:
