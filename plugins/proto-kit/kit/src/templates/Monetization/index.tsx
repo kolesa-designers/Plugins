@@ -50,7 +50,7 @@ export const paymentMethods: PaymentMethod[] = [
   { id: 'account', label: 'Личный счёт (0 ₸)', icon: <Steppe.Icon name="wallet" size={24} color="var(--st-accent-default)" /> },
 ]
 
-function AdChip({ title = 'Hyundai Accent', price = '5 млн ₸' }: { title?: string; price?: string }) {
+export function AdChip({ title = 'Hyundai Accent', price = '5 млн ₸' }: { title?: string; price?: string }) {
   return <div className="tpl-pay__ad"><img src={adPhoto} alt="" /><div><b>{title}</b><span>{price}</span></div></div>
 }
 
@@ -202,3 +202,4 @@ export function PlusFeatureSheet({ feature = 'price-history', button = true, pri
     </div>
   )
 }
+export * from './blocks'

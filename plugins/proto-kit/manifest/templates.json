@@ -8048,7 +8048,27 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.PaywallMockup",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/blocks.tsx",
+      "props": {
+       "Type": {
+        "prop": "tier",
+        "map": {
+         "Start": "start",
+         "Basic": "start",
+         "Gold": "gold",
+         "Premium": "premium"
+        }
+       },
+       "Size": {
+        "prop": "small",
+        "map": {
+         "Big": false,
+         "Small": true
+        }
+       }
+      }
      }
     },
     {
@@ -8082,7 +8102,20 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.PaywallItem",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/blocks.tsx",
+      "props": {
+       "State": {
+        "prop": "*",
+        "map": {
+         "Default": "",
+         "Pressed": "pressed",
+         "Selected": "selected"
+        }
+       }
+      },
+      "data": "title, price, note"
      }
     },
     {
@@ -8111,7 +8144,19 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.PaywallHeader",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "type",
+        "map": {
+         "Подача": "posting",
+         "Лк": "cabinet"
+        }
+       }
+      },
+      "data": "tier — цвет фона, title"
      }
     },
     {
@@ -8149,7 +8194,31 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.PaywallPackage",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/blocks.tsx",
+      "props": {
+       "Selected": {
+        "prop": "*",
+        "map": {
+         "1": "selected={0}",
+         "2": "selected={1}",
+         "3": "selected={3}"
+        }
+       },
+       "Type": {
+        "prop": "tier",
+        "map": {
+         "Start": "start",
+         "Basic": "start",
+         "Gold": "gold",
+         "Premium": "premium"
+        }
+       },
+       "7 дней": {
+        "prop": "sevenDays"
+       }
+      }
      }
     },
     {
@@ -8180,7 +8249,20 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.PaywallCards",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "*",
+        "map": {
+         "Basic": "tier=\"start\"",
+         "Gold": "tier=\"gold\"",
+         "Premium": "tier=\"premium\"",
+         "Muted": "muted"
+        }
+       }
+      }
      }
     },
     {
@@ -8243,7 +8325,18 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.CabinetOfferCard",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/index.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "type",
+        "map": {
+         "Frame 27299": "seller",
+         "Frame 27306": "dealer"
+        }
+       }
+      }
      }
     },
     {
@@ -8273,7 +8366,20 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.PaywallBg",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "tier",
+        "map": {
+         "Start": "start",
+         "Basic": "start",
+         "Gold": "gold",
+         "Premium": "premium"
+        }
+       }
+      }
      }
     },
     {
@@ -8303,7 +8409,19 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.PaywallTypeSelect",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/blocks.tsx",
+      "props": {
+       "Selected": {
+        "prop": "tier",
+        "map": {
+         "1": "start",
+         "2": "gold",
+         "3": "premium"
+        }
+       }
+      }
      }
     },
     {
@@ -8332,7 +8450,19 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.PaywallButton",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/blocks.tsx",
+      "props": {
+       "Buttons": {
+        "prop": "two",
+        "map": {
+         "One": false,
+         "Two": true
+        }
+       }
+      },
+      "data": "tier — текст кнопки"
      }
     },
     {
@@ -8414,7 +8544,10 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.PaywallBlock",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/blocks.tsx",
+      "data": "tier, selected"
      }
     },
     {
@@ -8436,7 +8569,9 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.PaywallShadow",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/blocks.tsx"
      }
     },
     {
@@ -8458,7 +8593,9 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.PaywallLk3in1",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/index.tsx"
      }
     },
     {
@@ -8483,7 +8620,14 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.PaywallLkTop",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/index.tsx",
+      "props": {
+       "7 дней / 14 топов": {
+        "prop": "sevenDays"
+       }
+      }
      }
     },
     {
@@ -8508,7 +8652,15 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.PaywallLkItem",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/index.tsx",
+      "props": {
+       "Separator": {
+        "prop": "separator"
+       }
+      },
+      "data": "title, subtitle, price"
      }
     },
     {
@@ -8530,7 +8682,9 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.PaywallLkVipHot",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/index.tsx"
      }
     },
     {
@@ -8552,7 +8706,10 @@
      },
      "ds": "steppe+unknown",
      "code": {
-      "implemented": false
+      "component": "T.PaywallLkAuto",
+      "implemented": true,
+      "file": "kit/src/templates/Paywalls/index.tsx",
+      "data": "on, price"
      }
     },
     {
@@ -8761,7 +8918,25 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PayTopContent",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/blocks.tsx",
+      "props": {
+       "Type": {
+        "prop": "type",
+        "map": {
+         "Сверхлимит оплачен": "overlimit-paid",
+         "Услуга подключена": "service-on",
+         "Объявление продлено": "renewed",
+         "Способы оплаты": "methods",
+         "Пополнение": "top-up",
+         "Предчек и оплата": "precheck"
+        }
+       }
+      },
+      "unsupported": [
+       "булево «Способы оплаты» (список показывается всегда)"
+      ]
      }
     },
     {
@@ -8871,7 +9046,21 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PayService",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/blocks.tsx",
+      "props": {
+       "Type": {
+        "prop": "type",
+        "map": {
+         "Описание": "description",
+         "Описание + чекбокс": "checkbox",
+         "Плашка": "bubble",
+         "Сверхлимит": "overlimit"
+        }
+       }
+      },
+      "data": "title, price, description"
      }
     },
     {
@@ -8900,7 +9089,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PayExternal",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/blocks.tsx",
+      "props": {
+       "Property 1": {
+        "prop": "kaspi",
+        "map": {
+         "Оплата выбранным способом": false,
+         "Каспи": true
+        }
+       }
+      }
      }
     },
     {
@@ -8932,7 +9132,19 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PayBubble",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/blocks.tsx",
+      "props": {
+       "Type": {
+        "prop": "icons",
+        "map": {
+         "With icons": true,
+         "Without icons": false
+        }
+       }
+      },
+      "data": "subtitle, items"
      }
     },
     {
@@ -8964,7 +9176,22 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PayButtonSet",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/blocks.tsx",
+      "props": {
+       "Type": {
+        "prop": "kaspi",
+        "map": {
+         "Kaspi": true,
+         "Primary": false
+        }
+       },
+       "2 button": {
+        "prop": "two"
+       }
+      },
+      "data": "price"
      }
     },
     {
@@ -8993,7 +9220,18 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PayIcons",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/blocks.tsx",
+      "props": {
+       "Number": {
+        "prop": "many",
+        "map": {
+         "Many": true,
+         "One": false
+        }
+       }
+      }
      }
     },
     {
@@ -9025,7 +9263,22 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PayLine",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/blocks.tsx",
+      "props": {
+       "Icon": {
+        "prop": "icon",
+        "map": {
+         "Yes": true,
+         "No": false
+        }
+       },
+       "Price": {
+        "prop": "showPrice"
+       }
+      },
+      "data": "text, price"
      }
     },
     {
@@ -9057,7 +9310,22 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PayAdCard",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/blocks.tsx",
+      "props": {
+       "Size": {
+        "prop": "size",
+        "map": {
+         "M": "m",
+         "S": "s"
+        }
+       },
+       "Icon": {
+        "prop": "icon"
+       }
+      },
+      "data": "title, image"
      }
     },
     {
@@ -9079,7 +9347,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PayMethods",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/blocks.tsx",
+      "data": "value"
      }
     },
     {
@@ -9101,7 +9372,9 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PayPlaceholder",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/blocks.tsx"
      }
     },
     {
@@ -9123,7 +9396,10 @@
      },
      "ds": "steppe",
      "code": {
-      "implemented": false
+      "component": "T.PayBanner",
+      "implemented": true,
+      "file": "kit/src/templates/Monetization/blocks.tsx",
+      "data": "price"
      }
     },
     {

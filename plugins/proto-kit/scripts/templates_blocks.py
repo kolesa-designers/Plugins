@@ -30,6 +30,9 @@ FB = "kit/src/templates/Filter/blocks.tsx"
 MB = "kit/src/templates/Messages/blocks.tsx"
 FAB = "kit/src/templates/Favorites/blocks.tsx"
 CB = "kit/src/templates/Cabinet/blocks.tsx"
+PWB = "kit/src/templates/Paywalls/blocks.tsx"
+MOB = "kit/src/templates/Monetization/blocks.tsx"
+TIER = {"Start": "start", "Basic": "start", "Gold": "gold", "Premium": "premium"}
 PROMO = {"Hot": "hot", "Renewal": "renewal", "Top": "top", "VIP": "vip", "Auto-renewal": "auto-renewal", "Пакет x5": "pack-x5", "Пакет x10": "pack-x10"}
 SECT = {"На сайте": "site", "У модератора": "moderation", "В архиве": "archive", "В неоплаченных": "unpaid", "В черновиках": "drafts", "Удалённые": "deleted"}
 
@@ -134,6 +137,36 @@ BY_ID = {
     "cabinet/wallet": C("T.CabinetWallet", "Cabinet", file=CB, data="balance, account"),
     "cabinet/controls": C("T.CabinetControls", "Cabinet", file=CB, props={"Search": P("search")}),
     "cabinet/resale-banner": C("T.CabinetResaleBanner", "Cabinet", file=CB, data="image"),
+    # ── Пейволы: саб-компоненты «Новый пейвол», «Пейвол в ЛК», «Сверхлимит» (Basic = tier start)
+    "paywalls/mockup": C("T.PaywallMockup", "Paywalls", file=PWB, props={"Type": P("tier", TIER), "Size": P("small", {"Big": False, "Small": True})}),
+    "paywalls/item": C("T.PaywallItem", "Paywalls", file=PWB, props={"State": P("*", {"Default": "", "Pressed": "pressed", "Selected": "selected"})}, data="title, price, note"),
+    "paywalls/header": C("T.PaywallHeader", "Paywalls", file=PWB, props={"Property 1": P("type", {"Подача": "posting", "Лк": "cabinet"})}, data="tier — цвет фона, title"),
+    "paywalls/package": C("T.PaywallPackage", "Paywalls", file=PWB, props={"Selected": P("*", {"1": "selected={0}", "2": "selected={1}", "3": "selected={3}"}), "Type": P("tier", TIER), "7 дней": P("sevenDays")}),
+    "paywalls/cards": C("T.PaywallCards", "Paywalls", file=PWB, props={"Property 1": P("*", {"Basic": 'tier="start"', "Gold": 'tier="gold"', "Premium": 'tier="premium"', "Muted": "muted"})}),
+    "paywalls/card": C("T.CabinetOfferCard", "Paywalls", props={"Property 1": P("type", {"Frame 27299": "seller", "Frame 27306": "dealer"})}),
+    "paywalls/bg": C("T.PaywallBg", "Paywalls", file=PWB, props={"Property 1": P("tier", TIER)}),
+    "paywalls/type-select": C("T.PaywallTypeSelect", "Paywalls", file=PWB, props={"Selected": P("tier", {"1": "start", "2": "gold", "3": "premium"})}),
+    "paywalls/button": C("T.PaywallButton", "Paywalls", file=PWB, props={"Buttons": P("two", {"One": False, "Two": True})}, data="tier — текст кнопки"),
+    "paywalls/block": C("T.PaywallBlock", "Paywalls", file=PWB, data="tier, selected"),
+    "paywalls/shadow": C("T.PaywallShadow", "Paywalls", file=PWB),
+    "paywalls/3-in-1": C("T.PaywallLk3in1", "Paywalls"),
+    "paywalls/top": C("T.PaywallLkTop", "Paywalls", props={"7 дней / 14 топов": P("sevenDays")}),
+    "paywalls/item-comp": C("T.PaywallLkItem", "Paywalls", props={"Separator": P("separator")}, data="title, subtitle, price"),
+    "paywalls/vip-and-hot": C("T.PaywallLkVipHot", "Paywalls"),
+    "paywalls/auto": C("T.PaywallLkAuto", "Paywalls", data="on, price"),
+    # ── Способы оплаты: саб-компоненты боттомшитов (Monetization/blocks.tsx)
+    "payment-sheets/top-content-2": C("T.PayTopContent", "Monetization", file=MOB, props={"Type": P("type", {"Сверхлимит оплачен": "overlimit-paid", "Услуга подключена": "service-on", "Объявление продлено": "renewed",
+        "Способы оплаты": "methods", "Пополнение": "top-up", "Предчек и оплата": "precheck"})}, unsupported=["булево «Способы оплаты» (список показывается всегда)"]),
+    "payment-sheets/usluga-2": C("T.PayService", "Monetization", file=MOB, props={"Type": P("type", {"Описание": "description", "Описание + чекбокс": "checkbox", "Плашка": "bubble", "Сверхлимит": "overlimit"})}, data="title, price, description"),
+    "payment-sheets/oplata-na-storone": C("T.PayExternal", "Monetization", file=MOB, props={"Property 1": P("kaspi", {"Оплата выбранным способом": False, "Каспи": True})}),
+    "payment-sheets/bubble": C("T.PayBubble", "Monetization", file=MOB, props={"Type": P("icons", {"With icons": True, "Without icons": False})}, data="subtitle, items"),
+    "payment-sheets/button-set": C("T.PayButtonSet", "Monetization", file=MOB, props={"Type": P("kaspi", {"Kaspi": True, "Primary": False}), "2 button": P("two")}, data="price"),
+    "payment-sheets/icons": C("T.PayIcons", "Monetization", file=MOB, props={"Number": P("many", {"Many": True, "One": False})}),
+    "payment-sheets/line": C("T.PayLine", "Monetization", file=MOB, props={"Icon": P("icon", {"Yes": True, "No": False}), "Price": P("showPrice")}, data="text, price"),
+    "payment-sheets/card": C("T.PayAdCard", "Monetization", file=MOB, props={"Size": P("size", {"M": "m", "S": "s"}), "Icon": P("icon")}, data="title, image"),
+    "payment-sheets/metody-oplaty": C("T.PayMethods", "Monetization", file=MOB, data="value"),
+    "payment-sheets/placeholder": C("T.PayPlaceholder", "Monetization", file=MOB),
+    "payment-sheets/banner": C("T.PayBanner", "Monetization", file=MOB, data="price"),
     # ── Карточка объявления (Steppe.Card) и её саб-компоненты
     "cards/card": C("Steppe.Card", None, file=SC, props={
         "Type": P("type", {"Base": "base", "Gold": "gold", "Premium": "premium", "VIP": "vip"}), "Skeleton": P("skeleton", {"Yes": True, "No": False}),
