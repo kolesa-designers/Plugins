@@ -1,0 +1,18 @@
+.tpl-filter { background: #f3f6f8; color: var(--st-fg-default); font: var(--st-type-body-2-regular); }
+.tpl-filter__list { display: flex; flex-direction: column; gap: 8px; padding-bottom: 16px; }
+.tpl-filter__block { background: var(--st-bg-surface-1); display: flex; flex-direction: column; padding: 8px 0; }
+.tpl-filter__title { padding: 8px 16px; font: var(--st-type-body-1-regular); }
+.tpl-filter__semibold { font-weight: 500; }
+.tpl-filter__pad { padding: 8px 16px; }
+.tpl-filter__link { color: var(--st-accent-default); }
+.tpl-filter__plus-row { display: inline-flex; align-items: center; gap: 6px; }
+.tpl-filter__plus { background: linear-gradient(90deg, #1a7beb, #8f4bff); color: #fff; font: 700 9px/18px var(--st-font); padding: 0 7px; border-radius: 4px; letter-spacing: .5px; }
+.tpl-filter__sticky { background: #fff; box-shadow: 0 -1px 0 var(--st-stroke-neutral-soft); }
+.tpl-filter__show { padding-bottom: 16px; }
+.tpl-filter .st-chips { padding: 4px 16px 8px; }
+
+/* Блоки фильтра */
+.tpl-filter__more { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 12px 16px; color: var(--st-accent-default); font: var(--st-type-body-1-regular); }
+.tpl-filter__chips-sk { display: flex; flex-wrap: wrap; gap: 8px; }
+.tpl-filter__chips-sk span { width: 118px; height: 36px; border-radius: 18px; background: var(--st-neutral-container-default); }
+.tpl-filter__sep { height: 8px; background: var(--st-neutral-container-default); }

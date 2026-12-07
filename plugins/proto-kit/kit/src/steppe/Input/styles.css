@@ -1,0 +1,25 @@
+.st-input { display: flex; flex-direction: column; gap: 4px; width: 100%; color: var(--st-fg-default); }
+.st-input__top, .st-input__bottom { display: flex; gap: 8px; align-items: baseline; }
+.st-input__label { flex: 1; font: var(--st-type-body-1-lh22-regular); }
+.st-input__req { color: var(--st-error-default); margin-left: 2px; }
+.st-input__support { flex: 1; font: var(--st-type-caption-regular); color: var(--st-fg-muted); }
+.st-input__counter { font: var(--st-type-caption-regular); color: var(--st-fg-muted); white-space: nowrap; }
+.st-input__box { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 12px; border-radius: 8px;
+  background: var(--st-bg-surface-1); box-shadow: inset 0 0 0 1px var(--st-stroke-neutral-soft); }
+.st-input__box--textarea { align-items: flex-start; min-height: 100px; }
+.st-input__box--focus:not(.st-input__box--double) { box-shadow: inset 0 0 0 1px var(--st-accent-default); }
+.st-input__field { flex: 1; min-width: 0; border: 0; outline: 0; padding: 0; background: none; color: var(--st-fg-default);
+  font: var(--st-type-body-1-regular); caret-color: var(--st-accent-default); resize: none; }
+.st-input__field::placeholder { color: var(--st-fg-muted); }
+/* 2 in 1 */
+.st-input__box--double { padding: 0; gap: 0; align-items: stretch; }
+.st-input__half { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 8px; }
+.st-input__half--focus { box-shadow: inset 0 0 0 1px var(--st-accent-default); }
+.st-input__sep { flex: none; width: 1px; background: var(--st-stroke-neutral-soft); }
+/* error */
+.st-input--error .st-input__box, .st-input--error .st-input__box--focus:not(.st-input__box--double) { box-shadow: inset 0 0 0 1px var(--st-error-default); }
+.st-input--error .st-input__support { color: var(--st-error-default); }
+/* disabled */
+.st-input--disabled .st-input__label, .st-input--disabled .st-input__support, .st-input--disabled .st-input__counter,
+.st-input--disabled .st-input__field, .st-input--disabled .st-input__field::placeholder { color: var(--st-fg-disabled); }
+.st-input--disabled .st-input__box { background: var(--st-bg-disabled); }

@@ -1,0 +1,31 @@
+.kds-select { display: flex; flex-direction: column; gap: var(--space-350); width: 100%; position: relative; }
+.kds-select__field {
+  position: relative; display: flex; align-items: center; gap: var(--space-500);
+  min-height: 56px; padding: 4px 16px; border-radius: var(--radius-400);
+  background: var(--colors-element-fill-light); cursor: pointer; overflow: hidden; outline: none;
+}
+.kds-select--s .kds-select__field { min-height: 48px; }
+.kds-select__label, .kds-select__content { flex: 1 1 auto; min-width: 0; }
+.kds-select__label { display: flex; gap: var(--space-300); font: var(--caption-700); color: var(--colors-text-additional); }
+.kds-select__content { display: flex; flex-direction: column; gap: var(--space-350); }
+.kds-select--s .kds-select__content { gap: 0; }
+.kds-select__sub { display: flex; gap: var(--space-300); font: var(--caption-500); color: var(--colors-text-additional); }
+.kds-select__value { font: var(--body-500); color: var(--colors-text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kds-select__req { color: var(--colors-error-validation); }
+.kds-select__icon { border: 0; padding: 0; background: none; display: flex; cursor: pointer; }
+.kds-select__line { position: absolute; left: 16px; right: 16px; bottom: 0; height: 2px; background: var(--colors-action-primary); }
+.kds-select__hint { padding: 0 16px; font: var(--caption-500); color: var(--colors-text-additional); }
+.kds-select--error .kds-select__label, .kds-select--error .kds-select__sub, .kds-select--error .kds-select__hint { color: var(--colors-error-validation); }
+.kds-select--error .kds-select__line { background: var(--colors-error-validation); }
+.kds-select--disabled .kds-select__field { cursor: default; }
+.kds-select--disabled .kds-select__label, .kds-select--disabled .kds-select__sub,
+.kds-select--disabled .kds-select__value, .kds-select--disabled .kds-select__hint { color: var(--colors-text-disabled); }
+.kds-select__menu {
+  position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 5; padding: 8px 0;
+  background: var(--colors-back-layer1); border-radius: var(--radius-400); box-shadow: 0 4px 16px rgba(29, 33, 41, .12);
+}
+.kds-select__row {
+  display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 48px; padding: 0 16px;
+  border: 0; background: none; font: var(--body-500); color: var(--colors-text-main); cursor: pointer; text-align: left;
+}
+.kds-select__row:hover { background: var(--colors-element-fill-light); }

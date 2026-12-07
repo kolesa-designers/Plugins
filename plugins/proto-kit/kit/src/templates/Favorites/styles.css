@@ -1,0 +1,23 @@
+.tpl-fav { background: var(--st-bg-surface-1); color: var(--st-fg-default); min-height: 700px; }
+.tpl-fav__chips { display: flex; gap: 8px; padding: 8px 16px; overflow-x: auto; }
+.tpl-fav__seg { padding: 8px 16px; }
+.tpl-fav__empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 32px 32px 48px; gap: 8px; }
+.tpl-fav__empty img { margin-bottom: 16px; }
+.tpl-fav__empty h2 { margin: 0; font: 500 20px/26px var(--st-font); }
+.tpl-fav__empty p { margin: 0 0 16px; font: 400 15px/21px var(--st-font); color: var(--st-fg-muted); }
+.tpl-fav__list { display: flex; flex-direction: column; }
+.tpl-fav__search { border-bottom: 8px solid #f3f6f8; }
+.tpl-fav__search-head { display: flex; gap: 8px; padding: 12px 8px 4px 16px; }
+.tpl-fav__search-head > div { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.tpl-fav__search-head b { font: 500 16px/22px var(--st-font); }
+.tpl-fav__search-head span { font: 400 14px/20px var(--st-font); color: var(--st-fg-muted); }
+.tpl-fav__more { all: unset; cursor: pointer; padding: 4px; height: 24px; }
+.tpl-fav__news { padding: 16px; border-bottom: 1px solid #e4e8ee; }
+.tpl-fav__news h3 { margin: 12px 0 8px; font: 500 16px/22px var(--st-font); }
+.tpl-fav__news-meta { display: flex; align-items: center; gap: 16px; font: 400 13px/18px var(--st-font); color: var(--st-fg-muted); }
+.tpl-fav__news-meta span { display: inline-flex; align-items: center; gap: 4px; }
+.tpl-fav__news-meta > :last-child { margin-left: auto; }
+/* Сабкомпоненты избранного */
+.tpl-fav__badge { display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 8px; color: #fff; font: 500 11px/1 var(--st-font); vertical-align: 1px; }
+.tpl-fav__cell { padding: 8px 8px 8px 16px; }
+.tpl-fav__dots { all: unset; cursor: pointer; width: 32px; height: 32px; border-radius: 50%; background: var(--st-neutral-container-default); display: flex; align-items: center; justify-content: center; }

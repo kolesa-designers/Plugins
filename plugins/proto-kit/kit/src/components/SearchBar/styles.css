@@ -1,0 +1,18 @@
+.kds-isearch {
+  flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: var(--space-450);
+  height: 44px; padding: 0 16px; border-radius: var(--radius-400); cursor: text;
+  background: var(--colors-element-fill-light);
+}
+.kds-isearch--compact { height: 40px; }
+.kds-isearch--active { box-shadow: inset 0 0 0 1px var(--colors-action-primary); }
+.kds-isearch__control {
+  flex: 1 1 auto; min-width: 0; border: 0; outline: 0; padding: 0; background: transparent;
+  font: var(--body-500); color: var(--colors-text-main); caret-color: var(--colors-action-primary);
+}
+.kds-isearch__control::placeholder { color: var(--colors-text-additional); }
+.kds-isearch__clear { border: 0; padding: 0; background: none; display: flex; cursor: pointer; }
+
+.kds-searchbar { display: flex; align-items: center; gap: var(--space-500); padding: 8px 16px; background: var(--colors-back-layer3); }
+.kds-searchbar--compact { padding: 2px 16px; }
+.kds-searchbar--active { gap: 0; padding-right: 4px; }
+.kds-searchbar__cancel { flex: none; }

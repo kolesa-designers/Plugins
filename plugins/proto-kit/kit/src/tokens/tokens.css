@@ -1,0 +1,217 @@
+/*
+ * Токены Kolesa DS для прототипов — тема kolesa, светлая.
+ * Сняты 03.12.2026 с переменных Semantic, привязанных к опубликованным
+ * компонентам (Button, Cell, Input, NavBar, TabBar, Chips, Badge).
+ * Имена = имена Figma-переменных (colors/action/primary → --colors-action-primary).
+ * Истина — core-styles (ADR-001). Заменить, когда будет доступ к пакету design-tokens.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&display=swap');
+
+:root {
+  /* back */
+  --colors-back-layer1: #ffffff;
+  --colors-back-layer2: #f3f6f8;
+  --colors-back-layer3: #ffffff;
+  --colors-back-promo-yellow: #fff5cb; /* ProductCard color=yellow */
+  --colors-back-promo-blue: #ddebfc;   /* ProductCard color=blue */
+
+  /* text */
+  --colors-text-main: #242933;
+  --colors-text-main-alt: #242933;
+  --colors-text-secondary: #808a9c;
+  --colors-text-additional: #9099aa;
+  --colors-text-inverse: #ffffff;
+  --colors-text-on-brand-muted: rgba(255, 255, 255, 0.6);
+  --colors-text-disabled: #b8bfcc; /* допущение: значение не снято */
+  --colors-link-main: #1a7beb;
+  --colors-link-main-hover: #106ac9;
+  --colors-link-main-pressed: #1059ad;
+
+  /* icon */
+  --colors-icon-main: #242933;
+  --colors-icon-light: #b2b8c6;
+  --colors-icon-accent: #808a9c; /* допущение: значение не снято */
+  --colors-icon-inverse: #ffffff;
+
+  /* action */
+  --colors-action-primary: #1a7beb;
+  --colors-action-primary-hover: #106ac9;
+  --colors-action-primary-pressed: #1059ad;
+  --colors-action-secondary: #ddebfc;
+  --colors-action-secondary-hover: #bbd8f9;
+  --colors-action-secondary-pressed: #a3caf7;
+  --colors-action-tertiary: #f0f2f5;
+  --colors-action-tertiary-hover: #eaecf1;
+  --colors-action-tertiary-pressed: #e1e5ed;
+  --colors-action-positive: #19b526;
+  --colors-action-positive-hover: #17a623;
+  --colors-action-positive-pressed: #159620;
+  --colors-action-positive-alt: #e8f8ea;
+  --colors-action-positive-alt-hover: #d1f0d4;
+  --colors-action-positive-alt-pressed: #bae9be;
+  --colors-action-destructive: #fd4341;
+  --colors-action-destructive-hover: #fc2e2b;
+  --colors-action-destructive-pressed: #e32927;
+  --colors-action-inverse: #ffffff;
+  --colors-action-inverse-hover: #f0f2f5;
+  --colors-action-inverse-pressed: #d5d9e3;
+  --colors-action-promo: #ffdc4f;
+  --colors-action-promo-hover: #f9ce24;
+  --colors-action-promo-pressed: #f0bf00;
+  --gradient-plus: linear-gradient(90deg, #18acf6 0%, #3c5cf8 50%, #7733ff 100%);
+
+  /* element */
+  --colors-element-fill-light: #f0f2f5;
+  --colors-element-fill-inverse: #ffffff;
+  --colors-element-border-light: #f0f2f5;
+  --colors-element-border-dark: #c4c9d5;
+  --colors-element-border-medium: #eaecf1;
+  --colors-icon-blue: #1a7beb;
+  --colors-icon-blue-alt: #bbd8f9;
+  --colors-icon-green: #19b526;
+  --colors-icon-yellow: #ffdc4f;
+  --colors-back-layer5: #ffffff;
+  --colors-back-layer5-dark: #333a47;
+  --colors-back-base: #f3f6f8;
+  --colors-action-brand: #1a7beb;
+  --colors-action-brand-hover: #106ac9;
+  --colors-action-brand-pressed: #1059ad;
+  --colors-text-on-brand: #ffffff;
+  --colors-transparent-white-80: rgba(255, 255, 255, 0.8);
+  --colors-graph-purple: #8058df;
+  --colors-graph-green: #19b526;
+  --colors-graph-yellow: #ffdc4f;
+  --colors-graph-pink: #f05fa4;
+  --colors-graph-blue: #1a7beb;
+  --elevation-600: 0 0 24px rgba(43, 45, 51, 0.12), 0 0 2px rgba(0, 0, 0, 0.08), 0 8px 32px rgba(43, 45, 51, 0.08);
+  --colors-element-fill-dark: #d5d9e3;
+  --colors-element-fill-dark-disabled: #f0f2f5;
+
+  /* status */
+  --colors-error-validation: #c92522;
+  --colors-error-text: #fd4341;
+  --colors-success-back: #ddf4df;
+  --colors-error-back: #ffe0df;
+  --colors-warning-back: #ffe9d9;
+  --colors-success-back-alt: #19b526;
+  --colors-success-text: #19b526;
+  --colors-warning-counter: #fd4341;
+
+  /* highlight */
+  --colors-highlight-red: #fc2e2b;
+  --colors-label-new: #fc2e2b;          /* бейдж NEW (CategoryCard) */
+  --colors-active-primary: #1a7beb;     /* кольцо новой истории (StoriesItem) */
+  --colors-transparent-white-40: rgba(255, 255, 255, 0.4);
+  --colors-highlight-red-light: #ffebea;
+  --colors-highlight-yellow: #ffdc4f;
+  --colors-highlight-orange: #e56300;
+  --colors-highlight-gray-dark: #9099aa;
+  --colors-highlight-blue-bright: #1a7beb;
+  --colors-highlight-blue-light: #d1e5fb;
+  --colors-highlight-blue-alt: #e9f2fd;
+  --colors-transparent-black-60: rgba(29, 33, 41, 0.6);
+  --colors-transparent-black-80: rgba(29, 33, 41, 0.8);
+
+  /* corners */
+  --radius-200: 4px;
+  --radius-250: 6px;
+  --radius-300: 8px;
+  --radius-350: 10px;
+  --radius-400: 12px;
+
+  /* spacing */
+  --space-300: 2px;
+  --space-350: 4px;
+  --space-375: 6px;
+  --space-400: 8px;
+  --space-450: 12px;
+  --space-500: 16px;
+
+  /* typography: Golos Text */
+  --font-family: 'Golos Text', system-ui, -apple-system, sans-serif;
+  --title-500-heavy: 700 16px/20px var(--font-family);
+  --body-500: 400 16px/20px var(--font-family);
+  --body-500-heavy: 700 16px/20px var(--font-family);
+  --caption-500: 400 12px/16px var(--font-family);
+  --caption-700: 400 16px/20px var(--font-family);
+  --caption-300: 400 11px/16px var(--font-family);
+  --label-600-soft: 500 16px/20px var(--font-family);
+  --label-500-soft: 500 14px/20px var(--font-family);
+  --label-500: 400 14px/20px var(--font-family);
+  --label-400-soft: 500 12px/16px var(--font-family);
+  --label-300-soft: 500 11px/16px var(--font-family);
+  --title-500-accent: 600 16px/20px var(--font-family);
+  --body-400: 400 14px/18px var(--font-family);
+  --label-400: 500 14px/18px var(--font-family);
+  --headline-800: 500 34px/44px var(--font-family);
+  --title-600-heavy: 700 20px/24px var(--font-family);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  color: var(--colors-text-main);
+  background: var(--page-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+button { font: inherit; }
+
+/*
+ * Кадр устройства без подложки.
+ * Фон вокруг экрана = фон страницы экрана, без рамки, тени и серой подложки.
+ * Компьютер: экран по центру окна, в размер фрейма из макета (--device-w × --device-h).
+ * Телефон (≤ 500 px): экран на всё окно, без отступов.
+ * Прокручивается сам .device: шапка со статус-баром (.screen__top) всегда закреплена у верхней границы,
+ * нижняя панель (.screen__bottom: BottomAppBar, кнопка CTA) — к низу окна.
+ */
+:root {
+  --page-bg: var(--colors-back-base);   /* фон страницы новой ДС */
+  --device-w: 360px;                    /* ширина фрейма из макета */
+  --device-h: 800px;                    /* высота фрейма из макета */
+}
+/* Прототип на Steppe: <html data-ds="steppe"> в index.html */
+:root[data-ds="steppe"] { --page-bg: var(--st-bg-page-primary); }
+
+.app-stage {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--page-bg);
+}
+
+.device {
+  width: var(--device-w);
+  height: var(--device-h);
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;            /* полоса прокрутки не съедает ширину экрана */
+  background: var(--page-bg);
+}
+.device::-webkit-scrollbar { display: none; }
+
+@media (max-width: 500px) {
+  .app-stage { display: block; }
+  .device { width: 100%; height: 100vh; height: 100dvh; }
+}
+
+/* Раскладка экрана внутри .device */
+.screen { min-height: 100%; display: flex; flex-direction: column; }
+.screen__top { position: sticky; top: 0; z-index: 10; flex-shrink: 0; background: var(--page-bg); }
+/* Статус-бар из макета: на компьютере рисуется, на телефоне вместо него настоящий системный
+   (оставляем только отступ под вырез экрана). */
+.screen__statusbar { flex-shrink: 0; }
+@media (max-width: 500px) {
+  .screen__statusbar { display: none; }
+  .screen__top { padding-top: env(safe-area-inset-top); }
+}
+.screen__bottom { position: sticky; bottom: 0; z-index: 10; margin-top: auto; flex-shrink: 0; }
+@media (max-width: 500px) {
+  .screen__bottom { padding-bottom: env(safe-area-inset-bottom); }
+}

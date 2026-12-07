@@ -1,0 +1,49 @@
+.kds-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-400);
+  border: 0; cursor: pointer; white-space: nowrap; min-width: 0;
+  background: var(--bg, transparent); color: var(--fg);
+  transition: background-color .12s, color .12s;
+  -webkit-tap-highlight-color: transparent;
+}
+.kds-btn:hover { background: var(--bg-h, var(--bg, transparent)); color: var(--fg-h, var(--fg)); }
+.kds-btn:active { background: var(--bg-p, var(--bg, transparent)); color: var(--fg-p, var(--fg)); }
+.kds-btn--fill { width: 100%; }
+.kds-btn__text { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.kds-btn__label { overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.kds-btn__sub { font: var(--caption-500); opacity: .8; }
+
+/* размеры */
+.kds-btn--l  { min-height: 56px; padding: 8px 16px;  border-radius: var(--radius-400); font: var(--label-600-soft); }
+.kds-btn--m  { min-height: 48px; padding: 12px 16px; border-radius: var(--radius-400); font: var(--label-600-soft); }
+.kds-btn--s  { min-height: 36px; padding: 8px 12px;  border-radius: var(--radius-300); font: var(--label-500-soft); }
+.kds-btn--xs { min-height: 28px; padding: 4px 8px;   border-radius: var(--radius-300); font: var(--label-500-soft); }
+.kds-btn--s.kds-btn--with-icon  { padding: 6px 12px; }
+.kds-btn--xs.kds-btn--with-icon { padding: 6px 8px; }
+.kds-btn--l.kds-btn--icon-only  { width: 56px; padding: 16px; }
+.kds-btn--m.kds-btn--icon-only  { width: 48px; padding: 12px; }
+.kds-btn--s.kds-btn--icon-only  { width: 36px; padding: 6px; }
+.kds-btn--xs.kds-btn--icon-only { width: 28px; padding: 6px; }
+.kds-btn--loading { pointer-events: none; }
+
+/* цвета: Variant × Priority */
+.kds-btn--accent-primary   { --bg: var(--colors-action-primary); --bg-h: var(--colors-action-primary-hover); --bg-p: var(--colors-action-primary-pressed); --fg: var(--colors-text-inverse); }
+.kds-btn--accent-secondary { --bg: var(--colors-action-secondary); --bg-h: var(--colors-action-secondary-hover); --bg-p: var(--colors-action-secondary-pressed); --fg: var(--colors-link-main); --fg-h: var(--colors-link-main-hover); --fg-p: var(--colors-link-main-pressed); }
+.kds-btn--accent-tertiary  { --fg: var(--colors-link-main); --fg-h: var(--colors-link-main-hover); --fg-p: var(--colors-link-main-pressed); }
+.kds-btn--green-primary    { --bg: var(--colors-action-positive); --bg-h: var(--colors-action-positive-hover); --bg-p: var(--colors-action-positive-pressed); --fg: var(--colors-text-inverse); }
+.kds-btn--green-secondary  { --bg: var(--colors-action-positive-alt); --bg-h: var(--colors-action-positive-alt-hover); --bg-p: var(--colors-action-positive-alt-pressed); --fg: var(--colors-action-positive); --fg-h: var(--colors-action-positive-hover); --fg-p: var(--colors-action-positive-pressed); }
+.kds-btn--neutral-primary  { --bg: var(--colors-action-tertiary); --bg-h: var(--colors-action-tertiary-hover); --bg-p: var(--colors-action-tertiary-pressed); --fg: var(--colors-action-primary); --fg-h: var(--colors-action-primary-hover); --fg-p: var(--colors-action-primary-pressed); }
+.kds-btn--neutral-secondary{ --bg: var(--colors-action-tertiary); --bg-h: var(--colors-action-tertiary-hover); --bg-p: var(--colors-action-tertiary-pressed); --fg: var(--colors-text-main); }
+.kds-btn--red-primary      { --bg: var(--colors-action-destructive); --bg-h: var(--colors-action-destructive-hover); --bg-p: var(--colors-action-destructive-pressed); --fg: var(--colors-text-inverse); }
+.kds-btn--inverse-primary  { --bg: var(--colors-action-inverse); --bg-h: var(--colors-action-inverse-hover); --bg-p: var(--colors-action-inverse-pressed); --fg: var(--colors-action-primary); --fg-h: var(--colors-action-primary-hover); --fg-p: var(--colors-action-primary-pressed); }
+.kds-btn--inverse-secondary{ --bg: var(--colors-action-inverse); --bg-h: var(--colors-action-inverse-hover); --bg-p: var(--colors-action-inverse-pressed); --fg: var(--colors-text-main-alt); }
+.kds-btn--inverse-tertiary { --fg: var(--colors-action-inverse); --fg-h: var(--colors-action-inverse-hover); --fg-p: var(--colors-action-inverse-pressed); }
+.kds-btn--yellow-primary   { --bg: var(--colors-action-promo); --bg-h: var(--colors-action-promo-hover); --bg-p: var(--colors-action-promo-pressed); --fg: var(--colors-text-main-alt); }
+.kds-btn--plus-primary     { --bg: var(--gradient-plus); --fg: var(--colors-text-inverse); }
+.kds-btn--plus-primary:active { filter: brightness(.92); }
+
+.kds-btn__spinner {
+  display: block; border-radius: 50%;
+  border: 2.5px solid currentColor; border-right-color: transparent;
+  animation: kds-spin .8s linear infinite;
+}
+@keyframes kds-spin { to { transform: rotate(360deg); } }

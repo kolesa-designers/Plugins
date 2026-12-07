@@ -1,0 +1,80 @@
+.st-card {
+  display: flex; flex-direction: column; gap: 12px; width: 100%;
+  border-radius: 16px; background: var(--st-bg-page-primary); overflow: hidden; cursor: pointer;
+}
+.st-card__main { display: flex; gap: 8px; padding-left: 16px; }
+.st-card__info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding-top: 16px; }
+.st-card__title { font: var(--st-body-1); color: var(--st-fg-default); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-card__price-line { display: flex; align-items: center; gap: 8px; }
+.st-card__price { display: inline-flex; align-items: center; gap: 4px; font: var(--st-price-l); color: var(--st-fg-default); white-space: nowrap; }
+.st-card__monthly { display: inline-flex; align-items: center; gap: 4px; }
+.st-card__monthly-amount { height: 24px; padding: 3px 8px; border-radius: 6px; background: var(--st-alt-accent-default); color: var(--st-alt-accent-on-alt-accent); font: var(--st-caption-lh18); white-space: nowrap; }
+.st-card__monthly-term { font: var(--st-caption); color: var(--st-fg-muted); }
+.st-card__like { flex: none; width: 44px; height: 44px; margin: 6px 6px 0 0; border: 0; background: none; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+
+.st-card__row { display: flex; gap: 12px; padding: 0 16px; }
+.st-card__thumb { position: relative; flex: none; }
+.st-card__img { display: block; object-fit: cover; flex: none; }
+.st-card__ph { background: var(--st-neutral-container-default); }
+.st-card__img--base { width: 152px; height: 108px; border-radius: 10px; }
+.st-card__img--gold { width: 200px; height: 136px; border-radius: 12px; }
+.st-card__img--big { width: 320px; height: 224px; border-radius: 16px; }
+.st-card__count {
+  position: absolute; right: 6px; bottom: 6px; height: 18px; padding: 0 4px; border-radius: 4px;
+  background: var(--st-fg-default); color: var(--st-fg-inverse-default); font: var(--st-caption-lh18);
+}
+.st-card__gallery { display: flex; gap: 4px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
+.st-card__gallery::-webkit-scrollbar { display: none; }
+.st-card__text { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.st-card__text--below { padding: 0 16px; gap: 2px; }
+.st-card__params { font: var(--st-body-2-lh22); color: var(--st-fg-default); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.st-card__params--one { -webkit-line-clamp: 1; }
+.st-card__city { font: var(--st-caption-lh18); color: var(--st-fg-muted); }
+
+.st-card__labels { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px; }
+.st-card__label { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: 6px; font: var(--st-caption-lh18); white-space: nowrap; }
+.st-card__label--new { background: var(--st-success-default); color: var(--st-success-on-success); }
+.st-card__label--dealer { background: var(--st-label-dealer); color: var(--st-neutral-on-neutral); }
+.st-card__label--history { background: var(--st-neutral-container-default); color: var(--st-fg-default); }
+
+.st-card__buttons { display: flex; gap: 8px; padding: 0 16px; }
+.st-card__bottom {
+  display: flex; align-items: center; gap: 12px; margin: 0 16px; padding: 12px 0 16px;
+  border-top: 1px solid var(--st-stroke-neutral-muted);
+}
+.st-card__meta { flex: 1; display: flex; gap: 12px; font: var(--st-caption-lh18); color: var(--st-fg-muted); }
+.st-card__meta > * { white-space: nowrap; }
+.st-card__stat { display: inline-flex; align-items: center; gap: 4px; }
+.st-card__promo { display: flex; }
+.st-card__promo { gap: 2px; }
+.st-card__down { display: inline-flex; align-items: center; gap: 4px; padding: 8px; border-radius: 8px; }
+.st-card__down--gray { background: var(--st-neutral-container-default); }
+.st-card__params b { font-weight: 500; }
+.st-card__labels--gray { padding: 8px 16px; background: var(--st-neutral-container-default); }
+.st-card__labels--gray .st-card__label--history { background: var(--st-bg-page-primary); }
+
+.st-card--skeleton { height: 253px; padding: 16px; gap: 12px; cursor: default; }
+.st-card--skeleton span { display: block; border-radius: 8px; background: var(--st-neutral-container-default); }
+.st-card--skeleton span:nth-child(1) { width: 70%; height: 20px; }
+.st-card--skeleton span:nth-child(2) { width: 100%; height: 120px; }
+.st-card--skeleton span:nth-child(3) { width: 50%; height: 16px; }
+
+/* Column card */
+.st-ccard { position: relative; display: flex; flex-direction: column; gap: 6px; width: 160px; border-radius: 10px; background: var(--st-bg-surface-1); cursor: pointer; }
+.st-ccard--inverse { background: var(--st-bg-surface-inverse-3); }
+.st-ccard--backing { padding: 6px 6px 10px; border-radius: 12px; }
+.st-ccard__img { display: block; width: 100%; height: 120px; border-radius: 10px; object-fit: cover; }
+.st-ccard__like { position: absolute; top: 0; right: 0; width: 44px; height: 44px; border: 0; background: none; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.st-ccard--backing .st-ccard__like { top: 6px; right: 6px; }
+.st-ccard__info { display: flex; flex-direction: column; gap: 8px; }
+.st-ccard--backing .st-ccard__info { padding: 0 4px; }
+.st-ccard__title { font: var(--st-body-2-lh22); color: var(--st-fg-default); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-ccard__price { font: var(--st-price-m); color: var(--st-fg-default); }
+.st-ccard--inverse .st-ccard__title, .st-ccard--inverse .st-ccard__price { color: var(--st-fg-inverse-default); }
+.st-ccard__monthly { display: flex; align-items: center; gap: 4px; }
+.st-ccard__monthly-amount { height: 18px; padding: 0 4px; border-radius: 4px; background: var(--st-alt-accent-default); color: var(--st-alt-accent-on-alt-accent); font: var(--st-caption-lh18); }
+.st-ccard__monthly-term { font: var(--st-caption-2); color: var(--st-fg-muted); }
+.st-ccard__desc { font: var(--st-caption-lh18); color: var(--st-fg-muted); }
+.st-card__ph--car { display: flex; align-items: center; justify-content: center; background: #f2f5f8; }
+.st-card__top { width: 360px; overflow: hidden; padding: 4px 0; background: #fff; }
+.st-card__gallery--static { overflow: visible; transition: transform .2s; }

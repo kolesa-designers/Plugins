@@ -1,0 +1,45 @@
+.tpl-auth { background: var(--st-bg-surface-1); color: var(--st-fg-default); min-height: 640px; }
+.tpl-auth__body { display: flex; flex-direction: column; gap: 16px; padding: 0 16px; }
+.tpl-auth__logo { display: flex; justify-content: center; padding: 52px 0 24px; }
+.tpl-auth__link { all: unset; cursor: pointer; align-self: center; color: var(--st-accent-default); font: 500 15px/21px var(--st-font); }
+.tpl-auth__terms { margin: auto 0 0; padding: 24px 16px 16px; text-align: center; font: 400 13px/20px var(--st-font); color: var(--st-fg-muted); }
+.tpl-auth__terms a { color: var(--st-accent-default); text-decoration: none; }
+.tpl-auth__sms { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding: 40px 16px; }
+.tpl-auth__sms p { margin: 0; font: 400 15px/21px var(--st-font); }
+.tpl-auth__code { display: flex; gap: 12px; }
+.tpl-auth__code input { width: 48px; height: 56px; box-sizing: border-box; border: 1px solid #d5dae3; border-radius: 8px; text-align: center; font: 500 24px/1 var(--st-font); color: var(--st-fg-default); outline: none; }
+.tpl-auth__code input:focus { border-color: var(--st-accent-default); }
+.tpl-auth__resend { font: 400 14px/20px var(--st-font); color: var(--st-fg-muted); }
+/* Саб-компоненты авторизации */
+.tpl-authb { width: 360px; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; gap: 16px; background: var(--st-bg-surface-1, #fff); font-family: var(--st-font); color: var(--st-fg-default); }
+.tpl-authb__fieldwrap { display: flex; flex-direction: column; gap: 4px; }
+.tpl-authb__field { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; border: 1px solid #d5dae3; border-radius: 8px; background: #fff; }
+.tpl-authb__field.is-focus { border-color: var(--st-accent-default); }
+.tpl-authb__field.is-error { border-color: #f04438; }
+.tpl-authb__field input { flex: 1; min-width: 0; border: 0; outline: none; background: none; font: 400 17px/22px var(--st-font); color: var(--st-fg-default); }
+.tpl-authb__field input::placeholder { color: var(--st-fg-muted); }
+.tpl-authb__field button { border: 0; background: none; padding: 0; cursor: pointer; display: flex; }
+.tpl-authb__err { font: 400 13px/18px var(--st-font); color: #f04438; }
+.tpl-authb__hint { display: flex; gap: 8px; align-items: flex-start; font: 400 13px/18px var(--st-font); color: var(--st-fg-muted); }
+.tpl-authb__rule { margin: 0; font: 400 15px/21px var(--st-font); }
+.tpl-authb__strength { display: flex; flex-direction: column; gap: 8px; font: 400 13px/18px var(--st-font); color: var(--st-fg-muted); }
+.tpl-authb__bars { display: flex; gap: 4px; }
+.tpl-authb__bars i { flex: 1; height: 4px; border-radius: 2px; background: #e3e7ec; }
+.tpl-authb__bars--1 i:first-child { background: #ff8a00; }
+.tpl-authb__bars--3 i { background: #2fb344; }
+.tpl-authb__sms { align-items: center; }
+.tpl-authb__smshead { display: flex; gap: 12px; align-self: stretch; align-items: center; }
+.tpl-authb__smshead p { margin: 0; font: 400 15px/21px var(--st-font); }
+.tpl-authb__ring { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--st-accent-default); display: grid; place-items: center; flex: none; }
+.tpl-authb__digits { display: flex; gap: 12px; padding: 24px 0 8px; }
+.tpl-authb__digits span { width: 52px; height: 48px; display: flex; align-items: center; justify-content: center; border-bottom: 3px solid var(--st-accent-default); font: 400 32px/1 var(--st-font); }
+.tpl-authb__digits span.is-filled { border-color: #e3e7ec; }
+.tpl-authb__resend { font: 400 13px/18px var(--st-font); color: var(--st-fg-muted); }
+.tpl-authb__resend b { color: var(--st-fg-default); font-weight: 500; }
+.tpl-authb__kbdwrap { width: 360px; display: flex; flex-direction: column; gap: 16px; font-family: var(--st-font); }
+.tpl-authb__snack { margin: 0 16px; display: flex; gap: 12px; align-items: center; padding: 12px 16px; border-radius: 12px; background: #2b3340; color: #fff; font: 400 15px/21px var(--st-font); }
+.tpl-authb__kbd { background: #f6f7f9; padding: 8px 4px; display: flex; flex-direction: column; gap: 8px; }
+.tpl-authb__kbd > div { display: flex; justify-content: space-between; align-items: center; }
+.tpl-authb__kbd span { flex: 1; text-align: center; font: 400 20px/36px var(--st-font); color: #4b5a7a; }
+.tpl-authb__kbdlast span { font-size: 13px; }
+.tpl-authb__space { flex: 4 !important; background: #fff; border-radius: 6px; }

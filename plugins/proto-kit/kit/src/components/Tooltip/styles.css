@@ -1,0 +1,15 @@
+.kds-tip { position: relative; display: inline-flex; max-width: 296px; filter: drop-shadow(0 0 12px rgba(43,45,51,.12)) drop-shadow(0 4px 16px rgba(43,45,51,.08)); --bg: var(--colors-back-layer5); --fg: var(--colors-text-main); }
+.kds-tip--dark { --bg: var(--colors-back-layer5-dark); --fg: var(--colors-text-inverse); }
+.kds-tip__box { display: flex; gap: var(--space-400); padding: var(--space-450); border-radius: var(--radius-400); background: var(--bg); min-width: 0; }
+.kds-tip__content { display: flex; flex-direction: column; gap: var(--space-350); max-width: 248px; }
+.kds-tip__title { font: var(--title-500-accent); color: var(--fg); }
+.kds-tip__desc { font: var(--body-400); color: var(--fg); }
+.kds-tip__close { border: 0; background: none; padding: 2px 0; height: fit-content; cursor: pointer; display: flex; }
+.kds-tip__tail { position: absolute; fill: var(--bg); }
+.kds-tip--bottom .kds-tip__tail { top: 100%; }
+.kds-tip--top .kds-tip__tail { bottom: 100%; transform: rotate(180deg); }
+.kds-tip--bottom.kds-tip--a-start .kds-tip__tail, .kds-tip--top.kds-tip--a-start .kds-tip__tail { left: 16px; }
+.kds-tip--bottom.kds-tip--a-end .kds-tip__tail, .kds-tip--top.kds-tip--a-end .kds-tip__tail { right: 16px; }
+.kds-tip--bottom.kds-tip--a-center .kds-tip__tail, .kds-tip--top.kds-tip--a-center .kds-tip__tail { left: calc(50% - 8px); }
+.kds-tip--left .kds-tip__tail { right: calc(100% - 4px); top: calc(50% - 4px); transform: rotate(90deg); }
+.kds-tip--right .kds-tip__tail { left: calc(100% - 4px); top: calc(50% - 4px); transform: rotate(-90deg); }

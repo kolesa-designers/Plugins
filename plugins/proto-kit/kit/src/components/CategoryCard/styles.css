@@ -1,0 +1,35 @@
+.kds-catcard { position: relative; flex: none; border: 0; padding: 0; background: none; font: inherit; color: var(--colors-text-main); text-align: left; box-sizing: border-box; }
+button.kds-catcard { cursor: pointer; }
+.kds-catcard__text { font: var(--label-500); color: var(--colors-text-main); }
+.kds-catcard__ill { display: block; object-fit: cover; }
+.kds-catcard__ill--ph { display: flex; align-items: center; justify-content: center; }
+.kds-catcard__badge { position: absolute; display: flex; }
+/* XL / L — сама карточка с фоном */
+.kds-catcard--xl, .kds-catcard--l { border-radius: 16px; background: var(--colors-element-fill-light); overflow: hidden; padding: 12px; }
+.kds-catcard--xl { width: 132px; height: 144px; }
+.kds-catcard--l { width: 188px; height: 68px; }
+.kds-catcard--xl .kds-catcard__ill { position: absolute; left: 0; bottom: 0; }
+.kds-catcard--l .kds-catcard__ill { position: absolute; right: 0; top: 0; }
+.kds-catcard--xl .kds-catcard__text, .kds-catcard--l .kds-catcard__text { position: relative; display: block; max-width: 66px; }
+.kds-catcard--l .kds-catcard__text { max-width: 114px; }
+.kds-catcard--xl .kds-catcard__badge, .kds-catcard--l .kds-catcard__badge { top: 12px; right: 12px; }
+/* M / S — плашка + подпись */
+.kds-catcard--m, .kds-catcard--s { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.kds-catcard--m { width: 104px; padding-top: 14px; }
+.kds-catcard--s { width: 72px; }
+.kds-catcard__tile { position: relative; border-radius: 16px; background: var(--colors-element-fill-light); flex: none; }
+.kds-catcard--m .kds-catcard__tile { width: 104px; height: 40px; }
+.kds-catcard--s .kds-catcard__tile { width: 56px; height: 56px; }
+.kds-catcard--m .kds-catcard__ill { position: absolute; left: 4px; top: -14px; }
+.kds-catcard--s .kds-catcard__ill { border-radius: 16px; }
+.kds-catcard--m .kds-catcard__badge { top: -8px; right: 0; }
+.kds-catcard--s .kds-catcard__badge { top: -4px; left: 26px; }
+.kds-catcard--m .kds-catcard__text, .kds-catcard--s .kds-catcard__text { width: 100%; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Skeleton */
+.kds-skeleton { background: linear-gradient(90deg, var(--colors-element-fill-light) 0%, var(--colors-back-base) 50%, var(--colors-element-fill-light) 100%); background-size: 200% 100%; animation: kds-skel 1.2s linear infinite; }
+.kds-catcard--xl.kds-catcard--skeleton, .kds-catcard--l.kds-catcard--skeleton { background: linear-gradient(90deg, var(--colors-element-fill-light) 0%, var(--colors-back-base) 50%, var(--colors-element-fill-light) 100%); background-size: 200% 100%; animation: kds-skel 1.2s linear infinite; }
+.kds-catcard--xl.kds-catcard--skeleton { height: 156px; }
+.kds-catcard--l.kds-catcard--skeleton { height: 74px; }
+.kds-catcard__pretext { height: 14px; border-radius: 16px; width: 54px; margin-top: 2px; }
+.kds-catcard--s .kds-catcard__pretext { width: 72px; }
+@keyframes kds-skel { from { background-position: 200% 0; } to { background-position: 0 0; } }

@@ -1,0 +1,22 @@
+.kds-nav {
+  display: flex; align-items: center; width: 100%; height: 44px; flex: none;
+  background: var(--colors-back-layer3); color: var(--colors-icon-main);
+  position: relative; z-index: 4;
+}
+.kds-nav--android, .kds-nav--web { height: 56px; }
+.kds-nav--inverse { background: var(--colors-transparent-black-80); color: var(--colors-icon-inverse); }
+.kds-nav--web-blue { background: var(--colors-action-primary); color: var(--colors-icon-inverse); }
+.kds-nav--divider { box-shadow: inset 0 -1px 0 var(--colors-element-fill-light); }
+.kds-nav__left { display: flex; align-items: center; height: 44px; padding: 0 4px 0 16px; border: 0; background: none; color: inherit; cursor: pointer; flex: none; }
+.kds-nav__content { flex: 1 1 auto; min-width: 0; padding-left: 8px; display: flex; flex-direction: column; justify-content: center; }
+.kds-nav__content--no-left { padding-left: 16px; }
+.kds-nav__title { font: var(--title-500-heavy); color: var(--colors-text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kds-nav__desc { font: var(--caption-500); color: var(--colors-text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kds-nav--inverse .kds-nav__title, .kds-nav--inverse .kds-nav__desc,
+.kds-nav--web-blue .kds-nav__title, .kds-nav--web-blue .kds-nav__desc { color: var(--colors-text-inverse); }
+.kds-nav__right { display: flex; align-items: center; padding-right: 6px; flex: none; }
+.kds-nav__icon { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 0; background: none; color: inherit; cursor: pointer; }
+.kds-nav__action { height: 44px; padding: 0 10px; border: 0; background: none; cursor: pointer; font: var(--label-600-soft); color: var(--colors-link-main); display: flex; align-items: center; gap: 4px; }
+.kds-nav--inverse .kds-nav__action, .kds-nav--web-blue .kds-nav__action { color: var(--colors-text-inverse); }
+.kds-nav__filter { color: var(--colors-text-main); }
+.kds-nav__logo { font: 700 20px/24px var(--font-family); letter-spacing: -0.02em; }

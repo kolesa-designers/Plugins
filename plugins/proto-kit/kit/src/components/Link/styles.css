@@ -1,0 +1,9 @@
+.kds-link {
+  display: inline-flex; align-items: center; gap: var(--space-350); padding: 0; border: 0; background: none;
+  color: var(--colors-link-main); text-decoration: none; cursor: pointer; font: var(--label-500);
+}
+.kds-link--s { font: var(--caption-500); }
+.kds-link--m { font: var(--label-500); }
+.kds-link--l { font: var(--body-500); }
+.kds-link:hover { color: var(--colors-link-main-hover); }
+.kds-link:active { color: var(--colors-link-main-pressed); }

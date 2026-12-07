@@ -1,0 +1,188 @@
+/*
+ * Токены легаси-ДС Steppe (тема Kolesa, светлая) — только для компонентов из src/steppe/.
+ * Значения сняты 03.12.2026 с переменных, привязанных к компонентам библиотеки
+ * «Steppe UI – Android library» (IyKuX1yl4gMbB59t9RwZS8); источник переменных — файл «Steppe tokens».
+ * Имена = имена Figma-переменных с префиксом --st- (accent/default → --st-accent-default).
+ * Не смешивать с токенами новой ДС (src/tokens/). Steppe уйдёт — удаляется вся папка src/steppe/.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&display=swap');
+
+:root {
+  --st-font: 'Roboto', system-ui, -apple-system, sans-serif;
+
+  /* bg / fg */
+  --st-bg-surface-1: #ffffff;
+  --st-bg-surface-2: #f8fafb;
+  --st-bg-disabled: #f0f2f5;
+  --st-bg-page-primary: #ffffff;
+  --st-bg-surface-inverse-3: #1d2129;
+  --st-overlay-neutral-70: rgba(29, 33, 41, 0.7);
+  --st-fg-default: #242933;
+  --st-fg-muted: #808a9c;
+  --st-fg-disabled: #a2aab8;
+  --st-fg-inverse-default: #ffffff;
+  --st-fg-inverse-soft: #e1e5ed;
+
+  /* accent */
+  --st-accent-default: #1a7beb;
+  --st-accent-pressed: #1059ad;
+  --st-accent-on-accent: #ffffff;
+  --st-accent-container-default: #ddebfc;
+  --st-accent-on-container: #1a7beb;
+
+  /* alt-accent (жёлтый) */
+  --st-alt-accent-default: #ffdc4f;
+  --st-alt-accent-on-alt-accent: #2b2100;
+  --st-alt-accent-container-default: #fff5cb;
+  --st-alt-accent-on-container: #2b2100;
+
+  /* success / error / warning */
+  --st-success-default: #19b526;
+  --st-success-on-success: #ffffff;
+  --st-success-container-default: #ddf4df;
+  --st-success-on-container: #19b526;
+  --st-error-default: #fc2e2b;
+  --st-error-on-error: #ffffff;
+  --st-error-container-default: #ffe0df;
+  --st-error-on-container: #fc2e2b;
+  --st-warning-muted: #ff9a4d;
+  --st-warning-on-warning: #ffffff;
+  --st-warning-container-default: #ffe9d9;
+  --st-warning-on-container: #ff6e00;
+
+  /* neutral */
+  --st-neutral-default: #333a47;
+  --st-neutral-on-neutral: #ffffff;
+  --st-neutral-container-default: #f0f2f5;
+  --st-neutral-container-soft: #f3f6f8;
+  --st-neutral-container-pressed: #d5d9e3;
+  --st-neutral-on-container: #505b71;
+
+  /* brand */
+  --st-brand-kaspi-default: #f14635;
+  --st-brand-kaspi-pressed: #d73e2f;
+  --st-brand-kaspi-on-brand-kaspi: #ffffff;
+
+  /* stroke */
+  --st-stroke-neutral-soft: rgba(80, 91, 113, 0.23);
+  --st-stroke-neutral-muted: rgba(80, 91, 113, 0.08);
+  --st-stroke-white: #ffffff;
+
+  /* state layers (нажатие) */
+  --st-state-layer-on-surface: rgba(162, 170, 184, 0.3);
+  --st-state-layer-on-accent: rgba(7, 61, 122, 0.5);
+  --st-state-layer-on-alt-accent: rgba(219, 165, 4, 0.5);
+  --st-state-layer-on-success: rgba(18, 133, 28, 0.5);
+  --st-state-layer-on-secondary-accent: rgba(26, 123, 235, 0.3);
+
+  /* system */
+  --st-status-bar-light: #242933; /* Mode=Light: тёмный контент на светлом фоне */
+  --st-status-bar-dark: #ffffff;
+
+  /* без токена в шаблонах (хекс в макете) */
+  --st-label-dealer: #8fa0b2;
+
+  /* typography (текстовые стили Steppe, Roboto) */
+  --st-headline-semibold: 600 17px/22px var(--st-font);
+  --st-body-1: 400 16px/24px var(--st-font);
+  --st-body-1-lh22: 400 16px/22px var(--st-font);
+  --st-body-2: 400 14px/24px var(--st-font);
+  --st-caption: 400 13px/20px var(--st-font);
+  --st-caption-lh18: 400 13px/18px var(--st-font);
+  --st-caption-2: 400 11px/20px var(--st-font);
+  --st-price-l: 500 20px/32px var(--st-font);
+  --st-price-m: 500 16px/24px var(--st-font);
+  --st-body-2-lh22: 400 14px/22px var(--st-font);
+}
+
+/* Корень любого Steppe-компонента — шрифт Roboto, независимо от темы новой ДС */
+.st { font-family: var(--st-font); -webkit-font-smoothing: antialiased; box-sizing: border-box; }
+.st *, .st *::before, .st *::after { box-sizing: border-box; }
+
+/* ── Текстовые стили Steppe (24 стиля из Steppe UI Android library, Roboto) ──
+ * Semibold в Steppe = Roboto Medium (500), кроме Headline Semibold = Roboto SemiBold (600).
+ * Токен: --st-type-<стиль>-<semibold|regular>; класс: .st-text-<стиль>-<semibold|regular>. */
+:root {
+  --st-type-h1-semibold: 500 34px/56px var(--st-font);
+  --st-type-h1-regular: 400 34px/56px var(--st-font);
+  --st-type-h2-semibold: 500 24px/36px var(--st-font);
+  --st-type-h2-regular: 400 24px/36px var(--st-font);
+  --st-type-h3-semibold: 500 20px/32px var(--st-font);
+  --st-type-h3-regular: 400 20px/32px var(--st-font);
+  --st-type-subtitle-semibold: 500 18px/28px var(--st-font);
+  --st-type-subtitle-regular: 400 18px/28px var(--st-font);
+  --st-type-headline-semibold: 600 17px/22px var(--st-font);
+  --st-type-headline-regular: 400 17px/22px var(--st-font);
+  --st-type-body-1-semibold: 500 16px/24px var(--st-font);
+  --st-type-body-1-regular: 400 16px/24px var(--st-font);
+  --st-type-body-1-lh22-semibold: 500 16px/22px var(--st-font);
+  --st-type-body-1-lh22-regular: 400 16px/22px var(--st-font);
+  --st-type-body-2-semibold: 500 14px/24px var(--st-font);
+  --st-type-body-2-regular: 400 14px/24px var(--st-font);
+  --st-type-body-2-lh22-semibold: 500 14px/22px var(--st-font);
+  --st-type-body-2-lh22-regular: 400 14px/22px var(--st-font);
+  --st-type-caption-semibold: 500 13px/20px var(--st-font);
+  --st-type-caption-regular: 400 13px/20px var(--st-font);
+  --st-type-caption-lh18-semibold: 500 13px/18px var(--st-font);
+  --st-type-caption-lh18-regular: 400 13px/18px var(--st-font);
+  --st-type-caption-2-semibold: 500 11px/20px var(--st-font);
+  --st-type-caption-2-regular: 400 11px/20px var(--st-font);
+
+  /* Тени (effect styles «<Цвет>/<blur> - <прозрачность>»: drop shadow 0 2px <blur>) */
+  --st-shadow-black-4-10: 0 2px 4px rgba(28,24,25, 0.1);
+  --st-shadow-black-4-30: 0 2px 4px rgba(28,24,25, 0.3);
+  --st-shadow-black-10-10: 0 2px 10px rgba(28,24,25, 0.1);
+  --st-shadow-black-10-30: 0 2px 10px rgba(28,24,25, 0.3);
+  --st-shadow-black-10-60: 0 2px 10px rgba(28,24,25, 0.6);
+  --st-shadow-black-30-30: 0 2px 30px rgba(28,24,25, 0.3);
+  --st-shadow-black-30-60: 0 2px 30px rgba(28,24,25, 0.6);
+  --st-shadow-blue-4-30: 0 2px 4px rgba(0,102,204, 0.3);
+  --st-shadow-blue-10-30: 0 2px 10px rgba(0,102,204, 0.3);
+  --st-shadow-blue-10-60: 0 2px 10px rgba(0,102,204, 0.6);
+  --st-shadow-blue-30-30: 0 2px 30px rgba(0,102,204, 0.3);
+  --st-shadow-blue-30-60: 0 2px 30px rgba(0,102,204, 0.6);
+  --st-shadow-yellow-4-30: 0 2px 4px rgba(255,211,19, 0.3);
+  --st-shadow-yellow-10-30: 0 2px 10px rgba(255,211,19, 0.3);
+  --st-shadow-yellow-10-60: 0 2px 10px rgba(255,211,19, 0.6);
+  --st-shadow-yellow-30-30: 0 2px 30px rgba(255,211,19, 0.3);
+  --st-shadow-yellow-30-60: 0 2px 30px rgba(255,211,19, 0.6);
+  --st-shadow-red-4-30: 0 2px 4px rgba(255,51,51, 0.3);
+  --st-shadow-red-10-30: 0 2px 10px rgba(255,51,51, 0.3);
+  --st-shadow-red-10-60: 0 2px 10px rgba(255,51,51, 0.6);
+  --st-shadow-red-30-30: 0 2px 30px rgba(255,51,51, 0.3);
+  --st-shadow-red-30-60: 0 2px 30px rgba(255,51,51, 0.6);
+  --st-shadow-orange-4-30: 0 2px 4px rgba(255,119,51, 0.3);
+  --st-shadow-orange-10-30: 0 2px 10px rgba(255,119,51, 0.3);
+  --st-shadow-orange-10-60: 0 2px 10px rgba(255,119,51, 0.6);
+  --st-shadow-orange-30-30: 0 2px 30px rgba(255,119,51, 0.3);
+  --st-shadow-orange-30-60: 0 2px 30px rgba(255,119,51, 0.6);
+  --st-shadow-green-4-30: 0 2px 4px rgba(100,189,56, 0.3);
+  --st-shadow-green-10-30: 0 2px 10px rgba(100,189,56, 0.3);
+  --st-shadow-green-10-60: 0 2px 10px rgba(100,189,56, 0.6);
+  --st-shadow-green-30-30: 0 2px 30px rgba(100,189,56, 0.3);
+  --st-shadow-green-30-60: 0 2px 30px rgba(100,189,56, 0.6);
+}
+.st-text-h1-semibold { font: var(--st-type-h1-semibold); }
+.st-text-h1-regular { font: var(--st-type-h1-regular); }
+.st-text-h2-semibold { font: var(--st-type-h2-semibold); }
+.st-text-h2-regular { font: var(--st-type-h2-regular); }
+.st-text-h3-semibold { font: var(--st-type-h3-semibold); }
+.st-text-h3-regular { font: var(--st-type-h3-regular); }
+.st-text-subtitle-semibold { font: var(--st-type-subtitle-semibold); }
+.st-text-subtitle-regular { font: var(--st-type-subtitle-regular); }
+.st-text-headline-semibold { font: var(--st-type-headline-semibold); }
+.st-text-headline-regular { font: var(--st-type-headline-regular); }
+.st-text-body-1-semibold { font: var(--st-type-body-1-semibold); }
+.st-text-body-1-regular { font: var(--st-type-body-1-regular); }
+.st-text-body-1-lh22-semibold { font: var(--st-type-body-1-lh22-semibold); }
+.st-text-body-1-lh22-regular { font: var(--st-type-body-1-lh22-regular); }
+.st-text-body-2-semibold { font: var(--st-type-body-2-semibold); }
+.st-text-body-2-regular { font: var(--st-type-body-2-regular); }
+.st-text-body-2-lh22-semibold { font: var(--st-type-body-2-lh22-semibold); }
+.st-text-body-2-lh22-regular { font: var(--st-type-body-2-lh22-regular); }
+.st-text-caption-semibold { font: var(--st-type-caption-semibold); }
+.st-text-caption-regular { font: var(--st-type-caption-regular); }
+.st-text-caption-lh18-semibold { font: var(--st-type-caption-lh18-semibold); }
+.st-text-caption-lh18-regular { font: var(--st-type-caption-lh18-regular); }
+.st-text-caption-2-semibold { font: var(--st-type-caption-2-semibold); }
+.st-text-caption-2-regular { font: var(--st-type-caption-2-regular); }
