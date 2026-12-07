@@ -5,47 +5,48 @@
 ## Для дизайнера
 
 ### 1. Установить (один раз)
-В списке плагинов он называется **Prototype Kit** (технический id — `proto-kit`).
-Нужны Claude Code (десктоп, CLI или VS Code), подключённый Figma MCP и доступ к этому репозиторию на GitHub. В Claude Code выполни:
+Плагин живёт в общем маркетплейсе дизайнеров Kolesa Group `kolesa-designers` (репозиторий [kolesa-designers/Plugins](https://github.com/kolesa-designers/Plugins)). В списке плагинов он называется **Prototype Kit** (технический id — `proto-kit`). Нужен подключённый Figma MCP.
+
+В приложении Claude: Customize → Plugins → Add marketplace → `kolesa-designers/Plugins`, затем в маркетплейсе `kolesa-designers` выбери Prototype Kit → «Установить». Или в Claude Code:
 ```
-/plugin marketplace add eclechenza/prototype-kit
-/plugin install proto-kit@kolesa-prototype-kit
+/plugin marketplace add kolesa-designers/Plugins
+/plugin install proto-kit@kolesa-designers
 ```
+
+### Если плагин стоял из eclechenza/prototype-kit
+Раньше плагин ставился из маркетплейса `kolesa-prototype-kit` (репозиторий `eclechenza/prototype-kit`). Он больше не обновляется — переставь плагин из нового маркетплейса, это один раз.
+
+В приложении: Customize → Plugins → удали маркетплейс `kolesa-prototype-kit` (вместе с ним уйдёт и старый Prototype Kit), перезапусти приложение, добавь маркетплейс `kolesa-designers/Plugins` и установи Prototype Kit. Или в Терминале:
+```
+claude plugin uninstall proto-kit@kolesa-prototype-kit
+claude plugin marketplace remove kolesa-prototype-kit
+claude plugin marketplace add kolesa-designers/Plugins
+claude plugin install proto-kit@kolesa-designers
+```
+Затем включи автообновление (шаг 2), перезапусти приложение и начни новый чат. Файл `.proto-kit-vercel.json` и прототипы в твоей рабочей папке трогать не нужно.
 
 ### 2. Обновлять
-Приложение само не проверяет новые версии, пока у маркетплейса выключено автообновление (по умолчанию оно выключено). Поэтому кнопка «Обновить» у плагина неактивна, пока приложение не перечитает маркетплейс.
+Пока у маркетплейса выключено автообновление (по умолчанию выключено), приложение само не проверяет новые версии, и кнопка «Обновить» у плагина неактивна.
 
-**Обновить в приложении:**
-1. Customize → Plugins → меню маркетплейса `kolesa-prototype-kit` («⋯») → **Проверить обновления**.
+**Чтобы обновлялось само**: Customize → Plugins → маркетплейс `kolesa-designers` → включи автообновление. Новые версии будут подтягиваться в фоне после начала сессии.
+
+**Обновить вручную в приложении:**
+1. Customize → Plugins → меню маркетплейса `kolesa-designers` («⋯») → **Проверить обновления**.
 2. Открой плагин Prototype Kit — кнопка **Обновить** станет активной, нажми её.
 3. Начни новый чат или сессию.
 
-**Запасной способ — в Терминале** (нужен Claude Code CLI, команда `claude`; slash-команда `/plugin` в приложении открывает окно настроек, а не обновляет):
+**В Терминале** (нужен Claude Code CLI, команда `claude`):
 ```
-claude plugin marketplace update kolesa-prototype-kit
-claude plugin update proto-kit@kolesa-prototype-kit
+claude plugin marketplace update kolesa-designers
+claude plugin update proto-kit@kolesa-designers
 ```
 Затем полностью перезапусти приложение Claude (Cmd+Q) и открой новый чат или сессию.
-
-**Если `claude` в Терминале нет**: Customize → Plugins → удали маркетплейс `kolesa-prototype-kit`, перезапусти приложение и добавь маркетплейс заново по полному адресу `https://github.com/eclechenza/prototype-kit.git`, затем установи Prototype Kit.
-
-**Чтобы дальше обновлялось само**: в окне настроек плагинов (или `/plugin` в Claude Code в Терминале) открой вкладку Marketplaces → `kolesa-prototype-kit` → включи автообновление. Новые версии будут подтягиваться в фоне после начала сессии.
-
-### Если плагин уже стоял под маркетплейсом `kolesa-proto-kit`
-Маркетплейс переименован в `kolesa-prototype-kit`, старое подключение больше не обновляется. В приложении: Customize → Plugins — удали старый маркетплейс, перезапусти приложение и добавь `https://github.com/eclechenza/prototype-kit.git`. Или один раз в Терминале:
-```
-claude plugin uninstall proto-kit@kolesa-proto-kit
-claude plugin marketplace remove kolesa-proto-kit
-claude plugin marketplace add eclechenza/prototype-kit
-claude plugin install proto-kit@kolesa-prototype-kit
-```
-Затем включи автообновление (шаг 2) и перезапусти приложение.
 
 ### 3. Собрать прототип
 Открой Claude Code в папке, где хочешь хранить прототипы, и напиши:
 > Собери прототип по флоу https://www.figma.com/design/…?node-id=…
 
-Claude прочитает макет, соберёт прототип из готовых компонентов кита в папке `prototype-<название>/` рядом (не в репозитории плагина), запустит его и пришлёт отчёт: что взято из кита, что свёрстано заново и какие устаревшие компоненты стоит заменить в макете.
+Claude прочитает макет, соберёт прототип из готовых компонентов кита в папке `prototype-<название>/` рядом (не в папке плагина), запустит его и пришлёт отчёт: что взято из кита, что свёрстано заново и какие устаревшие компоненты стоит заменить в макете.
 
 ### Улучшить готовый прототип
 Если прототип уже есть (свой, коллеги или собранный старой версией плагина) и собран не по правилам, пришли его Claude (папкой, HTML-файлом, zip или ссылкой) вместе со ссылкой на флоу в Figma и напиши:
@@ -80,24 +81,25 @@ Claude найдёт экраны в библиотеке «🏛 Templates 2.0» 
 
 ## Что внутри
 
+Всё лежит в `plugins/proto-kit/` репозитория kolesa-designers/Plugins; пути ниже — от этой папки.
+
 ```
-.claude-plugin/marketplace.json        каталог плагинов (через него подключают и обновляют)
-plugins/proto-kit/
-  .claude-plugin/plugin.json           описание плагина и версия
-  skills/build-prototype/SKILL.md      скилл «собери прототип» (черновик)
-  skills/insert-templates/SKILL.md     скилл «добавь экраны из шаблонов в Figma»
-  skills/improve-prototype/SKILL.md    скилл «улучши прототип»
-  skills/check-design/                 скилл «проверь макет по ДС»: SKILL.md, audit.js (скрипт для Figma), classify.mjs (разбор и отчёт)
-  manifest/components.json             манифест новой ДС: ключ Figma → компонент кита и пропсы
-  manifest/steppe.json                 манифест легаси-ДС Steppe (отдельно, чтобы удалить целиком)
-  manifest/templates.json              каталог шаблонов экранов (Templates): разделы, флоу, ключи, что свёрстано
-  kit/                                 шаблон прототипа: React + Vite + TS
-    src/components/, src/tokens/       новая ДС
-    src/steppe/                        Steppe: компоненты, токены --st-*, иконки Tanba
-    src/templates/                     шаблоны экранов из Templates 2.0 (витрина /#kit-templates)
-scripts/build_manifest.py              генератор components.json (правим данные тут, не JSON руками)
-scripts/build_steppe_manifest.py       генератор steppe.json
-scripts/build_templates_catalog.py     генератор templates.json (снимок Figma — scripts/data/)
+.claude-plugin/plugin.json           описание плагина и версия
+skills/build-prototype/SKILL.md      скилл «собери прототип» (черновик)
+skills/insert-templates/SKILL.md     скилл «добавь экраны из шаблонов в Figma»
+skills/improve-prototype/SKILL.md    скилл «улучши прототип»
+skills/check-design/                 скилл «проверь макет по ДС»: SKILL.md, audit.js (скрипт для Figma), classify.mjs (разбор и отчёт)
+manifest/components.json             манифест новой ДС: ключ Figma → компонент кита и пропсы
+manifest/steppe.json                 манифест легаси-ДС Steppe (отдельно, чтобы удалить целиком)
+manifest/templates.json              каталог шаблонов экранов (Templates): разделы, флоу, ключи, что свёрстано
+kit/                                 шаблон прототипа: React + Vite + TS
+  src/components/, src/tokens/       новая ДС
+  src/steppe/                        Steppe: компоненты, токены --st-*, иконки Tanba
+  src/templates/                     шаблоны экранов из Templates 2.0 (витрина /#kit-templates)
+scripts/build_manifest.py            генератор components.json (правим данные тут, не JSON руками)
+scripts/build_steppe_manifest.py     генератор steppe.json
+scripts/build_templates_catalog.py   генератор templates.json (снимок Figma — scripts/data/)
+docs/                                скриншоты витрин для README
 ```
 
 ### Как это работает
@@ -111,7 +113,7 @@ scripts/build_templates_catalog.py     генератор templates.json (сни
 Cell, Button, NavBar, Input, ButtonBar, TabBar, Badge, ChipGroup. Для каждого в манифесте: ключ набора из опубликованной библиотеки, оси вариантов, свойства, вложенные части, статусы по платформам (из таблицы «DS-Компоненты» на 03.12.2026) и предложенный API в коде.
 
 ### Steppe
-Все актуальные компоненты «Steppe UI – Android library» (список — `manifest/steppe.json`), Card и ColumnCard из «Templates 2.0». Подробности и расхождения — `plugins/proto-kit/kit/src/steppe/README.md`.
+Все актуальные компоненты «Steppe UI – Android library» (список — `manifest/steppe.json`), Card и ColumnCard из «Templates 2.0». Подробности и расхождения — `kit/src/steppe/README.md`.
 
 ![Steppe](docs/steppe-showcase.png)
 
@@ -125,7 +127,9 @@ Cell, Button, NavBar, Input, ButtonBar, TabBar, Badge, ChipGroup. Для каж�
 
 ## Как обновлять кит (для мейнтейнера)
 
+Команды запускай из папки `plugins/proto-kit/`.
+
 - Манифест новой ДС: правка в `scripts/build_manifest.py` → `python3 scripts/build_manifest.py` → коммит.
 - Манифест Steppe: правка в `scripts/build_steppe_manifest.py` → `python3 scripts/build_steppe_manifest.py`.
 - Каталог шаблонов: снимок Figma в `scripts/data/templates_*_scan.json` и `*_published.json`, разметка (разделы, флоу, что свёрстано) — в `scripts/build_templates_catalog.py` → `python3 scripts/build_templates_catalog.py`.
-- После заметных изменений поднимай `version` в `plugin.json` и `marketplace.json` — по версии Claude Code понимает, что пора обновить.
+- После заметных изменений поднимай `version` в `.claude-plugin/plugin.json` (только там) — по версии Claude понимает, что пора обновить.

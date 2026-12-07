@@ -9,7 +9,7 @@
 import json
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent / "plugins/proto-kit/manifest/steppe.json"
+OUT = Path(__file__).resolve().parent.parent / "manifest/steppe.json"
 LIB = "IyKuX1yl4gMbB59t9RwZS8"
 
 

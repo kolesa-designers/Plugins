@@ -16,8 +16,8 @@ import re
 from datetime import date
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "plugins/proto-kit/manifest/templates.json"
+ROOT = Path(__file__).resolve().parent.parent  # корень плагина: plugins/proto-kit
+OUT = ROOT / "manifest/templates.json"
 
 # ---------------------------------------------------------------- библиотеки
 LIBRARIES = {

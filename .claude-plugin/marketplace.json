@@ -12,6 +12,12 @@
       "displayName": "Помогайка",
       "source": "./plugins/pomogayka",
       "description": "UX-редактор: тексты интерфейса, пуши, ЛС, экраны ошибок, перевод на казахский по редполитике Kolesa Group"
+    },
+    {
+      "name": "proto-kit",
+      "displayName": "Prototype Kit",
+      "source": "./plugins/proto-kit",
+      "description": "Собирает кликабельный прототип из Figma-флоу, переиспользуя готовые компоненты Kolesa DS; проверяет макет по ДС и вставляет экраны из шаблонов"
     }
   ]
 }

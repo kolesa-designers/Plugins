@@ -1,7 +1,7 @@
 {
   "name": "proto-kit",
   "displayName": "Prototype Kit",
-  "version": "0.30.0",
+  "version": "0.31.0",
   "description": "Prototype Kit (Kolesa DS): скиллы «собери прототип» и «проверь макет по ДС», манифест компонентов Figma → код и кит готовых React-компонентов",
   "author": {
     "name": "eclechenza"
@@ -11,5 +11,7 @@
     "figma",
     "design-system",
     "kolesa"
-  ]
+  ],
+  "homepage": "https://github.com/kolesa-designers/Plugins/tree/main/plugins/proto-kit",
+  "repository": "https://github.com/kolesa-designers/Plugins"
 }

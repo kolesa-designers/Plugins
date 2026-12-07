@@ -7,6 +7,7 @@
 | Плагин | Что делает | Установка |
 |---|---|---|
 | **Помогайка** (`pomogayka`) | UX-редактор: пишет, сокращает и проверяет тексты интерфейса (пуши, ЛС, экраны, ошибки, баннеры), переводит на казахский, сверяет с редполитикой Kolesa Group | `/plugin install pomogayka@kolesa-designers` |
+| **Prototype Kit** (`proto-kit`) | Собирает кликабельный прототип из Figma-флоу на готовых компонентах Kolesa DS и Steppe, улучшает готовые прототипы, проверяет макет по ДС, вставляет в Figma экраны из Templates 2.0. Подробно — [plugins/proto-kit](plugins/proto-kit/README.md) | `/plugin install proto-kit@kolesa-designers` |
 
 ## 1. Подключить маркетплейс (один раз)
 В приложении Claude: Customize → Plugins → Add marketplace → `kolesa-designers/Plugins`.
@@ -18,6 +19,15 @@
 
 ## 2. Поставить плагин
 В приложении: Customize → Plugins → маркетплейс `kolesa-designers` → выбери плагин → «Установить». Или командой из таблицы выше.
+
+## Переезд Prototype Kit
+Prototype Kit раньше ставился из `eclechenza/prototype-kit` (маркетплейс `kolesa-prototype-kit`). Тот маркетплейс больше не обновляется. Удали его в Customize → Plugins (вместе с ним уйдёт старый плагин), подключи этот маркетплейс и установи Prototype Kit заново. Или в Терминале:
+```
+claude plugin uninstall proto-kit@kolesa-prototype-kit
+claude plugin marketplace remove kolesa-prototype-kit
+claude plugin marketplace add kolesa-designers/Plugins
+claude plugin install proto-kit@kolesa-designers
+```
 
 ## 3. Обновлять
 Customize → Plugins → маркетплейс `kolesa-designers` → включи автообновление. Вручную:
@@ -35,6 +45,12 @@ plugins/
     .claude-plugin/plugin.json         описание плагина и версия
     skills/pomogayka/SKILL.md          сам скилл
     skills/pomogayka/references/       редполитика RU и KZ, форматы, правила Figma-плагина
+  proto-kit/                           Prototype Kit
+    .claude-plugin/plugin.json         описание плагина и версия
+    skills/                            собери прототип, улучши прототип, проверь макет по ДС, вставь шаблоны
+    manifest/                          манифесты: ключ Figma → компонент кита (новая ДС, Steppe, шаблоны)
+    kit/                               кит компонентов: React + Vite + TS
+    scripts/                           генераторы манифестов (для мейнтейнера)
 ```
 
 ## Как добавить новый плагин

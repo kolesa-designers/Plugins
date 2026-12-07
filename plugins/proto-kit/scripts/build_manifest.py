@@ -1,4 +1,4 @@
-"""Собирает plugins/proto-kit/manifest/components.json.
+"""Собирает manifest/components.json (пути — от корня плагина plugins/proto-kit).
 
 Источники (снимок 03.12.2026):
 - Figma «ДС оверьвю» (eRzXZ1iHr4Hl212itTITzb, фрейм 4:16627): ключи наборов
@@ -14,7 +14,7 @@
 import json
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent / "plugins/proto-kit/manifest/components.json"
+OUT = Path(__file__).resolve().parent.parent / "manifest/components.json"
 
 
 def fig(file_key, node=None):
