@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Публикует share/index.html на Vercel и печатает публичную ссылку.
 //
-//   npm run deploy                 # имя проекта = поле "name" из package.json
-//   npm run deploy -- --name ai-assistant
+//   npm run deploy                          # имя — из package.json (задаёт npm run name)
+//   npm run deploy -- --project proto-x     # обновить уже существующий проект (старая ссылка)
 //
 // Токен (по порядку):
 //   1. переменная окружения PROTO_KIT_VERCEL_TOKEN (или VERCEL_TOKEN),
@@ -12,16 +12,22 @@
 //   3. файл ~/.proto-kit/vercel.json того же вида.
 // Токен никогда не кладите в репозиторий кита.
 //
-// Каждый прототип — отдельный проект Vercel `proto-<имя>`. Повторный деплой
-// того же прототипа обновляет ту же ссылку. Выход:
-//   PROTO_URL=https://proto-<имя>….vercel.app   — успех
+// Каждый прототип — отдельный проект Vercel `proto-<слаг>`. Аккаунт Vercel общий,
+// поэтому чужие проекты не перезаписываем: при первом деплое скрипт проверяет,
+// свободно ли имя, и если занято — берёт `proto-<слаг>-2`, `-3`… Выбранный проект
+// запоминается в package.json (protoKit.vercelProject), и повторный деплой
+// этого прототипа обновляет ту же ссылку. Выход:
+//   PROTO_URL=https://proto-<слаг>….vercel.app   — успех
+//   PROTO_PROJECT=proto-<слаг>                   — проект Vercel
+//   PROTO_NAME_TAKEN=proto-<слаг>                — имя было занято, взят другой проект
 //   код 2 — токена нет, код 1 — ошибка API/сети (сообщение в stderr).
 
-import { readFileSync, existsSync } from 'node:fs'
+import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { join, dirname, resolve, basename } from 'node:path'
 import { homedir } from 'node:os'
 import { spawnSync } from 'node:child_process'
+import { slugify, vercelProjectName } from './naming.mjs'
 
 // За корпоративным прокси (Cowork, облачные сессии) встроенный fetch Node
 // не ходит через HTTPS_PROXY сам — перезапускаемся с NODE_USE_ENV_PROXY=1.
@@ -64,13 +70,7 @@ function findCredentials() {
   return null
 }
 
-function slugify(s) {
-  const map = { а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'ts',ч:'ch',ш:'sh',щ:'sch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya',ә:'a',ғ:'g',қ:'k',ң:'n',ө:'o',ұ:'u',ү:'u',һ:'h',і:'i' }
-  return s.toLowerCase().split('').map(c => map[c] ?? c).join('')
-    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48) || 'prototype'
-}
-
-async function api(path, { token, team, method = 'GET', body, headers = {} }) {
+async function api(path, { token, team, method = 'GET', body, headers = {}, allow404 = false }) {
   const url = new URL(API + path)
   if (team) url.searchParams.set(team.startsWith('team_') ? 'teamId' : 'slug', team)
   const res = await fetch(url, {
@@ -81,6 +81,7 @@ async function api(path, { token, team, method = 'GET', body, headers = {} }) {
   const text = await res.text()
   let json; try { json = JSON.parse(text) } catch { json = { raw: text } }
   if (!res.ok) {
+    if (res.status === 404 && allow404) return null
     const msg = json?.error?.message || text.slice(0, 300)
     throw new Error(`Vercel ${method} ${path}: ${res.status} ${msg}`)
   }
@@ -98,13 +99,36 @@ async function main() {
     console.error(`Нет файла ${file}. Сначала npm run build:single.`)
     process.exit(1)
   }
-  const pkg = readJson(join(cwd, 'package.json')) || {}
-  const rawName = arg('name') || (pkg.name && pkg.name !== 'proto-kit-prototype' ? pkg.name : basename(cwd))
-  const project = 'proto-' + slugify(rawName).replace(/^(prototype|proto)-/, '')
+  const pkgPath = join(cwd, 'package.json')
+  const pkg = readJson(pkgPath) || {}
+  const opts = { token: creds.token, team: creds.team }
+
+  // Какой проект Vercel обновлять.
+  //  1. --project — дизайнер явно сказал обновить этот проект (например, старую ссылку).
+  //  2. protoKit.vercelProject — этот прототип уже публиковался, обновляем его же проект.
+  //  3. Иначе новое имя proto-<слаг>; если такой проект уже есть в аккаунте, он чужой
+  //     (или другого прототипа) — берём первое свободное proto-<слаг>-2, -3…
+  const explicit = arg('project')
+  const remembered = pkg.protoKit?.vercelProject
+  let project, takenName = null
+  if (explicit) {
+    project = vercelProjectName(explicit.replace(/^proto-/, ''))
+  } else if (remembered) {
+    project = remembered
+  } else {
+    const rawName = arg('name') || (pkg.name && pkg.name !== 'proto-kit-prototype' ? pkg.name : basename(cwd).replace(/^prototype-/, ''))
+    const base = vercelProjectName(slugify(rawName, 46))
+    for (let i = 1; i <= 30; i++) {
+      const candidate = i === 1 ? base : `${base}-${i}`
+      const existing = await api(`/v9/projects/${encodeURIComponent(candidate)}`, { ...opts, allow404: true })
+      if (!existing) { project = candidate; break }
+      if (i === 1) takenName = base
+    }
+    if (!project) throw new Error(`Не нашлось свободного имени проекта для ${base}`)
+  }
 
   const data = readFileSync(file)
   const sha = createHash('sha1').update(data).digest('hex')
-  const opts = { token: creds.token, team: creds.team }
 
   await api('/v2/files', {
     ...opts, method: 'POST', body: data,
@@ -146,8 +170,15 @@ async function main() {
     .filter(a => a.endsWith('.vercel.app'))
   const alias = aliases.sort((a, b) => a.length - b.length)[0]
   const url = `https://${alias || d.url}`
+  // Запоминаем проект: следующий деплой этого прототипа обновит ту же ссылку.
+  if (existsSync(pkgPath) && pkg.protoKit?.vercelProject !== project) {
+    pkg.protoKit = { ...(pkg.protoKit || {}), vercelProject: project }
+    writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + '\n')
+  }
+
   console.log(`PROTO_URL=${url}`)
   console.log(`PROTO_PROJECT=${project}`)
+  if (takenName) console.log(`PROTO_NAME_TAKEN=${takenName}`)
 }
 
 main().catch(e => { console.error(e.message || e); process.exit(1) })
