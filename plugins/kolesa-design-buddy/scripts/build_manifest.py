@@ -1,4 +1,4 @@
-"""Собирает manifest/components.json (пути — от корня плагина plugins/proto-kit).
+"""Собирает manifest/components.json (пути — от корня плагина plugins/kolesa-design-buddy).
 
 Источники (снимок 03.12.2026):
 - Figma «ДС оверьвю» (eRzXZ1iHr4Hl212itTITzb, фрейм 4:16627): ключи наборов

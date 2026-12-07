@@ -14,10 +14,10 @@
       "description": "UX-редактор: тексты интерфейса, пуши, ЛС, экраны ошибок, перевод на казахский по редполитике Kolesa Group"
     },
     {
-      "name": "proto-kit",
-      "displayName": "Prototype Kit",
-      "source": "./plugins/proto-kit",
-      "description": "Собирает кликабельный прототип из Figma-флоу, переиспользуя готовые компоненты Kolesa DS; проверяет макет по ДС и вставляет экраны из шаблонов"
+      "name": "kolesa-design-buddy",
+      "displayName": "Kolesa Design Buddy",
+      "source": "./plugins/kolesa-design-buddy",
+      "description": "Помощник дизайнера по Kolesa DS: собирает кликабельный прототип из Figma-флоу на готовых компонентах, проверяет макет по ДС, вставляет экраны из шаблонов (бывший Prototype Kit)"
     }
   ]
 }

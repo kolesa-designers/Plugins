@@ -16,7 +16,7 @@ import re
 from datetime import date
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent  # корень плагина: plugins/proto-kit
+ROOT = Path(__file__).resolve().parent.parent  # корень плагина: plugins/kolesa-design-buddy
 OUT = ROOT / "manifest/templates.json"
 
 # ---------------------------------------------------------------- библиотеки

@@ -1,29 +1,29 @@
-# Prototype Kit — Kolesa DS
+# Kolesa Design Buddy
 
-Плагин Claude Code для дизайнеров: собирает кликабельный прототип из Figma-флоу, **переиспользуя готовые компоненты дизайн-системы**, а не верстая их каждый раз заново.
+Помощник дизайнера по Kolesa DS (бывший Prototype Kit). Собирает кликабельный прототип из Figma-флоу, **переиспользуя готовые компоненты дизайн-системы**, а не верстая их каждый раз заново.
 
 ## Для дизайнера
 
 ### 1. Установить (один раз)
-Плагин живёт в общем маркетплейсе дизайнеров Kolesa Group `kolesa-designers` (репозиторий [kolesa-designers/Plugins](https://github.com/kolesa-designers/Plugins)). В списке плагинов он называется **Prototype Kit** (технический id — `proto-kit`). Нужен подключённый Figma MCP.
+Плагин живёт в общем маркетплейсе дизайнеров Kolesa Group `kolesa-designers` (репозиторий [kolesa-designers/Plugins](https://github.com/kolesa-designers/Plugins)). В списке плагинов он называется **Kolesa Design Buddy** (технический id — `kolesa-design-buddy`). Нужен подключённый Figma MCP.
 
-В приложении Claude: Customize → Plugins → Add marketplace → `kolesa-designers/Plugins`, затем в маркетплейсе `kolesa-designers` выбери Prototype Kit → «Установить». Или в Claude Code:
+В приложении Claude: Customize → Plugins → Add marketplace → `kolesa-designers/Plugins`, затем в маркетплейсе `kolesa-designers` выбери Kolesa Design Buddy → «Установить». Или в Claude Code:
 ```
 /plugin marketplace add kolesa-designers/Plugins
-/plugin install proto-kit@kolesa-designers
+/plugin install kolesa-design-buddy@kolesa-designers
 ```
 
-### Если плагин стоял из eclechenza/prototype-kit
-Раньше плагин ставился из маркетплейса `kolesa-prototype-kit` (репозиторий `eclechenza/prototype-kit`). Он больше не обновляется — переставь плагин из нового маркетплейса, это один раз.
+### Если у тебя стоял Prototype Kit из eclechenza/prototype-kit
+Раньше плагин назывался Prototype Kit и ставился из маркетплейса `kolesa-prototype-kit` (репозиторий `eclechenza/prototype-kit`). Он больше не обновляется — поставь Kolesa Design Buddy из нового маркетплейса, это один раз.
 
-В приложении: Customize → Plugins → удали маркетплейс `kolesa-prototype-kit` (вместе с ним уйдёт и старый Prototype Kit), перезапусти приложение, добавь маркетплейс `kolesa-designers/Plugins` и установи Prototype Kit. Или в Терминале:
+В приложении: Customize → Plugins → удали маркетплейс `kolesa-prototype-kit` (вместе с ним уйдёт и старый Prototype Kit), перезапусти приложение, добавь маркетплейс `kolesa-designers/Plugins` и установи Kolesa Design Buddy. Или в Терминале:
 ```
 claude plugin uninstall proto-kit@kolesa-prototype-kit
 claude plugin marketplace remove kolesa-prototype-kit
 claude plugin marketplace add kolesa-designers/Plugins
-claude plugin install proto-kit@kolesa-designers
+claude plugin install kolesa-design-buddy@kolesa-designers
 ```
-Затем включи автообновление (шаг 2), перезапусти приложение и начни новый чат. Файл `.proto-kit-vercel.json` и прототипы в твоей рабочей папке трогать не нужно.
+Затем включи автообновление (шаг 2), перезапусти приложение и начни новый чат. Файл `.proto-kit-vercel.json` и прототипы в твоей рабочей папке трогать не нужно: имя файла с токеном осталось прежним.
 
 ### 2. Обновлять
 Пока у маркетплейса выключено автообновление (по умолчанию выключено), приложение само не проверяет новые версии, и кнопка «Обновить» у плагина неактивна.
@@ -32,13 +32,13 @@ claude plugin install proto-kit@kolesa-designers
 
 **Обновить вручную в приложении:**
 1. Customize → Plugins → меню маркетплейса `kolesa-designers` («⋯») → **Проверить обновления**.
-2. Открой плагин Prototype Kit — кнопка **Обновить** станет активной, нажми её.
+2. Открой плагин Kolesa Design Buddy — кнопка **Обновить** станет активной, нажми её.
 3. Начни новый чат или сессию.
 
 **В Терминале** (нужен Claude Code CLI, команда `claude`):
 ```
 claude plugin marketplace update kolesa-designers
-claude plugin update proto-kit@kolesa-designers
+claude plugin update kolesa-design-buddy@kolesa-designers
 ```
 Затем полностью перезапусти приложение Claude (Cmd+Q) и открой новый чат или сессию.
 
@@ -81,7 +81,7 @@ Claude найдёт экраны в библиотеке «🏛 Templates 2.0» 
 
 ## Что внутри
 
-Всё лежит в `plugins/proto-kit/` репозитория kolesa-designers/Plugins; пути ниже — от этой папки.
+Всё лежит в `plugins/kolesa-design-buddy/` репозитория kolesa-designers/Plugins; пути ниже — от этой папки.
 
 ```
 .claude-plugin/plugin.json           описание плагина и версия
@@ -127,7 +127,7 @@ Cell, Button, NavBar, Input, ButtonBar, TabBar, Badge, ChipGroup. Для каж�
 
 ## Как обновлять кит (для мейнтейнера)
 
-Команды запускай из папки `plugins/proto-kit/`.
+Команды запускай из папки `plugins/kolesa-design-buddy/`.
 
 - Манифест новой ДС: правка в `scripts/build_manifest.py` → `python3 scripts/build_manifest.py` → коммит.
 - Манифест Steppe: правка в `scripts/build_steppe_manifest.py` → `python3 scripts/build_steppe_manifest.py`.

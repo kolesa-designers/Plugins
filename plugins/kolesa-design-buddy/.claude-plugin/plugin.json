@@ -1,0 +1,18 @@
+{
+  "name": "kolesa-design-buddy",
+  "displayName": "Kolesa Design Buddy",
+  "version": "0.31.0",
+  "description": "Kolesa Design Buddy: помощник дизайнера по Kolesa DS — собирает и улучшает прототипы из Figma-флоу на ките готовых компонентов, проверяет макет по ДС, вставляет экраны из шаблонов (бывший Prototype Kit)",
+  "author": {
+    "name": "eclechenza"
+  },
+  "keywords": [
+    "prototype",
+    "figma",
+    "design-system",
+    "kolesa",
+    "design-review"
+  ],
+  "homepage": "https://github.com/kolesa-designers/Plugins/tree/main/plugins/kolesa-design-buddy",
+  "repository": "https://github.com/kolesa-designers/Plugins"
+}
