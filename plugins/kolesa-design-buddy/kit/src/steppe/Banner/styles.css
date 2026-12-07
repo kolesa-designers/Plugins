@@ -1,0 +1,19 @@
+.st-banner { display: flex; gap: 12px; padding: 16px; border-radius: 16px; color: var(--st-fg-default); width: 100%; }
+.st-banner--info, .st-banner--neutral { background: var(--st-neutral-container-soft); }
+.st-banner--success { background: #e8f8ea; } /* в мастере хекс без токена */
+.st-banner--error { background: #ffebea; }
+.st-banner--warning { background: #fff1e6; }
+.st-banner__icon { flex: none; }
+.st-banner--info .st-banner__icon { color: var(--st-accent-default); }
+.st-banner--neutral .st-banner__icon { color: var(--st-fg-muted); }
+.st-banner--success .st-banner__icon { color: var(--st-success-default); }
+.st-banner--error .st-banner__icon { color: var(--st-error-default); }
+.st-banner--warning .st-banner__icon { color: var(--st-warning-on-container); }
+.st-banner__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.st-banner__head { display: flex; align-items: flex-start; }
+.st-banner__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding-right: 8px; }
+.st-banner__title { font: var(--st-type-body-1-semibold); }
+.st-banner__desc { font: var(--st-type-body-2-lh22-regular); }
+.st-banner__close { flex: none; padding: 0; border: 0; background: none; color: var(--st-fg-muted); cursor: pointer; }
+.st-banner__link { align-self: flex-start; padding: 0; border: 0; background: none; color: var(--st-accent-default); font: var(--st-type-body-2-regular); cursor: pointer; }
+.st-banner__btns { display: flex; gap: 8px; }

@@ -1,0 +1,9 @@
+.kds-spinner {
+  display: inline-block; flex: none; border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0deg, var(--c) 300deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--w)), #000 calc(100% - var(--w) + 1px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - var(--w)), #000 calc(100% - var(--w) + 1px));
+  animation: kds-spin .8s linear infinite;
+}
+@keyframes kds-spin { to { transform: rotate(360deg); } }
+.kds-spinner-modal { position: absolute; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; background: var(--colors-transparent-white-80); }

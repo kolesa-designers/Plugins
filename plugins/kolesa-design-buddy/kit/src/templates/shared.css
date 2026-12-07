@@ -1,0 +1,18 @@
+/* Общие стили шаблонов экранов */
+.tpl-screen { position: relative; width: 360px; max-width: 100%; min-height: 640px; display: flex; flex-direction: column; overflow: hidden; }
+.tpl-screen__top { position: sticky; top: 0; z-index: 2; flex: none; }
+.tpl-screen__body { flex: 1 1 auto; display: flex; flex-direction: column; }
+.tpl-screen__bottom { position: sticky; bottom: 0; z-index: 2; flex: none; }
+.tpl-photo { display: block; }
+.tpl-photo--ph { display: flex; align-items: center; justify-content: center; background: #e4e8ee; color: #b2b8c6; }
+.tpl-statusbar { height: 32px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; background: inherit; font: 400 14px/20px system-ui, sans-serif; }
+.tpl-statusbar__icons { display: flex; gap: 2px; align-items: center; }
+/* Витрина шаблонов */
+.tplsc { padding: 16px; }
+.tplsc__row { display: flex; gap: 24px; align-items: flex-start; overflow-x: auto; padding-bottom: 24px; }
+.tplsc__item { margin: 0; flex: none; }
+.tplsc__item figcaption { font: 500 13px/20px system-ui, sans-serif; color: #666; margin-bottom: 8px; }
+.tplsc__frame { width: 360px; height: 760px; overflow-y: auto; border-radius: 16px; box-shadow: 0 0 0 1px #e4e8ee; }
+.tplsc__frame--block { height: auto; max-height: 760px; background: #fff; }
+.tplsc__frame:has(.tpl-gal--h) { width: 812px; height: 360px; }
+.tplsc__frame:has(.tpl-ios:not(.tpl-ios--card)) { width: 375px; }

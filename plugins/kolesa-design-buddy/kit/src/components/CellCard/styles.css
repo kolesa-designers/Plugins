@@ -1,0 +1,14 @@
+.kds-cellcard { display: flex; align-items: center; gap: 8px; width: 100%; border: 0; border-radius: 12px; text-align: left; font: inherit; color: var(--colors-text-main); box-sizing: border-box; }
+.kds-cellcard--s { padding: 12px; min-height: 64px; }
+.kds-cellcard--m { padding: 16px; min-height: 72px; }
+.kds-cellcard--primary { background: var(--colors-back-layer1); }
+.kds-cellcard--secondary { background: var(--colors-back-layer2); }
+button.kds-cellcard { cursor: pointer; }
+button.kds-cellcard:hover { background: var(--colors-action-tertiary-hover); }
+button.kds-cellcard:active { background: var(--colors-action-tertiary-pressed); }
+.kds-cellcard__left { flex: none; width: 40px; height: 40px; border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.kds-cellcard__content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.kds-cellcard__top { display: flex; align-items: center; gap: 4px; }
+.kds-cellcard__title { flex: 1; min-width: 0; font: var(--label-600-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kds-cellcard__caption { flex: none; font: var(--body-400); color: var(--colors-text-secondary); }
+.kds-cellcard__subtitle { font: 400 12px/16px var(--font-family); color: var(--colors-text-secondary); }

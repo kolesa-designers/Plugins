@@ -1,0 +1,11 @@
+.kds-toggle {
+  width: 46px; height: 28px; padding: 2px; border: 0; border-radius: 16px; flex: none; cursor: pointer;
+  background: var(--colors-element-fill-dark); display: flex; align-items: center; transition: background .15s;
+}
+.kds-toggle--on { background: var(--colors-action-primary); }
+.kds-toggle--disabled { opacity: .5; cursor: default; }
+.kds-toggle__handle {
+  width: 24px; height: 24px; border-radius: 50%; background: var(--colors-element-fill-inverse);
+  transition: transform .15s;
+}
+.kds-toggle--on .kds-toggle__handle { transform: translateX(18px); }

@@ -1,0 +1,8 @@
+.kds-fab {
+  display: inline-flex; align-items: center; gap: var(--space-400); height: 48px; padding: 12px 16px; border: 0; border-radius: 40px;
+  background: var(--colors-action-brand); color: var(--colors-text-on-brand); font: var(--label-600-soft); cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .16); flex: none;
+}
+.kds-fab--icon { width: 48px; padding: 12px; }
+.kds-fab:hover { background: var(--colors-action-brand-hover); }
+.kds-fab:active { background: var(--colors-action-brand-pressed); }

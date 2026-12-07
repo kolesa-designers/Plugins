@@ -1,0 +1,19 @@
+.st-tip { position: relative; display: inline-flex; flex-direction: column; filter: drop-shadow(0 2px 5px rgba(28, 24, 25, 0.15)); }
+.st-tip__box { display: flex; gap: 12px; padding: 12px; border-radius: 12px; }
+.st-tip__content { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.st-tip__title { font: var(--st-type-body-1-semibold); }
+.st-tip__text { font: var(--st-type-body-2-lh22-regular); }
+.st-tip__close { flex: none; align-self: flex-start; padding: 0; border: 0; background: none; color: var(--st-fg-muted); cursor: pointer; }
+.st-tip--blue { color: var(--st-accent-default); } .st-tip--blue .st-tip__box { background: var(--st-accent-default); color: var(--st-accent-on-accent); }
+.st-tip--black { color: var(--st-bg-surface-inverse-3); } .st-tip--black .st-tip__box { background: var(--st-bg-surface-inverse-3); color: var(--st-fg-inverse-default); }
+.st-tip--white { color: var(--st-bg-surface-1); } .st-tip--white .st-tip__box { background: var(--st-bg-surface-1); color: var(--st-fg-default); }
+.st-tip--blue .st-tip__close, .st-tip--black .st-tip__close { color: var(--st-fg-inverse-soft); }
+.st-tip__arrow { flex: none; display: block; }
+/* хвостик снизу (по умолчанию) / сверху / сбоку */
+.st-tip--v-top { flex-direction: column-reverse; }
+.st-tip--h-left .st-tip__arrow { margin-left: 12px; }
+.st-tip--h-center .st-tip__arrow { align-self: center; }
+.st-tip--h-right .st-tip__arrow { align-self: flex-end; margin-right: 12px; }
+.st-tip--v-center { flex-direction: row; align-items: center; }
+.st-tip--v-center.st-tip--h-left { flex-direction: row-reverse; }
+.st-tip--v-center .st-tip__arrow { margin: 0; align-self: center; }

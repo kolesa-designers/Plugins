@@ -1,0 +1,1873 @@
+{
+"92869b7b7f": {
+"k": "92869b7b7f",
+"ok": 1,
+"v": {
+"State": [
+"Skeleton",
+"Что-то пошло не так",
+"Default"
+]
+},
+"b": [
+"Loan banner",
+"MTZ promo",
+"Price drop"
+],
+"w": 360,
+"h": 4331
+},
+"eb59f8eb62": {
+"k": "eb59f8eb62",
+"ok": 0,
+"e": "Error: Component set with key \"eb59f8eb6275c0fe3f67f7b9d01f5c3fb47cb72d\" not fou"
+},
+"da4728a9f6": {
+"k": "da4728a9f6",
+"ok": 0,
+"e": "Error: Component set with key \"da4728a9f62972bc4b1e9021c17654841e50f09b\" not fou"
+},
+"baa7f68cfc": {
+"k": "baa7f68cfc",
+"ok": 0,
+"e": "Error: Component set with key \"baa7f68cfc56144721e03b639bdc0adde6af725f\" not fou"
+},
+"f33b2c136f": {
+"k": "f33b2c136f",
+"ok": 0,
+"e": "Error: Component set with key \"f33b2c136f0d758a6dbc7ec81bf6ac922ea8c149\" not fou"
+},
+"2448e47e81": {
+"k": "2448e47e81",
+"ok": 0,
+"e": "Error: Component set with key \"2448e47e813173b261ec02316937d58f20b9484f\" not fou"
+},
+"6285014447": {
+"k": "6285014447",
+"ok": 0,
+"e": "Error: Component set with key \"62850144474ebe675e691463a35e519cd8e7c9fd\" not fou"
+},
+"81cfd099e5": {
+"k": "81cfd099e5",
+"ok": 0,
+"e": "Error: Component set with key \"81cfd099e5699c1907f3d994cfb5d298f7cbb7a3\" not fou"
+},
+"4fb237c23d": {
+"k": "4fb237c23d",
+"ok": 0,
+"e": "Error: Component set with key \"4fb237c23d350c6190ebff8986f842bf8b4dbd6f\" not fou"
+},
+"654068e885": {
+"k": "654068e885",
+"ok": 0,
+"e": "Error: Component with key \"654068e885b2173db1fc72f1eab09fcef636aabf\" not found"
+},
+"2e4b13315b": {
+"k": "2e4b13315b",
+"ok": 1,
+"v": {},
+"b": [],
+"w": 360,
+"h": 800
+},
+"71958dbee3": {
+"k": "71958dbee3",
+"ok": 0,
+"e": "Error: Component set with key \"71958dbee3b6567daf711ffb842e3ac3a60d26d0\" not fou"
+},
+"80d2807b71": {
+"k": "80d2807b71",
+"ok": 1,
+"v": {},
+"b": [],
+"w": 360,
+"h": 800
+},
+"1f88ed9716": {
+"k": "1f88ed9716",
+"ok": 0,
+"e": "Error: Component set with key \"1f88ed971654f59be8331b450feeea3cb437f789\" not fou"
+},
+"c27f994c7b": {
+"k": "c27f994c7b",
+"ok": 0,
+"e": "Error: Component set with key \"c27f994c7ba7b0351778ed698daf651760e6f587\" not fou"
+},
+"f312745abd": {
+"k": "f312745abd",
+"ok": 0,
+"e": "Error: Component with key \"f312745abd26de182a75ffe3c0a98633ff1adbf0\" not found"
+},
+"2258e01c87": {
+"k": "2258e01c87",
+"ok": 0,
+"e": "Error: Component with key \"2258e01c8714caa94ddddcbd7216be891f87861a\" not found"
+},
+"f2b3222fd0": {
+"k": "f2b3222fd0",
+"ok": 0,
+"e": "Error: Component with key \"f2b3222fd0b1a0c8579b311897fa8fe3a0490fee\" not found"
+},
+"0c788d9a38": {
+"k": "0c788d9a38",
+"ok": 0,
+"e": "Error: Component with key \"0c788d9a3881c54af5357c2a8d82a870758424dc\" not found"
+},
+"85dbf1729f": {
+"k": "85dbf1729f",
+"ok": 1,
+"v": {
+"Messages": [
+"есть сообщения",
+"Empty State",
+"Обмен",
+"Спам"
+]
+},
+"b": [],
+"w": 360,
+"h": 963
+},
+"39a12b151a": {
+"k": "39a12b151a",
+"ok": 1,
+"v": {},
+"b": [],
+"w": 360,
+"h": 1049
+},
+"56f0d55fed": {
+"k": "56f0d55fed",
+"ok": 1,
+"v": {},
+"b": [],
+"w": 360,
+"h": 800
+},
+"f29ab9cba2": {
+"k": "f29ab9cba2",
+"ok": 1,
+"v": {},
+"b": [],
+"w": 360,
+"h": 800
+},
+"64a607d0ab": {
+"k": "64a607d0ab",
+"ok": 0,
+"e": "Error: Component set with key \"64a607d0abc260bc14d65cec2046746f79d0638c\" not fou"
+},
+"0e3e4e68b8": {
+"k": "0e3e4e68b8",
+"ok": 0,
+"e": "Error: Component set with key \"0e3e4e68b8c7411b9d74a52a2e225e08d4a7f1c2\" not fou"
+},
+"ee6c78467d": {
+"k": "ee6c78467d",
+"ok": 0,
+"e": "Error: Component set with key \"ee6c78467d748cafda14cdfc6a8fefd27d55cb19\" not fou"
+},
+"143f9d9b8c": {
+"k": "143f9d9b8c",
+"ok": 0,
+"e": "Error: Component set with key \"143f9d9b8cd734b4a158fe8d5ce0db3a96026ec7\" not fou"
+},
+"5450924681": {
+"k": "5450924681",
+"ok": 0,
+"e": "Error: Component set with key \"545092468115c5cf0d57996321fd2f3613f3ae5e\" not fou"
+},
+"ab51c9b988": {
+"k": "ab51c9b988",
+"ok": 0,
+"e": "Error: Component set with key \"ab51c9b988886b2f9f1b77ff206fa62a737a68ea\" not fou"
+},
+"caf514dbce": {
+"k": "caf514dbce",
+"ok": 0,
+"e": "Error: Component set with key \"caf514dbce2b3f181339f84b1d6dff54ec43cc27\" not fou"
+},
+"11b0cb92c3": {
+"k": "11b0cb92c3",
+"ok": 0,
+"e": "Error: Component set with key \"11b0cb92c3baae6c808e94962eb7b28a48a301aa\" not fou"
+},
+"731dd80667": {
+"k": "731dd80667",
+"ok": 0,
+"e": "Error: Component set with key \"731dd80667fffe4375c88f6eab2a14bc639ee62e\" not fou"
+},
+"64381abc30": {
+"k": "64381abc30",
+"ok": 0,
+"e": "Error: Component set with key \"64381abc30d17d6d6c1c7c471441cd1f63a603cd\" not fou"
+},
+"3445dcea17": {
+"k": "3445dcea17",
+"ok": 0,
+"e": "Error: Component with key \"3445dcea17476149ada0f2d26a0e0a67e1d08d1d\" not found"
+},
+"ab15fcbbb4": {
+"k": "ab15fcbbb4",
+"ok": 0,
+"e": "Error: Component with key \"ab15fcbbb40b006dea5b820d92d934392887c283\" not found"
+},
+"89b8e19af5": {
+"k": "89b8e19af5",
+"ok": 0,
+"e": "Error: Component with key \"89b8e19af5636c1c4a418995ac4ba347231a1344\" not found"
+},
+"61bb2db8f3": {
+"k": "61bb2db8f3",
+"ok": 0,
+"e": "Error: Component with key \"61bb2db8f3285e74ca8247bc7312b1f633e77d9c\" not found"
+},
+"b976f6feae": {
+"k": "b976f6feae",
+"ok": 0,
+"e": "Error: Component set with key \"b976f6feae3c3ae444b83aeb91c6bdd0ade99a71\" not fou"
+},
+"511bd89252": {
+"k": "511bd89252",
+"ok": 0,
+"e": "Error: Component set with key \"511bd89252c3ee05af0a509e8298fa7ace61d761\" not fou"
+},
+"cbc49b05e6": {
+"k": "cbc49b05e6",
+"ok": 0,
+"e": "Error: Component set with key \"cbc49b05e61b503970a9234b27a32486360b5235\" not fou"
+},
+"138d446120": {
+"k": "138d446120",
+"ok": 0,
+"e": "Error: Component set with key \"138d446120da538e041a2d7c73e4eca6ab868143\" not fou"
+},
+"81f243a916": {
+"k": "81f243a916",
+"ok": 0,
+"e": "Error: Component set with key \"81f243a9165f6b5f0bfc2447bf1b7b3c5b74c0b5\" not fou"
+},
+"efd32ff896": {
+"k": "efd32ff896",
+"ok": 0,
+"e": "Error: Component set with key \"efd32ff896b7efec6e9102cb935b9902a4861051\" not fou"
+},
+"832a1f62c8": {
+"k": "832a1f62c8",
+"ok": 0,
+"e": "Error: Component set with key \"832a1f62c83baa04d788eb140ae6ba291389a1fa\" not fou"
+},
+"6d8b4e177d": {
+"k": "6d8b4e177d",
+"ok": 0,
+"e": "Error: Component set with key \"6d8b4e177d74f4ddc9ce47189570c30dc1ee700d\" not fou"
+},
+"ac1f63b8e5": {
+"k": "ac1f63b8e5",
+"ok": 0,
+"e": "Error: Component set with key \"ac1f63b8e53a5cecc3dbe99a98d772ce57937828\" not fou"
+},
+"9913d82e0d": {
+"k": "9913d82e0d",
+"ok": 0,
+"e": "Error: Component set with key \"9913d82e0d418e6a82aa597123d887aef3edfacd\" not fou"
+},
+"d0b4eb9010": {
+"k": "d0b4eb9010",
+"ok": 0,
+"e": "Error: Component set with key \"d0b4eb9010be17cb0146357935ddc1b29e21f758\" not fou"
+},
+"d239c75840": {
+"k": "d239c75840",
+"ok": 0,
+"e": "Error: Component set with key \"d239c758406b2ac29d677192fb88b356fdc84540\" not fou"
+},
+"01adfca2f6": {
+"k": "01adfca2f6",
+"ok": 0,
+"e": "Error: Component set with key \"01adfca2f6f720e2a6f7250cdcd15e9fbac0e5b1\" not fou"
+},
+"aff3512d51": {
+"k": "aff3512d51",
+"ok": 1,
+"v": {
+"State": [
+"Autocredit",
+"Resale",
+"Resale accent"
+]
+},
+"b": [
+"Subtitle",
+"Button",
+"Icon left",
+"Icon right"
+],
+"w": 360,
+"h": 346
+},
+"17050406e3": {
+"k": "17050406e3",
+"ok": 1,
+"v": {
+"State": [
+"Blue",
+"Gray",
+"Transparent"
+]
+},
+"b": [],
+"w": 160,
+"h": 264
+},
+"0011997592": {
+"k": "0011997592",
+"ok": 1,
+"v": {},
+"b": [
+"Backdrop call"
+],
+"w": 360,
+"h": 3587
+},
+"384de4ffbb": {
+"k": "384de4ffbb",
+"ok": 1,
+"v": {},
+"b": [],
+"w": 360,
+"h": 1412
+},
+"ead77eb376": {
+"k": "ead77eb376",
+"ok": 1,
+"v": {},
+"b": [],
+"w": 360,
+"h": 1648
+},
+"40e3b8a51c": {
+"k": "40e3b8a51c",
+"ok": 1,
+"v": {},
+"b": [],
+"w": 360,
+"h": 1604
+},
+"f877005305": {
+"k": "f877005305",
+"ok": 1,
+"v": {},
+"b": [],
+"w": 360,
+"h": 1308
+},
+"c0df343ad9": {
+"k": "c0df343ad9",
+"ok": 1,
+"v": {},
+"b": [
+"Backdrop call"
+],
+"w": 360,
+"h": 4713
+},
+"c383cbb4c7": {
+"k": "c383cbb4c7",
+"ok": 1,
+"v": {},
+"b": [
+"Автокредит доступен"
+],
+"w": 360,
+"h": 1429
+},
+"3e9a40c1ca": {
+"k": "3e9a40c1ca",
+"ok": 1,
+"v": {},
+"b": [
+"Автокредит доступен"
+],
+"w": 360,
+"h": 3073
+},
+"165169a7eb": {
+"k": "165169a7eb",
+"ok": 1,
+"v": {},
+"b": [],
+"w": 360,
+"h": 2680
+},
+"cf6dafe3c2": {
+"k": "cf6dafe3c2",
+"ok": 0,
+"e": "Error: Component set with key \"cf6dafe3c2dea9873a672635f4adff7515b905c9\" not fou"
+},
+"81fcceafb0": {
+"k": "81fcceafb0",
+"ok": 0,
+"e": "Error: Component set with key \"81fcceafb02c3a89edf07eb180bc7d28acd1fbe7\" not fou"
+},
+"1bd44a3582": {
+"k": "1bd44a3582",
+"ok": 0,
+"e": "Error: Component set with key \"1bd44a3582a08cb21ad6230a76f4a9a0269c6318\" not fou"
+},
+"385b821226": {
+"k": "385b821226",
+"ok": 0,
+"e": "Error: Component set with key \"385b821226df05ff69fa1c1efc7d5a45001c692a\" not fou"
+},
+"af781e682c": {
+"k": "af781e682c",
+"ok": 0,
+"e": "Error: Component set with key \"af781e682cd412c07cc6e61daad9e4f4b88f9c9a\" not fou"
+},
+"a9cbf7862e": {
+"k": "a9cbf7862e",
+"ok": 0,
+"e": "Error: Component set with key \"a9cbf7862e103defd8ee36d4920a461a1afb1897\" not fou"
+},
+"89fe41398d": {
+"k": "89fe41398d",
+"ok": 0,
+"e": "Error: Component set with key \"89fe41398d43034dc96b9ce7c56db33bc0d0b54a\" not fou"
+},
+"b80c7e2b72": {
+"k": "b80c7e2b72",
+"ok": 0,
+"e": "Error: Component set with key \"b80c7e2b72b2c9205910f3e45a0555a4abb2b086\" not fou"
+},
+"de23e138f5": {
+"k": "de23e138f5",
+"ok": 0,
+"e": "Error: Component set with key \"de23e138f5630e25b24448cec21ad95809c435ed\" not fou"
+},
+"e7592896a4": {
+"k": "e7592896a4",
+"ok": 0,
+"e": "Error: Component set with key \"e7592896a459e157a5d86a868672b8f7a27baa20\" not fou"
+},
+"97b79f02dc": {
+"k": "97b79f02dc",
+"ok": 0,
+"e": "Error: Component set with key \"97b79f02dccc2dc6111f7f7c74777971ad6d387f\" not fou"
+},
+"89dedff4df": {
+"k": "89dedff4df",
+"ok": 0,
+"e": "Error: Component set with key \"89dedff4dfbd83a0a0b2bc2468cb6c9e886daddb\" not fou"
+},
+"f899c2347b": {
+"k": "f899c2347b",
+"ok": 0,
+"e": "Error: Component set with key \"f899c2347ba707bd776d03796514c244ed3669e9\" not fou"
+},
+"749c690332": {
+"k": "749c690332",
+"ok": 0,
+"e": "Error: Component set with key \"749c690332009472610f0d0b6fbdc8e8a540ccee\" not fou"
+},
+"f8af6c644f": {
+"k": "f8af6c644f",
+"ok": 0,
+"e": "Error: Component set with key \"f8af6c644f37b4382edb72fac25769eb113bf72c\" not fou"
+},
+"22f85996c7": {
+"k": "22f85996c7",
+"ok": 0,
+"e": "Error: Component set with key \"22f85996c7ea8e1b9f6a2be95fc3cf29276dc0ad\" not fou"
+},
+"7a1971cf13": {
+"k": "7a1971cf13",
+"ok": 0,
+"e": "Error: Component set with key \"7a1971cf137fe73a6ebe8613abb8c1b41796a139\" not fou"
+},
+"868858cab5": {
+"k": "868858cab5",
+"ok": 0,
+"e": "Error: Component set with key \"868858cab57764089ed6997fd4278a950b4ae3de\" not fou"
+},
+"73967afe57": {
+"k": "73967afe57",
+"ok": 0,
+"e": "Error: Component set with key \"73967afe57239099ac7548255a5854a641155f03\" not fou"
+},
+"767b46cb8e": {
+"k": "767b46cb8e",
+"ok": 0,
+"e": "Error: Component set with key \"767b46cb8e0d14a5548a1c635662ec5a28dc8ab4\" not fou"
+},
+"a63c01f019": {
+"k": "a63c01f019",
+"ok": 0,
+"e": "Error: Component set with key \"a63c01f01942420090f137c31b1af142596990cd\" not fou"
+},
+"30f7f99188": {
+"k": "30f7f99188",
+"ok": 0,
+"e": "Error: Component set with key \"30f7f991882704c3d3a7d7877d551bc765fc3139\" not fou"
+},
+"a8b26b2e1e": {
+"k": "a8b26b2e1e",
+"ok": 0,
+"e": "Error: Component set with key \"a8b26b2e1e3ff870202ad807cc339cb6cea37481\" not fou"
+},
+"65898e4cee": {
+"k": "65898e4cee",
+"ok": 0,
+"e": "Error: Component set with key \"65898e4cee34dea4043411f4665fce74f6f7b570\" not fou"
+},
+"86a0bcf41e": {
+"k": "86a0bcf41e",
+"ok": 0,
+"e": "Error: Component set with key \"86a0bcf41e1b923d974d539daba99fca53769894\" not fou"
+},
+"b8698c40c7": {
+"k": "b8698c40c7",
+"ok": 0,
+"e": "Error: Component set with key \"b8698c40c74aae956c32f416f257175c633a1d26\" not fou"
+},
+"83a9538b1d": {
+"k": "83a9538b1d",
+"ok": 1,
+"v": {
+"В залоге": [
+"No",
+"Yes"
+]
+},
+"b": [],
+"w": 328,
+"h": 104
+},
+"7a0e71fefb": {
+"k": "7a0e71fefb",
+"ok": 0,
+"e": "Error: Component set with key \"7a0e71fefb1bd4fa5f840fec7a1ced8b41b44c82\" not fou"
+},
+"e90c744944": {
+"k": "e90c744944",
+"ok": 0,
+"e": "Error: Component set with key \"e90c7449445d97165a8e2e8cea309247749d86c4\" not fou"
+},
+"7647c4e026": {
+"k": "7647c4e026",
+"ok": 0,
+"e": "Error: Component set with key \"7647c4e0267cb0bd1f4b66d78aaaa67d3f283c23\" not fou"
+},
+"698dc5dedf": {
+"k": "698dc5dedf",
+"ok": 1,
+"v": {
+"Image + Subtitle": [
+"No",
+"Yes"
+]
+},
+"b": [],
+"w": 360,
+"h": 301
+},
+"d46f2cff45": {
+"k": "d46f2cff45",
+"ok": 0,
+"e": "Error: Component set with key \"d46f2cff451feb24e93e15531d611701a1cda20a\" not fou"
+},
+"9b6b45d883": {
+"k": "9b6b45d883",
+"ok": 0,
+"e": "Error: Component set with key \"9b6b45d8830bb4e3d7b813462190275f106f9865\" not fou"
+},
+"372d8a3dca": {
+"k": "372d8a3dca",
+"ok": 0,
+"e": "Error: Component set with key \"372d8a3dca3f2fa5418930119ca8afa539c66aac\" not fou"
+},
+"1a9f912a12": {
+"k": "1a9f912a12",
+"ok": 0,
+"e": "Error: Component with key \"1a9f912a12c852fd13cdfd7ed5db13656824ef91\" not found"
+},
+"3fb8eac7b5": {
+"k": "3fb8eac7b5",
+"ok": 0,
+"e": "Error: Component with key \"3fb8eac7b5145fbbd8be4f60e9b84de2da9ffb99\" not found"
+},
+"86c7e95330": {
+"k": "86c7e95330",
+"ok": 0,
+"e": "Error: Component with key \"86c7e95330b8b7d048537b554d18233ae0e3edfa\" not found"
+},
+"4c70cf8b51": {
+"k": "4c70cf8b51",
+"ok": 0,
+"e": "Error: Component with key \"4c70cf8b51d462f147ce87b117a48c8628b64a42\" not found"
+},
+"e9c61fd5f4": {
+"k": "e9c61fd5f4",
+"ok": 0,
+"e": "Error: Component with key \"e9c61fd5f49e1b2813f865acddec2e2498e2ea43\" not found"
+},
+"34977fa383": {
+"k": "34977fa383",
+"ok": 0,
+"e": "Error: Component with key \"34977fa3838a9fc834a053fa3543f962c00bec6d\" not found"
+},
+"a77ca1b9a5": {
+"k": "a77ca1b9a5",
+"ok": 0,
+"e": "Error: Component with key \"a77ca1b9a54d8b5fe27dd16004802f839ff9224f\" not found"
+},
+"a8c807c6c2": {
+"k": "a8c807c6c2",
+"ok": 0,
+"e": "Error: Component with key \"a8c807c6c2be05c8e955d38a6e05e8ce3bf149d0\" not found"
+},
+"906b2072ce": {
+"k": "906b2072ce",
+"ok": 1,
+"v": {},
+"b": [],
+"w": 360,
+"h": 491
+},
+"c1904b99f2": {
+"k": "c1904b99f2",
+"ok": 1,
+"v": {
+"Состояние": [
+"Вертикальная",
+"Горизонтальная"
+]
+},
+"b": [
+"Скрыть интерфейс",
+"Backdrop"
+],
+"w": 360,
+"h": 800
+},
+"1df04e0206": {
+"k": "1df04e0206",
+"ok": 1,
+"v": {
+"Состояние": [
+"Позвонить",
+"Написать и позвонить",
+"Рассчитать кредит"
+]
+},
+"b": [],
+"w": 328,
+"h": 44
+},
+"97aa4f566e": {
+"k": "97aa4f566e",
+"ok": 1,
+"v": {
+"Состояние": [
+"Обратный звонок",
+"Калькулятор",
+"Часный продавец"
+]
+},
+"b": [
+"З/П проект в Kaspi.kz"
+],
+"w": 360,
+"h": 330
+},
+"08cf25f4b1": {
+"k": "08cf25f4b1",
+"ok": 1,
+"v": {
+"Вариант": [
+"Калькулятор",
+"Контакты",
+"Обратный звонок"
+]
+},
+"b": [],
+"w": 360,
+"h": 800
+},
+"c44d381a14": {
+"k": "c44d381a14",
+"ok": 1,
+"v": {},
+"b": [],
+"w": 360,
+"h": 84
+},
+"59dbf9248c": {
+"k": "59dbf9248c",
+"ok": 1,
+"v": {},
+"b": [
+"Кнопки",
+"Платёж в месяц",
+"Цена",
+"Год выпуска"
+],
+"w": 360,
+"h": 134
+},
+"17e9fdd857": {
+"k": "17e9fdd857",
+"ok": 1,
+"v": {
+"Property 1": [
+"легковые",
+"Авто от колеса",
+"мотоциклы"
+]
+},
+"b": [],
+"w": 360,
+"h": 1282
+},
+"11293fdf08": {
+"k": "11293fdf08",
+"ok": 0,
+"e": "Error: Component set with key \"11293fdf081a5560e6140cde225a316c04474c84\" not fou"
+},
+"eddd223b44": {
+"k": "eddd223b44",
+"ok": 0,
+"e": "Error: Component set with key \"eddd223b446465cb299bb503eb674ed47309f3bc\" not fou"
+},
+"78beb43ae1": {
+"k": "78beb43ae1",
+"ok": 0,
+"e": "Error: Component set with key \"78beb43ae11716c310f6b5d568c92666ae08f787\" not fou"
+},
+"bcdf74fc61": {
+"k": "bcdf74fc61",
+"ok": 0,
+"e": "Error: Component set with key \"bcdf74fc61c143c5ca0cd43ad300c9cdda0ce19d\" not fou"
+},
+"9aa5fe02d9": {
+"k": "9aa5fe02d9",
+"ok": 0,
+"e": "Error: Component set with key \"9aa5fe02d9d812f5996aa833990d1d3b70914f11\" not fou"
+},
+"875204128a": {
+"k": "875204128a",
+"ok": 0,
+"e": "Error: Component set with key \"875204128ae271ab92d7133e4636f992a325edb2\" not fou"
+},
+"091e71d693": {
+"k": "091e71d693",
+"ok": 0,
+"e": "Error: Component set with key \"091e71d693205b78c5b233cf0bfc448fe3d14c45\" not fou"
+},
+"b6e0072714": {
+"k": "b6e0072714",
+"ok": 0,
+"e": "Error: Component set with key \"b6e0072714d8efb339f098b866e27da0e45fd9ee\" not fou"
+},
+"5670399b54": {
+"k": "5670399b54",
+"ok": 0,
+"e": "Error: Component with key \"5670399b5483457d8e912901aa5ba15e53e68328\" not found"
+},
+"4d9560455e": {
+"k": "4d9560455e",
+"ok": 0,
+"e": "Error: Component with key \"4d9560455e88dbe237f73301c7b07ae1b049bd60\" not found"
+},
+"b8c957a44e": {
+"k": "b8c957a44e",
+"ok": 0,
+"e": "Error: Component with key \"b8c957a44eaebbb9aebcadeaa7124cfb0289db3b\" not found"
+},
+"a3cd49fa46": {
+"k": "a3cd49fa46",
+"ok": 0,
+"e": "Error: Component with key \"a3cd49fa46a83b3854357aa31ea6aabc3545816e\" not found"
+},
+"dbf54dd362": {
+"k": "dbf54dd362",
+"ok": 0,
+"e": "Error: Component with key \"dbf54dd362cf503f222509a81f5aa281216d1f7a\" not found"
+},
+"1445cb394f": {
+"k": "1445cb394f",
+"ok": 0,
+"e": "Error: Component with key \"1445cb394fc3db18a83e39327af403d827027dda\" not found"
+},
+"1f06676736": {
+"k": "1f06676736",
+"ok": 0,
+"e": "Error: Component with key \"1f06676736c914beb2285213205a614de179071c\" not found"
+},
+"4d07d3d637": {
+"k": "4d07d3d637",
+"ok": 0,
+"e": "Error: Component with key \"4d07d3d637a415ca19eeb448654f58c332f7df4a\" not found"
+},
+"54372bd6cc": {
+"k": "54372bd6cc",
+"ok": 0,
+"e": "Error: Component with key \"54372bd6cc7908326abd1ca64bd72b106a5ee0e9\" not found"
+},
+"832bf6e59f": {
+"k": "832bf6e59f",
+"ok": 1,
+"v": {
+"Chapter": [
+"Объявления",
+"Поиски",
+"Продавцы",
+"Новости"
+],
+"Empty": [
+"False",
+"True"
+]
+},
+"b": [],
+"w": 360,
+"h": 700
+},
+"08623f4c14": {
+"k": "08623f4c14",
+"ok": 0,
+"e": "Error: Component set with key \"08623f4c148bdba6ec9f937e175e3cb4c7bc75bc\" not fou"
+},
+"ee581e66c3": {
+"k": "ee581e66c3",
+"ok": 0,
+"e": "Error: Component set with key \"ee581e66c381b4c0f24c7aa0ae2346bf0dc12c11\" not fou"
+},
+"92d82543cd": {
+"k": "92d82543cd",
+"ok": 0,
+"e": "Error: Component set with key \"92d82543cd8ae9b7b6431f1ba0ce3dda79a8a7be\" not fou"
+},
+"dc143d4482": {
+"k": "dc143d4482",
+"ok": 0,
+"e": "Error: Component set with key \"dc143d4482fea8911f0c069206eeb688bba026c6\" not fou"
+},
+"e141cb59e1": {
+"k": "e141cb59e1",
+"ok": 0,
+"e": "Error: Component set with key \"e141cb59e1ac8af49c4b2dfc934289bcb4de531f\" not fou"
+},
+"d1843b6223": {
+"k": "d1843b6223",
+"ok": 0,
+"e": "Error: Component with key \"d1843b6223b73cbd69b4b62e0d2c0138164f0f3d\" not found"
+},
+"54f40eb85a": {
+"k": "54f40eb85a",
+"ok": 0,
+"e": "Error: Component with key \"54f40eb85a95c07288dcef8dbe75e36bd0137fb9\" not found"
+},
+"da749b4ecc": {
+"k": "da749b4ecc",
+"ok": 1,
+"v": {
+"Category": [
+"Ремонт и услуги",
+"Машины",
+"Запчасти",
+"Коммерческие"
+]
+},
+"b": [],
+"w": 360,
+"h": 800
+},
+"7005acda7a": {
+"k": "7005acda7a",
+"ok": 1,
+"v": {
+"Chapter": [
+"В архиве",
+"На сайте",
+"У модератора",
+"В неоплаченных",
+"Черновик",
+"Удалённые"
+]
+},
+"b": [],
+"w": 375,
+"h": 1046
+},
+"e24a4618e1": {
+"k": "e24a4618e1",
+"ok": 1,
+"v": {
+"Тип": [
+"Частник",
+"Продавец",
+"Дилер"
+]
+},
+"b": [
+"Resale promo banner"
+],
+"w": 360,
+"h": 2273
+},
+"6d9e436db5": {
+"k": "6d9e436db5",
+"ok": 1,
+"v": {},
+"b": [
+"Show Resale Реактивационный баннер"
+],
+"w": 375,
+"h": 1089
+},
+"a1f868ff4c": {
+"k": "a1f868ff4c",
+"ok": 0
+},
+"4585d2d1f7": {
+"k": "4585d2d1f7",
+"ok": 0
+},
+"41a3cf3e5f": {
+"k": "41a3cf3e5f",
+"ok": 0
+},
+"2b81bd6b9d": {
+"k": "2b81bd6b9d",
+"ok": 0
+},
+"ede1840ed0": {
+"k": "ede1840ed0",
+"ok": 0
+},
+"f6edf81096": {
+"k": "f6edf81096",
+"ok": 0
+},
+"5a1dbb5099": {
+"k": "5a1dbb5099",
+"ok": 0
+},
+"cd369e1d09": {
+"k": "cd369e1d09",
+"ok": 0
+},
+"f0f5f75a2c": {
+"k": "f0f5f75a2c",
+"ok": 0
+},
+"11d51a4f74": {
+"k": "11d51a4f74",
+"ok": 0
+},
+"ca10fb8875": {
+"k": "ca10fb8875",
+"ok": 1,
+"v": {
+"Property 1": [
+"1",
+"2",
+"3",
+"4",
+"6",
+"7",
+"5"
+]
+},
+"b": [],
+"w": 44,
+"h": 44
+},
+"1324c9faad": {
+"k": "1324c9faad",
+"ok": 0
+},
+"2fbfc304fb": {
+"k": "2fbfc304fb",
+"ok": 0
+},
+"1315d75923": {
+"k": "1315d75923",
+"ok": 0
+},
+"1fb74eae29": {
+"k": "1fb74eae29",
+"ok": 0
+},
+"5b85e3721a": {
+"k": "5b85e3721a",
+"ok": 0
+},
+"025ce03110": {
+"k": "025ce03110",
+"ok": 0
+},
+"f432cbbbd7": {
+"k": "f432cbbbd7",
+"ok": 0
+},
+"f6b6256007": {
+"k": "f6b6256007",
+"ok": 0
+},
+"7fd1e3e7dd": {
+"k": "7fd1e3e7dd",
+"ok": 0
+},
+"fd85f35faa": {
+"k": "fd85f35faa",
+"ok": 1,
+"v": {
+"step": [
+"Add",
+"Done"
+]
+},
+"b": [],
+"w": 328,
+"h": 68
+},
+"5cb8327e48": {
+"k": "5cb8327e48",
+"ok": 0
+},
+"bf18403e5e": {
+"k": "bf18403e5e",
+"ok": 0
+},
+"d283cad512": {
+"k": "d283cad512",
+"ok": 0
+},
+"499c983db4": {
+"k": "499c983db4",
+"ok": 0
+},
+"e4b125e3f9": {
+"k": "e4b125e3f9",
+"ok": 0
+},
+"d409336e29": {
+"k": "d409336e29",
+"ok": 0
+},
+"d0b9c5f169": {
+"k": "d0b9c5f169",
+"ok": 0
+},
+"13ce0911e5": {
+"k": "13ce0911e5",
+"ok": 0
+},
+"a46e42884e": {
+"k": "a46e42884e",
+"ok": 0
+},
+"03745f9f57": {
+"k": "03745f9f57",
+"ok": 1,
+"v": {
+"Type": [
+"Base",
+"Gold",
+"Premium",
+"VIP",
+"Column card"
+],
+"Subtype": [
+"Default",
+"Default invers",
+"With backing",
+"—"
+],
+"Skeleton": [
+"No",
+"Yes"
+]
+},
+"b": [
+"Price change",
+"Monthly payment",
+"City",
+"Buttons",
+"Labels"
+],
+"w": 360,
+"h": 539
+},
+"2316c04902": {
+"k": "2316c04902",
+"ok": 0
+},
+"0ffb7af43d": {
+"k": "0ffb7af43d",
+"ok": 0
+},
+"23cd0ecd87": {
+"k": "23cd0ecd87",
+"ok": 0
+},
+"6c974b394f": {
+"k": "6c974b394f",
+"ok": 0
+},
+"0f6363ed92": {
+"k": "0f6363ed92",
+"ok": 0
+},
+"d83b579694": {
+"k": "d83b579694",
+"ok": 0
+},
+"9f6801256d": {
+"k": "9f6801256d",
+"ok": 0
+},
+"77a25f72bb": {
+"k": "77a25f72bb",
+"ok": 0
+},
+"c65929cc8d": {
+"k": "c65929cc8d",
+"ok": 0
+},
+"d011793636": {
+"k": "d011793636",
+"ok": 0
+},
+"94b7a60ecf": {
+"k": "94b7a60ecf",
+"ok": 1,
+"v": {
+"Property 1": [
+"Авторизация",
+"Ввод телефона",
+"Активный пароль",
+"Ввод пароля",
+"Забыл пароль"
+]
+},
+"b": [],
+"w": 360,
+"h": 812
+},
+"5acae0847d": {
+"k": "5acae0847d",
+"ok": 1,
+"v": {
+"Property 1": [
+"Пустой",
+"Ошибки",
+"Надежность низкая",
+"Надежность высокая"
+]
+},
+"b": [],
+"w": 360,
+"h": 280
+},
+"85e53c0cad": {
+"k": "85e53c0cad",
+"ok": 1,
+"v": {
+"Property 1": [
+"Пусто",
+"Ввод",
+"Отправить повторно",
+"Ввод нового пароля"
+]
+},
+"b": [],
+"w": 360,
+"h": 238
+},
+"c8fb5e5e45": {
+"k": "c8fb5e5e45",
+"ok": 1,
+"v": {
+"Property 1": [
+"Пустой",
+"Активный",
+"Ввод",
+"Variant4",
+"Variant5"
+]
+},
+"b": [],
+"w": 360,
+"h": 96
+},
+"6ffb3c97f2": {
+"k": "6ffb3c97f2",
+"ok": 1,
+"v": {
+"error": [
+"no",
+"yes"
+]
+},
+"b": [],
+"w": 360,
+"h": 194
+},
+"20b67c50ac": {
+"k": "20b67c50ac",
+"ok": 1,
+"v": {
+"Error": [
+"no",
+"yes"
+]
+},
+"b": [],
+"w": 360,
+"h": 194
+},
+"9baae891a2": {
+"k": "9baae891a2",
+"ok": 1,
+"v": {
+"Error": [
+"no",
+"yes"
+]
+},
+"b": [],
+"w": 360,
+"h": 194
+},
+"748e059499": {
+"k": "748e059499",
+"ok": 1,
+"v": {},
+"b": [],
+"w": 360,
+"h": 992
+},
+"3605074f0c": {
+"k": "3605074f0c",
+"ok": 1,
+"v": {},
+"b": [],
+"w": 360,
+"h": 853
+},
+"3cded36c5c": {
+"k": "3cded36c5c",
+"ok": 1,
+"v": {
+"Тип": [
+"Дилер",
+"Продавец"
+]
+},
+"b": [],
+"w": 360,
+"h": 800
+},
+"5173470847": {
+"k": "5173470847",
+"ok": 1,
+"v": {
+"Selected": [
+"Basic",
+"Gold",
+"Premium"
+]
+},
+"b": [],
+"w": 360,
+"h": 856
+},
+"9265e612f8": {
+"k": "9265e612f8",
+"ok": 1,
+"v": {},
+"b": [
+"3 in 1",
+"ТОПы"
+],
+"w": 360,
+"h": 810
+},
+"ad664a11aa": {
+"k": "ad664a11aa",
+"ok": 1,
+"v": {},
+"b": [],
+"w": 360,
+"h": 800
+},
+"2aee0b6cb2": {
+"k": "2aee0b6cb2",
+"ok": 1,
+"v": {},
+"b": [],
+"w": 360,
+"h": 800
+},
+"7bef9b7b5a": {
+"k": "7bef9b7b5a",
+"ok": 0
+},
+"f36f5b0060": {
+"k": "f36f5b0060",
+"ok": 0
+},
+"81e8dd21a4": {
+"k": "81e8dd21a4",
+"ok": 0
+},
+"1117f71883": {
+"k": "1117f71883",
+"ok": 0
+},
+"1e83d19feb": {
+"k": "1e83d19feb",
+"ok": 0
+},
+"59bb34d2b6": {
+"k": "59bb34d2b6",
+"ok": 0
+},
+"20c3f0532c": {
+"k": "20c3f0532c",
+"ok": 0
+},
+"31f765c9ae": {
+"k": "31f765c9ae",
+"ok": 0
+},
+"903a63100a": {
+"k": "903a63100a",
+"ok": 0
+},
+"4aad2ca6b5": {
+"k": "4aad2ca6b5",
+"ok": 0
+},
+"e1f66d1a57": {
+"k": "e1f66d1a57",
+"ok": 0
+},
+"caa86021e8": {
+"k": "caa86021e8",
+"ok": 0
+},
+"95c721b46e": {
+"k": "95c721b46e",
+"ok": 0
+},
+"61445a200d": {
+"k": "61445a200d",
+"ok": 0
+},
+"af36933a32": {
+"k": "af36933a32",
+"ok": 0
+},
+"ea1739d694": {
+"k": "ea1739d694",
+"ok": 0
+},
+"05ce8f825f": {
+"k": "05ce8f825f",
+"ok": 1,
+"v": {
+"Тип": [
+"ТОП",
+"ТОП + карточка",
+"VIP",
+"Горячие",
+"3 в 1",
+"Сверхлимит",
+"Сверхлимит _ 2",
+"Сверхлимит _ неоплачено",
+"Продление",
+"Продление профи",
+"Plus",
+"Турбо х10",
+"Быстро х5",
+"VIP _ old",
+"Горячие _ old",
+"Восстановление",
+"Подача профи",
+"Подача дилер",
+"Восстановление профи",
+"История авто"
+],
+"Способы оплаты": [
+"No",
+"Yes"
+],
+"Успех": [
+"No",
+"Yes"
+]
+},
+"b": [],
+"w": 360,
+"h": 493
+},
+"7ce073d5ca": {
+"k": "7ce073d5ca",
+"ok": 1,
+"v": {
+"Property 1": [
+"Default"
+]
+},
+"b": [],
+"w": 360,
+"h": 432
+},
+"ce4debc8bf": {
+"k": "ce4debc8bf",
+"ok": 0
+},
+"010f49f5a2": {
+"k": "010f49f5a2",
+"ok": 0
+},
+"1ddf375387": {
+"k": "1ddf375387",
+"ok": 0
+},
+"d0b3fc43dc": {
+"k": "d0b3fc43dc",
+"ok": 0
+},
+"f97afbb257": {
+"k": "f97afbb257",
+"ok": 0
+},
+"457bbab909": {
+"k": "457bbab909",
+"ok": 0
+},
+"160293314e": {
+"k": "160293314e",
+"ok": 0
+},
+"804ca1ca19": {
+"k": "804ca1ca19",
+"ok": 0
+},
+"7977b8d8fd": {
+"k": "7977b8d8fd",
+"ok": 0
+},
+"e22ca17a72": {
+"k": "e22ca17a72",
+"ok": 0
+},
+"d3734502de": {
+"k": "d3734502de",
+"ok": 0
+},
+"aca0fd0f3b": {
+"k": "aca0fd0f3b",
+"ok": 1,
+"v": {},
+"b": [],
+"w": 360,
+"h": 415
+},
+"05883c0101": {
+"k": "05883c0101",
+"ok": 1,
+"v": {
+"Property 1": [
+"Default"
+]
+},
+"b": [],
+"w": 328,
+"h": 147
+},
+"8c9ec15edf": {
+"k": "8c9ec15edf",
+"ok": 0
+},
+"0ceb711fc4": {
+"k": "0ceb711fc4",
+"ok": 1,
+"v": {},
+"b": [],
+"w": 360,
+"h": 800
+},
+"ede2b4bbe9": {
+"k": "ede2b4bbe9",
+"ok": 0
+},
+"b40a4648e2": {
+"k": "b40a4648e2",
+"ok": 0
+},
+"80cbe77c63": {
+"k": "80cbe77c63",
+"ok": 0
+},
+"19a8feca0b": {
+"k": "19a8feca0b",
+"ok": 0
+},
+"5d96f46010": {
+"k": "5d96f46010",
+"ok": 1,
+"v": {},
+"b": [
+"Кнопки"
+],
+"w": 360,
+"h": 800
+},
+"66829e1ed7": {
+"k": "66829e1ed7",
+"ok": 0
+},
+"60c51fee5e": {
+"k": "60c51fee5e",
+"ok": 0
+},
+"d8c98ce182": {
+"k": "d8c98ce182",
+"ok": 1,
+"v": {},
+"b": [
+"Bottom app bar"
+],
+"w": 360,
+"h": 812
+},
+"3778df6180": {
+"k": "3778df6180",
+"ok": 0
+},
+"17d4b63d59": {
+"k": "17d4b63d59",
+"ok": 1,
+"v": {},
+"b": [
+"Plus active",
+"Button"
+],
+"w": 360,
+"h": 988
+},
+"4a8b3e35c6": {
+"k": "4a8b3e35c6",
+"ok": 1,
+"v": {},
+"b": [
+"Button"
+],
+"w": 360,
+"h": 496
+},
+"24a6027626": {
+"k": "24a6027626",
+"ok": 0
+},
+"9eb768d599": {
+"k": "9eb768d599",
+"ok": 0
+},
+"7daba01f6e": {
+"k": "7daba01f6e",
+"ok": 0
+},
+"678dc1b202": {
+"k": "678dc1b202",
+"ok": 0
+},
+"e17bfd6b47": {
+"k": "e17bfd6b47",
+"ok": 0
+},
+"62a0dd4e99": {
+"k": "62a0dd4e99",
+"ok": 0
+},
+"009e319682": {
+"k": "009e319682",
+"ok": 0
+},
+"84d3e7c616": {
+"k": "84d3e7c616",
+"ok": 1,
+"v": {
+"Выравнивание": [
+"Центр",
+"Слева"
+],
+"Изображение": [
+"Yes",
+"No"
+],
+"Тип изображения": [
+"Сверху",
+"Снизу",
+"—",
+"Сверху full"
+]
+},
+"b": [
+"Carousel",
+"Close icon"
+],
+"w": 360,
+"h": 113
+},
+"b9a112ccf9": {
+"k": "b9a112ccf9",
+"ok": 1,
+"v": {
+"Selected": [
+"1",
+"2",
+"3",
+"4",
+"5",
+"6",
+"7"
+]
+},
+"b": [],
+"w": 104,
+"h": 16
+},
+"23a121ee1c": {
+"k": "23a121ee1c",
+"ok": 1,
+"v": {
+"State": [
+"Current",
+"Default"
+]
+},
+"b": [],
+"w": 8,
+"h": 8
+},
+"13a5bd5b3b": {
+"k": "13a5bd5b3b",
+"ok": 1,
+"v": {},
+"b": [],
+"w": 360,
+"h": 100
+},
+"98b3f07d74": {
+"k": "98b3f07d74",
+"ok": 1,
+"v": {},
+"b": [],
+"w": 360,
+"h": 160
+},
+"d7c1ebb1e9": {
+"k": "d7c1ebb1e9",
+"ok": 1,
+"v": {},
+"b": [],
+"w": 360,
+"h": 194
+},
+"1cb08e1b42": {
+"k": "1cb08e1b42",
+"ok": 1,
+"v": {},
+"b": [],
+"w": 360,
+"h": 378
+},
+"7a2a48cf1d": {
+"k": "7a2a48cf1d",
+"ok": 1,
+"v": {},
+"b": [],
+"w": 360,
+"h": 249
+},
+"c430b50af0": {
+"k": "c430b50af0",
+"ok": 1,
+"v": {},
+"b": [],
+"w": 360,
+"h": 228
+},
+"f4db6138d2": {
+"k": "f4db6138d2",
+"ok": 1,
+"v": {},
+"b": [],
+"w": 360,
+"h": 539
+},
+"86e26d3009": {
+"k": "86e26d3009",
+"ok": 1,
+"v": {},
+"b": [],
+"w": 360,
+"h": 152
+},
+"8132dbae7d": {
+"k": "8132dbae7d",
+"ok": 1,
+"v": {
+"Desctiption": [
+"True",
+"False"
+],
+"Button": [
+"True",
+"False"
+],
+"Brand Label Bottom": [
+"True",
+"False"
+],
+"Inverse": [
+"False",
+"True"
+]
+},
+"b": [],
+"w": 296,
+"h": 42
+},
+"5046202a5d": {
+"k": "5046202a5d",
+"ok": 1,
+"v": {
+"Desctiption": [
+"True",
+"False"
+],
+"Button": [
+"True",
+"False"
+],
+"Brand Label Bottom": [
+"True",
+"False"
+],
+"Inverse": [
+"False",
+"True"
+]
+},
+"b": [],
+"w": 296,
+"h": 42
+},
+"2e72212738": {
+"k": "2e72212738",
+"ok": 1,
+"v": {
+"Brand Label Top": [
+"True",
+"False"
+],
+"Content Absolute": [
+"True",
+"False"
+],
+"Illustration Size": [
+"Small",
+"Medium",
+"Large"
+]
+},
+"b": [],
+"w": 328,
+"h": 80
+},
+"09e2931837": {
+"k": "09e2931837",
+"ok": 1,
+"v": {
+"Size": [
+"Large",
+"Small",
+"Medium"
+]
+},
+"b": [],
+"w": 80,
+"h": 80
+},
+"daba7f9dee": {
+"k": "daba7f9dee",
+"ok": 1,
+"v": {
+"Size": [
+"Large",
+"Small",
+"Medium"
+]
+},
+"b": [],
+"w": 80,
+"h": 80
+},
+"90601a4b91": {
+"k": "90601a4b91",
+"ok": 1,
+"v": {
+"Language": [
+"RU",
+"KZ",
+"EN"
+]
+},
+"b": [
+"Subtitle",
+"Button"
+],
+"w": 207,
+"h": 85
+},
+"333b4375ba": {
+"k": "333b4375ba",
+"ok": 1,
+"v": {},
+"b": [],
+"w": 328,
+"h": 117
+},
+"17a9d2b7f9": {
+"k": "17a9d2b7f9",
+"ok": 1,
+"v": {},
+"b": [],
+"w": 984,
+"h": 472
+},
+"ff9f4ed200": {
+"k": "ff9f4ed200",
+"ok": 1,
+"v": {},
+"b": [],
+"w": 120,
+"h": 16
+},
+"bc5edcf58c": {
+"k": "bc5edcf58c",
+"ok": 1,
+"v": {},
+"b": [],
+"w": 328,
+"h": 80
+}
+}

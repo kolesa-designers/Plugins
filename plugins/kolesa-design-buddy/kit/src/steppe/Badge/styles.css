@@ -1,0 +1,6 @@
+.st-badge { display: inline-flex; align-items: center; justify-content: center; flex: none; border-radius: 9999px; box-sizing: border-box; }
+.st-badge--3xs { width: 8px; height: 8px; }
+.st-badge--2xs { min-width: 16px; height: 16px; padding: 0 4.5px; font: var(--st-type-caption-2-regular); line-height: 16px; }
+.st-badge--red { background: var(--st-error-default); color: var(--st-error-on-error); }
+.st-badge--white { background: var(--st-bg-surface-1); color: var(--st-accent-default); }
+.st-badge--stroke { box-shadow: 0 0 0 1px var(--st-stroke-white); }

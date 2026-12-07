@@ -1,0 +1,22 @@
+.st-label {
+  display: inline-flex; align-items: center; gap: 4px; flex: none; white-space: nowrap;
+  font: var(--st-caption-lh18); background: var(--bg); color: var(--fg);
+}
+.st-label--xs { height: 24px; padding: 0 8px; border-radius: 6px; }
+.st-label--2xs { height: 18px; padding: 0 4px; border-radius: 4px; }
+
+.st-label--primary.st-label--accent { --bg: var(--st-accent-default); --fg: var(--st-accent-on-accent); }
+.st-label--primary.st-label--success { --bg: var(--st-success-default); --fg: var(--st-success-on-success); }
+.st-label--primary.st-label--error { --bg: var(--st-error-default); --fg: var(--st-error-on-error); }
+.st-label--primary.st-label--warning { --bg: var(--st-warning-muted); --fg: var(--st-warning-on-warning); }
+.st-label--primary.st-label--alt-accent { --bg: var(--st-alt-accent-default); --fg: var(--st-alt-accent-on-alt-accent); }
+.st-label--primary.st-label--neutral,
+.st-label--primary.st-label--neutral-accent { --bg: var(--st-neutral-default); --fg: var(--st-neutral-on-neutral); }
+
+.st-label--secondary.st-label--accent { --bg: var(--st-accent-container-default); --fg: var(--st-accent-on-container); }
+.st-label--secondary.st-label--success { --bg: var(--st-success-container-default); --fg: var(--st-success-on-container); }
+.st-label--secondary.st-label--error { --bg: var(--st-error-container-default); --fg: var(--st-error-on-container); }
+.st-label--secondary.st-label--warning { --bg: var(--st-warning-container-default); --fg: var(--st-warning-on-container); }
+.st-label--secondary.st-label--alt-accent { --bg: var(--st-alt-accent-container-default); --fg: var(--st-alt-accent-on-container); }
+.st-label--secondary.st-label--neutral,
+.st-label--secondary.st-label--neutral-accent { --bg: var(--st-neutral-container-default); --fg: var(--st-neutral-on-container); }

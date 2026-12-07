@@ -1,0 +1,8 @@
+.st-pill { flex: none; display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 12px; border: 0; border-radius: 8px; cursor: pointer;
+  background: var(--st-neutral-container-soft); color: var(--st-fg-default); font: var(--st-type-body-2-regular); white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+.st-pill:hover { background: var(--st-neutral-container-default); }
+.st-pill:active { background: var(--st-neutral-container-pressed); }
+.st-pill--on, .st-pill--on:hover { background: #e9f2fd; color: var(--st-accent-default); font: var(--st-type-body-2-semibold); } /* фон selected — хекс мастера */
+.st-pill--on:active { background: var(--st-accent-container-default); }
+.st-pills { display: flex; gap: 8px; overflow-x: auto; padding: 0 16px; scrollbar-width: none; }
+.st-pills::-webkit-scrollbar { display: none; }

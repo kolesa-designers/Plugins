@@ -1,0 +1,16 @@
+.kds-check { display: inline-flex; align-items: center; gap: var(--space-450); cursor: pointer; }
+.kds-check--disabled { cursor: default; }
+.kds-check__box {
+  width: 24px; height: 24px; padding: 0; margin: 0; border: 0; background: none; cursor: inherit;
+  display: flex; align-items: center; justify-content: center; position: relative; flex: none;
+}
+.kds-check__box::before {
+  content: ''; position: absolute; inset: 2px; border-radius: var(--radius-250);
+  background: var(--colors-back-layer1); box-shadow: inset 0 0 0 1px var(--colors-element-border-dark);
+}
+.kds-check__box--on::before { background: var(--colors-action-primary); box-shadow: none; }
+.kds-check__box svg { position: relative; }
+.kds-check--disabled .kds-check__box--on { opacity: .5; }
+.kds-check--disabled .kds-check__box:not(.kds-check__box--on)::before { background: var(--colors-element-fill-dark-disabled); opacity: .5; }
+.kds-check__label { font: var(--body-500); color: var(--colors-text-main); }
+.kds-check--disabled .kds-check__label { color: var(--colors-text-disabled); }

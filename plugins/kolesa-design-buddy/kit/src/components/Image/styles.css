@@ -1,0 +1,4 @@
+.kds-img { display: block; overflow: hidden; }
+.kds-img--empty { display: flex; align-items: center; justify-content: center; background: var(--colors-back-base); }
+.kds-img--loading { background: linear-gradient(90deg, var(--colors-element-fill-light) 0%, var(--colors-back-base) 50%, var(--colors-element-fill-light) 100%); background-size: 200% 100%; animation: kds-skel 1.2s linear infinite; }
+@keyframes kds-skel { from { background-position: 200% 0; } to { background-position: 0 0; } }

@@ -1,0 +1,51 @@
+.st-btn {
+  --bg: var(--st-accent-default); --fg: var(--st-accent-on-accent); --bd: transparent; --press: var(--st-state-layer-on-accent);
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: 1px solid var(--bd); border-radius: 8px; background: var(--bg); color: var(--fg);
+  font: var(--st-body-1); padding: 0 16px; cursor: pointer; overflow: hidden; white-space: nowrap;
+}
+.st-btn::after { content: ''; position: absolute; inset: 0; background: var(--press); opacity: 0; transition: opacity .1s; }
+.st-btn:active:not(:disabled)::after { opacity: 1; }
+.st-btn--xl { height: 56px; }
+.st-btn--l { height: 44px; }
+.st-btn--m { height: 36px; font: var(--st-body-2); }
+.st-btn--s { height: 28px; font: var(--st-body-2); padding: 0 12px; }
+.st-btn--icon { padding: 0; }
+.st-btn--icon.st-btn--xl { width: 56px; }
+.st-btn--icon.st-btn--l { width: 44px; }
+.st-btn--icon.st-btn--m { width: 36px; }
+.st-btn--icon.st-btn--s { width: 28px; }
+.st-btn--fill { width: 100%; }
+.st-btn__text { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.st-btn__label { overflow: hidden; text-overflow: ellipsis; }
+.st-btn__sub { font: var(--st-caption-lh18); opacity: .8; }
+.st-btn--xl .st-btn__sub { line-height: 16px; }
+.st-btn--xl:has(.st-btn__sub) .st-btn__label { line-height: 20px; }
+
+/* Color × Priority (только сочетания, которые есть в Figma) */
+.st-btn--blue.st-btn--secondary { --bg: var(--st-accent-container-default); --fg: var(--st-accent-on-container); --press: var(--st-state-layer-on-secondary-accent); }
+.st-btn--blue.st-btn--secondary-outline { --bg: var(--st-bg-surface-1); --fg: var(--st-accent-on-container); --bd: var(--st-stroke-neutral-soft); --press: var(--st-state-layer-on-surface); }
+.st-btn--blue.st-btn--tertiary { --bg: transparent; --fg: var(--st-accent-on-container); --press: var(--st-state-layer-on-surface); }
+
+.st-btn--yellow { --bg: var(--st-alt-accent-default); --fg: var(--st-alt-accent-on-alt-accent); --press: var(--st-state-layer-on-alt-accent); }
+.st-btn--yellow.st-btn--secondary { --bg: var(--st-alt-accent-container-default); --fg: var(--st-alt-accent-on-container); }
+
+.st-btn--green { --bg: var(--st-success-default); --fg: var(--st-success-on-success); --press: var(--st-state-layer-on-success); }
+.st-btn--green.st-btn--secondary { --bg: var(--st-success-container-default); --fg: var(--st-success-on-container); --press: var(--st-state-layer-on-surface); }
+
+.st-btn--red-kaspi { --bg: var(--st-brand-kaspi-default); --fg: var(--st-brand-kaspi-on-brand-kaspi); --press: transparent; }
+.st-btn--red-kaspi:active:not(:disabled) { --bg: var(--st-brand-kaspi-pressed); }
+
+.st-btn--white { --bg: var(--st-bg-surface-1); --fg: var(--st-fg-default); --press: var(--st-state-layer-on-surface); }
+.st-btn--white.st-btn--secondary-outline { --bg: transparent; --fg: var(--st-fg-inverse-default); --bd: var(--st-stroke-white); }
+.st-btn--white.st-btn--tertiary { --bg: transparent; --fg: var(--st-fg-inverse-default); }
+
+.st-btn:disabled:not(.st-btn--loading) { --bg: var(--st-bg-disabled); --fg: var(--st-fg-disabled); --bd: transparent; cursor: default; }
+.st-btn--tertiary:disabled:not(.st-btn--loading) { --bg: transparent; }
+
+.st-btn--loading { cursor: default; }
+.st-btn__spinner {
+  width: 20px; height: 20px; border-radius: 50%;
+  border: 2px solid currentColor; border-right-color: transparent; animation: st-spin .8s linear infinite;
+}
+@keyframes st-spin { to { transform: rotate(360deg); } }
