@@ -1,0 +1,17 @@
+{
+  "name": "kolesa-designers",
+  "owner": {
+    "name": "kolesa-designers"
+  },
+  "metadata": {
+    "description": "Плагины дизайнеров Kolesa Group"
+  },
+  "plugins": [
+    {
+      "name": "pomogayka",
+      "displayName": "Помогайка",
+      "source": "./plugins/pomogayka",
+      "description": "UX-редактор: тексты интерфейса, пуши, ЛС, экраны ошибок, перевод на казахский по редполитике Kolesa Group"
+    }
+  ]
+}
