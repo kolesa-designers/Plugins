@@ -55,6 +55,7 @@ plugins/
 
 ## Для мейнтейнера
 - [CONTEXT.md](CONTEXT.md) — вводная для Claude, который правит репо без истории переписки: цели, решения, правила.
+- [maintainers/knowledge.md](maintainers/knowledge.md) — рабочие заметки: находки и приёмы по ДС, Figma, Vercel.
 - Claude с входом в GitHub сам пушит и мержит правку. Запасной путь, когда GitHub недоступен, — передача через Google-таблицу в папке Drive «Kolesa Design Buddy — handoff»: там скилл [prepare-handoff](.claude/skills/prepare-handoff/SKILL.md) («подготовь передачу»), здесь — [pull-handoff](.claude/skills/pull-handoff/SKILL.md) («забери обновление»). Формат «файлы целиком» применяет `maintainers/handoff/apply_handoff.py`.
 - Скиллы в `.claude/skills/` — только для мейнтейнера, в плагины не входят.
 
