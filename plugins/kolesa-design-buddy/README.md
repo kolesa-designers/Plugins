@@ -48,7 +48,7 @@ claude plugin update kolesa-design-buddy@kolesa-designers
 Без Figma плагин не прочитает макет. Не уверен, что подключена, или Claude не видит макет — напиши:
 > Подключи Figma
 
-Claude проверит подключение, аккаунт и твоё место в Figma (на местах View и Collab Figma даёт всего 20 обращений в месяц — на прототип не хватит) и, если надо, проведёт по шагам.
+Claude проверит подключение и аккаунт и, если надо, проведёт по шагам.
 
 ### 3. Собрать прототип
 Открой Claude Code в папке, где хочешь хранить прототипы, и напиши:
@@ -112,7 +112,7 @@ skills/build-prototype/SKILL.md      скилл «собери прототип�
 skills/insert-templates/SKILL.md     скилл «добавь экраны из шаблонов в Figma»
 skills/improve-prototype/SKILL.md    скилл «улучши прототип»
 skills/check-design/                 скилл «проверь макет по ДС»: SKILL.md, audit.js (скрипт для Figma), classify.mjs (разбор и отчёт)
-skills/setup-figma/SKILL.md          скилл «подключи Figma»: проверка подключения, аккаунта, места и лимитов Figma MCP, шаги подключения
+skills/setup-figma/SKILL.md          скилл «подключи Figma»: проверка подключения и аккаунта Figma MCP, шаги подключения
 skills/setup-publishing/SKILL.md     скилл «настрой публикацию на Vercel»: файл для токена и проверка (скрипт kit/scripts/setup-vercel.mjs)
 skills/what-can-you-do/SKILL.md      скилл «что ты умеешь?»: собирает список возможностей из шапок всех скиллов
 hooks/                               после обновления подсказывает Claude рассказать, что нового (видел ли дизайнер версию — ~/.kolesa-design-buddy/seen-version)
