@@ -4,8 +4,10 @@
 Скилл what-can-you-do собирает список возможностей из шапок skills/*/SKILL.md.
 Чтобы новый скилл туда попал и был понятен дизайнеру, у него должны быть:
   - name, совпадающий с именем папки;
-  - description по-русски с фразой «Используй, когда» и хотя бы двумя
-    примерами запросов в ёлочках «…»;
+  - description по-русски с фразой «Используй, когда», хотя бы двумя
+    примерами запросов в ёлочках «…» и названием плагина «Kolesa Design Buddy»
+    (чтобы Claude не путал скилл с похожими командами других плагинов;
+    дизайнеру называть плагин в просьбе не нужно);
   - абзац «Цель:» в теле;
   - строка о нём в README.md плагина (раздел «Что внутри»).
 
@@ -38,6 +40,8 @@ for skill in sorted((ROOT / 'skills').glob('*/SKILL.md')):
             errors.append(f'{folder}: в description нет «Используй, когда …»')
         if not d.startswith(('"', "'")) and (': ' in d or d.rstrip().endswith(':') or ' #' in d):
             errors.append(f'{folder}: в description есть «: » или « #» — YAML не прочитает шапку, скилл загрузится без описания; замени на « — » или возьми description в кавычки')
+        if 'Kolesa Design Buddy' not in d:
+            errors.append(f'{folder}: в description нет «Kolesa Design Buddy» — без него Claude может спутать скилл с похожей командой другого плагина')
         if len(re.findall(r'«[^»]+»', d)) < 2:
             errors.append(f'{folder}: в description меньше двух примеров запросов в «ёлочках»')
     if 'Цель' not in body:
