@@ -1,7 +1,7 @@
 {
   "name": "kolesa-design-buddy",
   "displayName": "Kolesa Design Buddy",
-  "version": "0.37.2",
+  "version": "0.37.3",
   "description": "Kolesa Design Buddy: помощник дизайнера по Kolesa DS — собирает и улучшает прототипы из Figma-флоу на ките готовых компонентов, проверяет макет по ДС, вставляет экраны из шаблонов, рассказывает, что умеет (бывший Prototype Kit)",
   "author": {
     "name": "kolesa-designers"
