@@ -7,8 +7,8 @@
 ## Как устроена работа
 
 - Репозиторий **kolesa-designers/Plugins** (публичный) — маркетплейс плагинов Claude для дизайнеров Kolesa Group. Ставится в Claude: Customize → Plugins → Add marketplace → `kolesa-designers/Plugins`.
-- Пушит в GitHub любой Claude — личный или рабочий, — если там, где он работает, есть вход в GitHub с правом пуша в репо (проверка — в `CLAUDE.md`). Например, Claude Code на компьютере, где `gh` залогинен. Где пуша нет (чат claude.ai, Cowork, облако без GitHub), правки едут передачей через Google-таблицу:
-  1. Claude без пуша — скилл **prepare-handoff** (`.claude/skills/prepare-handoff/SKILL.md`): правки → строка в листе «Передачи» таблицы «Kolesa Design Buddy — обмен» (файлы, созданные рабочим аккаунтом, личному не видны);
+- Правку доводит до main сам Claude, который её сделал: ветка, PR, сразу мерж — если там, где он работает, есть вход в GitHub с правом пуша (личный или рабочий аккаунт — неважно; проверка и порядок — в `CLAUDE.md`). Запасной путь, когда GitHub недоступен (чат claude.ai, Cowork, облако без GitHub), — передача через Google-таблицу:
+  1. Claude без пуша — скилл **prepare-handoff** (`.claude/skills/prepare-handoff/SKILL.md`): правки → строка в листе «Передачи» таблицы «Kolesa Design Buddy — обмен» (файлы, созданные рабочим аккаунтом в Drive, личному не видны, поэтому только ячейки таблицы); в ответе — команда «забери обновление …» для копирования;
   2. Claude с пушем — скилл **pull-handoff** (`.claude/skills/pull-handoff/SKILL.md`): забирает передачу, применяет на новой ветке, проверяет, поднимает версию, открывает PR и мержит.
 - Читать файлы репо без git: `https://raw.githubusercontent.com/kolesa-designers/Plugins/main/<путь>`; список файлов: `https://api.github.com/repos/kolesa-designers/Plugins/git/trees/main?recursive=1`. Всегда правь актуальный текст с main, а не по памяти.
 - Общая Google-таблица «Kolesa Design Buddy — обмен» в папке Drive «Kolesa Design Buddy — handoff» (владелец — личный аккаунт): лист «Передачи» — передачи с рабочего аккаунта, лист «Задачи» — бэклог. Колонки бэклога: ID, Порядок (1 — делать первым), Приоритет (1 — самый высокий), Статус (бэклог / в работе / передано / в main / отложено / отменено), Раздел, Задача, Описание, Передача / PR, Обновлено, Заметки. Владислав руками её почти не правит: приоритеты и порядок задаёт в чате, а Claude переносит их в таблицу. Todoist больше не используется.
@@ -63,5 +63,5 @@
 1. Свежий main, этот файл, верх `CHANGELOG.md`, неприменённые передачи (лист «Передачи», статус «новая»).
 2. Задача — от Владислава или верхняя по порядку из бэклога; статус «в работе».
 3. Прочитай с main файлы, которые будешь менять, и сделай правку.
-4. Без права пуша — по команде «подготовь передачу» выполни `prepare-handoff`: https://raw.githubusercontent.com/kolesa-designers/Plugins/main/.claude/skills/prepare-handoff/SKILL.md
+4. Доведи правку до main сам (ветка, PR, мерж). Без права пуша — сразу передачей через `prepare-handoff`: https://raw.githubusercontent.com/kolesa-designers/Plugins/main/.claude/skills/prepare-handoff/SKILL.md
 5. Ритуал из `CLAUDE.md`: статус в бэклоге, решения — сюда, ответ Владиславу.
