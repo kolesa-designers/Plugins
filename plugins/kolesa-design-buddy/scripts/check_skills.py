@@ -36,6 +36,8 @@ for skill in sorted((ROOT / 'skills').glob('*/SKILL.md')):
         d = desc.group(1)
         if 'Используй, когда' not in d:
             errors.append(f'{folder}: в description нет «Используй, когда …»')
+        if not d.startswith(('"', "'")) and (': ' in d or d.rstrip().endswith(':') or ' #' in d):
+            errors.append(f'{folder}: в description есть «: » или « #» — YAML не прочитает шапку, скилл загрузится без описания; замени на « — » или возьми description в кавычки')
         if len(re.findall(r'«[^»]+»', d)) < 2:
             errors.append(f'{folder}: в description меньше двух примеров запросов в «ёлочках»')
     if 'Цель' not in body:

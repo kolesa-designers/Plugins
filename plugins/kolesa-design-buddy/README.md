@@ -4,6 +4,8 @@
 
 ## Для дизайнера
 
+Начинаешь впервые — короткая страница со всеми шагами: [docs/onboarding.md](../../docs/onboarding.md).
+
 ### 1. Установить (один раз)
 Плагин живёт в общем маркетплейсе дизайнеров Kolesa Group `kolesa-designers` (репозиторий [kolesa-designers/Plugins](https://github.com/kolesa-designers/Plugins)). В списке плагинов он называется **Kolesa Design Buddy** (технический id — `kolesa-design-buddy`). Нужен подключённый Figma MCP.
 
@@ -73,6 +75,10 @@ Claude создаст файл для токена и откроет его, а 
 
 Claude перечислит все возможности установленной версии с примерами запросов. Список собирается из скиллов плагина, поэтому новые возможности появляются в ответе сами после обновления.
 
+### Что нового
+После обновления плагина Claude в первом ответе нового чата сам коротко расскажет, что изменилось. Спросить в любой момент:
+> Что нового?
+
 ### Проверить макет по ДС
 Пришли ссылку на экран, секцию или страницу в Figma и напиши:
 > Проверь макет по ДС https://www.figma.com/design/…?node-id=…
@@ -102,6 +108,8 @@ skills/improve-prototype/SKILL.md    скилл «улучши прототип�
 skills/check-design/                 скилл «проверь макет по ДС»: SKILL.md, audit.js (скрипт для Figma), classify.mjs (разбор и отчёт)
 skills/setup-publishing/SKILL.md     скилл «настрой публикацию на Vercel»: файл для токена и проверка (скрипт kit/scripts/setup-vercel.mjs)
 skills/what-can-you-do/SKILL.md      скилл «что ты умеешь?»: собирает список возможностей из шапок всех скиллов
+hooks/                               после обновления подсказывает Claude рассказать, что нового (видел ли дизайнер версию — ~/.kolesa-design-buddy/seen-version)
+WHATSNEW.md                          что нового по версиям: собирается из CHANGELOG.md скриптом scripts/build_whatsnew.py
 manifest/components.json             манифест новой ДС: ключ Figma → компонент кита и пропсы
 manifest/steppe.json                 манифест легаси-ДС Steppe (отдельно, чтобы удалить целиком)
 manifest/templates.json              каталог шаблонов экранов (Templates): разделы, флоу, ключи, что свёрстано
@@ -112,6 +120,7 @@ kit/                                 шаблон прототипа: React + Vi
 scripts/build_manifest.py            генератор components.json (правим данные тут, не JSON руками)
 scripts/build_steppe_manifest.py     генератор steppe.json
 scripts/build_templates_catalog.py   генератор templates.json (снимок Figma — scripts/data/)
+scripts/build_whatsnew.py            сборка WHATSNEW.md из CHANGELOG.md (--check — проверка, её запускает GitHub на каждый PR)
 scripts/check_skills.py              проверка, что каждый скилл попадёт в «что ты умеешь?» (запускается на каждый PR)
 docs/                                скриншоты витрин для README
 ```
@@ -149,4 +158,5 @@ Cell, Button, NavBar, Input, ButtonBar, TabBar, Badge, ChipGroup. Для каж�
 - Манифест новой ДС: правка в `scripts/build_manifest.py` → `python3 scripts/build_manifest.py` → коммит.
 - Манифест Steppe: правка в `scripts/build_steppe_manifest.py` → `python3 scripts/build_steppe_manifest.py`.
 - Каталог шаблонов: снимок Figma в `scripts/data/templates_*_scan.json` и `*_published.json`, разметка (разделы, флоу, что свёрстано) — в `scripts/build_templates_catalog.py` → `python3 scripts/build_templates_catalog.py`.
+- Записал версию в `CHANGELOG.md` в корне репо — запусти `python3 scripts/build_whatsnew.py`, чтобы «что нового» попало в плагин.
 - После заметных изменений поднимай `version` в `.claude-plugin/plugin.json` (только там) — по версии Claude понимает, что пора обновить.
