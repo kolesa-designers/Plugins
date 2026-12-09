@@ -8,7 +8,9 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "build:single": "vite build --mode single",
-    "deploy": "node scripts/deploy.mjs",
+    "build:web": "vite build",
+    "deploy": "vite build && node scripts/deploy.mjs --dir dist",
+    "deploy:single": "node scripts/deploy.mjs --file share/index.html",
     "name": "node scripts/name.mjs"
   },
   "dependencies": {

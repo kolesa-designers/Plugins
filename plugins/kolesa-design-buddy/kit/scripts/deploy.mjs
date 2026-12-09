@@ -1,5 +1,12 @@
 #!/usr/bin/env node
-// Публикует share/index.html на Vercel и печатает публичную ссылку.
+// Публикует прототип на Vercel и печатает публичную ссылку.
+//
+// Что публикуется:
+//   --dir <папка>   — вся папка сборки (npm run deploy делает `vite build` и передаёт --dir dist):
+//                     JS, CSS, картинки и шрифты отдельными файлами, браузер грузит и кэширует их
+//                     по отдельности, тяжёлый прототип не раздувается в один HTML;
+//   --file <файл>   — один файл, по умолчанию share/index.html (однофайловая сборка build:single).
+//   --dry-run       — только показать, какие файлы уйдут, ничего не публиковать.
 //
 //   npm run deploy                          # имя — из package.json (задаёт npm run name)
 //   npm run deploy -- --project proto-x     # обновить уже существующий проект (старая ссылка)
@@ -26,9 +33,9 @@
 //   PROTO_NAME_TAKEN=proto-<слаг>                — имя было занято, взят другой проект
 //   код 2 — токена нет, код 3 — в проекте другой прототип, код 1 — ошибка API/сети.
 
-import { readFileSync, writeFileSync, existsSync } from 'node:fs'
+import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from 'node:fs'
 import { createHash, randomUUID } from 'node:crypto'
-import { join, dirname, resolve, basename } from 'node:path'
+import { join, dirname, resolve, basename, relative, sep } from 'node:path'
 import { homedir } from 'node:os'
 import { spawnSync } from 'node:child_process'
 import { slugify, vercelProjectName } from './naming.mjs'
@@ -87,21 +94,58 @@ async function api(path, { token, team, method = 'GET', body, headers = {}, allo
   if (!res.ok) {
     if (res.status === 404 && allow404) return null
     const msg = json?.error?.message || text.slice(0, 300)
-    throw new Error(`Vercel ${method} ${path}: ${res.status} ${msg}`)
+    const err = new Error(`Vercel ${method} ${path}: ${res.status} ${msg}`)
+    err.vercel = json?.error
+    throw err
   }
   return json
 }
 
-async function main() {
-  const creds = findCredentials()
-  if (!creds) {
-    console.error('NO_TOKEN: токен Vercel не найден (PROTO_KIT_VERCEL_TOKEN, .proto-kit-vercel.json или ~/.proto-kit/vercel.json).')
-    process.exit(2)
+// Все файлы публикации: [{ path: 'assets/x.js', abs, data, sha, size }].
+function collectFiles() {
+  const dirArg = arg('dir')
+  if (dirArg) {
+    const root = resolve(cwd, dirArg)
+    if (!existsSync(join(root, 'index.html'))) {
+      console.error(`Нет ${join(root, 'index.html')}. Сначала соберите прототип (vite build).`)
+      process.exit(1)
+    }
+    const out = []
+    const walk = d => {
+      for (const name of readdirSync(d).sort()) {
+        if (name === '.DS_Store') continue
+        const abs = join(d, name)
+        if (statSync(abs).isDirectory()) walk(abs)
+        else out.push({ path: relative(root, abs).split(sep).join('/'), abs })
+      }
+    }
+    walk(root)
+    return out
   }
   const file = resolve(cwd, arg('file') || 'share/index.html')
   if (!existsSync(file)) {
     console.error(`Нет файла ${file}. Сначала npm run build:single.`)
     process.exit(1)
+  }
+  return [{ path: 'index.html', abs: file }]
+}
+
+async function main() {
+  const files = collectFiles().map(f => {
+    const data = readFileSync(f.abs)
+    return { ...f, data, size: data.length, sha: createHash('sha1').update(data).digest('hex') }
+  })
+  const total = files.reduce((n, f) => n + f.size, 0)
+  if (process.argv.includes('--dry-run')) {
+    for (const f of files) console.log(`${String(f.size).padStart(10)}  ${f.path}`)
+    console.log(`PROTO_FILES=${files.length}`)
+    console.log(`PROTO_BYTES=${total}`)
+    return
+  }
+  const creds = findCredentials()
+  if (!creds) {
+    console.error('NO_TOKEN: токен Vercel не найден (PROTO_KIT_VERCEL_TOKEN, .proto-kit-vercel.json или ~/.proto-kit/vercel.json).')
+    process.exit(2)
   }
   const pkgPath = join(cwd, 'package.json')
   const pkg = readJson(pkgPath) || {}
@@ -154,15 +198,24 @@ async function main() {
     if (!project) throw new Error(`Не нашлось свободного имени проекта для ${base}`)
   }
 
-  const data = readFileSync(file)
-  const sha = createHash('sha1').update(data).digest('hex')
-
-  await api('/v2/files', {
-    ...opts, method: 'POST', body: data,
-    headers: { 'Content-Type': 'application/octet-stream', 'x-vercel-digest': sha, 'Content-Length': String(data.length) },
-  })
-
-  const dep = await api('/v13/deployments?skipAutoDetectionConfirmation=1', {
+  // Загружаем файлы. Vercel хранит файлы по хэшу, поэтому сначала пробуем создать
+  // публикацию: если каких-то файлов у Vercel ещё нет, он вернёт их список
+  // (missing_files) — грузим только их и пробуем снова. Повторная публикация
+  // тяжёлого прототипа не перекачивает картинки и шрифты, которые не менялись.
+  const bySha = new Map(files.map(f => [f.sha, f]))
+  async function upload(shas) {
+    const queue = [...new Set(shas)].map(s => bySha.get(s)).filter(Boolean)
+    const worker = async () => {
+      for (let f; (f = queue.shift());) {
+        await api('/v2/files', {
+          ...opts, method: 'POST', body: f.data,
+          headers: { 'Content-Type': 'application/octet-stream', 'x-vercel-digest': f.sha, 'Content-Length': String(f.size) },
+        })
+      }
+    }
+    await Promise.all(Array.from({ length: 6 }, worker))
+  }
+  const createDeployment = () => api('/v13/deployments?skipAutoDetectionConfirmation=1', {
     ...opts, method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -173,10 +226,18 @@ async function main() {
         protoKitTitle: String(pkg.protoKit.title || pkg.name || '').slice(0, 120),
         ...(pkg.protoKit.figma ? { protoKitFigma: String(pkg.protoKit.figma) } : {}),
       },
-      files: [{ file: 'index.html', sha, size: data.length }],
+      files: files.map(f => ({ file: f.path, sha: f.sha, size: f.size })),
       projectSettings: { framework: null, buildCommand: null, installCommand: null, outputDirectory: null },
     }),
   })
+  let dep
+  try {
+    dep = await createDeployment()
+  } catch (e) {
+    if (e.vercel?.code !== 'missing_files') throw e
+    await upload(e.vercel.missing?.length ? e.vercel.missing : files.map(f => f.sha))
+    dep = await createDeployment()
+  }
 
   let d = dep
   for (let i = 0; i < 60 && !['READY', 'ERROR', 'CANCELED'].includes(d.readyState); i++) {
@@ -210,6 +271,7 @@ async function main() {
 
   console.log(`PROTO_URL=${url}`)
   console.log(`PROTO_PROJECT=${project}`)
+  console.log(`PROTO_FILES=${files.length}`)
   if (takenName) console.log(`PROTO_NAME_TAKEN=${takenName}`)
 }
 
