@@ -17,7 +17,8 @@
 //      команда — PROTO_KIT_VERCEL_TEAM (необязательно);
 //   2. файл .proto-kit-vercel.json в папке прототипа или в любой папке выше:
 //      { "token": "…", "team": "team_…" };
-//   3. файл ~/.proto-kit/vercel.json того же вида.
+//   3. файл ~/.kolesa-design-buddy/vercel.json того же вида — общий для всех прототипов
+//      на компьютере (старое место ~/.proto-kit/vercel.json тоже читается).
 // Токен никогда не кладите в репозиторий кита.
 //
 // Каждый прототип — отдельный проект Vercel `proto-<слаг>`. Аккаунт Vercel общий,
@@ -75,9 +76,11 @@ function findCredentials() {
     if (up === dir) break
     dir = up
   }
-  const home = join(homedir(), '.proto-kit', 'vercel.json')
-  const j = existsSync(home) && readJson(home)
-  if (j?.token) return { ...j, from: home }
+  for (const folder of ['.kolesa-design-buddy', '.proto-kit']) {
+    const home = join(homedir(), folder, 'vercel.json')
+    const j = existsSync(home) && readJson(home)
+    if (j?.token) return { ...j, from: home }
+  }
   return null
 }
 
@@ -144,7 +147,7 @@ async function main() {
   }
   const creds = findCredentials()
   if (!creds) {
-    console.error('NO_TOKEN: токен Vercel не найден (PROTO_KIT_VERCEL_TOKEN, .proto-kit-vercel.json или ~/.proto-kit/vercel.json).')
+    console.error('NO_TOKEN: токен Vercel не найден (PROTO_KIT_VERCEL_TOKEN, .proto-kit-vercel.json или ~/.kolesa-design-buddy/vercel.json).')
     process.exit(2)
   }
   const pkgPath = join(cwd, 'package.json')
