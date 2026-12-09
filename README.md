@@ -9,6 +9,8 @@
 | **Помогайка** (`pomogayka`) | UX-редактор: пишет, сокращает и проверяет тексты интерфейса (пуши, ЛС, экраны, ошибки, баннеры), переводит на казахский, сверяет с редполитикой Kolesa Group | `/plugin install pomogayka@kolesa-designers` |
 | **Kolesa Design Buddy** (`kolesa-design-buddy`), бывший Prototype Kit | Помощник дизайнера по ДС: собирает кликабельный прототип из Figma-флоу на готовых компонентах Kolesa DS и Steppe, улучшает готовые прототипы, проверяет макет по ДС, вставляет в Figma экраны из Templates 2.0. Подробно — [plugins/kolesa-design-buddy](plugins/kolesa-design-buddy/README.md) | `/plugin install kolesa-design-buddy@kolesa-designers` |
 
+**Дизайнеру, который начинает впервые:** [docs/onboarding.md](docs/onboarding.md) — установка, обновления, публикация и первые запросы на одной странице.
+
 ## 1. Подключить маркетплейс (один раз)
 В приложении Claude: Customize → Plugins → Add marketplace → `kolesa-designers/Plugins`.
 
