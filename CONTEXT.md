@@ -31,7 +31,7 @@
 - Компонент узнаётся по ключу мастер-компонента Figma (ключ набора, если мастер в наборе). Манифест: ключ и варианты Figma → компонент кита и пропсы.
 - `manifest/components.json` — новая ДС (36 компонентов), `manifest/steppe.json` — легаси Steppe (31 компонент), `manifest/templates.json` — каталог экранов Templates 2.0 (все 267 актуальных шаблонов свёрстаны). Манифесты генерируются скриптами `scripts/build_*.py` — правь скрипт, не JSON.
 - `kit/` — шаблон прототипа на React + Vite + TS: `src/components` (новая ДС, 551 Core Icons, 39 Core Illustrations), `src/steppe` (Steppe, токены `--st-*`, 528 иконок Tanba), `src/templates` (экраны и блоки). Витрины `/#kit`, `/#kit-steppe`, `/#kit-templates`.
-- Публикация прототипа — `npm run deploy` в ките, на Vercel; токен лежит у дизайнера в `.proto-kit-vercel.json`, в репо его нет и не будет. Имена `.proto-kit-vercel.json`, `PROTO_KIT_VERCEL_TOKEN` и package name `proto-kit-prototype` оставлены ради совместимости — не переименовывай.
+- Публикация прототипа — `npm run deploy` в ките, на Vercel; токен лежит у дизайнера в `~/.kolesa-design-buddy/vercel.json` или `.proto-kit-vercel.json`, в репо его нет и не будет; коннектор Vercel не нужен. Как настроить — `docs/setup.md`. Имена `.proto-kit-vercel.json`, `~/.proto-kit/`, `PROTO_KIT_VERCEL_TOKEN` и package name `proto-kit-prototype` оставлены ради совместимости — не переименовывай.
 
 **Продуктовые правила (решения Владислава — не меняй без него).**
 - Сборка **строго 1 в 1** с макетом: компонент кита — только при совпадении ключа; иначе вёрстка по замерам Figma и сверка со скриншотами. Не угадывать по виду, не упрощать, не брать UI-библиотеки и «типовые» отступы.
