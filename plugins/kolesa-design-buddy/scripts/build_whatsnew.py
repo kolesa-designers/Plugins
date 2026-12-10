@@ -2,8 +2,8 @@
 """Собирает WHATSNEW.md плагина из CHANGELOG.md в корне репозитория.
 
 В установленный плагин попадает только папка plugins/kolesa-design-buddy, поэтому
-записи о его версиях копируются сюда: их читают хук «что нового» после обновления
-(hooks/whats-new.mjs) и скилл what-can-you-do. Руками WHATSNEW.md не правь.
+записи о его версиях копируются сюда: их читают скиллы what-can-you-do («Что нового?»)
+и update-plugin. Руками WHATSNEW.md не правь.
 
 Запуск:  python3 plugins/kolesa-design-buddy/scripts/build_whatsnew.py
          python3 plugins/kolesa-design-buddy/scripts/build_whatsnew.py --check

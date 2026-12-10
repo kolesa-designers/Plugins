@@ -125,7 +125,6 @@ skills/setup-publishing/SKILL.md     скилл «настрой публика�
 skills/leave-feedback/SKILL.md       скилл «оставь фидбэк»: слова дизайнера + контекст из чата, отправка в Google-форму
 skills/update-plugin/                 скилл «обнови плагин»: SKILL.md, check-update.mjs (сверка версии с GitHub, что нового)
 skills/what-can-you-do/SKILL.md      скилл «что ты умеешь?»: собирает список возможностей из шапок всех скиллов
-hooks/                               после обновления подсказывает Claude рассказать, что нового (видел ли дизайнер версию — ~/.kolesa-design-buddy/seen-version)
 WHATSNEW.md                          что нового по версиям: собирается из CHANGELOG.md скриптом scripts/build_whatsnew.py
 manifest/components.json             манифест новой ДС: ключ Figma → компонент кита и пропсы
 manifest/steppe.json                 манифест легаси-ДС Steppe (отдельно, чтобы удалить целиком)
@@ -175,5 +174,5 @@ Cell, Button, NavBar, Input, ButtonBar, TabBar, Badge, ChipGroup. Для каж�
 - Манифест новой ДС: правка в `scripts/build_manifest.py` → `python3 scripts/build_manifest.py` → коммит.
 - Манифест Steppe: правка в `scripts/build_steppe_manifest.py` → `python3 scripts/build_steppe_manifest.py`.
 - Каталог шаблонов: снимок Figma в `scripts/data/templates_*_scan.json` и `*_published.json`, разметка (разделы, флоу, что свёрстано) — в `scripts/build_templates_catalog.py` → `python3 scripts/build_templates_catalog.py`.
-- Записал версию в `CHANGELOG.md` в корне репо — запусти `python3 scripts/build_whatsnew.py`, чтобы «что нового» попало в плагин.
+- Записал версию в `CHANGELOG.md` в корне репо — запусти `python3 scripts/build_whatsnew.py`, чтобы «что нового» попало в плагин (его читают «Что нового?» и «Обнови плагин»).
 - После заметных изменений поднимай `version` в `.claude-plugin/plugin.json` (только там) — по версии Claude понимает, что пора обновить.
