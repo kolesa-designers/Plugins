@@ -8,6 +8,7 @@
 |---|---|---|
 | **Помогайка** (`pomogayka`) | UX-редактор: пишет, сокращает и проверяет тексты интерфейса (пуши, ЛС, экраны, ошибки, баннеры), переводит на казахский, сверяет с редполитикой Kolesa Group | `/plugin install pomogayka@kolesa-designers` |
 | **Kolesa Design Buddy** (`kolesa-design-buddy`), бывший Prototype Kit | Помощник дизайнера по ДС: собирает кликабельный прототип из Figma-флоу на готовых компонентах Kolesa DS и Steppe, улучшает готовые прототипы, проверяет макет по ДС, вставляет в Figma экраны из Templates 2.0. Подробно — [plugins/kolesa-design-buddy](plugins/kolesa-design-buddy/README.md) | `/plugin install kolesa-design-buddy@kolesa-designers` |
+| **Kolesa Horizontal Adapter** (`kolesa-horizontal-adapter`) | Адаптирует экран из Figma под разные устройства: Small, iPhone Duo внешний, Duo внутренний вертикальный и горизонтальный. Подробно — [plugins/kolesa-horizontal-adapter](plugins/kolesa-horizontal-adapter/README.md) | `/plugin install kolesa-horizontal-adapter@kolesa-designers` |
 
 **Дизайнеру, который начинает впервые:** [docs/onboarding.md](docs/onboarding.md) — установка, обновления, публикация и первые запросы на одной странице.
 
@@ -53,6 +54,10 @@ plugins/
     manifest/                          манифесты: ключ Figma → компонент кита (новая ДС, Steppe, шаблоны)
     kit/                               кит компонентов: React + Vite + TS
     scripts/                           генераторы манифестов (для мейнтейнера)
+  kolesa-horizontal-adapter/          Kolesa Horizontal Adapter
+    .claude-plugin/plugin.json         описание плагина и версия
+    skills/adapt-screen/               адаптация экрана: порядок работы, шаблоны и правила iOS
+    docs/                              договорённости с дизайнером
 ```
 
 ## Для мейнтейнера
