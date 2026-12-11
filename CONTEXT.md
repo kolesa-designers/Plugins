@@ -21,6 +21,7 @@
 |---|---|
 | `plugins/kolesa-design-buddy/` | **Kolesa Design Buddy** (бывший Prototype Kit) — помощник дизайнера по Kolesa DS. Основная работа здесь. |
 | `plugins/pomogayka/` | **Помогайка** — UX-редактор: тексты интерфейса, редполитика RU/KZ. |
+| `plugins/kolesa-horizontal-adapter/` | **Kolesa Horizontal Adapter** — адаптация экрана из Figma под устройства (iOS: Small, iPhone Duo). |
 
 ## Kolesa Design Buddy
 
@@ -47,6 +48,19 @@
 - Примеры прототипов в репозиторий инструмента не кладём.
 
 **Источники в Figma** (ключи файлов): «🏛 Templates 2.0» `y6jS12lk7TKj4gNIn0HyFx`, Steppe UI Android library `IyKuX1yl4gMbB59t9RwZS8`, Steppe tokens `4TeNgRmixJmZKTBQastRPv`, Tanba icons `RawutDWynVbkVbGtGWNOhc`, Core Icons `F4VCMeHDWdiHapoN3TLu2p`, Core Illustrations Kolesa `wR7ojW1XjbqdmvdRd40LNS`, обзор ДС `eRzXZ1iHr4Hl212itTITzb`. У каждого компонента новой ДС свой файл-библиотека; мастер-файлы только для чтения. Вопросы о статусе ДС — через коннектор kolesa DS (база знаний ДС, `03_COMPONENTS/_figma/<Name>.md`).
+
+## Kolesa Horizontal Adapter
+
+**Цель.** Дизайнер даёт ссылку на экран iOS (ширина 360) — Claude раскладывает его по 4 шаблонам устройств из Figma-файла «Горизонтальная адаптация» (`im5RVpeRcNwIed8H5UXS6S`, страница Layouts): Small, Duo внешний, Duo внутренний вертикальный и горизонтальный. Результат — секция «<Экран>» во фрейме «iOS» и отчёт.
+
+**Скиллы** (`plugins/kolesa-horizontal-adapter/skills/`): `adapt-screen` (адаптируй экран). Источник правды — `plugins/kolesa-horizontal-adapter/docs/ios-adaptation-plugin-context.md`; справочники скилла — его выжимка, меняются вместе с ним.
+
+**Продуктовые правила (решения Владислава — не меняй без него).**
+- Шаблоны и слот ищутся по именам («Шаблон · …», «Slot · Контент»), ID только справочно.
+- Оболочку устройства не менять; инстансы не детачить, кроме двух исключений (весь экран — один инстанс; купоны-промокоды). Что не растянулось — в отчёт, дизайнер правит компонент сам.
+- Не влезает по высоте — остаётся скроллом, не ужимать и не перестраивать.
+- Двухпанельный вариант — только по явной просьбе.
+- Android — когда появятся шаблоны; до этого не придумывать оболочки и размеры.
 
 ## Правила репозитория
 

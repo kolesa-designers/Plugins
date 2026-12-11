@@ -18,6 +18,12 @@
       "displayName": "Kolesa Design Buddy",
       "source": "./plugins/kolesa-design-buddy",
       "description": "Помощник дизайнера по Kolesa DS: собирает кликабельный прототип из Figma-флоу на готовых компонентах, проверяет макет по ДС, вставляет экраны из шаблонов (бывший Prototype Kit)"
+    },
+    {
+      "name": "kolesa-horizontal-adapter",
+      "displayName": "Kolesa Horizontal Adapter",
+      "source": "./plugins/kolesa-horizontal-adapter",
+      "description": "Адаптирует экран из Figma под разные устройства по шаблонам файла «Горизонтальная адаптация»: Small, iPhone Duo внешний, Duo внутренний вертикальный и горизонтальный. Android — позже"
     }
   ]
 }
