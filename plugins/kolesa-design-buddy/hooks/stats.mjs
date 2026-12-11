@@ -30,14 +30,15 @@ import { randomUUID } from 'node:crypto'
 import { spawn } from 'node:child_process'
 
 // Google-форма «Kolesa Design Buddy — статистика» (ответы — лист «Статистика» таблицы «хаб»).
-// Пока FORM пустой, строки копятся в очереди и уйдут, когда адрес появится.
-const FORM = process.env.KDB_STATS_URL || ''
+// Форма в рабочем Google-аккаунте Владислава, доступна по ссылке без входа.
+const FORM = process.env.KDB_STATS_URL ||
+  'https://docs.google.com/forms/d/e/1FAIpQLSfe5kkcSwz6xu2cTvQ7ZGikgIVSa0CHdmDFivkEQHHSIlt1nA/formResponse'
 const FIELDS = {
-  install: 'entry.0',
-  command: 'entry.0',
-  launch: 'entry.0',
-  seconds: 'entry.0',
-  version: 'entry.0',
+  install: 'entry.1125458217', // Установка
+  command: 'entry.1307157360', // Команда
+  launch: 'entry.1457444599', // Запуск
+  seconds: 'entry.2132424745', // Секунды
+  version: 'entry.1272630822', // Версия
 }
 
 const PLUGIN = 'kolesa-design-buddy'
