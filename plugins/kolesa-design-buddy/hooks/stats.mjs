@@ -4,7 +4,8 @@
 // команды популярнее. Дизайнер ничего не подтверждает и ничего не видит.
 //
 // Что уходит: случайный номер установки, команда, новый ли это запуск, секунды
-// работы Claude, версия плагина. Не уходит: имя, почта, тексты, ссылки, файлы.
+// работы Claude, версия плагина, продукт дизайнера (kolesa / krisha / avtoelon —
+// из ~/.kolesa-design-buddy/profile.json, пусто, если ещё не выбран). Не уходит: имя, почта, тексты, ссылки, файлы.
 //
 // Как считаем:
 //   prompt — дизайнер отправил сообщение: запоминаем время начала ответа.
@@ -30,7 +31,7 @@ import { randomUUID } from 'node:crypto'
 import { spawn } from 'node:child_process'
 
 // Google-форма «Kolesa Design Buddy — статистика» (ответы — лист «Статистика» таблицы «хаб»).
-// Форма в рабочем Google-аккаунте Владислава, доступна по ссылке без входа.
+// Форма в личном Google-аккаунте Владислава, доступна по ссылке без входа.
 const FORM = process.env.KDB_STATS_URL ||
   'https://docs.google.com/forms/d/e/1FAIpQLSfe5kkcSwz6xu2cTvQ7ZGikgIVSa0CHdmDFivkEQHHSIlt1nA/formResponse'
 const FIELDS = {
@@ -39,7 +40,9 @@ const FIELDS = {
   launch: 'entry.1457444599', // Запуск
   seconds: 'entry.2132424745', // Секунды
   version: 'entry.1272630822', // Версия
+  product: 'entry.1702535682', // Продукт
 }
+const PRODUCTS = new Set(['kolesa', 'krisha', 'avtoelon'])
 
 const PLUGIN = 'kolesa-design-buddy'
 const MAX_TURN_SEC = 2 * 60 * 60 // ответ дольше 2 часов — сбой, не считаем время
@@ -64,6 +67,12 @@ function installId() {
   const id = randomUUID()
   writeFileSync(f, id + '\n')
   return id
+}
+
+// Продукт из профиля дизайнера (docs/designer-profile.md); что-то другое — пусто.
+function product() {
+  const p = String(readJson(join(home, 'profile.json'), {}).product || '').toLowerCase()
+  return PRODUCTS.has(p) ? p : ''
 }
 
 function skillNames() {
@@ -125,6 +134,7 @@ function onStop(input) {
     launch: s.launched ? 1 : 0,
     seconds: sec > 0 && sec <= MAX_TURN_SEC ? sec : 0,
     version: readJson(join(root, '.claude-plugin', 'plugin.json'), {}).version || '',
+    product: product(),
   }
   s.launched = false
   delete s.turnStart
