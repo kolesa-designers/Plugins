@@ -116,7 +116,7 @@ skills/setup-publishing/SKILL.md     скилл «подключи Vercel»: ф�
 skills/leave-feedback/SKILL.md       скилл «оставь фидбэк»: слова дизайнера + контекст из чата, отправка в Google-форму
 skills/update-plugin/                 скилл «обнови плагин»: SKILL.md, check-update.mjs (сверка версии с GitHub, что нового)
 skills/what-can-you-do/SKILL.md      скилл «что ты умеешь?»: собирает список возможностей из шапок всех скиллов
-hooks/                               анонимная статистика: stats.mjs считает запуски команд и время работы, шлёт в Google-форму (выключить: ~/.kolesa-design-buddy/no-stats)
+hooks/                               анонимная статистика: stats.mjs считает запуски команд и время работы, шлёт в Google-форму (выключить: ~/.kolesa-design-buddy/no-stats); profile.mjs — на старте чата просит Claude узнать продукт дизайнера, если он ещё не записан
 WHATSNEW.md                          что нового по версиям: собирается из CHANGELOG.md скриптом scripts/build_whatsnew.py
 manifest/components.json             манифест новой ДС: ключ Figma → компонент кита и пропсы
 manifest/steppe.json                 манифест легаси-ДС Steppe (отдельно, чтобы удалить целиком)
