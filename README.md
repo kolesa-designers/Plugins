@@ -7,7 +7,7 @@
 | Плагин | Что делает | Установка |
 |---|---|---|
 | **Помогайка** (`pomogayka`) | UX-редактор: пишет, сокращает и проверяет тексты интерфейса (пуши, ЛС, экраны, ошибки, баннеры), переводит на казахский, сверяет с редполитикой Kolesa Group | `/plugin install pomogayka@kolesa-designers` |
-| **Kolesa Design Buddy** (`kolesa-design-buddy`), бывший Prototype Kit | Помощник дизайнера по ДС: собирает кликабельный прототип из Figma-флоу на готовых компонентах Kolesa DS и Steppe, улучшает готовые прототипы, проверяет макет по ДС, вставляет в Figma экраны из Templates 2.0. Подробно — [plugins/kolesa-design-buddy](plugins/kolesa-design-buddy/README.md) | `/plugin install kolesa-design-buddy@kolesa-designers` |
+| **Kolesa Design Buddy** (`kolesa-design-buddy`) | Помощник дизайнера по ДС: собирает кликабельный прототип из Figma-флоу на готовых компонентах Kolesa DS и Steppe, улучшает готовые прототипы, проверяет макет по ДС, вставляет в Figma экраны из Templates 2.0. Подробно — [plugins/kolesa-design-buddy](plugins/kolesa-design-buddy/README.md) | `/plugin install kolesa-design-buddy@kolesa-designers` |
 | **Kolesa Horizontal Adapter** (`kolesa-horizontal-adapter`) | Адаптирует экран из Figma под разные устройства: Small, iPhone Duo внешний, Duo внутренний вертикальный и горизонтальный. Подробно — [plugins/kolesa-horizontal-adapter](plugins/kolesa-horizontal-adapter/README.md) | `/plugin install kolesa-horizontal-adapter@kolesa-designers` |
 
 **Дизайнеру, который начинает впервые:** [docs/onboarding.md](docs/onboarding.md) — установка, обновления, публикация и первые запросы на одной странице.
@@ -22,15 +22,6 @@
 
 ## 2. Поставить плагин
 В приложении: Customize → Plugins → маркетплейс `kolesa-designers` → выбери плагин → «Установить». Или командой из таблицы выше.
-
-## Переезд Prototype Kit → Kolesa Design Buddy
-Плагин Prototype Kit переименован в **Kolesa Design Buddy**. Раньше он ставился из `eclechenza/prototype-kit` (маркетплейс `kolesa-prototype-kit`). Тот маркетплейс больше не обновляется. Удали его в Customize → Plugins (вместе с ним уйдёт старый плагин), подключи этот маркетплейс и установи Kolesa Design Buddy. Или в Терминале:
-```
-claude plugin uninstall proto-kit@kolesa-prototype-kit
-claude plugin marketplace remove kolesa-prototype-kit
-claude plugin marketplace add kolesa-designers/Plugins
-claude plugin install kolesa-design-buddy@kolesa-designers
-```
 
 ## 3. Обновлять
 Customize → Plugins → маркетплейс `kolesa-designers` → включи автообновление. Вручную:
@@ -48,9 +39,11 @@ plugins/
     .claude-plugin/plugin.json         описание плагина и версия
     skills/pomogayka/SKILL.md          сам скилл
     skills/pomogayka/references/       редполитика RU и KZ, форматы, правила Figma-плагина
-  kolesa-design-buddy/                 Kolesa Design Buddy (бывший Prototype Kit)
+  kolesa-design-buddy/                 Kolesa Design Buddy
     .claude-plugin/plugin.json         описание плагина и версия
-    skills/                            собери прототип, улучши прототип, проверь макет по ДС, вставь шаблоны
+    skills/                            команды плагина (собери и улучши прототип, проверь макет, шаблоны, публикация и др.)
+    hooks/                             счётчик использования команд
+    WHATSNEW.md                        «что нового» для дизайнера, собирается из CHANGELOG.md
     manifest/                          манифесты: ключ Figma → компонент кита (новая ДС, Steppe, шаблоны)
     kit/                               кит компонентов: React + Vite + TS
     scripts/                           генераторы манифестов (для мейнтейнера)
@@ -68,10 +61,10 @@ plugins/
 - Скиллы в `.claude/skills/` — только для мейнтейнера, в плагины не входят.
 
 ## Как добавить новый плагин
-1. Создай папку `plugins/<id>/` с `.claude-plugin/plugin.json` (name, displayName, version, description) и скиллами в `skills/<скилл>/SKILL.md`.
+1. Создай папку `plugins/<id>/` с `.claude-plugin/plugin.json` (name, displayName, version, description, homepage, repository) и скиллами в `skills/<скилл>/SKILL.md`.
 2. Добавь строку в `plugins` в `.claude-plugin/marketplace.json` (`"source": "./plugins/<id>"`).
 3. Добавь строку в таблицу «Плагины» выше.
-4. Проверь: `claude plugin validate .`
+4. Проверь: `claude plugin validate .` Ошибку `Unrecognized key: "displayName"` пропускай: валидатор Claude Code этого ключа не знает, а приложение Claude берёт из него название плагина в списке. Остальные ошибки исправь.
 
 ## Как обновить плагин
 Измени файлы в `plugins/<id>/` и подними `version` в его `plugin.json`: по версии Claude понимает, что пора обновиться.
