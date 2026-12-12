@@ -78,6 +78,7 @@
 
 ## Репозиторий
 
+- 2026-12-13 — Папки на Google Drive по плагинам: общая «Kolesa Claude Plugins», внутри у каждого плагина своя папка. У Kolesa Horizontal Adapter появилась таблица бэклога «Kolesa Horizontal Adapter — беклог» (`KHA-…`).
 - 2026-12-13 — У каждого плагина свой бэклог: «Kolesa Design Buddy — беклог» (`KDB-…`) и «Kolesa Horizontal Adapter — беклог» (`KHA-…`). Claude выбирает таблицу по папке чата или по задаче и не берёт чужую (PR #43).
 - 2026-12-13 — Раздел боковой панели выбирается по папке чата (чаты из `plugins/kolesa-horizontal-adapter` → «Kolesa Horizontal Adapter», `plugins/pomogayka` → «Помогайка»), и чат переносится туда первым действием (PR #41).
 - 2026-12-13 — В приложении Claude чат сам переносится в раздел боковой панели с именем плагина («Kolesa Design Buddy» и др.), а не остаётся в папке «Plugins»; правило в CLAUDE.md.
