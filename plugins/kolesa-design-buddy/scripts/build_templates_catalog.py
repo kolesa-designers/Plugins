@@ -29,9 +29,26 @@ LIBRARIES = {
         "published": "templates_kolesa_published.json",
         "platform": "Android, 360 px (ЛК iOS — 375 px)",
     },
-    # "krisha":  {...}  — Krisha Templates 💛, следующий этап
-    # "avtoelon": {...} — Avtoelon Templates, следующий этап
+    "krisha": {
+        "title": "Krisha — Krisha Templates 💛",
+        "product": "Krisha.kz — недвижимость: продажа и аренда квартир, домов, коммерции; новостройки (ЖК), онлайн-бронирование",
+        "figmaLibraryName": "Krisha Templates 💛",
+        "file": "fwFOPg9iK9PGVonmaRmAcb",
+        "scan": "templates_krisha_scan.json",
+        "published": "templates_krisha_published.json",
+        "platform": "Android, 360 px",
+    },
+    "avtoelon": {
+        "title": "Avtoelon — Avtoelon Templates",
+        "product": "Avtoelon.uz — авто в Узбекистане: легковые, грузовики, спецтехника, запчасти, услуги; цены в сумах и у.е., языки RU/UZ",
+        "figmaLibraryName": "Avtoelon Templates",
+        "file": "iM2r6QMdLFM83tmmKtewFf",
+        "scan": "templates_avtoelon_scan.json",
+        "published": "templates_avtoelon_published.json",
+        "platform": "Android, 360 px",
+    },
 }
+LIBRARIES["kolesa"]["product"] = "Kolesa.kz — авто в Казахстане: легковые, коммерческие, запчасти, ремонт и услуги"
 
 # ---------------------------------------------------------------- разделы Kolesa
 # страница Figma → (id раздела, название, id страницы, синонимы для поиска по смыслу)
@@ -291,6 +308,96 @@ DS_BY_SECTION = {
 }
 
 
+# ================================================================ Krisha
+KRISHA_SECTIONS = {
+    "Главная": ("home", "Главная", "3569:41496", ["главная", "главный экран", "home", "скелетон"]),
+    "Статусные экраны": ("status", "Статусные экраны", "6300:3142",
+                         ["статусный экран", "статус", "на проверке", "продлено", "восстановлено", "изменения сохранены",
+                          "ожидание", "запрос на бронирование", "неоплаченные", "документы на проверке"]),
+    "Лендинги в продукте": ("landings", "Лендинги в продукте", "3790:12491",
+                            ["лендинг", "landing", "промо", "онлайн-бронирование", "самозанятые", "оценка", "синхронизация календаря"]),
+    "Эмпти стейты": ("empty", "Эмпти стейты", "2382:8183",
+                     ["эмпти", "empty state", "пустое состояние", "заглушка", "ошибка", "нет интернета", "404",
+                      "страница не найдена", "что-то пошло не так", "проблема с доступом"]),
+    "Объявления на листинге": ("ad-cards", "Карточки объявлений в выдаче", "10409:4416",
+                               ["карточка объявления", "карточка в выдаче", "сниппет", "ad card"]),
+    "Листинг": ("listing", "Листинг (выдача)", "423:149393",
+                ["листинг", "выдача", "результаты поиска", "карта", "кластер", "новостройки", "жк", "plus", "подписка",
+                 "хот-листинг", "категории", "купить", "арендовать"]),
+    "Фильтры": ("filters", "Фильтры", "6186:1252",
+                ["фильтр", "фильтры", "аренда", "продажа", "квартиры", "дома и дачи", "участки", "гаражи", "коммерческая",
+                 "посуточно", "помесячно", "почасово", "комната", "бизнес", "промбазы", "выбор района", "область"]),
+    "Авторизация": ("auth", "Авторизация", "10196:58321", ["авторизация", "вход", "выбор языка", "язык"]),
+    "Подача": ("posting", "Подача объявления", "7889:210",
+               ["подача", "подать объявление", "разместить", "город", "район", "адрес", "цена", "описание", "фото",
+                "контакты", "пейвол", "paywall"]),
+    "Избранное": ("favorites", "Избранное", "6186:1253", ["избранное", "сохранённое", "избранные жк", "избранные поиски"]),
+    "Подборки": ("collections", "Подборки", "6186:1254", ["подборки", "мои подборки", "список подборок"]),
+    "Личные сообщения": ("messages", "Личные сообщения", "6186:1256",
+                         ["лс", "сообщения", "чаты", "переписка", "служба заботы", "рассылки", "поиски", "листер"]),
+    "Личный кабинет": ("cabinet", "Личный кабинет", "6323:14213",
+                       ["лк", "личный кабинет", "мои объявления", "архив", "черновики", "статистика", "продвижение",
+                        "договоры", "не прошли проверку", "статусные бейджи"]),
+    "Настройки": ("settings", "Настройки", "1646:151380",
+                  ["настройки", "подтверждённые номера", "смена пароля", "о приложении"]),
+}
+KRISHA_FLOWS = [
+    {"id": "posting", "title": "Подача объявления",
+     "synonyms": ["флоу подачи", "подача", "разместить объявление", "сдать", "продать квартиру"],
+     "steps": ["posting/podat", "posting/gorod", "posting/rayon", "posting/adres", "posting/podtverzhdenie-adresa",
+               "posting/tsena", "posting/opisanie", "posting/foto", "posting/kontakty", "posting/paywall",
+               "posting/statusnyy-ekran"]},
+    {"id": "search", "title": "Поиск жилья",
+     "synonyms": ["флоу поиска", "путь искателя", "от главной до выдачи", "купить квартиру", "снять квартиру"],
+     "steps": ["home/glavnaya-stranitsa", "listing/kupit", "filters/kvartiry", "listing/obychnaya-vydacha"]},
+    {"id": "cabinet", "title": "Личный кабинет",
+     "synonyms": ["флоу кабинета", "лк", "мои объявления"],
+     "steps": ["cabinet/lk-obychnoe-obyavlenie-statusnyy-banner", "cabinet/lk-statistika-s-prodvizheniem",
+               "settings/nastroyki-kabineta"]},
+    {"id": "favorites", "title": "Избранное и подборки", "synonyms": ["избранное", "подборки", "сохранённое"],
+     "steps": ["favorites/izbrannoe", "collections/moi-podborki", "collections/spisok-podborok"]},
+]
+
+# ================================================================ Avtoelon
+AVTOELON_SECTIONS = {
+    "Главная": ("home", "Главная", "7:156",
+                ["главная", "главный экран", "home", "последние поиски", "промоутинг", "розыгрыш", "permission", "разрешения", "геолокация", "уведомления"]),
+    "Почитачка(новости)": ("news", "Почитачка (новости)", "15:287", ["почитачка", "новости", "статьи", "статья", "автор"]),
+    "Поиск машин": ("search", "Поиск машин", "15:288",
+                    ["поиск", "марка", "модель", "выбор марки", "фильтр", "выдача", "результаты поиска"]),
+    "Листинги в секциях": ("sections", "Листинги в секциях", "106:15097",
+                           ["листинг", "секции", "грузовики", "спецтехника", "автозапчасти", "ремонт и услуги"]),
+    "Страница объявления": ("ad", "Страница объявления", "1012:113574",
+                            ["объявление", "страница объявления", "карточка авто", "дилер", "страница дилера"]),
+    "Карточка объявления": ("ad-card", "Карточка объявления (блоки)", "15:295", ["карточка объявления", "сниппет", "блоки объявления"]),
+    "Избранное": ("favorites", "Избранное", "15:296", ["избранное", "сохранённое", "сохранённые поиски"]),
+    "Подача": ("posting", "Подача объявления", "15:299", ["подача", "подать объявление", "продать авто", "категории"]),
+    "Личные сообщения": ("messages", "Личные сообщения", "15:301", ["лс", "сообщения", "чаты", "переписка", "админ"]),
+    "Личный кабинет": ("cabinet", "Личный кабинет", "15:302", ["лк", "личный кабинет", "мои объявления", "неавторизованный"]),
+    "Монетизация": ("monetization", "Монетизация", "110:13261",
+                    ["пейвол", "paywall", "лимиты", "платные услуги", "разовые услуги", "промо", "продвижение"]),
+    "Другое": ("other", "Другое", "267:47360", ["звонилка", "звонок", "прочее"]),
+}
+AVTOELON_FLOWS = [
+    {"id": "buyer", "title": "Путь покупателя",
+     "synonyms": ["флоу покупателя", "поиск авто", "от главной до объявления", "купить машину"],
+     "steps": ["home/glavnaya", "search/vybor-marki-modeli", "search/filtr", "search/vydacha", "ad/stranitsa-obyavleniya"]},
+    {"id": "posting", "title": "Подача объявления",
+     "synonyms": ["флоу подачи", "подача", "продать авто", "разместить объявление"],
+     "steps": ["posting/stranitsa-kategoriy", "posting/podacha", "monetization/peyvol"]},
+]
+
+# ---------------------------------------------------------------- настройки по библиотекам
+# Вёрстка в ките (implemented, blocks) и DS-разметка пока есть только у Kolesa.
+CONFIG = {
+    "kolesa": {"sections": SECTIONS, "flows": FLOWS, "idOverride": ID_OVERRIDE, "implemented": IMPLEMENTED,
+               "blocks": BLOCKS_BY_ID, "dsBySection": DS_BY_SECTION, "dsDefault": "steppe",
+               "deprecatedSections": DEPRECATED_SECTIONS, "deprecatedExtra": DEPRECATED_EXTRA},
+    "krisha": {"sections": KRISHA_SECTIONS, "flows": KRISHA_FLOWS, "dsDefault": "unknown"},
+    "avtoelon": {"sections": AVTOELON_SECTIONS, "flows": AVTOELON_FLOWS, "dsDefault": "unknown"},
+}
+
+
 # ---------------------------------------------------------------- транслит для id
 TR = dict(zip("абвгдеёжзийклмнопрстуфхцчшщъыьэюя",
               ["a", "b", "v", "g", "d", "e", "e", "zh", "z", "i", "y", "k", "l", "m", "n", "o", "p", "r", "s", "t", "u",
@@ -313,17 +420,21 @@ def build_library(lib_id, lib):
     # Что реально доступно из библиотеки: импорт каждого ключа в чистый файл (importComponent(Set)ByKeyAsync).
     # Сабкомпоненты с «_» / «.» в начале имени Figma не публикует — их можно только смотреть в файле.
     pub = json.loads((ROOT / "scripts/data" / lib["published"]).read_text())
+    cfg = CONFIG[lib_id]
+    sections_cfg, flows = cfg["sections"], cfg["flows"]
+    id_override, implemented, blocks = cfg.get("idOverride", {}), cfg.get("implemented", {}), cfg.get("blocks", {})
+    ds_by_section, dep_sections, dep_extra = cfg.get("dsBySection", {}), cfg.get("deprecatedSections", set()), cfg.get("deprecatedExtra", {})
     templates, seen = [], {}
     for page, items in scan["pages"].items():
-        if page not in SECTIONS:
-            raise SystemExit(f"Нет раздела для страницы «{page}» — добавь в SECTIONS")
-        sec_id, sec_title, page_id, _ = SECTIONS[page]
+        if page not in sections_cfg:
+            raise SystemExit(f"{lib_id}: нет раздела для страницы «{page}» — добавь в разделы библиотеки")
+        sec_id, sec_title, page_id, _ = sections_cfg[page]
         # экраны раньше блоков, крупные наборы раньше мелких — им достаются «чистые» id
         items = sorted(items, key=lambda it: (it["r"] != "screen", -len(json.dumps(it.get("v", {})))))
         for it in items:
             if SKIP_NAMES.match(it["n"]):
                 continue
-            base = ID_OVERRIDE.get(it["k"]) or f"{sec_id}/{slug(it['n'])}"
+            base = id_override.get(it["k"]) or f"{sec_id}/{slug(it['n'])}"
             tid = base
             if tid in seen:  # одноимённые шаблоны в разделе
                 tid = f"{base}-{'set' if it['t'] == 'set' else 'comp'}"
@@ -334,10 +445,10 @@ def build_library(lib_id, lib):
             dep_reason = None
             if DEPRECATED_NAME.search(it["n"]):
                 dep_reason = "Устаревшая версия (в названии old/deprecated)"
-            elif any(part in DEPRECATED_SECTIONS for part in subsection.split("/")):
+            elif any(part in dep_sections for part in subsection.split("/")):
                 dep_reason = f"Лежит в секции «{subsection}»"
-            elif it["k"] in DEPRECATED_EXTRA:
-                dep_reason = DEPRECATED_EXTRA[it["k"]]
+            elif it["k"] in dep_extra:
+                dep_reason = dep_extra[it["k"]]
             fig = {
                 "keyType": "componentSet" if it["t"] == "set" else "component",
                 "key": it["k"],
@@ -367,28 +478,27 @@ def build_library(lib_id, lib):
                 "kind": it["r"],  # screen — целый экран (секция «Мама ❤️»), block — блок экрана
                 "section": sec_id,
                 "figma": fig,
-                "ds": DS_BY_SECTION.get(sec_id, "steppe"),
+                "ds": ds_by_section.get(sec_id, cfg["dsDefault"]),
             }
             if it.get("d"):
                 t["description"] = it["d"].replace("\n", " ").strip()
             if dep_reason:
                 t["deprecated"] = dep_reason
-            code = IMPLEMENTED.get(it["k"]) or BLOCKS_BY_ID.get(tid)
+            code = implemented.get(it["k"]) or blocks.get(tid)
             t["code"] = code if code else {"implemented": False}
             templates.append(t)
 
     ids = {t["id"] for t in templates}
-    if lib_id == "kolesa":
-        unknown = sorted(set(BLOCKS_BY_ID) - ids)
-        if unknown:
-            raise SystemExit(f"templates_blocks.py: нет таких id в каталоге {unknown}")
-    for f in FLOWS:
+    unknown = sorted(set(blocks) - ids)
+    if unknown:
+        raise SystemExit(f"templates_blocks.py: нет таких id в каталоге {unknown}")
+    for f in flows:
         missing = [s for s in f["steps"] if s not in ids]
         if missing:
-            raise SystemExit(f"Флоу {f['id']}: нет шаблонов {missing}")
+            raise SystemExit(f"{lib_id}, флоу {f['id']}: нет шаблонов {missing}")
 
     sections = []
-    for page, (sid, title, page_id, syn) in SECTIONS.items():
+    for page, (sid, title, page_id, syn) in sections_cfg.items():
         ts = [t for t in templates if t["section"] == sid and not t.get("deprecated")]
         sections.append({
             "id": sid, "title": title, "figmaPage": page, "pageUrl": figma_url(lib["file"], page_id),
@@ -400,7 +510,7 @@ def build_library(lib_id, lib):
         "id": lib_id, **{k: v for k, v in lib.items() if k not in ("scan", "published")},
         "fileUrl": f"https://www.figma.com/design/{lib['file']}",
         "scannedAt": scan["scannedAt"],
-        "sections": sections, "flows": FLOWS, "templates": templates,
+        "sections": sections, "flows": flows, "templates": templates,
     }
 
 
@@ -412,6 +522,9 @@ def main():
         "about": "Каталог шаблонов экранов (Templates). Отдельный слой поверх ДС: шаблоны собраны из "
                  "компонентов Steppe и новой ДС. Ищи по sections[].synonyms, flows[] и templates[].name; "
                  "вставка в Figma — по figma.key (опубликованная библиотека), в прототипе — code.component.",
+        "product": "Каждая библиотека — шаблоны одного продукта (libraries[].id: kolesa, krisha, avtoelon). "
+                   "Ищи и вставляй только в библиотеке продукта дизайнера (профиль ~/.kolesa-design-buddy/profile.json "
+                   "или контекст чата); шаблоны другого продукта не предлагай, даже если там есть похожий экран.",
         "matching": {
             "rule": "Ключ = ключ набора (COMPONENT_SET), если мастер инстанса — вариант, иначе ключ компонента. "
                     "Сначала ищи в templates[].figma.key, потом в манифестах ДС.",

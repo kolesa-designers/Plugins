@@ -45,14 +45,14 @@
 - Прототип по умолчанию на весь экран, без рамки телефона и легенды. Нижняя навигация, если есть, закреплена внизу.
 - Прод ещё на легаси-ДС **Steppe**. Steppe-элементы не заменять новой ДС: прототип должен выглядеть как прод. Steppe и новая ДС живут **строго раздельно** (папки, манифесты), чтобы Steppe потом удалить целиком. В проверке макета Steppe — не ошибка, предупреждаем только о смешении на одном экране.
 - **Deprecated-компоненты и иконки в кит не воспроизводятся**: в прототипе рисуется актуальная замена, а в отчёте — список инстансов, которые надо заменить в макете.
-- Плагином пользуются и дизайнеры **Krisha.kz** (та же ДС, свои шаблоны, которых в ките нет). Макет не Kolesa.kz — не использовать и не сверять с шаблонами Kolesa, собирать по ДС и замерам. Krisha и Avtoelon Templates в кит не заводим.
+- Плагином пользуются дизайнеры трёх продуктов: **Kolesa.kz**, **Krisha.kz**, **Avtoelon.uz** (ДС общая, шаблоны у каждого свои). Каталог `templates.json` — по библиотеке на продукт (`kolesa`, `krisha`, `avtoelon`). Продукт дизайнера Claude узнаёт из чата и контекста, а один раз спрашивает и запоминает в `~/.kolesa-design-buddy/profile.json` (только продукт, без личных данных; правила — `plugins/kolesa-design-buddy/docs/designer-profile.md`). Шаблоны — **только продукта дизайнера**: экраны и ссылки другого продукта не предлагаем, кроме прямой просьбы (решение Владислава 2026-12-13; раньше Krisha и Avtoelon в каталог не заводили). В ките (`kit/src/templates/`) свёрстаны только шаблоны Kolesa: макет Krisha / Avtoelon собираем по ДС и замерам и с шаблонами Kolesa не сверяем.
 - Мастер компонента Claude ищет сам через инстанс, а не просит ссылку у дизайнера.
 - Имя прототипа: «<Продукт> · <Фича и флоу>» из названия файла/страницы/секции Figma, не из текста на экранах. Новый прототип — всегда новая ссылка; чужой прототип не перезаписывать.
 - Ссылку на готовый прототип отдаём полным URL отдельной строкой.
 - Статусы готовности компонентов ДС — по таблице «DS-Компоненты» Владислава; в кит идут только компоненты с дизайном и кодом «done». Ключи берём из опубликованных библиотек.
 - Примеры прототипов в репозиторий инструмента не кладём.
 
-**Источники в Figma** (ключи файлов): «🏛 Templates 2.0» `y6jS12lk7TKj4gNIn0HyFx`, Steppe UI Android library `IyKuX1yl4gMbB59t9RwZS8`, Steppe tokens `4TeNgRmixJmZKTBQastRPv`, Tanba icons `RawutDWynVbkVbGtGWNOhc`, Core Icons `F4VCMeHDWdiHapoN3TLu2p`, Core Illustrations Kolesa `wR7ojW1XjbqdmvdRd40LNS`, обзор ДС `eRzXZ1iHr4Hl212itTITzb`. У каждого компонента новой ДС свой файл-библиотека; мастер-файлы только для чтения. Вопросы о статусе ДС — через коннектор kolesa DS (база знаний ДС, `03_COMPONENTS/_figma/<Name>.md`).
+**Источники в Figma** (ключи файлов): «🏛 Templates 2.0» `y6jS12lk7TKj4gNIn0HyFx`, «Krisha Templates 💛» `fwFOPg9iK9PGVonmaRmAcb`, «Avtoelon Templates» `iM2r6QMdLFM83tmmKtewFf`, Steppe UI Android library `IyKuX1yl4gMbB59t9RwZS8`, Steppe tokens `4TeNgRmixJmZKTBQastRPv`, Tanba icons `RawutDWynVbkVbGtGWNOhc`, Core Icons `F4VCMeHDWdiHapoN3TLu2p`, Core Illustrations Kolesa `wR7ojW1XjbqdmvdRd40LNS`, обзор ДС `eRzXZ1iHr4Hl212itTITzb`. У каждого компонента новой ДС свой файл-библиотека; мастер-файлы только для чтения. Вопросы о статусе ДС — через коннектор kolesa DS (база знаний ДС, `03_COMPONENTS/_figma/<Name>.md`).
 
 ## Kolesa Horizontal Adapter
 
