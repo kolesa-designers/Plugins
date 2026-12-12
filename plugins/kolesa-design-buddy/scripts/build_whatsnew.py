@@ -25,6 +25,8 @@ out = [
     '',
 ]
 for version, date, body in sections:
+    # «(PR #n)» нужен мейнтейнеру, дизайнеру в «Что нового?» он ни к чему.
+    body = re.sub(r' \(PR #\d+(?:, #\d+)*\)', '', body)
     out += [f'## {version} — {date}', body.strip(), '']
 text = '\n'.join(out).rstrip() + '\n'
 

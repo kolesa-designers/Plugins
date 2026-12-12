@@ -13,8 +13,6 @@ Kolesa Design Buddy — помощник дизайнера в Claude. Соби�
 
 Customize → Plugins → Add marketplace → впиши `kolesa-designers/Plugins` → в маркетплейсе `kolesa-designers` выбери **Kolesa Design Buddy** → «Установить».
 
-Стоял старый Prototype Kit? Сначала удали маркетплейс `kolesa-prototype-kit` — вместе с ним уйдёт и старый плагин.
-
 ## 3. Включить автообновление
 
 Customize → Plugins → маркетплейс `kolesa-designers` → включи автообновление. Иначе новые версии сами не придут.

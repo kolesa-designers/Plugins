@@ -5,3 +5,8 @@ dist/
 *.tsbuildinfo
 __pycache__/
 .proto-kit-vercel.json
+
+# Прототипы и их служебные файлы не живут в репо плагинов (см. CLAUDE.md, «Прототипы»)
+prototype-*/
+share/
+.claude/launch.json

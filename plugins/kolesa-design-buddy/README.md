@@ -1,6 +1,6 @@
 # Kolesa Design Buddy
 
-Помощник дизайнера по Kolesa DS (бывший Prototype Kit). Собирает кликабельный прототип из Figma-флоу, **переиспользуя готовые компоненты дизайн-системы**, а не верстая их каждый раз заново.
+Помощник дизайнера по Kolesa DS. Собирает кликабельный прототип из Figma-флоу, **переиспользуя готовые компоненты дизайн-системы**, а не верстая их каждый раз заново.
 
 ## Для дизайнера
 
@@ -14,18 +14,6 @@
 /plugin marketplace add kolesa-designers/Plugins
 /plugin install kolesa-design-buddy@kolesa-designers
 ```
-
-### Если у тебя стоял Prototype Kit из eclechenza/prototype-kit
-Раньше плагин назывался Prototype Kit и ставился из маркетплейса `kolesa-prototype-kit` (репозиторий `eclechenza/prototype-kit`). Он больше не обновляется — поставь Kolesa Design Buddy из нового маркетплейса, это один раз.
-
-В приложении: Customize → Plugins → удали маркетплейс `kolesa-prototype-kit` (вместе с ним уйдёт и старый Prototype Kit), перезапусти приложение, добавь маркетплейс `kolesa-designers/Plugins` и установи Kolesa Design Buddy. Или в Терминале:
-```
-claude plugin uninstall proto-kit@kolesa-prototype-kit
-claude plugin marketplace remove kolesa-prototype-kit
-claude plugin marketplace add kolesa-designers/Plugins
-claude plugin install kolesa-design-buddy@kolesa-designers
-```
-Затем включи автообновление (шаг 2), перезапусти приложение и начни новый чат. Файл `.proto-kit-vercel.json` и прототипы в твоей рабочей папке трогать не нужно: имя файла с токеном осталось прежним.
 
 ### 2. Обновлять
 Проще всего — напиши Claude «Обнови плагин»: он сверит версию с GitHub, обновит маркетплейс и плагин, где может сам, а где нет — подскажет, куда нажать.
@@ -116,7 +104,7 @@ Claude найдёт экраны в библиотеке «🏛 Templates 2.0» 
 
 ```
 .claude-plugin/plugin.json           описание плагина и версия
-skills/build-prototype/SKILL.md      скилл «собери прототип» (черновик)
+skills/build-prototype/SKILL.md      скилл «собери прототип»
 skills/insert-templates/SKILL.md     скилл «добавь экраны из шаблонов в Figma»
 skills/improve-prototype/SKILL.md    скилл «улучши прототип»
 skills/check-design/                 скилл «проверь макет по ДС»: SKILL.md, audit.js (скрипт для Figma), classify.mjs (разбор и отчёт)
@@ -153,8 +141,8 @@ docs/                                скриншоты витрин для READ
 4. Чего нет в ките — верстает локально по макету и перечисляет это в отчёте.
 5. Устаревшие (deprecated) компоненты и иконки в кит не переносятся: в прототипе рисуется актуальная замена, а дизайнер получает в отчёте список таких инстансов, чтобы заменить их в макете.
 
-### Пилот новой ДС: 8 компонентов
-Cell, Button, NavBar, Input, ButtonBar, TabBar, Badge, ChipGroup. Для каждого в манифесте: ключ набора из опубликованной библиотеки, оси вариантов, свойства, вложенные части, статусы по платформам (из таблицы «DS-Компоненты» на 03.12.2026) и предложенный API в коде.
+### Новая ДС: 36 компонентов
+Список — `manifest/components.json`. Для каждого в манифесте: ключ набора из опубликованной библиотеки, оси вариантов, свойства, вложенные части, статусы по платформам (из таблицы «DS-Компоненты» на 03.12.2026) и предложенный API в коде.
 
 ### Steppe
 Все актуальные компоненты «Steppe UI – Android library» (список — `manifest/steppe.json`), Card и ColumnCard из «Templates 2.0». Подробности и расхождения — `kit/src/steppe/README.md`.

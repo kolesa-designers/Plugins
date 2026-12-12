@@ -1,10 +1,12 @@
 {
   "name": "pomogayka",
   "displayName": "Помогайка",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Помогайка — UX-редактор для продуктовых дизайнеров Kolesa Group: пишет, сокращает и проверяет тексты интерфейса, переводит на казахский, сверяет с редполитикой",
   "author": {
     "name": "kolesa-designers"
   },
-  "keywords": ["ux-writing", "copy", "kolesa"]
+  "keywords": ["ux-writing", "copy", "kolesa"],
+  "homepage": "https://github.com/kolesa-designers/Plugins/tree/main/plugins/pomogayka",
+  "repository": "https://github.com/kolesa-designers/Plugins"
 }
