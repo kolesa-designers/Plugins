@@ -13,6 +13,7 @@
 
 ## Репозиторий
 
+- 2026-12-13 — GitHub проверяет, что `WHATSNEW.md` собран из свежего `CHANGELOG.md`, на каждый PR — в том числе при правке только `CHANGELOG.md` (PR #46).
 - 2026-12-13 — Аудит репозитория: прототипы живут вне папки репо (`Prototypes` рядом с ней, `.gitignore` страхует); убраны инструкции переезда с Prototype Kit; «Репозиторий» в этом журнале всегда первым, у записей номера PR; обновлены скиллы `pull-handoff`, `triage-feedback`, `prepare-handoff`, `CONTEXT.md` и заметки. (PR #45)
 - 2026-12-13 — Папки на Google Drive по плагинам: общая «Kolesa Claude Plugins», внутри у каждого плагина своя папка. У Kolesa Horizontal Adapter появилась таблица бэклога «Kolesa Horizontal Adapter — беклог» (`KHA-…`). (PR #44)
 - 2026-12-13 — У каждого плагина свой бэклог: «Kolesa Design Buddy — беклог» (`KDB-…`) и «Kolesa Horizontal Adapter — беклог» (`KHA-…`). Claude выбирает таблицу по папке чата или по задаче и не берёт чужую (PR #43).

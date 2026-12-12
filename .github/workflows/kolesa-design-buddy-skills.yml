@@ -1,13 +1,15 @@
-name: Kolesa Design Buddy — скиллы
+name: Kolesa Design Buddy — проверки
 
 on:
   pull_request:
     paths:
       - 'plugins/kolesa-design-buddy/**'
+      - 'CHANGELOG.md'
   push:
     branches: [main]
     paths:
       - 'plugins/kolesa-design-buddy/**'
+      - 'CHANGELOG.md'
 
 jobs:
   check-skills:
@@ -16,3 +18,5 @@ jobs:
       - uses: actions/checkout@v4
       - name: Каждый скилл описан для «что ты умеешь?»
         run: python3 plugins/kolesa-design-buddy/scripts/check_skills.py
+      - name: WHATSNEW.md собран из свежего CHANGELOG.md
+        run: python3 plugins/kolesa-design-buddy/scripts/build_whatsnew.py --check
