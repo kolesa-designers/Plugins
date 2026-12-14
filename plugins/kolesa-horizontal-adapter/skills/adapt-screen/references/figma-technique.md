@@ -159,6 +159,25 @@ function stretch(node) {
 }
 ```
 
+Кнопка во всю ширину, центрированная в родителе без боковых отступов (правило «Кнопки во всю ширину» в `rules.md`):
+
+```js
+function stretchButton(btn, margin = 16) {
+  const p = btn.parent;
+  const sidePad = (p.paddingLeft || 0) + (p.paddingRight || 0);
+  if (sidePad > 0 && p.children.length === 1) { btn.layoutSizingHorizontal = 'FILL'; return; }
+  const wrap = figma.createAutoLayout('HORIZONTAL', { name: 'Button wrap', paddingLeft: margin, paddingRight: margin });
+  wrap.fills = [];
+  p.insertChild(p.children.indexOf(btn), wrap);
+  wrap.layoutSizingHorizontal = 'FILL';
+  wrap.layoutSizingVertical = 'HUG';
+  wrap.appendChild(btn);
+  btn.layoutSizingHorizontal = 'FILL';
+}
+```
+
+`margin` — отступ кнопки в Small: `(ширина контейнера − ширина кнопки) / 2`.
+
 Сравнивать надо с исходником: собери на разведке список путей (имена от корня) слоёв, которые в Small во всю ширину, и в клоне растягивай только их. Ширину в клоне не меряй: после вставки она уже другая.
 
 ### Картинки
