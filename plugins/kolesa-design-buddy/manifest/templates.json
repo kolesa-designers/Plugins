@@ -1,6 +1,6 @@
 {
  "$schema_version": 1,
- "generatedAt": "2026-12-13",
+ "generatedAt": "2026-12-17",
  "about": "Каталог шаблонов экранов (Templates). Отдельный слой поверх ДС: шаблоны собраны из компонентов Steppe и новой ДС. Ищи по sections[].synonyms, flows[] и templates[].name; вставка в Figma — по figma.key (опубликованная библиотека), в прототипе — code.component.",
  "product": "Каждая библиотека — шаблоны одного продукта (libraries[].id: kolesa, krisha, avtoelon). Ищи и вставляй только в библиотеке продукта дизайнера (профиль ~/.kolesa-design-buddy/profile.json или контекст чата); шаблоны другого продукта не предлагай, даже если там есть похожий экран.",
  "matching": {
@@ -11944,7 +11944,10 @@
      },
      "ds": "unknown",
      "code": {
-      "implemented": false
+      "component": "KR.KrishaHome",
+      "implemented": true,
+      "file": "kit/src/templates/krisha/Home/index.tsx",
+      "data": "title, feed (объявления KrishaAd и { banner: true }), bookingBanner, selectedTab — по умолчанию из макета"
      }
     },
     {
@@ -11996,7 +11999,10 @@
      },
      "ds": "unknown",
      "code": {
-      "implemented": false
+      "component": "KR.KrishaMainMenu",
+      "implemented": true,
+      "file": "kit/src/templates/krisha/Home/index.tsx",
+      "data": "tiles, cards, banner; 3D-иллюстрации — пропом image, иначе иконки Tanba"
      }
     },
     {
@@ -12055,7 +12061,10 @@
      },
      "ds": "unknown",
      "code": {
-      "implemented": false
+      "component": "KR.KrishaAdBanner",
+      "implemented": true,
+      "file": "kit/src/templates/krisha/Home/index.tsx",
+      "data": "image"
      }
     },
     {
@@ -13076,7 +13085,28 @@
      },
      "ds": "unknown",
      "code": {
-      "implemented": false
+      "component": "KR.KrishaAdLabel",
+      "implemented": true,
+      "file": "kit/src/templates/krisha/Home/index.tsx",
+      "props": {
+       "Type": {
+        "prop": "seller",
+        "map": {
+         "Owner": "owner",
+         "Krisha Agent": "agent",
+         "New Build": "new-build"
+        }
+       }
+      },
+      "unsupported": [
+       "Type=Specialist",
+       "Type=Company",
+       "Type=Apart check",
+       "Type=Online booking",
+       "Type=Archive",
+       "Warning=Yes",
+       "Platform=iOS"
+      ]
      }
     },
     {
@@ -13123,7 +13153,15 @@
      },
      "ds": "unknown",
      "code": {
-      "implemented": false
+      "component": "KR.KrishaAdCard",
+      "implemented": true,
+      "file": "kit/src/templates/krisha/Home/index.tsx",
+      "data": "ad: price, title, address, city, complex, builder, seller (owner | agent | new-build), newBuildLabels, photo (small | medium | large), photoCount, urgent, date, views, services, buttons. Оси Figma: Type Base → seller owner, Krisha Agent → agent, New Build → new-build; Size Small | Medium | Big → photo small | medium | large",
+      "unsupported": [
+       "Type=Booking",
+       "Type=Skeleton",
+       "Platform=iOS"
+      ]
      }
     },
     {
@@ -13235,7 +13273,9 @@
      },
      "ds": "unknown",
      "code": {
-      "implemented": false
+      "component": "KR.KrishaButtonsSet",
+      "implemented": true,
+      "file": "kit/src/templates/krisha/Home/index.tsx"
      }
     },
     {
@@ -16586,7 +16626,21 @@
      },
      "ds": "unknown",
      "code": {
-      "implemented": false
+      "component": "AE.AvtoelonHome",
+      "implemented": true,
+      "file": "kit/src/templates/avtoelon/Home/index.tsx",
+      "props": {
+       "Последние поиски": {
+        "prop": "lastSearch"
+       },
+       "Блок промоутинга": {
+        "prop": "promo"
+       },
+       "Баннер розыгрыша": {
+        "prop": "raffle"
+       }
+      },
+      "data": "sections, shortcuts, lastSearches, region, ads, videos, offers, dealerCars, selectedTab — по умолчанию из макета"
      }
     },
     {
@@ -16626,7 +16680,10 @@
      },
      "ds": "unknown",
      "code": {
-      "implemented": false
+      "component": "AE.AvtoelonShortcut",
+      "implemented": true,
+      "file": "kit/src/templates/avtoelon/Home/index.tsx",
+      "data": "title, background, dark, image"
      }
     },
     {
@@ -16658,7 +16715,10 @@
      },
      "ds": "unknown",
      "code": {
-      "implemented": false
+      "component": "AE.AvtoelonSectionItem",
+      "implemented": true,
+      "file": "kit/src/templates/avtoelon/Home/index.tsx",
+      "data": "title, image, primary, badge"
      }
     },
     {
@@ -16687,7 +16747,13 @@
      },
      "ds": "unknown",
      "code": {
-      "implemented": false
+      "component": "AE.AvtoelonRaffleBanner",
+      "implemented": true,
+      "file": "kit/src/templates/avtoelon/Home/index.tsx",
+      "unsupported": [
+       "State=Розыгрыш идет",
+       "State=Розыгрыш завершен"
+      ]
      }
     },
     {
@@ -16747,7 +16813,21 @@
      },
      "ds": "unknown",
      "code": {
-      "implemented": false
+      "component": "AE.AvtoelonSectionHeader",
+      "implemented": true,
+      "file": "kit/src/templates/avtoelon/Home/index.tsx",
+      "props": {
+       "Type": {
+        "prop": "type",
+        "map": {
+         "Default": "default",
+         "Local Listing": "local-listing"
+        }
+       }
+      },
+      "unsupported": [
+       "Type=Empty State"
+      ]
      }
     },
     {
@@ -16776,7 +16856,13 @@
      },
      "ds": "unknown",
      "code": {
-      "implemented": false
+      "component": "AE.AvtoelonNavBar",
+      "implemented": true,
+      "file": "kit/src/templates/avtoelon/Home/index.tsx",
+      "unsupported": [
+       "State=Scroll",
+       "State=Select"
+      ]
      }
     },
     {
@@ -16805,7 +16891,10 @@
      },
      "ds": "unknown",
      "code": {
-      "implemented": false
+      "component": "AE.AvtoelonLastSearchCard",
+      "implemented": true,
+      "file": "kit/src/templates/avtoelon/Home/index.tsx",
+      "data": "title, subtitle, more, logo, count"
      }
     },
     {
@@ -16834,7 +16923,10 @@
      },
      "ds": "unknown",
      "code": {
-      "implemented": false
+      "component": "AE.AvtoelonOffer",
+      "implemented": true,
+      "file": "kit/src/templates/avtoelon/Home/index.tsx",
+      "data": "title, background, image"
      }
     },
     {
@@ -16883,7 +16975,10 @@
      },
      "ds": "unknown",
      "code": {
-      "implemented": false
+      "component": "AE.AvtoelonSections",
+      "implemented": true,
+      "file": "kit/src/templates/avtoelon/Home/index.tsx",
+      "data": "items"
      }
     },
     {
@@ -16904,7 +16999,10 @@
      },
      "ds": "unknown",
      "code": {
-      "implemented": false
+      "component": "AE.AvtoelonShortcuts",
+      "implemented": true,
+      "file": "kit/src/templates/avtoelon/Home/index.tsx",
+      "data": "title, items"
      }
     },
     {
@@ -16925,7 +17023,10 @@
      },
      "ds": "unknown",
      "code": {
-      "implemented": false
+      "component": "AE.AvtoelonOffers",
+      "implemented": true,
+      "file": "kit/src/templates/avtoelon/Home/index.tsx",
+      "data": "title, items"
      }
     },
     {
@@ -16946,7 +17047,10 @@
      },
      "ds": "unknown",
      "code": {
-      "implemented": false
+      "component": "AE.AvtoelonLastSearch",
+      "implemented": true,
+      "file": "kit/src/templates/avtoelon/Home/index.tsx",
+      "data": "title, items"
      }
     },
     {
@@ -16967,7 +17071,10 @@
      },
      "ds": "unknown",
      "code": {
-      "implemented": false
+      "component": "AE.AvtoelonVasBlock",
+      "implemented": true,
+      "file": "kit/src/templates/avtoelon/Home/index.tsx",
+      "data": "title, adTitle, price, currency, button, image"
      }
     },
     {
@@ -17009,7 +17116,10 @@
      },
      "ds": "unknown",
      "code": {
-      "implemented": false
+      "component": "AE.AvtoelonAdBanner",
+      "implemented": true,
+      "file": "kit/src/templates/avtoelon/Home/index.tsx",
+      "data": "image"
      }
     },
     {
@@ -17030,7 +17140,10 @@
      },
      "ds": "unknown",
      "code": {
-      "implemented": false
+      "component": "AE.AvtoelonBottomBar",
+      "implemented": true,
+      "file": "kit/src/templates/avtoelon/Home/index.tsx",
+      "data": "pinned, selectedTab"
      }
     },
     {
@@ -18091,7 +18204,23 @@
      },
      "ds": "unknown",
      "code": {
-      "implemented": false
+      "component": "AE.AvtoelonVasBadge",
+      "implemented": true,
+      "file": "kit/src/templates/avtoelon/Home/index.tsx",
+      "props": {
+       "Type": {
+        "prop": "type",
+        "map": {
+         "VIP": "vip",
+         "ALO": "alo",
+         "ZOR": "zor"
+        }
+       }
+      },
+      "unsupported": [
+       "🔒 LUX",
+       "🔒 Size=64px"
+      ]
      }
     },
     {
@@ -18187,7 +18316,13 @@
      },
      "ds": "unknown",
      "code": {
-      "implemented": false
+      "component": "AE.AvtoelonAdCard",
+      "implemented": true,
+      "file": "kit/src/templates/avtoelon/Home/index.tsx",
+      "data": "title, price, currency, isNew, bargain, vas, photoCount, year, mileage | transmission, fuel, city, dealer, date, views, phone, image, liked. Ось Dealer=True → задай dealer и transmission",
+      "unsupported": [
+       "Type=LUX"
+      ]
      }
     },
     {

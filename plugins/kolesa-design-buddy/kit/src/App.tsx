@@ -24,7 +24,7 @@ export default function App() {
     return (
       <div style={{ padding: 24, font: '16px/1.5 sans-serif' }}>
         Здесь будет прототип. Витрины кита (только в <code>npm run dev</code>):{' '}
-        <a href="#kit">#kit</a> · <a href="#kit-steppe">#kit-steppe</a> · <a href="#kit-templates">#kit-templates</a>
+        <a href="#kit">#kit</a> · <a href="#kit-steppe">#kit-steppe</a> · <a href="#kit-templates">#kit-templates</a> · <a href="#kit-templates-krisha">#kit-templates-krisha</a> · <a href="#kit-templates-avtoelon">#kit-templates-avtoelon</a>
       </div>
     )
   }
