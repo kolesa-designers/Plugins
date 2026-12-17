@@ -1,16 +1,11 @@
-// Точка входа прототипа. Скилл build-prototype заменяет содержимое App:
+// Точка входа прототипа. Скилл build-prototype заменяет содержимое App целиком:
 // экраны кладёт в src/screens/, навигацию между ними описывает здесь.
 // Пустой хеш открывает первый экран флоу. Каждый экран рисуется так:
 //   <div className="app-stage"><div className="device"><Screen1 /></div></div>
 // без рамки телефона, подложки и легенды (кадр описан в tokens/tokens.css).
-// Витрину кита (/#kit) оставляй — по ней удобно сверять компоненты с Figma.
+// Витрины кита (#kit, #kit-steppe, #kit-templates) сюда не импортируй: они подключены
+// в main.tsx и открываются в `npm run dev`, а в сборку прототипа не попадают.
 import { useEffect, useState } from 'react'
-import Showcase from './showcase/Showcase'
-import './showcase/showcase.css'
-// Витрина легаси-ДС Steppe. Steppe уйдёт → удалить эту строку, ветку #kit-steppe и папку steppe/
-import SteppeShowcase from './steppe/Showcase'
-// Витрина шаблонов экранов (Templates 2.0): /#kit-templates
-import TemplatesShowcase from './templates/Showcase'
 
 function useHash() {
   const [hash, setHash] = useState(window.location.hash)
@@ -24,8 +19,14 @@ function useHash() {
 
 export default function App() {
   const hash = useHash()
-  if (hash === '#kit' || hash === '') return <Showcase />
-  if (hash === '#kit-steppe') return <SteppeShowcase />
-  if (hash === '#kit-templates') return <TemplatesShowcase />
+  // Экранов ещё нет — подсказка, где смотреть кит.
+  if (hash === '') {
+    return (
+      <div style={{ padding: 24, font: '16px/1.5 sans-serif' }}>
+        Здесь будет прототип. Витрины кита (только в <code>npm run dev</code>):{' '}
+        <a href="#kit">#kit</a> · <a href="#kit-steppe">#kit-steppe</a> · <a href="#kit-templates">#kit-templates</a>
+      </div>
+    )
+  }
   return null
 }
