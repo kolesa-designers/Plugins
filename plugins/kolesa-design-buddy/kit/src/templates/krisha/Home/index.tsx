@@ -3,13 +3,31 @@
 // Собран на Steppe (NavigationBar с логотипом Krisha, BottomAppBar product="krisha", Button, Label, Icon) — токены Krisha
 // совпадают с --st-*. Блоки: .MainMenu_360 (10194:2958), 🟢 Ad Card (Type Resale | New Build, фото Small | Medium | Large),
 // .Ads (6910:11223), Buttons Set. Классы — с префиксом tpl-kr-.
-// Фото объявлений — заглушки (как в Templates). 3D-иллюстрации меню и баннера пока не выгружены из Figma:
-// на их месте иконки Tanba; свою картинку можно передать пропом image.
+// Картинки выгружены из макета (assets/kr-*): 3D-иллюстрации меню и баннера — PNG 2x, фото ленты — JPG под размер слота 2x.
+// Свою картинку можно передать пропом image; без картинки на месте иллюстрации — иконка Tanba, на месте фото — заглушка.
 import type { ReactNode } from 'react'
 import * as Steppe from '../../../steppe'
 import { ScreenFrame, Photo } from '../../shared'
 import '../../shared.css'
 import './styles.css'
+import artBuy from '../assets/kr-menu-buy.png'
+import artRent from '../assets/kr-menu-rent.png'
+import artNewBuildings from '../assets/kr-menu-new-buildings.png'
+import artNews from '../assets/kr-card-news.png'
+import artEstimate from '../assets/kr-card-estimate.png'
+import artAgents from '../assets/kr-card-agents.png'
+import artGuide from '../assets/kr-card-guide.png'
+import artCalendar from '../assets/kr-banner-calendar.png'
+import ad1 from '../assets/kr-ad-1.jpg'
+import ad2 from '../assets/kr-ad-2.jpg'
+import ad3 from '../assets/kr-ad-3.jpg'
+import ad4 from '../assets/kr-ad-4.jpg'
+import ad5 from '../assets/kr-ad-5.jpg'
+import ad6 from '../assets/kr-ad-6.jpg'
+import ad7 from '../assets/kr-ad-7.jpg'
+import ad8 from '../assets/kr-ad-8.jpg'
+import ad9 from '../assets/kr-ad-9.jpg'
+import adBanner from '../assets/kr-ad-banner.jpg'
 
 /* ───────── Типы ───────── */
 
@@ -54,27 +72,27 @@ export const krishaHomeDefaults = {
   title: 'Горячие предложения в Казахстане',
   feed: [
     { price: '49 900 000 ₸', title: '3-комн. квартира · 65 м² · 9/16 этаж', address: 'Гоголя 62', city: 'Каскелен · Алматинская обл',
-      seller: 'owner', photoCount: 15, date: '10 июня', views: '617', services: ['hot'] },
+      seller: 'owner', photoCount: 15, date: '10 июня', views: '617', services: ['hot'], image: ad1 },
     { price: '43 500 000 ₸', title: '2-комн. квартира · 62 м² · 9/9 этаж', address: 'Нажимеденов', complex: 'ЖК Adam Armany', city: 'Астана · Алматы р-н',
-      seller: 'agent', photoCount: 5, date: '10 июня', views: '102', services: ['hot', 'top'] },
+      seller: 'agent', photoCount: 5, date: '10 июня', views: '102', services: ['hot', 'top'], image: ad2 },
     { price: 'от 65 084 500 ₸', title: '3-комн. квартира · 83.98 м²', address: 'мкр Дарабоз, Бауыржана Момышулы 11/12а', city: 'Алматы · Алатауский р-н',
       builder: { complex: 'Arena City.Park', developer: '«BI Group»' }, seller: 'new-build', newBuildLabels: ['mortgage', 'installment', 'promo'],
-      photoCount: 11, date: '10 июня', views: '4 705', services: ['hot', 'top'] },
+      photoCount: 11, date: '10 июня', views: '4 705', services: ['hot', 'top'], image: ad3 },
     { price: '53 000 000 ₸', title: '2-комн. квартира · 72.5 м² · 7/7 этаж', address: 'Е-35 — Сыганак', city: 'Астана · Нура р-н', complex: 'ЖК Шыгыс',
-      seller: 'agent', photo: 'medium', date: '10 июня', views: '19', services: ['hot', 'top'] },
-    { banner: true },
+      seller: 'agent', photo: 'medium', date: '10 июня', views: '19', services: ['hot', 'top'], image: ad4 },
+    { banner: true, image: adBanner },
     { price: 'от 98 508 000 ₸', title: '4-комн. квартира · 160 м²', address: 'Проспект Азаттык, 21/2', city: 'Атырау · Атырауская обл.',
       builder: { complex: 'Azattyk Avenue', developer: 'VelAr' }, seller: 'new-build', newBuildLabels: ['mortgage', 'installment', 'promo'],
-      photo: 'large', buttons: true, date: '10 июня', views: '11 232' },
+      photo: 'large', buttons: true, date: '10 июня', views: '11 232', image: ad5 },
     { price: '26 200 000 ₸', title: '2-комн. квартира · 72 м² · 5/12 этаж', address: 'Чингиза Айтматова — Школа лицей 71', city: 'Астана · Нура р-н',
-      seller: 'owner', photoCount: 9, date: '10 июня', views: '662' },
+      seller: 'owner', photoCount: 9, date: '10 июня', views: '662', image: ad6 },
     { price: '79 000 000 ₸', title: '3-комн. квартира · 97.4 м² · 2/9 этаж', address: 'Шолом-Алейхема 5', city: 'Алматы · Бостандыкский р-н',
-      seller: 'owner', photoCount: 23, date: '10 июня', views: '1 129' },
+      seller: 'owner', photoCount: 23, date: '10 июня', views: '1 129', image: ad7 },
     { price: '28 900 000 ₸', title: '2-комн. квартира · 44 м² · 4/5 этаж', address: 'Назарбаева 32 — Райымбека 108', city: 'Алматы · Жетысуский р-н',
-      seller: 'agent', photo: 'medium', date: '10 июня', views: '731' },
-    { banner: true },
+      seller: 'agent', photo: 'medium', date: '10 июня', views: '731', image: ad8 },
+    { banner: true, image: adBanner },
     { price: '75 000 000 ₸', title: '3-комн. квартира · 70 м² · 1/3 этаж', address: 'Какимбек Салыкова 40 — Школа Tamos', city: 'Алматы · Медеуский р-н',
-      seller: 'owner', photoCount: 10, date: '10 июня', views: '845' },
+      seller: 'owner', photoCount: 10, date: '10 июня', views: '845', image: ad9 },
   ] as KrishaFeedItem[],
 }
 
@@ -99,13 +117,14 @@ export interface KrishaMenuItem { title: ReactNode; icon: string; image?: string
 /** .MainMenu_360 (10194:2958, ключ f7583711…): бенто Купить / Арендовать / Новостройки, малые плитки и баннер посуточной аренды. */
 export function KrishaMainMenu({
   tiles = [
-    { title: 'Купить', icon: 'home' }, { title: 'Арендовать', icon: 'sofa' }, { title: 'Новостройки', icon: 'new-buildings' },
+    { title: 'Купить', icon: 'home', image: artBuy }, { title: 'Арендовать', icon: 'sofa', image: artRent },
+    { title: 'Новостройки', icon: 'new-buildings', image: artNewBuildings },
   ],
   cards = [
-    { title: 'Новости', icon: 'megaphone' }, { title: 'Оценка', icon: 'calculator' },
-    { title: <>Крыша<br />Агенты</>, icon: 'krisha-agent' }, { title: 'Гид', icon: 'question-round' },
+    { title: 'Новости', icon: 'megaphone', image: artNews }, { title: 'Оценка', icon: 'calculator', image: artEstimate },
+    { title: <>Крыша<br />Агенты</>, icon: 'krisha-agent', image: artAgents }, { title: 'Гид', icon: 'question-round', image: artGuide },
   ],
-  banner = true, bannerImage, onTile, onCard, onBanner,
+  banner = true, bannerImage = artCalendar, onTile, onCard, onBanner,
 }: {
   tiles?: KrishaMenuItem[]; cards?: KrishaMenuItem[]
   /** Баннер «Бронируйте квартиру посуточно онлайн» */
@@ -118,14 +137,14 @@ export function KrishaMainMenu({
         {tiles.slice(0, 3).map((t, i) => (
           <button key={i} type="button" className={`tpl-kr-menu__tile tpl-kr-menu__tile--${i + 1}`} onClick={() => onTile?.(i)}>
             <span className="tpl-kr-menu__tile-title">{t.title}</span>
-            <span className="tpl-kr-art tpl-kr-menu__tile-art"><Art image={t.image} icon={t.icon} size={i === 2 ? 56 : 40} /></span>
+            <span className={`tpl-kr-art tpl-kr-menu__tile-art${t.image ? ' tpl-kr-menu__tile-art--img' : ''}`}><Art image={t.image} icon={t.icon} size={i === 2 ? 56 : 40} /></span>
           </button>
         ))}
       </div>
       <div className="tpl-kr-menu__cards">
         {cards.map((c, i) => (
           <button key={i} type="button" className="tpl-kr-menu__card" onClick={() => onCard?.(i)}>
-            <span className="tpl-kr-art tpl-kr-menu__card-art"><Art image={c.image} icon={c.icon} size={32} /></span>
+            <span className={`tpl-kr-art tpl-kr-menu__card-art${c.image ? ' tpl-kr-menu__card-art--img' : ''}`}><Art image={c.image} icon={c.icon} size={32} /></span>
             <span className="tpl-kr-menu__card-title">{c.title}</span>
           </button>
         ))}
@@ -136,7 +155,7 @@ export function KrishaMainMenu({
 }
 
 /** Banner_OB_ru: «Бронируйте квартиру посуточно онлайн» + кнопка «Выбрать даты». */
-export function KrishaBookingBanner({ title = <>Бронируйте квартиру<br />посуточно онлайн</>, button = 'Выбрать даты', image, onClick }: {
+export function KrishaBookingBanner({ title = <>Бронируйте квартиру<br />посуточно онлайн</>, button = 'Выбрать даты', image = artCalendar, onClick }: {
   title?: ReactNode; button?: string; image?: string; onClick?: () => void
 }) {
   return (
@@ -144,7 +163,7 @@ export function KrishaBookingBanner({ title = <>Бронируйте кварт�
       <span className="tpl-kr-banner__title">{title}</span>
       <span className="tpl-kr-banner__btn"><Steppe.Button label={button} size="s" onClick={onClick} /></span>
       <span className="tpl-kr-banner__circle" aria-hidden />
-      <span className="tpl-kr-art tpl-kr-banner__art"><Art image={image} icon="calendar-check" size={56} /></span>
+      <span className={`tpl-kr-art tpl-kr-banner__art${image ? ' tpl-kr-banner__art--img' : ''}`}><Art image={image} icon="calendar-check" size={56} /></span>
     </div>
   )
 }

@@ -20,9 +20,14 @@
 .tpl-kr-menu__tile-title { position: relative; z-index: 1; font: 400 14px/22px var(--st-font); color: var(--st-fg-default); }
 .tpl-kr-menu__tile-art { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 72px; height: 56px; }
 .tpl-kr-menu__tile--3 .tpl-kr-menu__tile-art { top: auto; bottom: 8px; right: 8px; transform: none; width: 96px; height: 88px; }
+/* 3D-иллюстрации из макета: положение и размер как в Figma, часть картинки уходит за край плитки */
+.tpl-kr-menu__tile .tpl-kr-menu__tile-art--img { transform: none; bottom: auto; }
+.tpl-kr-menu__tile--1 .tpl-kr-menu__tile-art--img { right: 7px; top: -9px; width: 78px; height: 83.5px; }
+.tpl-kr-menu__tile--2 .tpl-kr-menu__tile-art--img { right: -28px; top: 11.5px; width: 125px; height: 68.5px; }
+.tpl-kr-menu__tile--3 .tpl-kr-menu__tile-art--img { right: -17.5px; top: 25px; width: 122.5px; height: 138px; }
 .tpl-kr-menu__cards { width: 100%; padding: 0 28px; box-sizing: border-box; display: flex; justify-content: space-between; }
 .tpl-kr-menu__card { width: 56px; border: 0; padding: 0; background: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.tpl-kr-menu__card-art { width: 56px; height: 56px; border-radius: 16px; overflow: hidden; background: var(--st-neutral-container-default); }
+.tpl-kr-menu__card-art { width: 52px; height: 52px; border-radius: 16px; overflow: hidden; background: var(--st-neutral-container-default); }
 .tpl-kr-menu__card-title { min-height: 36px; font: var(--st-caption-lh18); color: var(--st-fg-default); text-align: center; }
 
 /* Banner_OB_ru */
@@ -34,6 +39,7 @@
 .tpl-kr-banner__circle { position: absolute; right: -28px; top: calc(50% + 10px); transform: translateY(-50%); width: 160px; height: 160px;
   border-radius: 50%; background: rgba(255, 255, 255, .35); z-index: 1; }
 .tpl-kr-banner__art { position: absolute; right: 16px; top: calc(50% + 6px); transform: translateY(-50%); width: 152px; height: 88px; z-index: 2; }
+.tpl-kr-banner__art--img { top: 12px; transform: none; }
 
 /* Лента */
 .tpl-kr-home__title { margin: 0; padding: 12px 16px; font: var(--st-price-m); color: var(--st-fg-default); }
