@@ -11,6 +11,20 @@ import * as T from './templates'
 <T.Filter variant="moto" brand={null} />
 ```
 
+## Krisha и Avtoelon
+
+У Krisha и Avtoelon свои папки и пространства имён, их нет в `templates/index.ts`, поэтому в сборку прототипов Kolesa они не попадают:
+
+```tsx
+import * as KR from './templates/krisha'
+import * as AE from './templates/avtoelon'
+
+<KR.KrishaHome onAd={(i) => go('ad')} />
+<AE.AvtoelonHome raffle={false} />
+```
+
+Пока свёрстаны главные экраны и их блоки (витрины `/#kit-templates-krisha`, `/#kit-templates-avtoelon`). Фото и 3D-иллюстрации — заглушки, картинку из макета передавай пропом `image`. Классы — с префиксами `tpl-kr-` и `tpl-ae-`.
+
 | Шаблон в Figma | id каталога | Компонент | Варианты Figma → пропсы |
 |---|---|---|---|
 | Главная | `home/glavnaya` | `T.Home` | State → `state` (default/skeleton/error); Loan banner, MTZ promo, Price drop → `loanBanner`, `mtzPromo`, `priceDrop` |

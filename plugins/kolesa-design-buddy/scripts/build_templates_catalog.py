@@ -387,14 +387,61 @@ AVTOELON_FLOWS = [
      "steps": ["posting/stranitsa-kategoriy", "posting/podacha", "monetization/peyvol"]},
 ]
 
+# ---------------------------------------------------------------- Krisha и Avtoelon в ките
+# Отдельные пространства имён (не входят в T): import * as KR from './templates/krisha',
+# import * as AE from './templates/avtoelon'. Ключ — id каталога, как в templates_blocks.BY_ID.
+from templates_blocks import C, P  # noqa: E402
+
+KR = "krisha/Home"
+KRISHA_CODE = {
+    "home/glavnaya-stranitsa": C("KR.KrishaHome", KR,
+                                 data="title, feed (объявления KrishaAd и { banner: true }), bookingBanner, selectedTab — по умолчанию из макета"),
+    "home/mainmenu-360": C("KR.KrishaMainMenu", KR, data="tiles, cards, banner; 3D-иллюстрации — пропом image, иначе иконки Tanba"),
+    "home/ads": C("KR.KrishaAdBanner", KR, data="image"),
+    "ad-cards/ad-card": C("KR.KrishaAdCard", KR,
+                          data="ad: price, title, address, city, complex, builder, seller (owner | agent | new-build), newBuildLabels, "
+                               "photo (small | medium | large), photoCount, urgent, date, views, services, buttons. "
+                               "Оси Figma: Type Base → seller owner, Krisha Agent → agent, New Build → new-build; Size Small | Medium | Big → photo small | medium | large",
+                          unsupported=["Type=Booking", "Type=Skeleton", "Platform=iOS"]),
+    "ad-cards/ad-label": C("KR.KrishaAdLabel", KR, props={"Type": P("seller", {"Owner": "owner", "Krisha Agent": "agent", "New Build": "new-build"})},
+                           unsupported=["Type=Specialist", "Type=Company", "Type=Apart check", "Type=Online booking", "Type=Archive", "Warning=Yes", "Platform=iOS"]),
+    "ad-cards/buttons-set": C("KR.KrishaButtonsSet", KR),
+}
+
+AE = "avtoelon/Home"
+AVTOELON_CODE = {
+    "home/glavnaya": C("AE.AvtoelonHome", AE,
+                       props={"Последние поиски": P("lastSearch"), "Блок промоутинга": P("promo"), "Баннер розыгрыша": P("raffle")},
+                       data="sections, shortcuts, lastSearches, region, ads, videos, offers, dealerCars, selectedTab — по умолчанию из макета"),
+    "home/navigation-bar": C("AE.AvtoelonNavBar", AE, unsupported=["State=Scroll", "State=Select"]),
+    "home/section": C("AE.AvtoelonSections", AE, data="items"),
+    "home/section-item": C("AE.AvtoelonSectionItem", AE, data="title, image, primary, badge"),
+    "home/title-container": C("AE.AvtoelonSectionHeader", AE,
+                              props={"Type": P("type", {"Default": "default", "Local Listing": "local-listing"})}, unsupported=["Type=Empty State"]),
+    "home/shortcut": C("AE.AvtoelonShortcuts", AE, data="title, items"),
+    "home/shortcut-item": C("AE.AvtoelonShortcut", AE, data="title, background, dark, image"),
+    "home/last-search": C("AE.AvtoelonLastSearch", AE, data="title, items"),
+    "home/last-search-card": C("AE.AvtoelonLastSearchCard", AE, data="title, subtitle, more, logo, count"),
+    "home/raffle-banner": C("AE.AvtoelonRaffleBanner", AE, unsupported=["State=Розыгрыш идет", "State=Розыгрыш завершен"]),
+    "home/vas-blok": C("AE.AvtoelonVasBlock", AE, data="title, adTitle, price, currency, button, image"),
+    "home/shortcut-2": C("AE.AvtoelonOffers", AE, data="title, items"),
+    "home/shortcut-2-item": C("AE.AvtoelonOffer", AE, data="title, background, image"),
+    "home/ads": C("AE.AvtoelonAdBanner", AE, data="image"),
+    "home/bottom-app-bar": C("AE.AvtoelonBottomBar", AE, data="pinned, selectedTab"),
+    "ad-card/advert-card": C("AE.AvtoelonAdCard", AE, unsupported=["Type=LUX"],
+                             data="title, price, currency, isNew, bargain, vas, photoCount, year, mileage | transmission, fuel, city, dealer, date, views, phone, image, liked. "
+                                  "Ось Dealer=True → задай dealer и transmission"),
+    "ad-card/vas-badge": C("AE.AvtoelonVasBadge", AE, props={"Type": P("type", {"VIP": "vip", "ALO": "alo", "ZOR": "zor"})}, unsupported=["🔒 LUX", "🔒 Size=64px"]),
+}
+
 # ---------------------------------------------------------------- настройки по библиотекам
-# Вёрстка в ките (implemented, blocks) и DS-разметка пока есть только у Kolesa.
+# DS-разметка пока есть только у Kolesa. Вёрстка в ките: у Kolesa — T.*, у Krisha — KR.*, у Avtoelon — AE.* (первые экраны).
 CONFIG = {
     "kolesa": {"sections": SECTIONS, "flows": FLOWS, "idOverride": ID_OVERRIDE, "implemented": IMPLEMENTED,
                "blocks": BLOCKS_BY_ID, "dsBySection": DS_BY_SECTION, "dsDefault": "steppe",
                "deprecatedSections": DEPRECATED_SECTIONS, "deprecatedExtra": DEPRECATED_EXTRA},
-    "krisha": {"sections": KRISHA_SECTIONS, "flows": KRISHA_FLOWS, "dsDefault": "unknown"},
-    "avtoelon": {"sections": AVTOELON_SECTIONS, "flows": AVTOELON_FLOWS, "dsDefault": "unknown"},
+    "krisha": {"sections": KRISHA_SECTIONS, "flows": KRISHA_FLOWS, "blocks": KRISHA_CODE, "dsDefault": "unknown"},
+    "avtoelon": {"sections": AVTOELON_SECTIONS, "flows": AVTOELON_FLOWS, "blocks": AVTOELON_CODE, "dsDefault": "unknown"},
 }
 
 
