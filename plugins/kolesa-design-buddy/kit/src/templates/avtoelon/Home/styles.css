@@ -26,7 +26,7 @@
   background: var(--st-error-default); color: var(--st-fg-inverse-default); font: 500 11px/14px var(--st-font);
 }
 .tpl-ae-sec__add { position: absolute; left: 74px; top: 34px; display: flex; }
-.tpl-ae-sec__img { position: absolute; right: 0; bottom: 0; height: 40px; max-width: 72px; object-fit: contain; object-position: right bottom; }
+.tpl-ae-sec__img { position: absolute; left: 0; bottom: 0; width: 104px; height: 40px; object-fit: contain; object-position: right bottom; }
 
 /* Блок на белом фоне с заголовком и горизонтальным рядом */
 .tpl-ae-block { background: var(--st-bg-surface-1); overflow: hidden; }
@@ -49,10 +49,10 @@
   position: relative; width: 80px; height: 80px; flex: none; overflow: hidden; border: 0; padding: 0; cursor: pointer;
   border-radius: 8px; text-align: left;
 }
-.tpl-ae-short__title { position: absolute; left: 6px; top: 6px; width: 62px; font: 600 11px/13px var(--st-font); color: #1d2129; }
-.tpl-ae-short__img { position: absolute; right: 0; bottom: 0; width: 56px; height: 50px; object-fit: contain; object-position: right bottom; }
+.tpl-ae-short__title { position: absolute; z-index: 1; left: 6px; top: 6px; width: 62px; font: 600 11px/13px var(--st-font); color: #1d2129; }
+/* Иллюстрация выгружена на всю плашку 80×80 (2×), слои уже стоят на своих местах. */
+.tpl-ae-short__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .tpl-ae-short--dark { background: var(--st-neutral-default); }
-.tpl-ae-short--dark .tpl-ae-short__img { inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .tpl-ae-short--dark::after { content: ''; position: absolute; left: 0; top: 0; width: 80px; height: 63px; background: linear-gradient(180deg, #1d2129 0%, rgba(29,33,41,.88) 44.5%, rgba(0,0,0,0) 87.3%); }
 .tpl-ae-short--dark .tpl-ae-short__title { z-index: 1; left: 7px; width: 60px; line-height: 14px; color: #fff; text-shadow: 0 4px 4px rgba(0,0,0,.55); }
 
@@ -156,8 +156,8 @@
 
 /* _Shortcut-2 Item 96×120 */
 .tpl-ae-offer { position: relative; width: 96px; height: 120px; flex: none; overflow: hidden; border: 0; padding: 0; border-radius: 8px; cursor: pointer; text-align: left; }
-.tpl-ae-offer__title { position: absolute; left: 10px; top: 10px; width: 80px; font: 600 12px/1.2 var(--st-font); color: var(--st-fg-default); }
-.tpl-ae-offer__img { position: absolute; left: 8px; bottom: 0; width: 128px; height: 74px; object-fit: contain; object-position: left bottom; }
+.tpl-ae-offer__title { position: absolute; z-index: 1; left: 10px; top: 10px; width: 80px; font: 600 12px/1.2 var(--st-font); color: var(--st-fg-default); }
+.tpl-ae-offer__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 /* Native ads */
 .tpl-ae-native { background: var(--st-bg-surface-1); padding-bottom: 12px; cursor: pointer; }

@@ -4,12 +4,56 @@
 // Собран на Steppe (NavigationBar, SearchField, Button, Label, Icon — как в макете) + блоки шаблона (_Section,
 // _Shortcut, _Last Search, _Raffle Banner, _Title Container, _Advert Card, _VAS-блок, _Shortcut-2, Similares,
 // Native ads, Dealer carousel, _Ads, _Bottom App Bar). Классы — с префиксом tpl-ae-.
-// Фото и иллюстрации — заглушки (пропсы image/logo): ассеты из Figma пока не выгружены.
+// Фото и иллюстрации выгружены из Figma в ../assets (ae-*); подключаются только с этим шаблоном.
+// Обзоры от дилеров (videos) — заглушки: в макете кадры с вшитыми подписями.
 import type { ReactNode } from 'react'
 import * as Steppe from '../../../steppe'
 import { ScreenFrame, Photo } from '../../shared'
 import '../../shared.css'
 import './styles.css'
+import artSec1 from '../assets/ae-sec-1.png'
+import artSec2 from '../assets/ae-sec-2.png'
+import artSec3 from '../assets/ae-sec-3.png'
+import artSec4 from '../assets/ae-sec-4.png'
+import artSec5 from '../assets/ae-sec-5.png'
+import artShort1 from '../assets/ae-short-1.png'
+import artShort2 from '../assets/ae-short-2.png'
+import artShort3 from '../assets/ae-short-3.png'
+import artShort4 from '../assets/ae-short-4.png'
+import artShort5 from '../assets/ae-short-5.png'
+import artShort6 from '../assets/ae-short-6.png'
+import artShort7 from '../assets/ae-short-7.png'
+import artShort8 from '../assets/ae-short-8.png'
+import artShort9 from '../assets/ae-short-9.png'
+import artShort10 from '../assets/ae-short-10.png'
+import artShort11 from '../assets/ae-short-11.png'
+import artOffer1 from '../assets/ae-offer-1.png'
+import artOffer2 from '../assets/ae-offer-2.png'
+import artOffer3 from '../assets/ae-offer-3.png'
+import logo1 from '../assets/ae-logo-1.png'
+import logo2 from '../assets/ae-logo-2.png'
+import artRaffle from '../assets/ae-raffle.png'
+import photoAd1 from '../assets/ae-ad-1.jpg'
+import photoAd2 from '../assets/ae-ad-2.jpg'
+import photoAd3 from '../assets/ae-ad-3.jpg'
+import photoAd4 from '../assets/ae-ad-4.jpg'
+import photoAd5 from '../assets/ae-ad-5.jpg'
+import photoAd6 from '../assets/ae-ad-6.jpg'
+import photoAd7 from '../assets/ae-ad-7.jpg'
+import photoAd8 from '../assets/ae-ad-8.jpg'
+import photoAd9 from '../assets/ae-ad-9.jpg'
+import photoAd10 from '../assets/ae-ad-10.jpg'
+import photoAd11 from '../assets/ae-ad-11.jpg'
+import photoAd12 from '../assets/ae-ad-12.jpg'
+import photoAd13 from '../assets/ae-ad-13.jpg'
+import photoCar1 from '../assets/ae-car-1.jpg'
+import photoCar2 from '../assets/ae-car-2.jpg'
+import photoCar3 from '../assets/ae-car-3.jpg'
+import photoCar4 from '../assets/ae-car-4.jpg'
+import photoCar5 from '../assets/ae-car-5.jpg'
+import photoVas from '../assets/ae-vas.jpg'
+import photoNative from '../assets/ae-native.jpg'
+import photoBanner from '../assets/ae-ad-banner.jpg'
 
 /* ───────── Типы данных ───────── */
 
@@ -54,54 +98,54 @@ export interface AvtoelonDealerCarData { model: string; price: string; label: st
 export const avtoelonHomeDefaults = {
   sections: [
     { title: 'Подать', primary: true, badge: 'бесплатно' },
-    { title: 'Машины' }, { title: 'Официальные дилеры' }, { title: 'Грузовики' },
-    { title: 'Спецтехника' }, { title: 'Автозапчасти' },
+    { title: 'Машины', image: artSec1 }, { title: 'Официальные дилеры', image: artSec2 }, { title: 'Грузовики', image: artSec3 },
+    { title: 'Спецтехника', image: artSec4 }, { title: 'Автозапчасти', image: artSec5 },
   ] as AvtoelonSectionItemData[],
   shortcuts: [
-    { title: 'Честная рассрочка', background: '#dbecff' },
-    { title: '0% рассрочка', background: '#dbecff' },
-    { title: 'Рассрочка от Chery', background: '#dbecff' },
-    { title: 'Автокредит от 0%', background: '#dbecff' },
-    { title: <>0% на M6<br />и Jolion</>, background: '#dbecff' },
-    { title: 'Машины на базарах', dark: true },
-    { title: 'Отличная цена', background: 'var(--st-success-container-default)' },
-    { title: 'Аренда с выкупом', background: 'var(--st-warning-container-default)' },
-    { title: 'Проданные машины', background: '#e9f2fb' },
-    { title: 'До 8000 y.e.', background: '#e9f2fb' },
-    { title: 'До 12000 y.e.', background: '#e9f2fb' },
+    { title: 'Честная рассрочка', background: '#dbecff', image: artShort1 },
+    { title: '0% рассрочка', background: '#dbecff', image: artShort2 },
+    { title: 'Рассрочка от Chery', background: '#dbecff', image: artShort3 },
+    { title: 'Автокредит от 0%', background: '#dbecff', image: artShort4 },
+    { title: <>0% на M6<br />и Jolion</>, background: '#dbecff', image: artShort5 },
+    { title: 'Машины на базарах', dark: true, image: artShort6 },
+    { title: 'Отличная цена', background: 'var(--st-success-container-default)', image: artShort7 },
+    { title: 'Аренда с выкупом', background: 'var(--st-warning-container-default)', image: artShort8 },
+    { title: 'Проданные машины', background: '#e9f2fb', image: artShort9 },
+    { title: 'До 8000 y.e.', background: '#e9f2fb', image: artShort10 },
+    { title: 'До 12000 y.e.', background: '#e9f2fb', image: artShort11 },
   ] as AvtoelonShortcutData[],
   lastSearches: [
-    { title: 'Chevrolet Cobalt', subtitle: 'Ташкентская область', more: ', ещё +1', count: 8 },
-    { title: 'Daewoo', subtitle: 'Весь Узбекистан', more: ', ещё +1' },
+    { title: 'Chevrolet Cobalt', subtitle: 'Ташкентская область', more: ', ещё +1', count: 8, logo: logo1 },
+    { title: 'Daewoo', subtitle: 'Весь Узбекистан', more: ', ещё +1', logo: logo2 },
   ] as AvtoelonLastSearchData[],
   region: 'Ташкент и Ташкентская область',
   ads: [
-    { title: 'Chevrolet Matiz Best, 3 позиция', price: '3 200', isNew: true, vas: 'vip', year: '2015', mileage: '197 000', fuel: 'Бензин', city: 'Ташкент' },
-    { title: 'Chevrolet Damas', price: '7 300', isNew: true, bargain: 'Торг есть', vas: 'alo', year: '2024', mileage: '13 700', fuel: 'Бензин', city: 'Пешкунский район' },
-    { title: 'BMW X5', price: '67 500', vas: 'vip', year: '2022', transmission: 'Автомат', fuel: 'Бензин', city: 'Ташкент', dealer: 'Официальный дилер' },
-    { title: 'Chevrolet Cobalt, 3 позиция', price: '7 500', isNew: true, vas: 'vip', year: '2015', mileage: '81 000', fuel: 'Газ-бензин', city: 'Ташкент' },
-    { title: 'Toyota RAV 4', price: '15 000', isNew: true, vas: 'vip', year: '2012', mileage: '140 000', fuel: '—', city: 'Ташкент' },
-    { title: 'BYD Song Pro DM-i', price: '24 000', vas: 'vip', year: '2024', transmission: 'Автомат', fuel: 'Бензин', city: 'Ташкент', dealer: 'Официальный дилер' },
-    { title: 'Chevrolet Traverse', price: '44 700', isNew: true, vas: 'zor', year: '2023', mileage: '24 000', fuel: 'Бензин', city: 'Ташкент' },
-    { title: 'Kia K5', price: '23 700', vas: 'vip', year: '2023', transmission: 'Автомат', fuel: 'Бензин', city: 'Ташкент', dealer: 'Официальный дилер' },
-    { title: 'Chevrolet Nexia 2, 4 позиция SOHC', price: '4 200', isNew: true, vas: 'zor', year: '2015', mileage: '181 500', fuel: 'Бензин', city: 'Ташкент' },
-    { title: 'Hyundai Palisade', price: '64 900', isNew: true, vas: 'vip', year: '2025', mileage: '23 000', fuel: 'Бензин', city: 'Ташкент' },
-    { title: 'Geely Monjaro', price: '44 207', vas: 'vip', year: '2026', transmission: 'Автомат', fuel: '—', city: 'Ташкент', dealer: 'Официальный дилер' },
-    { title: 'Chery Tiggo 8 Pro Max', price: '22 938', isNew: true, vas: 'vip', year: '2022', mileage: '45 500', fuel: '—', city: 'Ташкент' },
-    { title: 'Geely EX5', price: '31 821', vas: 'vip', year: '2026', transmission: 'Автомат', fuel: '—', city: 'Ташкент', dealer: 'Официальный дилер' },
+    { title: 'Chevrolet Matiz Best, 3 позиция', price: '3 200', isNew: true, vas: 'vip', year: '2015', mileage: '197 000', fuel: 'Бензин', city: 'Ташкент', image: photoAd1 },
+    { title: 'Chevrolet Damas', price: '7 300', isNew: true, bargain: 'Торг есть', vas: 'alo', year: '2024', mileage: '13 700', fuel: 'Бензин', city: 'Пешкунский район', image: photoAd2 },
+    { title: 'BMW X5', price: '67 500', vas: 'vip', year: '2022', transmission: 'Автомат', fuel: 'Бензин', city: 'Ташкент', dealer: 'Официальный дилер', image: photoAd3 },
+    { title: 'Chevrolet Cobalt, 3 позиция', price: '7 500', isNew: true, vas: 'vip', year: '2015', mileage: '81 000', fuel: 'Газ-бензин', city: 'Ташкент', image: photoAd4 },
+    { title: 'Toyota RAV 4', price: '15 000', isNew: true, vas: 'vip', year: '2012', mileage: '140 000', fuel: '—', city: 'Ташкент', image: photoAd5 },
+    { title: 'BYD Song Pro DM-i', price: '24 000', vas: 'vip', year: '2024', transmission: 'Автомат', fuel: 'Бензин', city: 'Ташкент', dealer: 'Официальный дилер', image: photoAd6 },
+    { title: 'Chevrolet Traverse', price: '44 700', isNew: true, vas: 'zor', year: '2023', mileage: '24 000', fuel: 'Бензин', city: 'Ташкент', image: photoAd7 },
+    { title: 'Kia K5', price: '23 700', vas: 'vip', year: '2023', transmission: 'Автомат', fuel: 'Бензин', city: 'Ташкент', dealer: 'Официальный дилер', image: photoAd8 },
+    { title: 'Chevrolet Nexia 2, 4 позиция SOHC', price: '4 200', isNew: true, vas: 'zor', year: '2015', mileage: '181 500', fuel: 'Бензин', city: 'Ташкент', image: photoAd9 },
+    { title: 'Hyundai Palisade', price: '64 900', isNew: true, vas: 'vip', year: '2025', mileage: '23 000', fuel: 'Бензин', city: 'Ташкент', image: photoAd10 },
+    { title: 'Geely Monjaro', price: '44 207', vas: 'vip', year: '2026', transmission: 'Автомат', fuel: '—', city: 'Ташкент', dealer: 'Официальный дилер', image: photoAd11 },
+    { title: 'Chery Tiggo 8 Pro Max', price: '22 938', isNew: true, vas: 'vip', year: '2022', mileage: '45 500', fuel: '—', city: 'Ташкент', image: photoAd12 },
+    { title: 'Geely EX5', price: '31 821', vas: 'vip', year: '2026', transmission: 'Автомат', fuel: '—', city: 'Ташкент', dealer: 'Официальный дилер', image: photoAd13 },
   ] as AvtoelonAd[],
   videos: Array.from({ length: 5 }, () => ({ title: 'Chery Tiggo 7 Pro' })) as AvtoelonVideoData[],
   offers: [
-    { title: <>LI кредит<br />от 2%</> },
-    { title: 'Автокредит от 0%' },
-    { title: <>Рассрочка 0%<br />от Geely</> },
+    { title: <>LI кредит<br />от 2%</>, image: artOffer1 },
+    { title: 'Автокредит от 0%', image: artOffer2 },
+    { title: <>Рассрочка 0%<br />от Geely</>, image: artOffer3 },
   ] as AvtoelonShortcutData[],
   dealerCars: [
-    { model: 'Chery Tiggo 4', price: 'от 20 000 у.е.', label: 'от 10,2 млн сум/мес', labelStrong: true, description: '1,4 л., 149 л.с., автомат, полный привод' },
-    { model: 'Chery Tiggo 4 Pro', price: 'от 20 000 у.е.', label: 'от 10,2 млн сум/мес', labelStrong: true, description: '1,4 л., 149 л.с., автомат, полный привод' },
-    { model: 'Chery Tiggo 8', price: 'от 20 000 у.е.', label: 'Доступен в кредит', description: '1,4 л., 149 л.с., автомат, полный привод' },
-    { model: 'Hyundai Elantra', price: 'от 20 000 у.е.', label: 'Доступен в кредит', description: '1,4 л., 149 л.с., автомат, полный привод' },
-    { model: 'Hyundai Sonata', price: 'от 20 000 у.е.', label: 'Доступен в кредит', description: '1,4 л., 149 л.с., автомат, полный привод' },
+    { model: 'Chery Tiggo 4', price: 'от 20 000 у.е.', label: 'от 10,2 млн сум/мес', labelStrong: true, description: '1,4 л., 149 л.с., автомат, полный привод', image: photoCar1 },
+    { model: 'Chery Tiggo 4 Pro', price: 'от 20 000 у.е.', label: 'от 10,2 млн сум/мес', labelStrong: true, description: '1,4 л., 149 л.с., автомат, полный привод', image: photoCar2 },
+    { model: 'Chery Tiggo 8', price: 'от 20 000 у.е.', label: 'Доступен в кредит', description: '1,4 л., 149 л.с., автомат, полный привод', image: photoCar3 },
+    { model: 'Hyundai Elantra', price: 'от 20 000 у.е.', label: 'Доступен в кредит', description: '1,4 л., 149 л.с., автомат, полный привод', image: photoCar4 },
+    { model: 'Hyundai Sonata', price: 'от 20 000 у.е.', label: 'Доступен в кредит', description: '1,4 л., 149 л.с., автомат, полный привод', image: photoCar5 },
   ] as AvtoelonDealerCarData[],
   pinned: '🤬 За что ГАИ может забрать права',
 }
@@ -207,7 +251,7 @@ export function AvtoelonLastSearch({ title = 'Вы искали', items = avtoel
 }
 
 /** _Raffle Banner (4107:8743, State=До регистрации): «Выиграйте Volkswagen» + «Участвовать». */
-export function AvtoelonRaffleBanner({ title = 'Выиграйте Volkswagen', button = 'Участвовать', image, onClick }: {
+export function AvtoelonRaffleBanner({ title = 'Выиграйте Volkswagen', button = 'Участвовать', image = artRaffle, onClick }: {
   title?: ReactNode; button?: string; image?: string; onClick?: () => void
 }) {
   return (
@@ -306,7 +350,7 @@ export function AvtoelonVideoReviews({ title = 'Обзоры от официал
 /** _VAS-блок (927:18702): «Получите больше просмотров» — превью своего объявления + «Рекламировать объявление». */
 export function AvtoelonVasBlock({
   title = 'Получите больше просмотров', adTitle = 'Chevrolet Cobalt, 3 позиция', price = '420', currency = 'млн сум',
-  button = 'Рекламировать объявление', image, onClick,
+  button = 'Рекламировать объявление', image = photoVas, onClick,
 }: { title?: ReactNode; adTitle?: string; price?: string; currency?: string; button?: string; image?: string; onClick?: () => void }) {
   return (
     <section className="tpl-ae-vasblock">
@@ -351,7 +395,7 @@ export function AvtoelonOffers({ title = 'Предложения для вас',
 export function AvtoelonNativeAd({
   title = 'Листогибочный станок - от 480 00 ₸', price = '480 000 ₸',
   text = 'Самый удобный листогибочный станок зависит от задач, но в ценовом диапазоне ', more = 'Подробнее',
-  domain = 'trubogib.info', label = 'Реклама', image, onClick, onMenu,
+  domain = 'trubogib.info', label = 'Реклама', image = photoNative, onClick, onMenu,
 }: { title?: string; price?: string; text?: string; more?: string; domain?: string; label?: string; image?: string; onClick?: () => void; onMenu?: () => void }) {
   return (
     <section className="tpl-ae-native" onClick={onClick}>
@@ -407,7 +451,7 @@ export function AvtoelonDealerCarousel({
 }
 
 /** _Ads (926:18404): рекламный баннер 328×273. */
-export function AvtoelonAdBanner({ image, onClick }: { image?: string; onClick?: () => void }) {
+export function AvtoelonAdBanner({ image = photoBanner, onClick }: { image?: string; onClick?: () => void }) {
   return <section className="tpl-ae-banner" onClick={onClick}><Photo src={image} width={328} height={273} radius={6} /></section>
 }
 
