@@ -215,3 +215,70 @@ button { font: inherit; }
 @media (max-width: 500px) {
   .screen__bottom { padding-bottom: env(safe-area-inset-bottom); }
 }
+
+/*
+ * Движение как на iPhone (правило «Движение как на iPhone» в skills/build-prototype/SKILL.md).
+ * Тайминги и кривая — системные iOS: своих моушн-токенов в ДС пока нет.
+ * Переходы между экранами — useFlow() из src/motion.tsx (View Transitions API), оверлеи — классы ниже
+ * и <Presence> для плавного ухода. «Уменьшить движение» в системе — анимации выключаются.
+ */
+:root {
+  --motion-ease: cubic-bezier(0.32, 0.72, 0, 1); /* кривая iOS: быстрый старт, мягкая остановка */
+  --motion-screen: 350ms;                        /* переход между экранами */
+  --motion-sheet: 420ms;                         /* шит, модальный экран, пуш */
+  --motion-fade: 200ms;                          /* затемнение, диалог, тост */
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-screen: 1ms; --motion-sheet: 1ms; --motion-fade: 1ms; }
+}
+/* Нет серой вспышки при нажатии, как в нативном приложении */
+html { -webkit-tap-highlight-color: transparent; }
+
+/* Переходы между экранами: анимируется только экран (.device), не страница вокруг */
+.device { view-transition-name: device; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-group(device), ::view-transition-image-pair(device) { overflow: clip; }
+::view-transition-old(device), ::view-transition-new(device) {
+  animation-duration: var(--motion-screen); animation-timing-function: var(--motion-ease);
+  animation-fill-mode: both; mix-blend-mode: normal;
+}
+:root[data-nav="push-forward"]::view-transition-old(device) { animation-name: motion-screen-under; }
+:root[data-nav="push-forward"]::view-transition-new(device) { animation-name: motion-screen-in; }
+:root[data-nav="push-back"]::view-transition-old(device) { animation-name: motion-screen-out; z-index: 1; }
+:root[data-nav="push-back"]::view-transition-new(device) { animation-name: motion-screen-over; }
+:root[data-nav^="modal"]::view-transition-old(device),
+:root[data-nav^="modal"]::view-transition-new(device) { animation-duration: var(--motion-sheet); }
+:root[data-nav="modal-forward"]::view-transition-old(device) { animation-name: motion-dim; }
+:root[data-nav="modal-forward"]::view-transition-new(device) { animation-name: motion-sheet-in; }
+:root[data-nav="modal-back"]::view-transition-old(device) { animation-name: motion-sheet-out; z-index: 1; }
+:root[data-nav="modal-back"]::view-transition-new(device) { animation-name: motion-undim; }
+
+@keyframes motion-screen-in { from { transform: translateX(100%); } }
+@keyframes motion-screen-out { to { transform: translateX(100%); } }
+@keyframes motion-screen-under { to { transform: translateX(-30%); filter: brightness(0.9); } }
+@keyframes motion-screen-over { from { transform: translateX(-30%); filter: brightness(0.9); } }
+@keyframes motion-dim { to { filter: brightness(0.85); } }
+@keyframes motion-undim { from { filter: brightness(0.85); } }
+@keyframes motion-sheet-in { from { transform: translateY(100%); } }
+@keyframes motion-sheet-out { to { transform: translateY(100%); } }
+@keyframes motion-fade-in { from { opacity: 0; } }
+@keyframes motion-fade-out { to { opacity: 0; } }
+@keyframes motion-dialog-in { from { opacity: 0; transform: scale(1.1); } }
+@keyframes motion-dialog-out { to { opacity: 0; transform: scale(0.96); } }
+@keyframes motion-toast-in { from { opacity: 0; transform: translateY(16px); } }
+@keyframes motion-toast-out { to { opacity: 0; transform: translateY(16px); } }
+@keyframes motion-drop-in { from { transform: translateY(-120%); } }
+@keyframes motion-drop-out { to { transform: translateY(-120%); } }
+
+/* Оверлеи: класс на элемент — появляется плавно; внутри <Presence> так же плавно уходит */
+.motion-presence { display: contents; }
+.motion-backdrop { animation: motion-fade-in var(--motion-fade) ease-out both; }
+.motion-sheet { animation: motion-sheet-in var(--motion-sheet) var(--motion-ease) both; }
+.motion-dialog { animation: motion-dialog-in var(--motion-fade) ease-out both; }
+.motion-toast { animation: motion-toast-in var(--motion-fade) ease-out both; }
+.motion-drop { animation: motion-drop-in var(--motion-sheet) var(--motion-ease) both; }
+.is-leaving .motion-backdrop { animation: motion-fade-out var(--motion-fade) ease-in both; }
+.is-leaving .motion-sheet { animation: motion-sheet-out var(--motion-sheet) var(--motion-ease) both; }
+.is-leaving .motion-dialog { animation: motion-dialog-out var(--motion-fade) ease-in both; }
+.is-leaving .motion-toast { animation: motion-toast-out var(--motion-fade) ease-in both; }
+.is-leaving .motion-drop { animation: motion-drop-out var(--motion-sheet) var(--motion-ease) both; }
