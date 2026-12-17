@@ -126,6 +126,8 @@ kit/                                 шаблон прототипа: React + Vi
   src/components/, src/tokens/       новая ДС
   src/steppe/                        Steppe: компоненты, токены --st-*, иконки Tanba
   src/templates/                     шаблоны экранов из Templates 2.0 (витрина /#kit-templates)
+  src/showcase/                      витрины кита: открываются только в npm run dev и npm run build:kit, в прототип не попадают
+  scripts/icon-subset.mjs            в сборку прототипа — только иконки и иллюстрации, которые он использует
 scripts/build_manifest.py            генератор components.json (правим данные тут, не JSON руками)
 scripts/build_steppe_manifest.py     генератор steppe.json
 scripts/build_templates_catalog.py   генератор templates.json (снимок Figma — scripts/data/)

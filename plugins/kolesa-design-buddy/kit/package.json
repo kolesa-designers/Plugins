@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "build:single": "vite build --mode single",
     "build:web": "vite build",
+    "build:kit": "vite build --mode kit",
     "deploy": "vite build && node scripts/deploy.mjs --dir dist",
     "deploy:single": "node scripts/deploy.mjs --file share/index.html",
     "name": "node scripts/name.mjs"
