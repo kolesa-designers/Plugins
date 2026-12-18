@@ -165,6 +165,9 @@ description: Собирает кликабельный прототип из Fig
 - **⚠ Устаревшие компоненты** — отдельным блоком, если нашлись: экран, имя, ссылка на узел, на что заменить в макете.
 - Что не удалось повторить и почему.
 
+### 9. Если была проблема — предложи отзыв
+Если в этом чате сборка прототипа шла с проблемой (дизайнер 2–3 раза просил исправить одно и то же или был сбой), а теперь дизайнер подтвердил, что всё работает, — один раз за чат предложи отправить Владиславу отзыв, который ты составил сам. Как — раздел «Отзыв по проблемному кейсу» скилла `leave-feedback` (`${CLAUDE_PLUGIN_ROOT}/skills/leave-feedback/SKILL.md`). Без подтверждения дизайнера не отправляй.
+
 ## Ограничения пилота
 - Новая ДС: 8 компонентов — Cell, Button, NavBar, Input, ButtonBar, TabBar, Badge, ChipGroup.
 - Новая ДС, вне пилота: ProductCard (Kolesa и Krisha, мастер «ProductCard» 081VRwdQR1IDM3Co9W7FWN); формы — Checkbox, RadioButton, Toggle, Select, SearchBar/InputSearch, Link; мелкие — Divider, Spinner, ProgressBar, ProgressCircle, StepBar, Tooltip, Rating, PaidIconsGroup, Logo, BadgePlus, Image, FAB; баннеры и состояния — NoticeBanner, ResultState/ResultBanner, EmptyState, UnavailableState; карточки — CellCard, CategoryCard, StoriesItem/StoriesGroup, CabinetCard, ServiceCard. Полный актуальный список — в `manifest/components.json`.
