@@ -119,7 +119,7 @@ skills/fix-design/                   скилл «поправь макет по
 skills/setup-figma/SKILL.md          скилл «подключи Figma»: проверка подключения и аккаунта Figma MCP, шаги подключения
 skills/publish-prototype/SKILL.md    скилл «опубликуй прототип»: публикация на Vercel через npm run deploy, публичная ссылка
 skills/setup-publishing/SKILL.md     скилл «подключи Vercel»: файл для токена и проверка (скрипт kit/scripts/setup-vercel.mjs)
-skills/leave-feedback/SKILL.md       скилл «оставь фидбэк»: слова дизайнера + контекст из чата, отправка в Google-форму
+skills/leave-feedback/SKILL.md       скилл «оставь фидбэк»: слова дизайнера или отзыв, составленный Claude по чату, + контекст, отправка в Google-форму
 skills/update-plugin/                 скилл «обнови плагин»: SKILL.md, check-update.mjs (сверка версии с GitHub, что нового)
 skills/what-can-you-do/SKILL.md      скилл «что ты умеешь?»: собирает список возможностей из шапок всех скиллов
 hooks/                               анонимная статистика: stats.mjs считает запуски команд и время работы, шлёт в Google-форму (выключить: ~/.kolesa-design-buddy/no-stats); profile.mjs — на старте чата просит Claude узнать продукт дизайнера, если он ещё не записан
