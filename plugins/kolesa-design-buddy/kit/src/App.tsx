@@ -5,20 +5,12 @@
 // без рамки телефона, подложки и легенды (кадр описан в tokens/tokens.css).
 // Витрины кита (#kit, #kit-steppe, #kit-templates) сюда не импортируй: они подключены
 // в main.tsx и открываются в `npm run dev`, а в сборку прототипа не попадают.
-import { useEffect, useState } from 'react'
-
-function useHash() {
-  const [hash, setHash] = useState(window.location.hash)
-  useEffect(() => {
-    const on = () => setHash(window.location.hash)
-    window.addEventListener('hashchange', on)
-    return () => window.removeEventListener('hashchange', on)
-  }, [])
-  return hash
-}
+// Хеш читай через useFlow() из ./motion: экраны сменяются плавно, как на iPhone
+// (вперёд справа, назад обратно; модальные — снизу: useFlow({ '#screen-3': 'modal' })).
+import { useFlow } from './motion'
 
 export default function App() {
-  const hash = useHash()
+  const hash = useFlow()
   // Экранов ещё нет — подсказка, где смотреть кит.
   if (hash === '') {
     return (
