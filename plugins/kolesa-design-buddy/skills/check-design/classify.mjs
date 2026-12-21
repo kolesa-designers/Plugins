@@ -31,22 +31,23 @@ const libs = libsPath ? readJson(libsPath) : {};
 
 // ---------- манифесты ----------
 const known = new Map(); // key -> { lib, name, deprecated?, replacedBy? }
-function addManifest(file, lib) {
+function addManifest(file, lib, suffix = '') {
   const m = readJson(path.join(root, 'manifest', file));
   for (const c of m.components || []) {
     const f = c.figma || {};
-    const name = c.name;
+    const name = c.name + suffix;
     for (const k of [f.componentSetKey, f.componentKey]) if (k) known.set(k, { lib, name });
     for (const r of [...(f.related || []), ...(f.nestedParts || [])]) if (r && r.key && !known.has(r.key)) known.set(r.key, { lib, name: `${name} · ${r.name || 'часть'}` });
   }
   for (const d of m.deprecated || []) {
     const repl = d.replacedBy ? (m.components || []).find((c) => c.id === d.replacedBy) : null;
-    known.set(d.key, { lib, name: d.name, deprecated: true, replacedBy: repl ? repl.name : d.replacedBy || null, note: d.note || '' });
+    known.set(d.key, { lib, name: d.name + suffix, deprecated: true, replacedBy: repl ? repl.name : d.replacedBy || null, note: d.note || '' });
   }
   for (const d of m.knownNotInKit || []) if (d.key && !known.has(d.key)) known.set(d.key, { lib, name: d.name });
 }
 addManifest('components.json', 'Kolesa DS');
 addManifest('steppe.json', 'Steppe');
+addManifest('steppe-web.json', 'Steppe', ' (веб)'); // веб-Steppe — та же ДС Steppe, свои ключи
 // шаблоны: собираем все объекты с key
 (function walkTemplates(o, libTitle) {
   if (Array.isArray(o)) { o.forEach((x) => walkTemplates(x, libTitle)); return; }
@@ -194,16 +195,17 @@ for (const s of screens) {
     let hint = '';
     if (m) {
       const [, fam, style, size, lh] = m;
-      const pool = /roboto/i.test(fam) ? tSt.type : tNew.type;
-      const hits = nearestType(+size, /^\d/.test(lh) && !lh.endsWith('%') ? +lh : null, style, pool);
+      const web = /open sans/i.test(fam); // веб-Steppe: Open Sans, Semibold = 600 (в токенах кита — 500, как Roboto Medium)
+      const pool = /roboto/i.test(fam) || web ? tSt.type : tNew.type;
+      const hits = nearestType(+size, /^\d/.test(lh) && !lh.endsWith('%') ? +lh : null, web && /semi/i.test(style) ? 'Medium' : style, pool);
       hint = hits.length ? ` — подходит стиль ${hits.slice(0, 2).join(' / ')}` : ' — такого сочетания нет в типографике ДС';
     }
     R.warnings.push({ kind: 'text', text: `Текст без текстового стиля: ${k} × ${it.n} («${it.sample || ''}»)${hint}`, ids: it.ids });
   }
   // шрифты
   const fams = Object.keys(s.fonts || {});
-  const odd = fams.filter((f) => !/golos|roboto|sf pro|inter/i.test(f));
-  if (odd.length) R.warnings.push({ kind: 'font', text: `Шрифты вне ДС: ${odd.join(', ')} (в ДС — Golos Text, в Steppe — Roboto; SF Pro допустим для системных элементов iOS)` });
+  const odd = fams.filter((f) => !/golos|roboto|open sans|sf pro|inter/i.test(f));
+  if (odd.length) R.warnings.push({ kind: 'font', text: `Шрифты вне ДС: ${odd.join(', ')} (в ДС — Golos Text, в Steppe — Roboto, в веб-Steppe — Open Sans; SF Pro допустим для системных элементов iOS)` });
   // скругления и отступы
   const okRad = [], okSp = [];
   for (const [k, it] of Object.entries(s.radius || {})) {

@@ -1,5 +1,6 @@
 // Steppe Chips — набор «Chips» (d9e4e0420cb1773e6864fde8fd0ab35ed65abe6f).
 // Оси Figma: State Default|Pressed, Selected False|True, Show left icon, Show right icon; Label text, Left icon.
+// Веб (efca78986fa6fc7f1cdc4f25c3ece4c580469f55): ещё Size M|S и State Hover|Focus|Disabled — см. web.css.
 import { useState } from 'react'
 import { Icon } from '../Icon'
 import './styles.css'
@@ -11,13 +12,16 @@ export interface SteppeChipProps {
   leftIcon?: string
   /** Правая иконка: у выбранного чипса — «сбросить» (reset-fill), у невыбранного — крестик */
   rightIcon?: boolean
+  /** Size: m — 36 (по умолчанию, как в Android), s — 32 (есть только в веб-библиотеке) */
+  size?: 'm' | 's'
+  disabled?: boolean
   onClick?: () => void
   onReset?: () => void
 }
 
-export function Chip({ label, selected, leftIcon, rightIcon, onClick, onReset }: SteppeChipProps) {
+export function Chip({ label, selected, leftIcon, rightIcon, size = 'm', disabled, onClick, onReset }: SteppeChipProps) {
   return (
-    <button type="button" className={`st st-chip${selected ? ' st-chip--selected' : ''}`} onClick={onClick}>
+    <button type="button" disabled={disabled} className={`st st-chip${selected ? ' st-chip--selected' : ''}${size === 's' ? ' st-chip--s' : ''}`} onClick={onClick}>
       {leftIcon && <Icon name={leftIcon} size={16} />}
       <span>{label}</span>
       {rightIcon && (

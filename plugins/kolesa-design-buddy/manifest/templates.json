@@ -1,6 +1,6 @@
 {
  "$schema_version": 1,
- "generatedAt": "2026-12-17",
+ "generatedAt": "2026-12-21",
  "about": "Каталог шаблонов экранов (Templates). Отдельный слой поверх ДС: шаблоны собраны из компонентов Steppe и новой ДС. Ищи по sections[].synonyms, flows[] и templates[].name; вставка в Figma — по figma.key (опубликованная библиотека), в прототипе — code.component.",
  "product": "Каждая библиотека — шаблоны одного продукта (libraries[].id: kolesa, krisha, avtoelon). Ищи и вставляй только в библиотеке продукта дизайнера (профиль ~/.kolesa-design-buddy/profile.json или контекст чата); шаблоны другого продукта не предлагай, даже если там есть похожий экран.",
  "matching": {
@@ -8101,7 +8101,7 @@
       "published": true,
       "figmaSection": "Сверхлимит"
      },
-     "ds": "steppe+unknown",
+     "ds": "steppe+steppe-web",
      "code": {
       "component": "T.PublishCabinet",
       "implemented": true,
@@ -8142,7 +8142,7 @@
       "published": true,
       "figmaSection": "Новый пейвол"
      },
-     "ds": "steppe+unknown",
+     "ds": "steppe+steppe-web",
      "code": {
       "component": "T.Paywall",
       "implemented": true,
@@ -8181,7 +8181,7 @@
       "published": true,
       "figmaSection": "Пейвол в ЛК"
      },
-     "ds": "steppe+unknown",
+     "ds": "steppe+steppe-web",
      "code": {
       "component": "T.PaywallCabinet",
       "implemented": true,
@@ -8205,7 +8205,7 @@
       "published": true,
       "figmaSection": "Сверхлимит"
      },
-     "ds": "steppe+unknown",
+     "ds": "steppe+steppe-web",
      "code": {
       "component": "T.OverLimit",
       "implemented": true,
@@ -8229,7 +8229,7 @@
       "published": true,
       "figmaSection": "Сверхлимит"
      },
-     "ds": "steppe+unknown",
+     "ds": "steppe+steppe-web",
      "code": {
       "component": "T.CabinetOffer",
       "implemented": true,
@@ -8257,7 +8257,7 @@
       "published": false,
       "figmaSection": "Прежний пейвол"
      },
-     "ds": "steppe+unknown",
+     "ds": "steppe+steppe-web",
      "deprecated": "Устаревшая версия (в названии old/deprecated)",
      "code": {
       "implemented": false
@@ -8293,7 +8293,7 @@
       "published": false,
       "figmaSection": "Новый пейвол"
      },
-     "ds": "steppe+unknown",
+     "ds": "steppe+steppe-web",
      "code": {
       "component": "T.PaywallMockup",
       "implemented": true,
@@ -8347,7 +8347,7 @@
       "published": false,
       "figmaSection": "Новый пейвол"
      },
-     "ds": "steppe+unknown",
+     "ds": "steppe+steppe-web",
      "code": {
       "component": "T.PaywallItem",
       "implemented": true,
@@ -8389,7 +8389,7 @@
       "published": false,
       "figmaSection": "Новый пейвол"
      },
-     "ds": "steppe+unknown",
+     "ds": "steppe+steppe-web",
      "code": {
       "component": "T.PaywallHeader",
       "implemented": true,
@@ -8439,7 +8439,7 @@
       "published": false,
       "figmaSection": "Новый пейвол"
      },
-     "ds": "steppe+unknown",
+     "ds": "steppe+steppe-web",
      "code": {
       "component": "T.PaywallPackage",
       "implemented": true,
@@ -8494,7 +8494,7 @@
       "published": false,
       "figmaSection": "Новый пейвол"
      },
-     "ds": "steppe+unknown",
+     "ds": "steppe+steppe-web",
      "code": {
       "component": "T.PaywallCards",
       "implemented": true,
@@ -8540,7 +8540,7 @@
       "published": false,
       "figmaSection": "Прежний пейвол"
      },
-     "ds": "steppe+unknown",
+     "ds": "steppe+steppe-web",
      "deprecated": "Лежит в секции «Прежний пейвол»",
      "code": {
       "implemented": false
@@ -8570,7 +8570,7 @@
       "published": false,
       "figmaSection": "Сверхлимит"
      },
-     "ds": "steppe+unknown",
+     "ds": "steppe+steppe-web",
      "code": {
       "component": "T.CabinetOfferCard",
       "implemented": true,
@@ -8611,7 +8611,7 @@
       "published": false,
       "figmaSection": "Новый пейвол"
      },
-     "ds": "steppe+unknown",
+     "ds": "steppe+steppe-web",
      "code": {
       "component": "T.PaywallBg",
       "implemented": true,
@@ -8654,7 +8654,7 @@
       "published": false,
       "figmaSection": "Новый пейвол"
      },
-     "ds": "steppe+unknown",
+     "ds": "steppe+steppe-web",
      "code": {
       "component": "T.PaywallTypeSelect",
       "implemented": true,
@@ -8695,7 +8695,7 @@
       "published": false,
       "figmaSection": "Новый пейвол"
      },
-     "ds": "steppe+unknown",
+     "ds": "steppe+steppe-web",
      "code": {
       "component": "T.PaywallButton",
       "implemented": true,
@@ -8736,7 +8736,7 @@
       "published": false,
       "figmaSection": "Прежний пейвол"
      },
-     "ds": "steppe+unknown",
+     "ds": "steppe+steppe-web",
      "deprecated": "Лежит в секции «Прежний пейвол»",
      "code": {
       "implemented": false
@@ -8766,7 +8766,7 @@
       "published": false,
       "figmaSection": "Прежний пейвол"
      },
-     "ds": "steppe+unknown",
+     "ds": "steppe+steppe-web",
      "deprecated": "Лежит в секции «Прежний пейвол»",
      "code": {
       "implemented": false
@@ -8789,7 +8789,7 @@
       "published": false,
       "figmaSection": "Новый пейвол"
      },
-     "ds": "steppe+unknown",
+     "ds": "steppe+steppe-web",
      "code": {
       "component": "T.PaywallBlock",
       "implemented": true,
@@ -8814,7 +8814,7 @@
       "published": false,
       "figmaSection": "Новый пейвол"
      },
-     "ds": "steppe+unknown",
+     "ds": "steppe+steppe-web",
      "code": {
       "component": "T.PaywallShadow",
       "implemented": true,
@@ -8838,7 +8838,7 @@
       "published": false,
       "figmaSection": "Пейвол в ЛК"
      },
-     "ds": "steppe+unknown",
+     "ds": "steppe+steppe-web",
      "code": {
       "component": "T.PaywallLk3in1",
       "implemented": true,
@@ -8865,7 +8865,7 @@
       "published": false,
       "figmaSection": "Пейвол в ЛК"
      },
-     "ds": "steppe+unknown",
+     "ds": "steppe+steppe-web",
      "code": {
       "component": "T.PaywallLkTop",
       "implemented": true,
@@ -8897,7 +8897,7 @@
       "published": false,
       "figmaSection": "Пейвол в ЛК"
      },
-     "ds": "steppe+unknown",
+     "ds": "steppe+steppe-web",
      "code": {
       "component": "T.PaywallLkItem",
       "implemented": true,
@@ -8927,7 +8927,7 @@
       "published": false,
       "figmaSection": "Пейвол в ЛК"
      },
-     "ds": "steppe+unknown",
+     "ds": "steppe+steppe-web",
      "code": {
       "component": "T.PaywallLkVipHot",
       "implemented": true,
@@ -8951,7 +8951,7 @@
       "published": false,
       "figmaSection": "Пейвол в ЛК"
      },
-     "ds": "steppe+unknown",
+     "ds": "steppe+steppe-web",
      "code": {
       "component": "T.PaywallLkAuto",
       "implemented": true,
@@ -8976,7 +8976,7 @@
       "published": false,
       "figmaSection": "Прежний пейвол"
      },
-     "ds": "steppe+unknown",
+     "ds": "steppe+steppe-web",
      "deprecated": "Лежит в секции «Прежний пейвол»",
      "code": {
       "implemented": false
@@ -8999,7 +8999,7 @@
       "published": false,
       "figmaSection": "Прежний пейвол"
      },
-     "ds": "steppe+unknown",
+     "ds": "steppe+steppe-web",
      "deprecated": "Лежит в секции «Прежний пейвол»",
      "code": {
       "implemented": false

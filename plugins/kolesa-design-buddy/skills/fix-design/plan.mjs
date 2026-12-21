@@ -70,7 +70,7 @@ const ROLE_RU = { text: 'Цвет текста', fill: 'Заливка', stroke:
 
 function deprecatedSwaps() {
   const out = new Map();
-  for (const file of ['components.json', 'steppe.json']) {
+  for (const file of ['components.json', 'steppe.json', 'steppe-web.json']) {
     const m = readJson(path.join(root, 'manifest', file));
     for (const d of m.deprecated || []) {
       if (!d.key || !d.replacedBy) continue;
@@ -84,7 +84,7 @@ function deprecatedSwaps() {
 
 function systemKeys() {
   const res = { new: new Set(), steppe: new Set() };
-  for (const [file, set] of [['components.json', res.new], ['steppe.json', res.steppe]]) {
+  for (const [file, set] of [['components.json', res.new], ['steppe.json', res.steppe], ['steppe-web.json', res.steppe]]) {
     const m = readJson(path.join(root, 'manifest', file));
     for (const c of m.components || []) for (const k of [c.figma && c.figma.componentSetKey, c.figma && c.figma.componentKey]) if (k) set.add(k);
   }
@@ -179,8 +179,10 @@ function cmdRules() {
     const [, family, style, size, lhRaw] = m;
     if (/sf pro/i.test(family)) continue; // системный шрифт iOS — допустим
     const lh = /^[\d.]+$/.test(lhRaw) ? +lhRaw : null;
-    const w = WEIGHTS[style.toLowerCase()] || 400;
-    const steppe = /roboto/i.test(family);
+    const web = /open sans/i.test(family); // веб-Steppe: Semibold = 600, в токенах кита — 500 (Roboto Medium)
+    let w = WEIGHTS[style.toLowerCase()] || 400;
+    if (web && w === 600) w = 500;
+    const steppe = /roboto/i.test(family) || web;
     const pool = steppe ? TYPE_ST : TYPE_NEW;
     const inDs = steppe || /golos/i.test(family);
     let hits = pool.filter((t) => t.size === +size && t.weight === w && (lh == null || t.lh === lh));
