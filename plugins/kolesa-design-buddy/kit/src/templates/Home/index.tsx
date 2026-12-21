@@ -8,7 +8,7 @@ import type { ReactNode } from 'react'
 import {
   NavBar, CategoryCard, ProductCard, StepBar, StoriesGroup, TabBar, UnavailableState, Icon,
   type ProductCardProps, type TabItem,
-} from '../../components'
+} from '../../core-ui'
 import * as Steppe from '../../steppe'
 import { ScreenFrame, AndroidStatusBar, Photo, Ill } from '../shared'
 import '../shared.css'
