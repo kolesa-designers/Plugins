@@ -2,7 +2,7 @@
 """Генератор manifest/templates.json — каталог шаблонов экранов (Templates).
 
 Шаблоны — отдельный слой поверх ДС: экраны и блоки продуктов, собранные из компонентов
-Steppe и новой ДС. Держим их отдельно от манифестов ДС (components.json, steppe.json).
+Steppe и новой ДС. Держим их отдельно от манифестов ДС (core-ui.json, steppe.json).
 
 Источник данных: scripts/data/templates_<библиотека>_scan.json — снимок Figma
 (use_figma: все компоненты/наборы верхнего уровня на каждой странице файла шаблонов).
@@ -302,9 +302,9 @@ IMPLEMENTED = {
     },
 }
 
-# Из какой ДС собран раздел (по ключам вложенных инстансов, сверено с components.json и steppe.json).
+# Из какой ДС собран раздел (по ключам вложенных инстансов, сверено с core-ui.json, steppe.json и steppe-web.json).
 DS_BY_SECTION = {
-    "home": "new+steppe", "promo": "new", "bottom-sheets": "new+steppe", "paywalls": "steppe+unknown",
+    "home": "new+steppe", "promo": "new", "bottom-sheets": "new+steppe", "paywalls": "steppe+steppe-web",
 }
 
 

@@ -1,4 +1,4 @@
-"""Собирает manifest/components.json (пути — от корня плагина plugins/kolesa-design-buddy).
+"""Собирает manifest/core-ui.json (пути — от корня плагина plugins/kolesa-design-buddy).
 
 Источники (снимок 03.12.2026; статусы по платформам сверены 21.12.2026):
 - Figma «ДС оверьвю» (eRzXZ1iHr4Hl212itTITzb, фрейм 4:16627): ключи наборов
@@ -14,7 +14,7 @@
 import json
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent / "manifest/components.json"
+OUT = Path(__file__).resolve().parent.parent / "manifest/core-ui.json"
 
 
 def fig(file_key, node=None):
@@ -658,10 +658,10 @@ manifest = {
     },
     "kit": {
         "stack": "React 18 + Vite + TypeScript (допущение, пока нет доступа к коду ДС)",
-        "path": "kit/src/components/<Component>/",
-        "import": "import { Button, Cell, ... } from './components'",
+        "path": "kit/src/core-ui/<Component>/",
+        "import": "import { Button, Cell, ... } from './core-ui'",
         "showcase": "npm run dev → /#kit (src/showcase/Showcase.tsx)",
-        "icons": "Icon — 551 иконка библиотеки «• Core Icons» (Figma F4VCMeHDWdiHapoN3TLu2p, размер 500, 24×24), выгружены из Figma. name = имя в Figma без группы и суффикса -500 (Arrow/chevron-right-500 → chevron-right; инстанс иконки в макете → то же имя). Заглушка — icon-place. Старые имена работают как алиасы: placeholder→icon-place, heart→like, chat→message, filter→filter-horizontal, share→share-ios, warning→attention, check→checkmark, add→add-plus. Полный список — kit/src/components/Icon/coreIcons.ts и витрина /#kit, раздел Icons.",
+        "icons": "Icon — 551 иконка библиотеки «• Core Icons» (Figma F4VCMeHDWdiHapoN3TLu2p, размер 500, 24×24), выгружены из Figma. name = имя в Figma без группы и суффикса -500 (Arrow/chevron-right-500 → chevron-right; инстанс иконки в макете → то же имя). Заглушка — icon-place. Старые имена работают как алиасы: placeholder→icon-place, heart→like, chat→message, filter→filter-horizontal, share→share-ios, warning→attention, check→checkmark, add→add-plus. Полный список — kit/src/core-ui/Icon/coreIcons.ts и витрина /#kit, раздел Icons.",
     },
     "components": components,
     "deprecated": [

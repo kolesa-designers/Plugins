@@ -22,7 +22,7 @@
 Не в ките: Keyboard — системная, не рисуем. ProductCard — не Steppe (Golos, токены новой ДС), лежит в новой ДС.
 iOS-версия Steppe не снята.
 
-Когда Steppe уйдёт: удалить `kit/src/steppe/`, `manifest/steppe.json`, `scripts/build_steppe_manifest.py`
+Когда Steppe уйдёт: удалить `kit/src/steppe/`, `manifest/steppe.json`, `manifest/steppe-web.json`, `scripts/build_steppe_manifest.py`, `scripts/build_steppe_web_manifest.py`
 и две строки с `SteppeShowcase` в `kit/src/App.tsx`.
 
 ## Типографика, тени, иконки (v0.12.0)
@@ -54,3 +54,13 @@ Tab / TabGroup, SegmentedControl, HorizontalSteps, VerticalStep / VerticalSteps,
 
 ## Что из Steppe UI Android library не в ките
 - Keyboard (системная, не рисуем), deprecated-компоненты и иконки, Navigation bar варианты avtoelon (Settings/Search/Dropdown).
+
+## Веб (v0.49.0)
+Источник: «Steppe UI – Web – desktop library» (`8ANm3pItKSJznoj71tYHOD`), снято 21.12.2026. Манифест — `manifest/steppe-web.json` (29 компонентов, ключи свои).
+Компоненты те же, что у Android; веб включается темой `web.css`: `<html data-ds="steppe-web">` на весь прототип или `<Steppe.Web>` на часть экрана. Витрина — `/#kit-steppe-web`.
+- Шрифт Open Sans; Semibold — 600 (в Android Roboto Medium 500). Размеры и межстрочные 24 стилей те же.
+- Hover и Focus: Button (все цвета и приоритеты), Chips. Focus = цвета Hover + кольцо `--st-focus-ring` (в мастере Focus layer, кольцо accent/container-default) — приближение.
+- Hover-токены сняты с заливок мастера: accent/hover, accent/container-hover, alt-accent/hover, success/hover, brand-kaspi/hover, neutral/container-hover.
+- Button `size="2xl"` (56, = xl Android), Chip `size="s"` (32) и `disabled`.
+- В Figma мастера Button у Hover и Focus заливки местами переставлены (Blue Primary Hover = accent/default, Focus = accent/hover) — в ките оба состояния рисуют hover-цвет.
+- Не в ките: Select (+ Dropdown, Chips group), подсказки Search (Recent/Recommend search), Hover у Table cell, Checkbox, Radio, Toggle, Input, Tab (у Tab наведение было и раньше).

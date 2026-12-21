@@ -2,7 +2,7 @@
 // выгружены напрямую из Figma (SVG) — см. tanbaIcons.ts. Deprecated-иконки не включены.
 // Имя = имя иконки Tanba без группы, в нижнем регистре: Action/like-fill → 'like-fill',
 // Transport/moto=fill → 'moto-fill'. Нет нужной → name="placeholder" или свой SVG в слот.
-// Иконки новой ДС (Core Icons) живут в src/components/Icon — не смешивать.
+// Иконки новой ДС (Core Icons) живут в src/core-ui/Icon — не смешивать.
 import type { CSSProperties } from 'react'
 import { tanbaIcons, tanbaViewBox, tanbaMulti, tanbaGroups } from './tanbaIcons'
 

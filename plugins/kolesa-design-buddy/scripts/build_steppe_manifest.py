@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Генератор manifest/steppe.json — манифест легаси-ДС Steppe.
 
-Отдельно от новой ДС (build_manifest.py → components.json), чтобы Steppe можно было
+Отдельно от новой ДС (build_manifest.py → core-ui.json), чтобы Steppe можно было
 удалить целиком: этот скрипт, manifest/steppe.json и kit/src/steppe/.
 Данные сняты 03.12.2026 из «Steppe UI – Android library» (IyKuX1yl4gMbB59t9RwZS8).
 Правим здесь, затем: python3 scripts/build_steppe_manifest.py
@@ -382,7 +382,7 @@ manifest = {
         "templates": "https://www.figma.com/design/y6jS12lk7TKj4gNIn0HyFx (🏛 Templates 2.0 — продуктовые шаблоны на Steppe)",
     },
     "matching": {
-        "rule": "То же правило, что в components.json: key набора (или компонента) → componentSetKey/componentKey → related[].key → nestedParts[].key.",
+        "rule": "То же правило, что в core-ui.json: key набора (или компонента) → componentSetKey/componentKey → related[].key → nestedParts[].key.",
         "deprecated": "Ключ в deprecated[] (или имя с deprecated/depricated, страница _deprecated, иконки «(Deprecated)…» в Tanba) → не воспроизводим. Рисуем replacedBy и предупреждаем дизайнера в отчёте.",
         "asIs": "Нашёлся здесь → рисуем Steppe-компонентом из kit/src/steppe как есть. НЕ заменяем новой ДС: прод ещё на Steppe, прототип должен выглядеть как прод.",
     },

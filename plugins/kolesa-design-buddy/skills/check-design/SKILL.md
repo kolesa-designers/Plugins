@@ -15,7 +15,7 @@ description: Проверяет Figma-макет дизайнера на соо�
 
 - `skills/check-design/audit.js` — скрипт для Figma MCP `use_figma`: обходит экраны и собирает всё, что не привязано к ДС. Только читает файл.
 - `skills/check-design/classify.mjs` — разбирает результат: сверяет ключи компонентов с манифестами, цвета и шрифты — с токенами, печатает черновик отчёта.
-- `manifest/components.json` (новая ДС), `manifest/steppe.json` (Steppe), `manifest/templates.json` (шаблоны Kolesa, Krisha, Avtoelon — по библиотеке на продукт) — ключи компонентов и списки `deprecated[]` с заменами (`replacedBy`).
+- `manifest/core-ui.json` (новая ДС, Core UI), `manifest/steppe.json` (Steppe Android), `manifest/steppe-web.json` (Steppe веб: Open Sans, свои ключи), `manifest/templates.json` (шаблоны Kolesa, Krisha, Avtoelon — по библиотеке на продукт) — ключи компонентов и списки `deprecated[]` с заменами (`replacedBy`).
 - `kit/src/tokens/tokens.css` (новая ДС) и `kit/src/steppe/tokens.css` (Steppe) — значения токенов: цвета, типографика, скругления, отступы.
 - Шкалы ДС (core-styles): отступы 2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64; скругления 4, 6, 8, 10, 12, 16, 18, 20, 24, 40, 48 (и «pill» — половина высоты).
 

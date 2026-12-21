@@ -6,6 +6,8 @@
 .st-chip:active { background: var(--st-neutral-container-pressed); }
 .st-chip--selected { background: var(--st-accent-default); color: var(--st-accent-on-accent); }
 .st-chip--selected:active { background: var(--st-accent-pressed); }
+.st-chip--s { height: 32px; }
+.st-chip:disabled { background: var(--st-bg-disabled); color: var(--st-fg-disabled); cursor: default; }
 .st-chip__right { display: inline-flex; }
 .st-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px; }
 .st-chips--scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }

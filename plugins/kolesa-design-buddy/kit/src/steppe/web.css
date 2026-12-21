@@ -1,0 +1,84 @@
+/*
+ * Веб-тема Steppe — «Steppe UI – Web – desktop library» (8ANm3pItKSJznoj71tYHOD), снято 21.12.2026.
+ * Те же компоненты и токены, что у Steppe Android, отличия веба:
+ *   — шрифт Open Sans; «Semibold» = Open Sans SemiBold (600), а не Roboto Medium (500);
+ *   — состояния Hover и Focus (токены …/hover сняты с заливок мастера Button и Chips);
+ *   — Button Size=2xl (56) вместо XL, Chips Size M (36) и S (32).
+ * Включается одним из способов:
+ *   <html lang="ru" data-ds="steppe-web"> в index.html — весь прототип веб;
+ *   <Steppe.Web>…</Steppe.Web> (класс .st-web) — только часть экрана.
+ * Steppe уйдёт — файл удаляется вместе с папкой src/steppe/.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap');
+
+:root[data-ds="steppe-web"], .st-web {
+  --st-font: 'Open Sans', system-ui, -apple-system, sans-serif;
+
+  /* hover-токены веба */
+  --st-accent-hover: #106ac9;
+  --st-accent-container-hover: #bbd8f9;
+  --st-accent-container-pressed: #a3caf7;
+  --st-alt-accent-hover: #f9ce24;
+  --st-success-hover: #17a623;
+  --st-brand-kaspi-hover: #e43928;
+  --st-neutral-container-hover: #eaecf1;
+  --st-focus-ring: 0 0 0 2px var(--st-bg-surface-1), 0 0 0 4px var(--st-accent-container-default);
+
+  /* шрифтовые токены повторены здесь, чтобы подхватить Open Sans и вес 600 */
+  --st-headline-semibold: 600 17px/22px var(--st-font);
+  --st-body-1: 400 16px/24px var(--st-font);
+  --st-body-1-lh22: 400 16px/22px var(--st-font);
+  --st-body-2: 400 14px/24px var(--st-font);
+  --st-body-2-lh22: 400 14px/22px var(--st-font);
+  --st-caption: 400 13px/20px var(--st-font);
+  --st-caption-lh18: 400 13px/18px var(--st-font);
+  --st-caption-2: 400 11px/20px var(--st-font);
+  --st-price-l: 600 20px/32px var(--st-font);
+  --st-price-m: 600 16px/24px var(--st-font);
+
+  --st-type-h1-semibold: 600 34px/56px var(--st-font);
+  --st-type-h1-regular: 400 34px/56px var(--st-font);
+  --st-type-h2-semibold: 600 24px/36px var(--st-font);
+  --st-type-h2-regular: 400 24px/36px var(--st-font);
+  --st-type-h3-semibold: 600 20px/32px var(--st-font);
+  --st-type-h3-regular: 400 20px/32px var(--st-font);
+  --st-type-subtitle-semibold: 600 18px/28px var(--st-font);
+  --st-type-subtitle-regular: 400 18px/28px var(--st-font);
+  --st-type-headline-semibold: 600 17px/22px var(--st-font);
+  --st-type-headline-regular: 400 17px/22px var(--st-font);
+  --st-type-body-1-semibold: 600 16px/24px var(--st-font);
+  --st-type-body-1-regular: 400 16px/24px var(--st-font);
+  --st-type-body-1-lh22-semibold: 600 16px/22px var(--st-font);
+  --st-type-body-1-lh22-regular: 400 16px/22px var(--st-font);
+  --st-type-body-2-semibold: 600 14px/24px var(--st-font);
+  --st-type-body-2-regular: 400 14px/24px var(--st-font);
+  --st-type-body-2-lh22-semibold: 600 14px/22px var(--st-font);
+  --st-type-body-2-lh22-regular: 400 14px/22px var(--st-font);
+  --st-type-caption-semibold: 600 13px/20px var(--st-font);
+  --st-type-caption-regular: 400 13px/20px var(--st-font);
+  --st-type-caption-lh18-semibold: 600 13px/18px var(--st-font);
+  --st-type-caption-lh18-regular: 400 13px/18px var(--st-font);
+  --st-type-caption-2-semibold: 600 11px/20px var(--st-font);
+  --st-type-caption-2-regular: 400 11px/20px var(--st-font);
+}
+.st-web { font-family: var(--st-font); }
+
+/* Button: Hover и Focus (Focus в мастере = цвета Hover + Focus layer) */
+:is(:root[data-ds="steppe-web"], .st-web) .st-btn:is(:hover, :focus-visible):not(:disabled) { --bg: var(--st-accent-hover); }
+:is(:root[data-ds="steppe-web"], .st-web) .st-btn--blue.st-btn--secondary:is(:hover, :focus-visible):not(:disabled) { --bg: var(--st-accent-container-hover); }
+:is(:root[data-ds="steppe-web"], .st-web) .st-btn--blue.st-btn--secondary-outline:is(:hover, :focus-visible):not(:disabled) { --bg: var(--st-neutral-container-hover); }
+:is(:root[data-ds="steppe-web"], .st-web) .st-btn--blue.st-btn--tertiary:is(:hover, :focus-visible):not(:disabled) { --bg: transparent; --fg: var(--st-accent-hover); }
+:is(:root[data-ds="steppe-web"], .st-web) .st-btn--yellow:is(:hover, :focus-visible):not(:disabled) { --bg: var(--st-alt-accent-hover); }
+:is(:root[data-ds="steppe-web"], .st-web) .st-btn--green:is(:hover, :focus-visible):not(:disabled) { --bg: var(--st-success-hover); }
+:is(:root[data-ds="steppe-web"], .st-web) .st-btn--red-kaspi:is(:hover, :focus-visible):not(:disabled) { --bg: var(--st-brand-kaspi-hover); }
+:is(:root[data-ds="steppe-web"], .st-web) .st-btn--white:is(:hover, :focus-visible):not(:disabled) { --bg: var(--st-neutral-container-hover); }
+:is(:root[data-ds="steppe-web"], .st-web) .st-btn--white.st-btn--secondary-outline:is(:hover, :focus-visible):not(:disabled) { --bg: transparent; --fg: var(--st-neutral-container-hover); --bd: var(--st-neutral-container-hover); }
+:is(:root[data-ds="steppe-web"], .st-web) .st-btn--white.st-btn--tertiary:is(:hover, :focus-visible):not(:disabled) { --bg: transparent; --fg: var(--st-neutral-container-pressed); }
+:is(:root[data-ds="steppe-web"], .st-web) .st-btn:focus-visible { outline: none; box-shadow: var(--st-focus-ring); overflow: visible; }
+
+/* Chips: Hover / Focus */
+:is(:root[data-ds="steppe-web"], .st-web) .st-chip:is(:hover, :focus-visible) { background: var(--st-neutral-container-hover); }
+:is(:root[data-ds="steppe-web"], .st-web) .st-chip--selected:is(:hover, :focus-visible) { background: var(--st-accent-hover); }
+:is(:root[data-ds="steppe-web"], .st-web) .st-chip:active { background: var(--st-neutral-container-pressed); }
+:is(:root[data-ds="steppe-web"], .st-web) .st-chip--selected:active { background: var(--st-accent-pressed); }
+:is(:root[data-ds="steppe-web"], .st-web) .st-chip:focus-visible { outline: none; box-shadow: var(--st-focus-ring); }

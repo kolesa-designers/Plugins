@@ -193,12 +193,21 @@ function NavDemo() {
   )
 }
 
-export default function SteppeShowcase() {
+export default function SteppeShowcase({ web = false }: { web?: boolean }) {
   const [tab, setTab] = useState<Steppe.SteppeTab>('main')
   const [toggle, setToggle] = useState(true)
   return (
-    <div className="sc st">
-      <p className="sc-note">Легаси-ДС <b>Steppe</b> (Android). Новая ДС — <a href="#kit">#kit</a></p>
+    <div className={`sc st${web ? ' st-web' : ''}`}>
+      {web
+        ? <p className="sc-note">Легаси-ДС <b>Steppe — веб</b> (Open Sans, наведение и фокус). Android — <a href="#kit-steppe">#kit-steppe</a></p>
+        : <p className="sc-note">Легаси-ДС <b>Steppe</b> (Android). Веб — <a href="#kit-steppe-web">#kit-steppe-web</a>, новая ДС — <a href="#kit">#kit</a></p>}
+      {web && (
+        <Section title="Веб · Button 2xl, Chips M / S, Hover и Focus (наведи или нажми Tab)">
+          <Row><Steppe.Button size="2xl" label="Button text" /><Steppe.Button label="Secondary" priority="secondary" /><Steppe.Button label="Outline" priority="secondary-outline" /><Steppe.Button label="Tertiary" priority="tertiary" /></Row>
+          <Row><Steppe.Button label="Yellow" color="yellow" /><Steppe.Button label="Green" color="green" /><Steppe.Button label="Kaspi" color="red-kaspi" /></Row>
+          <Row><Steppe.Chip label="Chip M" /><Steppe.Chip label="Chip M" selected /><Steppe.Chip label="Chip S" size="s" /><Steppe.Chip label="Chip S" size="s" selected /><Steppe.Chip label="Disabled" disabled /></Row>
+        </Section>
+      )}
       <Section title="Navigation bar" pad={false}>
         <div className="sc-col0">
           <Steppe.NavigationBar title="Title" right={[{ icon: 'settings' }, { icon: 'share-android-fill' }, { icon: 'menu-point-vertical' }]} />

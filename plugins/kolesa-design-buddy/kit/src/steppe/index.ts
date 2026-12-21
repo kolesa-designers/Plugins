@@ -1,9 +1,10 @@
-// Библиотека легаси-ДС Steppe. Держится отдельно от новой ДС (src/components/):
+// Библиотека легаси-ДС Steppe. Держится отдельно от новой ДС (src/core-ui/):
 // свои токены (tokens.css, префикс --st-), иконки Tanba (Icon.tsx), классы .st-*.
 // Импортируй пространством имён, чтобы не путать с новой ДС:
 //   import * as Steppe from './steppe'   →   <Steppe.Button … />
 // Когда Steppe уйдёт — удаляется папка src/steppe/ целиком и manifest/steppe.json.
 import './tokens.css'
+import './web.css'
 
 export * from './Icon'
 export * from './Button'
@@ -35,3 +36,4 @@ export * from './Steps'
 export * from './BottomSheet'
 export * from './Image'
 export * from './ProjectLogo'
+export * from './Web'
