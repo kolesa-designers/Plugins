@@ -1,6 +1,6 @@
 {
   "$schema_version": 1,
-  "generatedAt": "2026-12-03",
+  "generatedAt": "2026-12-21",
   "sources": {
     "figmaOverview": "https://www.figma.com/design/eRzXZ1iHr4Hl212itTITzb?node-id=4-16627",
     "statusSheet": "Google-таблица «DS-Компоненты», лист «Статус разработки» (главный источник статусов)",
@@ -304,7 +304,7 @@
       },
       "status": {
         "design": "done",
-        "vue": "backlog",
+        "vue": "done",
         "ios": "done",
         "android": "done",
         "readiness": "Не готов",
@@ -389,7 +389,7 @@
       },
       "status": {
         "design": "done",
-        "vue": "in progress",
+        "vue": "done",
         "ios": "done",
         "android": "done",
         "readiness": "Не готов",
@@ -992,7 +992,7 @@
         "design": "done",
         "vue": "done",
         "ios": "backlog",
-        "android": "backlog",
+        "android": "test",
         "readiness": "Не готов",
         "tableName": "ServiceCard"
       },
@@ -1049,7 +1049,7 @@
         "design": "done",
         "vue": "done",
         "ios": "test",
-        "android": "test",
+        "android": "done",
         "readiness": "Не готов",
         "tableName": "NoticeBanner"
       },
@@ -1745,7 +1745,7 @@
         }
       },
       "status": {
-        "vue": "backlog",
+        "vue": "done",
         "ios": "done",
         "android": "done",
         "readiness": "Не готов",
@@ -1941,7 +1941,7 @@
       },
       "status": {
         "design": "done",
-        "vue": "backlog",
+        "vue": "done",
         "ios": "done",
         "android": "done",
         "qa": "backlog",
