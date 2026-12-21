@@ -1,6 +1,6 @@
 """Собирает manifest/components.json (пути — от корня плагина plugins/kolesa-design-buddy).
 
-Источники (снимок 03.12.2026):
+Источники (снимок 03.12.2026; статусы по платформам сверены 21.12.2026):
 - Figma «ДС оверьвю» (eRzXZ1iHr4Hl212itTITzb, фрейм 4:16627): ключи наборов
   и свойства в том виде, как они опубликованы в библиотеках.
 - База знаний kolesa DS (03_COMPONENTS/_figma/*.md): мастер-файлы, страницы спек.
@@ -148,7 +148,7 @@ components = [
                 ],
             }],
         },
-        "status": {"design": "done", "vue": "backlog", "ios": "done", "android": "done", "readiness": "Не готов", "version": "v2.0.0 (в Figma 3.0.0)"},
+        "status": {"design": "done", "vue": "done", "ios": "done", "android": "done", "readiness": "Не готов", "version": "v2.0.0 (в Figma 3.0.0)"},
         "code": {
             "component": "NavBar",
             "implemented": True,
@@ -187,7 +187,7 @@ components = [
             },
             "nestedParts": [{"name": ".Assets/Hint", "key": "b5a009136c15b4253dbc1f2678a615906631a851", "role": "подсказка/ошибка под полем"}],
         },
-        "status": {"design": "done", "vue": "in progress", "ios": "done", "android": "done", "readiness": "Не готов", "tableName": "Inputs"},
+        "status": {"design": "done", "vue": "done", "ios": "done", "android": "done", "readiness": "Не готов", "tableName": "Inputs"},
         "code": {
             "component": "Input",
             "implemented": True,
@@ -385,7 +385,7 @@ components = [
             ("servicecard", "ServiceCard", "9f23da1e31316db84f6f7ed18c53189d5ab11e75", "ServiceCard", "ServiceCard", "JpMN2GazVp9zVdORqMCoV1", "9-343", 3,
              {"color": ["Default", "Secondary", "Promo"]},
              {"Title": T, "Subtitle": T, "Icon": I, "hasIcon": B, "Price": B, "Discount": B, "hasSubtitle": B}, None,
-             {"design": "done", "vue": "done", "ios": "backlog", "android": "backlog", "readiness": "Не готов", "tableName": "ServiceCard"},
+             {"design": "done", "vue": "done", "ios": "backlog", "android": "test", "readiness": "Не готов", "tableName": "ServiceCard"},
              "ServiceCard", {"title": "Title", "subtitle": "Subtitle (hasSubtitle)", "icon": "Icon (hasIcon)", "price": "Price → Badge L Blue-soft", "discount": "Discount → Badge S Red, только с subtitle",
                              "color": "color → default|secondary|promo", "onClick": "вся карточка"},
              ["Набор не опубликован в библиотеке (снимок базы знаний)."]),
@@ -406,7 +406,7 @@ components = [
             ("noticebanner", "NoticeBanner", "c734ef8e94aad492223a13e8a8a8c9371fbc9ac9", "NoticeBanner", "NoticeBanner", "ekvNQ23lrTOFZvk0brywFF", "6-843", 8,
              {"Size": ["S", "M"], "color": ["Neutral", "Destructive", "Warning", "Success"]},
              {"changeIcon": I, "hasTitle": B, "Title": T, "hasDescription": B, "Description": T, "hasLink": B, "closable": B}, None,
-             {"design": "done", "vue": "done", "ios": "test", "android": "test", "readiness": "Не готов", "tableName": "NoticeBanner"},
+             {"design": "done", "vue": "done", "ios": "test", "android": "done", "readiness": "Не готов", "tableName": "NoticeBanner"},
              "NoticeBanner", {"title": "Title (если hasTitle)", "description": "Description (если hasDescription)", "link": "текст ссылки (если hasLink)",
                               "closable": "closable", "onClose": "крестик", "icon": "changeIcon", "color": "color → neutral|destructive|warning|success", "size": "Size → s|m"}, None),
             ("resultstate", "ResultState / ResultBanner", "b6c5480347ac3cdfc079f92f3319526ea5a8a7f2", "ResultState", "ResultState", "9hNsB67FIJFPvxbXCvVrKP", "14801-2863", 3,
@@ -492,7 +492,7 @@ components = [
              "Image", {"state": "State → default|loading|empty", "src": "картинка (заливки-картинки из Figma не переносятся — бери из флоу или оставь empty)", "fit": "fill|fit", "width": "ширина", "height": "высота", "radius": "скругление от родителя"}, None, None),
             ("fab", "FAB", "70dfe9eec152381e8f3cd20eb82a915a3bede6d6", "FAB", "Button", "uZ8L6Xp79f7SPJewPL9eKd", "22955-1529", 9,
              {"Icon": ["on", "off"], "State": ["Default", "Hover", "Pressed"], "hasIcon": ["False", "True"], "hasLabel": ["False", "True"]}, {"changeIcon": I}, None, False,
-             {"vue": "backlog", "ios": "done", "android": "done", "readiness": "Не готов", "tableName": "FAB"},
+             {"vue": "done", "ios": "done", "android": "done", "readiness": "Не готов", "tableName": "FAB"},
              "FAB", {"label": "текст Label (если hasLabel)", "icon": "changeIcon (если hasIcon)"}, None, ["State Hover/Pressed — поведение, не проп."]),
         ]
     ],
@@ -555,7 +555,7 @@ components = [
             "related": [{"name": "SelectRow", "key": "2e65b810eda3bf40e991d47ac6f11b93c737beba", "note": "строка списка вариантов (обычно в BottomSheet) — в ките это меню Select"}],
             "nestedParts": [{"name": "Hint", "key": "4d2e761574e3b088277191f0cd0e86e77bfcb3b6", "role": "подсказка/ошибка под полем"}],
         },
-        "status": {"design": "done", "vue": "backlog", "ios": "done", "android": "done", "qa": "backlog", "readiness": "Не готов", "tableName": "Select"},
+        "status": {"design": "done", "vue": "done", "ios": "done", "android": "done", "qa": "backlog", "readiness": "Не готов", "tableName": "Select"},
         "code": {"component": "Select", "implemented": True,
                  "props": {"label": "Label", "value": "Value, если Filled=on (иначе не передавать)", "size": "Size → m|s (56/48)",
                            "required": "Required", "hint": "текст Hint (если Hint)", "error": "State=Error (строка — текст ошибки)",
@@ -643,7 +643,7 @@ components.append({
 
 manifest = {
     "$schema_version": 1,
-    "generatedAt": "2026-12-03",
+    "generatedAt": "2026-12-21",
     "sources": {
         "figmaOverview": "https://www.figma.com/design/eRzXZ1iHr4Hl212itTITzb?node-id=4-16627",
         "statusSheet": "Google-таблица «DS-Компоненты», лист «Статус разработки» (главный источник статусов)",
