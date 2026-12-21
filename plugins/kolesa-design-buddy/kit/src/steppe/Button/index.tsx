@@ -8,7 +8,8 @@ import './styles.css'
 
 export type SteppeButtonColor = 'blue' | 'yellow' | 'green' | 'red-kaspi' | 'white'
 export type SteppeButtonPriority = 'primary' | 'secondary' | 'secondary-outline' | 'tertiary'
-export type SteppeButtonSize = 'xl' | 'l' | 'm' | 's'
+/** '2xl' — так размер 56 называется в веб-библиотеке (то же, что xl в Android) */
+export type SteppeButtonSize = 'xl' | '2xl' | 'l' | 'm' | 's'
 
 export interface SteppeButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'color'> {
   label?: string
@@ -28,6 +29,7 @@ export function Button({
   label, subText, icon, color = 'blue', priority = 'primary', size = 'l',
   loading, fill, disabled, className = '', ...rest
 }: SteppeButtonProps) {
+  if (size === '2xl') size = 'xl'
   const iconOnly = !!icon && !label
   const iconSize = size === 's' ? 16 : size === 'm' ? 20 : 24
   const cls = [

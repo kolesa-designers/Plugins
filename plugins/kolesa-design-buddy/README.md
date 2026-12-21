@@ -126,16 +126,18 @@ hooks/                               анонимная статистика: st
 WHATSNEW.md                          что нового по версиям: собирается из CHANGELOG.md скриптом scripts/build_whatsnew.py
 manifest/components.json             манифест новой ДС: ключ Figma → компонент кита и пропсы
 manifest/steppe.json                 манифест легаси-ДС Steppe (отдельно, чтобы удалить целиком)
+manifest/steppe-web.json             манифест веб-библиотеки Steppe (те же компоненты, свои ключи)
 manifest/templates.json              каталог шаблонов экранов Kolesa, Krisha, Avtoelon: разделы, флоу, ключи, что свёрстано
 docs/designer-profile.md             как Claude узнаёт продукт дизайнера и где его запоминает
 kit/                                 шаблон прототипа: React + Vite + TS
   src/components/, src/tokens/       новая ДС
-  src/steppe/                        Steppe: компоненты, токены --st-*, иконки Tanba
+  src/steppe/                        Steppe: компоненты, токены --st-*, иконки Tanba; web.css — веб-тема
   src/templates/                     шаблоны экранов из Templates 2.0 (витрина /#kit-templates)
   src/showcase/                      витрины кита: открываются только в npm run dev и npm run build:kit, в прототип не попадают
   scripts/icon-subset.mjs            в сборку прототипа — только иконки и иллюстрации, которые он использует
 scripts/build_manifest.py            генератор components.json (правим данные тут, не JSON руками)
 scripts/build_steppe_manifest.py     генератор steppe.json
+scripts/build_steppe_web_manifest.py генератор steppe-web.json
 scripts/build_templates_catalog.py   генератор templates.json (снимок Figma — scripts/data/)
 scripts/build_whatsnew.py            сборка WHATSNEW.md из CHANGELOG.md (--check — проверка, её запускает GitHub на каждый PR)
 scripts/check_skills.py              проверка, что каждый скилл попадёт в «что ты умеешь?» (запускается на каждый PR)
@@ -157,6 +159,8 @@ docs/                                скриншоты витрин для READ
 
 ### Steppe
 Все актуальные компоненты «Steppe UI – Android library» (список — `manifest/steppe.json`), Card и ColumnCard из «Templates 2.0». Подробности и расхождения — `kit/src/steppe/README.md`.
+
+Веб-библиотека «Steppe UI – Web – desktop library» (`manifest/steppe-web.json`, 29 компонентов) рисуется теми же компонентами в веб-теме: Open Sans, наведение и фокус, Button 2xl, Chips S. Витрина — `/#kit-steppe-web`.
 
 ![Steppe](docs/steppe-showcase.png)
 
