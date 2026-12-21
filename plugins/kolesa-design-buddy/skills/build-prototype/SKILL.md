@@ -9,7 +9,7 @@ description: Собирает кликабельный прототип из Fig
 
 В ките **две отдельные библиотеки**, их нельзя смешивать и подменять друг другом:
 - **новая ДС Kolesa** — `manifest/components.json`, `kit/src/components/`;
-- **легаси-ДС Steppe** (прод ещё на ней) — `manifest/steppe.json`, `kit/src/steppe/`.
+- **легаси-ДС Steppe** (прод ещё на ней) — `manifest/steppe.json` (Android) и `manifest/steppe-web.json` (веб), общий `kit/src/steppe/`.
 
 Поверх них — **шаблоны экранов** (Templates): `manifest/templates.json`, `kit/src/templates/`. Это целые экраны и блоки продуктов, уже собранные из компонентов Steppe и новой ДС.
 
@@ -45,9 +45,10 @@ description: Собирает кликабельный прототип из Fig
 Что в корне:
 
 - `manifest/components.json` — манифест новой ДС: ключ мастер-компонента Figma → компонент кита и его пропсы.
-- `manifest/steppe.json` — манифест легаси-ДС Steppe в том же формате. Читай оба первыми.
+- `manifest/steppe.json` — манифест легаси-ДС Steppe (Android) в том же формате; `manifest/steppe-web.json` — веб-библиотека Steppe («Steppe UI – Web – desktop library»): те же компоненты с другими ключами, раздел `web` — отличия веба. Читай все три первыми.
 - `kit/` — шаблон проекта (React + Vite + TypeScript) и готовые компоненты в `kit/src/components/<Component>/`. Импорт: `import { Button, Cell, … } from './components'`. Что покрыто и известные расхождения с Figma — `kit/src/components/README.md`. Витрина — `/#kit` (витрины кита открываются только в `npm run dev`, в сборку прототипа не попадают).
 - `kit/src/steppe/` — компоненты Steppe со своими токенами (`--st-*`, Roboto) и иконками Tanba. Импорт только пространством имён: `import * as Steppe from './steppe'` → `<Steppe.Button … />`. Steppe в ките полный: все актуальные компоненты библиотеки «Steppe UI – Android library» (31 в `steppe.json`), 528 иконок Tanba, текстовые стили и тени. Расхождения — `kit/src/steppe/README.md`. Витрина — `/#kit-steppe`.
+- **Веб-Steppe** — те же компоненты `Steppe.*` в веб-теме (`kit/src/steppe/web.css`): Open Sans, наведение и фокус, `Button size="2xl"`, `Chip size="s"`. Ключ нашёлся в `steppe-web.json` и экраны веб — поставь `<html lang="ru" data-ds="steppe-web">` в `index.html` (тема на весь прототип, фон страницы Steppe); если веб-Steppe только на части экрана — оберни её в `<Steppe.Web>`. Без темы Steppe рисуется как Android (Roboto) — для веб-макета это ошибка. Компоненты с `code.implemented: false` (Select, Dropdown, подсказки Search) верстай по мастеру в стиле Steppe. Витрина — `/#kit-steppe-web`.
 
 - `manifest/templates.json` — каталог шаблонов экранов (библиотека «🏛 Templates 2.0» и др.): ключ экрана/блока Figma → готовый экран в `kit/src/templates/` (`code.component`, `code.implemented`). Импорт по продукту: Kolesa — `import * as T from './templates'` → `<T.Home … />`; Krisha — `import * as KR from './templates/krisha'` → `<KR.KrishaHome … />`; Avtoelon — `import * as AE from './templates/avtoelon'` → `<AE.AvtoelonHome … />`. Префикс в `code.component` (`T.`, `KR.`, `AE.`) говорит, какое пространство имён импортировать. Витрины — `/#kit-templates`, `/#kit-templates-krisha`, `/#kit-templates-avtoelon`.
 
@@ -76,8 +77,8 @@ description: Собирает кликабельный прототип из Fig
 - Шаблон `deprecated` → предупреди в блоке «⚠ Устаревшие» и предложи актуальный экран того же раздела.
 
 Затем для каждого инстанса вне шаблонов:
-- Найди ключ сначала в `components.json`, потом в `steppe.json`: в `components[].figma.componentSetKey` / `componentKey`, затем в `related[].key`, затем в `nestedParts[].key`. Частый случай: дизайнер вставил `.Assets/Chip` без ChipGroup — это Chip из кита.
-- Библиотеку определяет файл манифеста, в котором нашёлся ключ. Из `steppe.json` → компонент из `kit/src/steppe/`, из `components.json` → из `kit/src/components/`.
+- Найди ключ сначала в `components.json`, потом в `steppe.json`, потом в `steppe-web.json`: в `components[].figma.componentSetKey` / `componentKey`, затем в `related[].key`, затем в `nestedParts[].key`. Частый случай: дизайнер вставил `.Assets/Chip` без ChipGroup — это Chip из кита.
+- Библиотеку определяет файл манифеста, в котором нашёлся ключ. Из `steppe.json` → компонент из `kit/src/steppe/`, из `steppe-web.json` → тот же компонент из `kit/src/steppe/` в веб-теме, из `components.json` → из `kit/src/components/`.
 - **Нашёлся в `deprecated[]`** (или мастер лежит на странице `_deprecated`, в имени `deprecated` / `depricated`, иконка `(Deprecated)…`) → устаревший компонент. **Не воспроизводи его** ни в ките, ни локально: дизайнеры не должны им пользоваться. Нарисуй актуальную замену из `replacedBy` (нет замены — серая заглушка того же размера) и вынеси инстанс в отчёт в блок «⚠ Устаревшие компоненты»: экран, имя, ссылка на узел, на что заменить.
 - **Нашёлся и `code.implemented: true`** → используй компонент из кита **той же библиотеки**, переведи значения Figma в пропсы по `code.props`. Значения вариантов сравнивай без учёта регистра, `on`→`true`, `off`→`false`.
 - **Нашёлся, но `implemented: false`** → компонент в ките ещё не свёрстан. Сверстай его по мастеру (ссылка в `figma.masterUrl` / `specUrl`) с API из `code.props` и положи в папку **своей** библиотеки в проекте прототипа (`src/components/` или `src/steppe/`). Отметь в отчёте: это кандидат на добавление в кит.
@@ -86,7 +87,7 @@ description: Собирает кликабельный прототип из Fig
 - **Не нашёлся ни в одном манифесте** → не проси ссылку у дизайнера, найди мастер сам, от инстанса:
   1. `getMainComponentAsync()` → набор (`parent`, если `COMPONENT_SET`). У удалённого мастера читаются все варианты, свойства, размеры и токены прямо из файла макета — этого уже достаточно для вёрстки.
   2. Файл-источник: `search_design_system` по имени набора (вернёт библиотеку и её текущие наборы — часто у старого инстанса есть новая версия), затем база знаний kolesa DS (`03_COMPONENTS/_figma/<Name>.md`, поле `figma_file`). Если ключ инстанса лежит на странице `_deprecated` мастер-файла — это устаревшая версия: верстай по текущему набору, а старый ключ добавь в `deprecated[]` манифеста с `replacedBy`.
-  3. Библиотеку определяй по стилю: Golos + токены `colors/*` → новая ДС; Roboto + токены `accent/*`, `fg/*`, `bg/*` → Steppe.
+  3. Библиотеку определяй по стилю: Golos + токены `colors/*` → новая ДС; Roboto + токены `accent/*`, `fg/*`, `bg/*` → Steppe; Open Sans + те же токены → веб-Steppe.
   4. Только если ни мастер, ни библиотека не находятся — тогда спроси дизайнера.
 - **Локальный компонент файла** (не из библиотеки: пузыри чата и т. п.) → сверстай в `src/local/`, не клади в кит.
 
@@ -106,7 +107,7 @@ description: Собирает кликабельный прототип из Fig
 - Компоненты кита в копии не правь: если чего-то не хватает, оберни или сверстай рядом и отметь в отчёте.
 - Один экран = один компонент-страница в `src/screens/`. Навигация между экранами — по связям из флоу через хеш (`#screen-1`, `#screen-2`…) в `App.tsx`; пустой хеш открывает первый экран флоу. `App.tsx` — только экраны прототипа: замени его содержимое целиком. Витрины кита (`#kit`, `#kit-steppe`, `#kit-templates`) подключены в `src/main.tsx` и открываются только в `npm run dev`, чтобы сверять компоненты с Figma; в `App.tsx` их не импортируй, `main.tsx` не трогай и в прототипе на витрины не ссылайся. Так в сборку прототипа не попадает весь кит, и он весит в разы меньше.
 - **Кадр устройства без подложки.** Прототип открывают и на компьютере, и с телефона по ссылке. Каждый экран рисуй так: `<div className="app-stage"><div className="device">…экран…</div></div>` — кадр уже описан в `kit/src/tokens/tokens.css`, свой не пиши.
-  - Фон страницы вокруг экрана — тот же, что у экрана: для новой ДС фон страницы новой ДС (по умолчанию), для Steppe — `--st-bg-page-primary`: поставь `<html lang="ru" data-ds="steppe">` в `index.html`. Серую или цветную подложку, рамку и тень вокруг `.device` не рисуй.
+  - Фон страницы вокруг экрана — тот же, что у экрана: для новой ДС фон страницы новой ДС (по умолчанию), для Steppe — `--st-bg-page-primary`: поставь `<html lang="ru" data-ds="steppe">` в `index.html` (веб-Steppe — `data-ds="steppe-web"`). Серую или цветную подложку, рамку и тень вокруг `.device` не рисуй.
   - На компьютере экран стоит по центру в размер фрейма из макета: задай `--device-w` и `--device-h` в `:root` (по умолчанию 360 × 800). Если окно ниже или уже фрейма (ноутбук, панель артефакта в Claude) — кадр сам ужимается по окну и прокручивается, ничего не обрезается; размеры `.device` в своём CSS не переопределяй.
   - На узком экране (до 500 px) `.device` занимает всё окно (`100%` × `100dvh`), без отступов.
   - **Под любой экран.** Экран должен одинаково хорошо выглядеть на телефонах от 360 до 430 px шириной и в окне любой высоты. Поэтому ширину экрана и крупных блоков не задавай числом из макета (`width: 360px`, `width: 375px`, `left: 16px` с `position: absolute` по всему экрану): ширина — `100%` или растяжение во флексе, отступы по краям — `padding` из макета. Фиксированные размеры — только у того, что в макете фиксировано (иконки, аватары, кнопки с фиксированной шириной, карточки в горизонтальной ленте). Блок, который в макете растянут (`fill` в auto-layout), тянется; блок по содержимому (`hug`) — по содержимому. Высоту экрана целиком не задавай: экран растёт по содержимому и прокручивается, нижняя панель прижата к низу.
@@ -184,6 +185,6 @@ description: Собирает кликабельный прототип из Fig
 ## Ограничения пилота
 - Новая ДС: 8 компонентов — Cell, Button, NavBar, Input, ButtonBar, TabBar, Badge, ChipGroup.
 - Новая ДС, вне пилота: ProductCard (Kolesa и Krisha, мастер «ProductCard» 081VRwdQR1IDM3Co9W7FWN); формы — Checkbox, RadioButton, Toggle, Select, SearchBar/InputSearch, Link; мелкие — Divider, Spinner, ProgressBar, ProgressCircle, StepBar, Tooltip, Rating, PaidIconsGroup, Logo, BadgePlus, Image, FAB; баннеры и состояния — NoticeBanner, ResultState/ResultBanner, EmptyState, UnavailableState; карточки — CellCard, CategoryCard, StoriesItem/StoriesGroup, CabinetCard, ServiceCard. Полный актуальный список — в `manifest/components.json`.
-- Steppe (Android library): все актуальные компоненты, список — в `manifest/steppe.json`. Из «Templates 2.0» (шаблоны на Steppe): Card и ColumnCard. Не сделаны варианты Navigation bar для avtoelon (Settings/Search/Dropdown).
+- Steppe (Android library): все актуальные компоненты, список — в `manifest/steppe.json`. Веб-Steppe (`manifest/steppe-web.json`): те же компоненты в веб-теме; не в ките Select, Dropdown, подсказки Search, Hover у Table cell. Из «Templates 2.0» (шаблоны на Steppe): Card и ColumnCard. Не сделаны варианты Navigation bar для avtoelon (Settings/Search/Dropdown).
 - Steppe-версия для iOS пока не снята: на iOS-макетах ключи Steppe могут не совпасть — тогда верстай по макету и отметь в отчёте.
 - Стек кита (React + Vite) — допущение. Когда появится доступ к коду ДС, меняется только кит и поле `code` манифеста; этот скилл остаётся.

@@ -1,0 +1,1435 @@
+{
+  "$schema_version": 1,
+  "library": "steppe-web",
+  "generatedAt": "2026-12-21",
+  "status": "легаси-ДС Steppe, веб-библиотека. Удаляется вместе со Steppe: этот файл, scripts/build_steppe_web_manifest.py, manifest/steppe.json, scripts/build_steppe_manifest.py и kit/src/steppe/.",
+  "sources": {
+    "components": "https://www.figma.com/design/8ANm3pItKSJznoj71tYHOD?node-id=6963-5879",
+    "android": "manifest/steppe.json (Steppe UI – Android library): те же компоненты, другие ключи",
+    "tokens": "https://www.figma.com/design/4TeNgRmixJmZKTBQastRPv (Steppe tokens — те же, что у Android)",
+    "icons": "https://www.figma.com/design/RawutDWynVbkVbGtGWNOhc (Tanba icons)"
+  },
+  "matching": {
+    "rule": "Как в steppe.json: key набора (или компонента) → componentSetKey/componentKey → related[].key → nestedParts[].key. Ключи веба свои, с Android не совпадают.",
+    "deprecated": "Ключ в deprecated[] (или имя с deprecated/depricated) → не воспроизводим, рисуем replacedBy и предупреждаем в отчёте.",
+    "asIs": "Нашёлся здесь → рисуем Steppe-компонентом из kit/src/steppe как есть, в веб-теме. Не заменяем новой ДС и не путаем с Android-вариантом: прототип должен выглядеть как веб-прод.",
+    "notImplemented": "code.implemented = false → в ките нет, верстаем по мастеру (code.howTo)."
+  },
+  "web": {
+    "differences": [
+      "Шрифт Open Sans вместо Roboto; Semibold = Open Sans SemiBold (600), Regular = 400. Размеры и межстрочные те же 24 стиля.",
+      "Состояния Hover и Focus у Button, Chips, Checkbox, Radio, Toggle, Tab, Input, Select, Search.",
+      "Button: Size 2xl (56) вместо XL; свойство иконки — «Icon Left».",
+      "Chips: Size M (36) и S (32), State Disabled.",
+      "Только в вебе: Select (+ Dropdown, Chips group), Search (+ подсказки), Dialog Platform=Desktop.",
+      "Те же 32 тени и цвета Steppe tokens; плюс hover-токены (accent/hover #106ac9, accent/container-hover #bbd8f9, alt-accent/hover #f9ce24, success/hover #17a623, brand-kaspi/hover #e43928, neutral/container-hover #eaecf1)."
+    ],
+    "theme": "Весь прототип веб → <html lang=\"ru\" data-ds=\"steppe-web\"> в index.html (шрифт, hover-токены и фон страницы). Только часть экрана → <Steppe.Web>…</Steppe.Web>. Без темы Steppe-компоненты рисуются как Android (Roboto).",
+    "showcase": "npm run dev → /#kit-steppe-web"
+  },
+  "kit": {
+    "path": "kit/src/steppe/<Component>/ (общий с Android) + kit/src/steppe/web.css (веб-тема)",
+    "import": "import * as Steppe from './steppe'  →  <Steppe.Button size=\"2xl\" … />",
+    "icons": "Steppe.Icon — иконки Tanba, как в steppe.json"
+  },
+  "components": [
+    {
+      "id": "steppe-web-button",
+      "name": "Button",
+      "figma": {
+        "componentSetKey": "fe77f0d27d01f31f98d035ee62a818a5fc55ed83",
+        "setName": "Button",
+        "masterUrl": "https://www.figma.com/design/8ANm3pItKSJznoj71tYHOD?node-id=26-36",
+        "publishedVariants": 583,
+        "variantAxes": {
+          "Size": [
+            "2xl",
+            "L",
+            "M",
+            "S"
+          ],
+          "State": [
+            "Default",
+            "Pressed",
+            "Disabled",
+            "Loading",
+            "Hover",
+            "Focus"
+          ],
+          "Color": [
+            "Blue",
+            "Yellow",
+            "Green",
+            "Red Kaspi",
+            "White"
+          ],
+          "Priority": [
+            "Primary",
+            "Secondary",
+            "Tertiary",
+            "Secondary-outline"
+          ],
+          "Content": [
+            "Text",
+            "Text 2 lines",
+            "Text+icon",
+            "Icon"
+          ]
+        },
+        "properties": {
+          "Icon Left": "INSTANCE_SWAP"
+        },
+        "related": [
+          {
+            "name": "Button container",
+            "key": "dd25889b2306df0ea552de89ea2800a74b2c4fbe",
+            "variantAxes": {
+              "Layout": [
+                "Vertical",
+                "Horizontal"
+              ],
+              "Number of button": [
+                "2",
+                "1"
+              ]
+            },
+            "kitComponent": "ButtonContainer"
+          },
+          {
+            "name": "Round button",
+            "key": "a22b921e8dd7d6cdfcf131b26d47f5ef07f22dee",
+            "variantAxes": {
+              "State": [
+                "Default",
+                "Pressed",
+                "Hover"
+              ],
+              "Color": [
+                "Black",
+                "White"
+              ]
+            },
+            "kitComponent": "RoundButton"
+          }
+        ]
+      },
+      "code": {
+        "component": "Button",
+        "implemented": true,
+        "props": {
+          "size": "Size → 2xl|l|m|s (56/44/36/28); 2xl = xl Android",
+          "icon": "Icon Left",
+          "остальное": "как steppe-button"
+        }
+      },
+      "android": "steppe-button",
+      "notes": [
+        "Hover и Focus — реальное наведение и фокус (веб-тема, kit/src/steppe/web.css), не пропсы.",
+        "Focus в мастере — цвета Hover + Focus layer (кольцо accent/container-default); в ките box-shadow 2 px белым + 2 px кольцом.",
+        "Этот ключ в Templates 2.0 встречался на пейволах как «неизвестная библиотека» — это веб-Steppe."
+      ]
+    },
+    {
+      "id": "steppe-web-badge",
+      "name": "Badge",
+      "figma": {
+        "componentSetKey": "10b2207df6b43db21439ddbb2e03ecd6dc8c24db",
+        "setName": "Badge",
+        "masterUrl": "https://www.figma.com/design/8ANm3pItKSJznoj71tYHOD?node-id=100-7043",
+        "variantAxes": {
+          "Color": [
+            "Red",
+            "White"
+          ],
+          "Size": [
+            "3xs",
+            "2xs"
+          ],
+          "Stroke": [
+            "True",
+            "False"
+          ]
+        },
+        "properties": {
+          "Text": "TEXT"
+        }
+      },
+      "code": {
+        "component": "Badge",
+        "implemented": true,
+        "note": "Пропсы — как у Android-компонента в steppe.json (тот же компонент кита)."
+      },
+      "android": "steppe-badge"
+    },
+    {
+      "id": "steppe-web-banner",
+      "name": "Banner",
+      "figma": {
+        "componentSetKey": "273ec250524e6f6278fd595962883184dc29a2e3",
+        "setName": "Banner",
+        "masterUrl": "https://www.figma.com/design/8ANm3pItKSJznoj71tYHOD?node-id=7902-10163",
+        "variantAxes": {
+          "Type": [
+            "Info",
+            "Success",
+            "Error",
+            "Warning",
+            "Neutral"
+          ],
+          "Content": [
+            "Do it yourself",
+            "Text"
+          ]
+        },
+        "properties": {
+          "Icon": "BOOLEAN",
+          "Title": "BOOLEAN",
+          "Close button": "BOOLEAN",
+          "Buttons": "BOOLEAN",
+          "Custom content": "INSTANCE_SWAP",
+          "Description": "BOOLEAN"
+        },
+        "nestedParts": [
+          {
+            "name": ".buttons",
+            "key": "a3a176f69d9ea84e7a93c5022c110387619cfff8",
+            "variantAxes": {
+              "Type": [
+                "Link",
+                "Two",
+                "One"
+              ]
+            }
+          }
+        ]
+      },
+      "code": {
+        "component": "Banner",
+        "implemented": true,
+        "note": "Пропсы — как у Android-компонента в steppe.json (тот же компонент кита). Type=Neutral и Content=Do it yourself сверяй с макетом: в Android их не было."
+      },
+      "android": "steppe-banner"
+    },
+    {
+      "id": "steppe-web-bottom-app-bar",
+      "name": "Bottom app bar",
+      "figma": {
+        "componentSetKey": "8db92858e7eeff7000e8de7f8742aaa556351597",
+        "setName": "Bottom app bar",
+        "masterUrl": "https://www.figma.com/design/8ANm3pItKSJznoj71tYHOD?node-id=199-1154",
+        "variantAxes": {
+          "Product": [
+            "Kolesa.kz",
+            "Avtoelon",
+            "Krisha.kz"
+          ],
+          "Selected": [
+            "Main page",
+            "Favorites",
+            "Messages",
+            "Profile"
+          ]
+        },
+        "nestedParts": [
+          {
+            "name": "Tab base",
+            "key": "f490a29b5f87d256be8248e2211bfab161024c25"
+          },
+          {
+            "name": ".add tab",
+            "key": "ed1eec525104609195c7972223f294c1ee904abd"
+          }
+        ]
+      },
+      "code": {
+        "component": "BottomAppBar",
+        "implemented": true,
+        "note": "Пропсы — как у Android-компонента в steppe.json (тот же компонент кита)."
+      },
+      "android": "steppe-bottom-app-bar",
+      "notes": [
+        "Мобильный веб: нижнее меню как в приложении."
+      ]
+    },
+    {
+      "id": "steppe-web-bottom-sheet",
+      "name": "Bottom sheet",
+      "figma": {
+        "componentSetKey": "61b50e4a6151c11fa00f92510d6cfc79a108d64f",
+        "setName": "Bottom sheet",
+        "masterUrl": "https://www.figma.com/design/8ANm3pItKSJznoj71tYHOD?node-id=182-2851",
+        "variantAxes": {
+          "Type": [
+            "Text",
+            "Table cell",
+            "Textarea",
+            "Do it yourself"
+          ],
+          "Show button": [
+            "True",
+            "False"
+          ]
+        },
+        "properties": {
+          "Hide scroll": "BOOLEAN",
+          "Drag handle": "BOOLEAN"
+        },
+        "nestedParts": [
+          {
+            "name": "Header",
+            "key": "bd6418ef8d5905abb9d58d5005e8f2ecbc200780",
+            "kitComponent": "BottomSheetHeader",
+            "variantAxes": {
+              "Headline": [
+                "Two lines",
+                "One line"
+              ],
+              "Right": [
+                "None",
+                "Reset",
+                "Close"
+              ],
+              "Left": [
+                "Icon",
+                "Back",
+                "None"
+              ]
+            }
+          },
+          {
+            "name": ".Button set",
+            "key": "7700fa2ede2a5e740cbd1d88c6deafff9c760c24"
+          },
+          {
+            "name": "Table cell group",
+            "key": "b999722c19339686d79d8c584ce2f3043d3ac5be"
+          }
+        ],
+        "related": [
+          {
+            "name": "Bottomsheet-wrapper",
+            "key": "2505c200a39887b5ac614828bfb8b885668e76c3",
+            "note": "проп overlay"
+          }
+        ]
+      },
+      "code": {
+        "component": "BottomSheet",
+        "implemented": true,
+        "note": "Пропсы — как у Android-компонента в steppe.json (тот же компонент кита)."
+      },
+      "android": "steppe-bottom-sheet"
+    },
+    {
+      "id": "steppe-web-checkbox",
+      "name": "Checkbox",
+      "figma": {
+        "componentSetKey": "cc373ab7a59e8a6bc88965b16d1f87a17fe3f7f2",
+        "setName": ".Checkbox",
+        "masterUrl": "https://www.figma.com/design/8ANm3pItKSJznoj71tYHOD?node-id=51-1422",
+        "variantAxes": {
+          "State": [
+            "Default",
+            "Disabled",
+            "Hover",
+            "Focus"
+          ],
+          "Type": [
+            "Indeterminate",
+            "Off",
+            "On"
+          ]
+        },
+        "nestedParts": [
+          {
+            "name": ".Checkbox base",
+            "key": "386cf21d3e252d1ce4eb1626c99bdb8272eee125"
+          }
+        ],
+        "related": [
+          {
+            "name": "TextCheckbox",
+            "key": "ab38d20e7ac864e2406e29893fbf7ec9c3b6a313",
+            "variantAxes": {
+              "State": [
+                "Default",
+                "Disabled",
+                "Hover",
+                "Focus"
+              ],
+              "Type": [
+                "On",
+                "Off",
+                "Indeterminate"
+              ],
+              "Text size": [
+                "M",
+                "S"
+              ]
+            },
+            "note": "Checkbox с label"
+          }
+        ]
+      },
+      "code": {
+        "component": "Checkbox",
+        "implemented": true,
+        "note": "Пропсы — как у Android-компонента в steppe.json (тот же компонент кита)."
+      },
+      "android": "steppe-checkbox",
+      "notes": [
+        "Hover и Focus — реальное наведение и фокус (веб-тема, kit/src/steppe/web.css), не пропсы."
+      ]
+    },
+    {
+      "id": "steppe-web-chips",
+      "name": "Chips",
+      "figma": {
+        "componentSetKey": "efca78986fa6fc7f1cdc4f25c3ece4c580469f55",
+        "setName": "Chips",
+        "masterUrl": "https://www.figma.com/design/8ANm3pItKSJznoj71tYHOD?node-id=1414-12651",
+        "publishedVariants": 72,
+        "variantAxes": {
+          "State": [
+            "Default",
+            "Hover",
+            "Focus",
+            "Pressed",
+            "Disabled"
+          ],
+          "Selected": [
+            "False",
+            "True"
+          ],
+          "Show left icon": [
+            "False",
+            "True"
+          ],
+          "Show right icon": [
+            "False",
+            "True"
+          ],
+          "Size": [
+            "M",
+            "S"
+          ]
+        },
+        "properties": {
+          "Left icon": "INSTANCE_SWAP",
+          "Label text": "TEXT"
+        }
+      },
+      "code": {
+        "component": "Chip",
+        "implemented": true,
+        "props": {
+          "size": "Size → m (36) | s (32)",
+          "disabled": "State=Disabled",
+          "остальное": "как steppe-chips"
+        },
+        "group": "Chips — ряд чипсов"
+      },
+      "android": "steppe-chips",
+      "notes": [
+        "Hover и Focus — реальное наведение и фокус (веб-тема, kit/src/steppe/web.css), не пропсы."
+      ]
+    },
+    {
+      "id": "steppe-web-dialog",
+      "name": "Dialog",
+      "figma": {
+        "componentSetKey": "65abf72953463c26359f8818af9566911e52763a",
+        "setName": "Dialog",
+        "masterUrl": "https://www.figma.com/design/8ANm3pItKSJznoj71tYHOD?node-id=1584-11719",
+        "variantAxes": {
+          "Type": [
+            "Default",
+            "Do it yoursef"
+          ],
+          "Platform": [
+            "Desktop",
+            "Mobile"
+          ]
+        },
+        "properties": {
+          "Action 2": "BOOLEAN",
+          "Show headline": "BOOLEAN",
+          "Headline": "TEXT",
+          "Description": "TEXT"
+        }
+      },
+      "code": {
+        "component": "Dialog",
+        "implemented": true,
+        "note": "Пропсы — как у Android-компонента в steppe.json (тот же компонент кита). Platform=Desktop — ширину и отступы бери из макета."
+      },
+      "android": "steppe-dialog"
+    },
+    {
+      "id": "steppe-web-image",
+      "name": "Image",
+      "figma": {
+        "componentSetKey": "26e496a90fcf55e960dc579686fb09c335223cfd",
+        "setName": "Image",
+        "masterUrl": "https://www.figma.com/design/8ANm3pItKSJznoj71tYHOD?node-id=113-2723",
+        "variantAxes": {
+          "Size": [
+            "32px",
+            "40px"
+          ],
+          "Shape": [
+            "Rounded",
+            "Square",
+            "Rounded square"
+          ]
+        }
+      },
+      "code": {
+        "component": "Image",
+        "implemented": true,
+        "note": "Пропсы — как у Android-компонента в steppe.json (тот же компонент кита)."
+      },
+      "android": "steppe-image"
+    },
+    {
+      "id": "steppe-web-input",
+      "name": "Input",
+      "figma": {
+        "componentSetKey": "9fdd91ec6e1a501c6ccf7c22a5bebb4f35323a1b",
+        "setName": "Input",
+        "masterUrl": "https://www.figma.com/design/8ANm3pItKSJznoj71tYHOD?node-id=155-2838",
+        "variantAxes": {
+          "Type": [
+            "One line  input",
+            "Text area",
+            "2 in 1"
+          ],
+          "State": [
+            "Default",
+            "Hover",
+            "Focused",
+            "Disabled",
+            "Error",
+            "Focused left",
+            "Focused right"
+          ],
+          "Filled": [
+            "False",
+            "True"
+          ],
+          "Left icon": [
+            "true",
+            "False"
+          ]
+        },
+        "properties": {
+          "Top counter": "BOOLEAN",
+          "Bottom counter": "BOOLEAN",
+          "Supporting text": "BOOLEAN",
+          "Counter value": "TEXT",
+          "Supporting text value": "TEXT",
+          "Icon": "INSTANCE_SWAP",
+          "Error text value": "TEXT",
+          "Label text": "TEXT",
+          "Placeholder text": "TEXT",
+          "Input text": "TEXT",
+          "Required": "BOOLEAN",
+          "Top content": "BOOLEAN",
+          "Bottom content": "BOOLEAN"
+        },
+        "nestedParts": [
+          {
+            "name": "Input/Cursor/Input",
+            "key": "4ec57af3d7a0facbeb390e3b89c887f7c2495768"
+          }
+        ]
+      },
+      "code": {
+        "component": "Input",
+        "implemented": true,
+        "note": "Пропсы — как у Android-компонента в steppe.json (тот же компонент кита). Type=2 in 1 → InputRange, Left icon → leftIcon."
+      },
+      "android": "steppe-input",
+      "notes": [
+        "Hover и Focus — реальное наведение и фокус (веб-тема, kit/src/steppe/web.css), не пропсы."
+      ]
+    },
+    {
+      "id": "steppe-web-search",
+      "name": "Search",
+      "figma": {
+        "componentSetKey": "4a0322a1e53ffc4d237525a15cfddde9b479d4c8",
+        "setName": "Search",
+        "masterUrl": "https://www.figma.com/design/8ANm3pItKSJznoj71tYHOD?node-id=8743-1835",
+        "variantAxes": {
+          "State": [
+            "Default",
+            "Hover",
+            "Focus"
+          ],
+          "Filled": [
+            "True",
+            "False"
+          ]
+        },
+        "properties": {
+          "Dropdown": "BOOLEAN"
+        },
+        "related": [
+          {
+            "name": "Search result",
+            "key": "a2c053492bf9108fcd61fef69b903523742ac0a8",
+            "note": "не в ките"
+          },
+          {
+            "name": "Recent search",
+            "key": "14133cad14f41ed98ea7b3f26549a88fe0fadeb9",
+            "note": "не в ките"
+          },
+          {
+            "name": "Recommend search",
+            "key": "273e7e26a33a013551ba5471ce36ba566dbe6a0c",
+            "note": "не в ките"
+          },
+          {
+            "name": "Search/Recent search item",
+            "key": "21f0abb1f62f5ae8a10d9250ccf354030b8784e1",
+            "note": "не в ките"
+          },
+          {
+            "name": "Recommend search item",
+            "key": "8148d32e19fa32c8372049b1c433bbacd1fc1d77",
+            "note": "не в ките"
+          }
+        ]
+      },
+      "code": {
+        "component": "SearchField",
+        "implemented": true,
+        "props": {
+          "placeholder": "текст-подсказка",
+          "defaultValue": "Filled=True"
+        },
+        "note": "Строка поиска — SearchField. Dropdown=True (подсказки под полем) в ките нет — по мастеру."
+      },
+      "android": "steppe-search-field",
+      "notes": [
+        "Страница в Figma помечена ✍️ — компонент ещё в работе."
+      ]
+    },
+    {
+      "id": "steppe-web-select",
+      "name": "Select",
+      "figma": {
+        "componentSetKey": "c2ab0daf67b038b8a3bbb185fee95c36a9bcfc25",
+        "setName": "Select",
+        "masterUrl": "https://www.figma.com/design/8ANm3pItKSJznoj71tYHOD?node-id=7131-12058",
+        "publishedVariants": 60,
+        "variantAxes": {
+          "Type": [
+            "Single select",
+            "Multiselect"
+          ],
+          "State": [
+            "Default",
+            "Hover",
+            "Focus",
+            "Disabled",
+            "Error",
+            "Typing"
+          ],
+          "Filled": [
+            "False",
+            "True"
+          ],
+          "Searchable": [
+            "True",
+            "False"
+          ],
+          "Dropdown position": [
+            "Bottom",
+            "Top"
+          ],
+          "Compact": [
+            "True",
+            "False"
+          ]
+        },
+        "properties": {
+          "Required": "BOOLEAN",
+          "Label": "BOOLEAN",
+          "Supporting text": "BOOLEAN"
+        },
+        "related": [
+          {
+            "name": "Dropdown",
+            "key": "969649451e261e0624e8d215930854373f7674c5",
+            "variantAxes": {
+              "Number of items": [
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "Subtitle": [
+                "False",
+                "True"
+              ],
+              "Multiselect": [
+                "True",
+                "False"
+              ],
+              "State": [
+                "Default",
+                "Loading",
+                "Empty"
+              ]
+            }
+          },
+          {
+            "name": "Chips group",
+            "key": "370823701b06b1d6e3a9b1437801afb31f9606a5",
+            "note": "выбранные значения в мультиселекте"
+          }
+        ]
+      },
+      "code": {
+        "component": null,
+        "implemented": false,
+        "howTo": "В ките нет: сверстай по мастеру (masterUrl) в стиле Steppe — токены --st-*, веб-тема, иконки Tanba; положи в src/steppe/ прототипа и отметь в отчёте как кандидат в кит."
+      },
+      "notes": [
+        "Только в веб-библиотеке, в Android Steppe его нет."
+      ]
+    },
+    {
+      "id": "steppe-web-label",
+      "name": "Label",
+      "figma": {
+        "componentSetKey": "9aa05930fccf76c6aa68b638786720d405b096d6",
+        "setName": "Label",
+        "masterUrl": "https://www.figma.com/design/8ANm3pItKSJznoj71tYHOD?node-id=2762-1423",
+        "variantAxes": {
+          "Size": [
+            "2XS",
+            "XS"
+          ],
+          "Priority": [
+            "Primary",
+            "Secondary"
+          ],
+          "Type": [
+            "Neutral-accent",
+            "Accent",
+            "Success",
+            "Error",
+            "Warning",
+            "Alt-accent",
+            "Neutral"
+          ]
+        },
+        "properties": {
+          "Show icon": "BOOLEAN",
+          "Icon2": "INSTANCE_SWAP"
+        }
+      },
+      "code": {
+        "component": "Label",
+        "implemented": true,
+        "note": "Пропсы — как у Android-компонента в steppe.json (тот же компонент кита)."
+      },
+      "android": "steppe-label"
+    },
+    {
+      "id": "steppe-web-loading",
+      "name": "Loading",
+      "figma": {
+        "componentSetKey": "7c9600428ba2e98077accc499de141072369686f",
+        "setName": "Loading",
+        "masterUrl": "https://www.figma.com/design/8ANm3pItKSJznoj71tYHOD?node-id=176-2536",
+        "variantAxes": {
+          "Size": [
+            "2XS",
+            "XS",
+            "S",
+            "M"
+          ]
+        }
+      },
+      "code": {
+        "component": "Loading",
+        "implemented": true,
+        "note": "Пропсы — как у Android-компонента в steppe.json (тот же компонент кита)."
+      },
+      "android": "steppe-loading"
+    },
+    {
+      "id": "steppe-web-skeleton",
+      "name": "Skeleton",
+      "figma": {
+        "componentKey": "5ae7e6605385d7bc608b454494c698bd5c33457c",
+        "setName": "Skeleton",
+        "masterUrl": "https://www.figma.com/design/8ANm3pItKSJznoj71tYHOD?node-id=176-2580"
+      },
+      "code": {
+        "component": "Skeleton",
+        "implemented": true,
+        "note": "Пропсы — как у Android-компонента в steppe.json (тот же компонент кита)."
+      },
+      "android": "steppe-skeleton"
+    },
+    {
+      "id": "steppe-web-navigation-bar",
+      "name": "Navigation bar",
+      "figma": {
+        "componentSetKey": "c7085d6b68f8d0a5ad631f1f0b24da2b8724cd25",
+        "setName": "Navigation bar",
+        "masterUrl": "https://www.figma.com/design/8ANm3pItKSJznoj71tYHOD?node-id=101-10381",
+        "publishedVariants": 58,
+        "variantAxes": {
+          "Type": [
+            "Logo",
+            "Text"
+          ],
+          "Subtitle": [
+            "False",
+            "True"
+          ],
+          "Right": [
+            "None",
+            "Filter",
+            "Filter+sort",
+            "Link",
+            "Icons",
+            "Settings (avtoelon)",
+            "Search (avtoelon)"
+          ],
+          "Page navigation": [
+            "None",
+            "Back",
+            "Close",
+            "Close on right"
+          ]
+        },
+        "properties": {
+          "Separator": "BOOLEAN",
+          "Title value": "TEXT",
+          "Subtitle value": "TEXT",
+          "Icon 1": "BOOLEAN",
+          "Icon 2": "BOOLEAN",
+          "icon 3": "BOOLEAN",
+          "Dropdown (avtoelon)": "BOOLEAN",
+          "Verified": "BOOLEAN"
+        },
+        "nestedParts": [
+          {
+            "name": "Product",
+            "key": "2f2e190e00f3603eb8ee6fad5e5a560d840bbb82",
+            "role": "логотип продукта"
+          },
+          {
+            "name": "Action Icon",
+            "key": "bddc0f93a7f37537a34f4715fc08e74d8673937f"
+          },
+          {
+            "name": "Link",
+            "key": "6479e3064d9afa12b4ee883e18a826f488d4333f"
+          },
+          {
+            "name": "Settings Button",
+            "key": "88dc3ab3f77cea04e90e49992b415c1237630fb2"
+          },
+          {
+            "name": "Search Button",
+            "key": "7e8fe4ebf20efb2b0c53c46192befcada12b4a4e"
+          }
+        ]
+      },
+      "code": {
+        "component": "NavigationBar",
+        "implemented": true,
+        "note": "Пропсы — как у Android-компонента в steppe.json (тот же компонент кита). Мобильная шапка: statusBar — по макету (в вебе статус-бара обычно нет)."
+      },
+      "android": "steppe-navigation-bar",
+      "notes": [
+        "Варианты avtoelon (Settings/Search/Dropdown) не сделаны, как и в Android."
+      ]
+    },
+    {
+      "id": "steppe-web-radio",
+      "name": "Radio button",
+      "figma": {
+        "componentSetKey": "3cac7c1034f84a75dc8c1cead891f3935ba15134",
+        "setName": "Radiobutton",
+        "masterUrl": "https://www.figma.com/design/8ANm3pItKSJznoj71tYHOD?node-id=1975-19474",
+        "variantAxes": {
+          "Text": [
+            "True",
+            "False"
+          ]
+        },
+        "nestedParts": [
+          {
+            "name": "Radiobutton-variants",
+            "key": "12e28c0ea6a0671f7695f29a7301af9eb492ad95",
+            "variantAxes": {
+              "Selected": [
+                "False",
+                "True"
+              ],
+              "State": [
+                "Default",
+                "Hover",
+                "Focus",
+                "Pressed",
+                "disabled"
+              ],
+              "Checkmark": [
+                "False",
+                "True"
+              ]
+            },
+            "note": "в мастере у набора ошибки свойств (Figma не отдаёт оси) — оси сняты по именам вариантов"
+          }
+        ]
+      },
+      "code": {
+        "component": "Radio",
+        "implemented": true,
+        "note": "Пропсы — как у Android-компонента в steppe.json (тот же компонент кита). RadioGroup — группа."
+      },
+      "android": "steppe-radio",
+      "notes": [
+        "Hover и Focus — реальное наведение и фокус (веб-тема, kit/src/steppe/web.css), не пропсы."
+      ]
+    },
+    {
+      "id": "steppe-web-reset-button",
+      "name": "Reset button",
+      "figma": {
+        "componentSetKey": "d873f31a26511612a65ee826e088f7a28b577535",
+        "setName": "Reset button",
+        "masterUrl": "https://www.figma.com/design/8ANm3pItKSJznoj71tYHOD?node-id=113-3128",
+        "variantAxes": {
+          "State": [
+            "Normal",
+            "Disabled",
+            "Pressed"
+          ]
+        }
+      },
+      "code": {
+        "component": "ResetButton",
+        "implemented": true,
+        "note": "Пропсы — как у Android-компонента в steppe.json (тот же компонент кита)."
+      },
+      "android": "steppe-reset-button"
+    },
+    {
+      "id": "steppe-web-segmented-control",
+      "name": "Segmented control",
+      "figma": {
+        "componentSetKey": "8b63a328900133d071b6b9cfdd2912b026f07d2b",
+        "setName": "Radio segmented control",
+        "masterUrl": "https://www.figma.com/design/8ANm3pItKSJznoj71tYHOD?node-id=91-2189",
+        "variantAxes": {
+          "Segments": [
+            "5",
+            "2",
+            "3",
+            "4"
+          ],
+          "Counter": [
+            "True",
+            "False"
+          ],
+          "Type": [
+            "Depricated",
+            "Actual"
+          ],
+          "Selected segment": [
+            "Default",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        "nestedParts": [
+          {
+            "name": ".Radio segment",
+            "key": "b1f1c18dd44a9878dd5d08520068a724c4a1d5bb"
+          },
+          {
+            "name": ".page segment",
+            "key": "26e82fe7dab7ab7dc53972a312c86851f0d6c129"
+          }
+        ]
+      },
+      "code": {
+        "component": "SegmentedControl",
+        "implemented": true,
+        "note": "Пропсы — как у Android-компонента в steppe.json (тот же компонент кита)."
+      },
+      "android": "steppe-segmented-control",
+      "notes": [
+        "Type=Depricated не воспроизводим — рисуем Actual и предупреждаем в отчёте."
+      ]
+    },
+    {
+      "id": "steppe-web-horizontal-steps",
+      "name": "Horisontal steps",
+      "figma": {
+        "componentSetKey": "1a3cbb5c31c21fc70bdee4c8bc54f1a91119f348",
+        "setName": "Horisontal steps",
+        "masterUrl": "https://www.figma.com/design/8ANm3pItKSJznoj71tYHOD?node-id=260-5160",
+        "variantAxes": {
+          "Number of steps": [
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12"
+          ]
+        },
+        "nestedParts": [
+          {
+            "name": ".Step",
+            "key": "72919eda06a930bd7e01555d77832fcbcb086253"
+          }
+        ]
+      },
+      "code": {
+        "component": "HorizontalSteps",
+        "implemented": true,
+        "note": "Пропсы — как у Android-компонента в steppe.json (тот же компонент кита)."
+      },
+      "android": "steppe-horizontal-steps"
+    },
+    {
+      "id": "steppe-web-vertical-step",
+      "name": "Vertical step",
+      "figma": {
+        "componentSetKey": "7fa46195e82f72ab8041bf978a779bf51a2c0c59",
+        "setName": "Vertical step",
+        "masterUrl": "https://www.figma.com/design/8ANm3pItKSJznoj71tYHOD?node-id=2479-2796",
+        "variantAxes": {
+          "Type": [
+            "Processing",
+            "Active",
+            "Error",
+            "Disabled",
+            "Done"
+          ],
+          "Last step": [
+            "False",
+            "True"
+          ]
+        },
+        "properties": {
+          "Action": "BOOLEAN",
+          "Subtitle": "BOOLEAN"
+        },
+        "nestedParts": [
+          {
+            "name": ".status",
+            "key": "e9df939244f8463863054b61ad3c72abfa358075"
+          },
+          {
+            "name": ".Action",
+            "key": "b52a5ddb9f1832af01dbb7169983e74df972d674"
+          },
+          {
+            "name": "Connector",
+            "key": "2c43e8b8883012a39335545735d1c4140bfeba31"
+          }
+        ],
+        "related": [
+          {
+            "name": "Vertical step group",
+            "key": "089ed3fb26118b128f86e7ac80de42e499229509",
+            "kitComponent": "VerticalSteps"
+          }
+        ]
+      },
+      "code": {
+        "component": "VerticalStep",
+        "implemented": true,
+        "note": "Пропсы — как у Android-компонента в steppe.json (тот же компонент кита)."
+      },
+      "android": "steppe-vertical-step"
+    },
+    {
+      "id": "steppe-web-status-bar",
+      "name": "Status bar",
+      "figma": {
+        "componentSetKey": "2f199bba813e1093d9973d5a6ec8105b39062bae",
+        "setName": "Status bar",
+        "masterUrl": "https://www.figma.com/design/8ANm3pItKSJznoj71tYHOD?node-id=101-7114",
+        "variantAxes": {
+          "Mode": [
+            "Dark",
+            "Light"
+          ]
+        }
+      },
+      "code": {
+        "component": "StatusBar",
+        "implemented": true,
+        "note": "Пропсы — как у Android-компонента в steppe.json (тот же компонент кита)."
+      },
+      "android": "steppe-status-bar"
+    },
+    {
+      "id": "steppe-web-project-logo",
+      "name": "Project logo",
+      "figma": {
+        "componentSetKey": "1d2083c1469f18b855292fb849693adbbb854d67",
+        "setName": "Project logo",
+        "masterUrl": "https://www.figma.com/design/8ANm3pItKSJznoj71tYHOD?node-id=244-210",
+        "variantAxes": {
+          "Project": [
+            "Kolesa.kz",
+            "Krisha.kz",
+            "Avtoelon.uz",
+            "Kolesa Group"
+          ],
+          "Size": [
+            "Default >24pt",
+            "Small <24 pt"
+          ],
+          "Background": [
+            "Light",
+            "Blue",
+            "Dark",
+            "Yellow"
+          ]
+        }
+      },
+      "code": {
+        "component": "ProjectLogo",
+        "implemented": true,
+        "note": "Пропсы — как у Android-компонента в steppe.json (тот же компонент кита)."
+      },
+      "android": "steppe-project-logo"
+    },
+    {
+      "id": "steppe-web-backdrop",
+      "name": "Backdrop",
+      "figma": {
+        "componentKey": "9c48fdeb2d0ce5063e78a3c35c0bb93bc7859dc9",
+        "setName": "Backdrop",
+        "masterUrl": "https://www.figma.com/design/8ANm3pItKSJznoj71tYHOD?node-id=206-4940"
+      },
+      "code": {
+        "component": "Backdrop",
+        "implemented": true,
+        "note": "Пропсы — как у Android-компонента в steppe.json (тот же компонент кита)."
+      },
+      "android": "steppe-backdrop"
+    },
+    {
+      "id": "steppe-web-tab",
+      "name": "Tab",
+      "figma": {
+        "componentSetKey": "0e5999a10de4b2789c4e70be5472b372a962bf8c",
+        "setName": "Tab",
+        "masterUrl": "https://www.figma.com/design/8ANm3pItKSJznoj71tYHOD?node-id=3871-3720",
+        "variantAxes": {
+          "Selected": [
+            "True",
+            "False"
+          ],
+          "State": [
+            "Default",
+            "Hover",
+            "Focus",
+            "Pressed"
+          ]
+        },
+        "properties": {
+          "Icon": "BOOLEAN",
+          "Counter": "BOOLEAN"
+        },
+        "related": [
+          {
+            "name": "Tabs group",
+            "key": "6e7ae2df3fdee3bd88128edd4a1577663eb0bde8",
+            "kitComponent": "TabGroup"
+          }
+        ]
+      },
+      "code": {
+        "component": "Tab",
+        "implemented": true,
+        "note": "Пропсы — как у Android-компонента в steppe.json (тот же компонент кита).",
+        "group": "TabGroup — Tabs group"
+      },
+      "android": "steppe-tab",
+      "notes": [
+        "Hover и Focus — реальное наведение и фокус (веб-тема, kit/src/steppe/web.css), не пропсы."
+      ]
+    },
+    {
+      "id": "steppe-web-table-cell",
+      "name": "Table cell",
+      "figma": {
+        "componentSetKey": "1c3e1d0b7bff4128823a5e7dab95bfd615fd65d4",
+        "setName": "Table cell",
+        "masterUrl": "https://www.figma.com/design/8ANm3pItKSJznoj71tYHOD?node-id=1014-9147",
+        "publishedVariants": 195,
+        "variantAxes": {
+          "Size": [
+            "S",
+            "L"
+          ],
+          "Left": [
+            "None",
+            "Icon",
+            "Small image",
+            "Big image"
+          ],
+          "Text": [
+            "Only title",
+            "Title + subtitle",
+            "Title + top subtitle"
+          ],
+          "Right": [
+            "None",
+            "Arrow",
+            "Text",
+            "Action",
+            "Primary action",
+            "Check",
+            "Check+text",
+            "Reset",
+            "Error",
+            "Checkbox",
+            "Radio button",
+            "Toggle",
+            "Badge+arrow"
+          ]
+        },
+        "properties": {
+          "Top separator": "BOOLEAN",
+          "Bottom separator": "BOOLEAN"
+        },
+        "nestedParts": [
+          {
+            "name": ".Text",
+            "key": "148402d7dbf624777ac046892ce81ff9ac41d387"
+          },
+          {
+            "name": ".Image",
+            "key": "e01846c3ded1aa18af5f7492b248107836c85230"
+          },
+          {
+            "name": ".Left",
+            "key": "ab4ae47c0e6a1c87d2036ea58837b4521f07d603"
+          },
+          {
+            "name": ".Right",
+            "key": "f3722e5fd280f754111220b80ca0511596cac4cc"
+          },
+          {
+            "name": "State layer",
+            "key": "b5fe537832f2cfbecfb00c8df19075fd8bf0875b",
+            "variantAxes": {
+              "State": [
+                "Default",
+                "Hover",
+                "Pressed",
+                "Checked"
+              ]
+            }
+          }
+        ]
+      },
+      "code": {
+        "component": "TableCell",
+        "implemented": true,
+        "note": "Пропсы — как у Android-компонента в steppe.json (тот же компонент кита)."
+      },
+      "android": "steppe-table-cell",
+      "notes": [
+        "State layer Hover в ките не сделан — при наведении ячейка не подсвечивается."
+      ]
+    },
+    {
+      "id": "steppe-web-toggle",
+      "name": "Toggle",
+      "figma": {
+        "componentSetKey": "d0d81449ab996ae2d848910bda96be2b65bcea57",
+        "setName": "Toggle",
+        "masterUrl": "https://www.figma.com/design/8ANm3pItKSJznoj71tYHOD?node-id=62-1671",
+        "variantAxes": {
+          "State": [
+            "Default",
+            "Hover",
+            "Focus",
+            "Pressed",
+            "Pressed/Animation/Frame 1",
+            "Pressed/Animation/Frame 2",
+            "Disabled"
+          ],
+          "Selected": [
+            "True",
+            "false"
+          ]
+        }
+      },
+      "code": {
+        "component": "Toggle",
+        "implemented": true,
+        "note": "Пропсы — как у Android-компонента в steppe.json (тот же компонент кита)."
+      },
+      "android": "steppe-toggle",
+      "notes": [
+        "Hover и Focus — реальное наведение и фокус (веб-тема, kit/src/steppe/web.css), не пропсы."
+      ]
+    },
+    {
+      "id": "steppe-web-toast",
+      "name": "Toast",
+      "figma": {
+        "componentSetKey": "36e4758285bd67e35b10f9a2d4730deb53b91349",
+        "setName": "Toast",
+        "masterUrl": "https://www.figma.com/design/8ANm3pItKSJznoj71tYHOD?node-id=3864-1116",
+        "variantAxes": {
+          "Type": [
+            "Default",
+            "Error",
+            "Success",
+            "Timer"
+          ]
+        },
+        "properties": {
+          "Action": "BOOLEAN",
+          "Close": "BOOLEAN",
+          "Icon": "BOOLEAN",
+          "Subtitle": "BOOLEAN"
+        },
+        "nestedParts": [
+          {
+            "name": ".Timer",
+            "key": "9f57bdd2f1902f491b07916ace73361e9f86aeda"
+          }
+        ]
+      },
+      "code": {
+        "component": "Toast",
+        "implemented": true,
+        "note": "Пропсы — как у Android-компонента в steppe.json (тот же компонент кита)."
+      },
+      "android": "steppe-toast"
+    },
+    {
+      "id": "steppe-web-tooltip",
+      "name": "Tooltip",
+      "figma": {
+        "componentSetKey": "c31adfe8e5426f7d7f363e1201202f29bb1dc9ec",
+        "setName": "Tooltip",
+        "masterUrl": "https://www.figma.com/design/8ANm3pItKSJznoj71tYHOD?node-id=733-433",
+        "publishedVariants": 96,
+        "variantAxes": {
+          "Type": [
+            "Only text",
+            "Text+header"
+          ],
+          "Tooltip position": [
+            "Top left",
+            "Top center",
+            "Top right",
+            "Center left",
+            "Center right",
+            "Bottom left",
+            "Bottom center",
+            "Bottom right"
+          ],
+          "Color": [
+            "Blue",
+            "Black",
+            "White"
+          ],
+          "Size": [
+            "L",
+            "XL"
+          ]
+        },
+        "properties": {
+          "Close": "BOOLEAN"
+        }
+      },
+      "code": {
+        "component": "Tooltip",
+        "implemented": true,
+        "note": "Пропсы — как у Android-компонента в steppe.json (тот же компонент кита). Size L/XL и Color сверяй с макетом: в Android этих осей могло не быть."
+      },
+      "android": "steppe-tooltip"
+    }
+  ],
+  "knownNotInKit": [
+    {
+      "name": "Keyboard",
+      "key": "68d6f1bcc0cd531f6ea20bfc011bd04b403613b3",
+      "note": "системная клавиатура — в прототипе не рисуем"
+    },
+    {
+      "name": "Focus layer",
+      "key": "6f96b3cdb7ae2fe91ee5536db8fe3a2d04c8c65d",
+      "note": "служебный слой фокуса — в ките это кольцо :focus-visible"
+    },
+    {
+      "name": ".Swap frame",
+      "key": "f21d08e2470e6fb71c03f9b7f6a7cd50f746b805",
+      "note": "служебный слот — содержимое по макету"
+    },
+    {
+      "name": "Select (старый)",
+      "key": "06123c7d8d698660d1a42137200651555cf0225a",
+      "note": "старая версия Select на той же странице; верстай по мастеру, как Select"
+    },
+    {
+      "name": "Dropdown (старый)",
+      "key": "a2de9715b8ecc3787a95f412bd4483ff54d1c57f",
+      "note": "к старому Select"
+    },
+    {
+      "name": "Dropdown items",
+      "key": "a97ae7dba424a790179f74a439ef4ed877aaafaf",
+      "note": "к старому Select"
+    },
+    {
+      "name": "Chips group (старый)",
+      "key": "c1e1373a0efb68ba31ceaab0c40cf9eaffd94bcd",
+      "note": "к старому Select"
+    }
+  ],
+  "deprecated": [
+    {
+      "name": "(depricated) Chips",
+      "key": "f21c4fa1bf96620420428d11bd652787f18d7a0f",
+      "replacedBy": "steppe-web-chips",
+      "where": "https://www.figma.com/design/8ANm3pItKSJznoj71tYHOD?node-id=3839-8691",
+      "note": "в прототипе — актуальный Chip + предупреждение в отчёте"
+    },
+    {
+      "name": "Toast (depricated)",
+      "key": "61b8b3eb46268520324ac9a77318c72962b3de4d",
+      "replacedBy": "steppe-web-toast",
+      "where": "https://www.figma.com/design/8ANm3pItKSJznoj71tYHOD?node-id=98-3428",
+      "note": "в прототипе — актуальный Toast + предупреждение в отчёте"
+    }
+  ]
+}

@@ -4,6 +4,7 @@
 //   import * as Steppe from './steppe'   →   <Steppe.Button … />
 // Когда Steppe уйдёт — удаляется папка src/steppe/ целиком и manifest/steppe.json.
 import './tokens.css'
+import './web.css'
 
 export * from './Icon'
 export * from './Button'
@@ -35,3 +36,4 @@ export * from './Steps'
 export * from './BottomSheet'
 export * from './Image'
 export * from './ProjectLogo'
+export * from './Web'

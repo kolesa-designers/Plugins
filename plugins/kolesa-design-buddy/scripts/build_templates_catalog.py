@@ -302,9 +302,9 @@ IMPLEMENTED = {
     },
 }
 
-# Из какой ДС собран раздел (по ключам вложенных инстансов, сверено с components.json и steppe.json).
+# Из какой ДС собран раздел (по ключам вложенных инстансов, сверено с components.json, steppe.json и steppe-web.json).
 DS_BY_SECTION = {
-    "home": "new+steppe", "promo": "new", "bottom-sheets": "new+steppe", "paywalls": "steppe+unknown",
+    "home": "new+steppe", "promo": "new", "bottom-sheets": "new+steppe", "paywalls": "steppe+steppe-web",
 }
 
 

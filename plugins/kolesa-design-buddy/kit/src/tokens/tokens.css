@@ -173,8 +173,8 @@ button { font: inherit; }
   --device-w: 360px;                    /* ширина фрейма из макета */
   --device-h: 800px;                    /* высота фрейма из макета */
 }
-/* Прототип на Steppe: <html data-ds="steppe"> в index.html */
-:root[data-ds="steppe"] { --page-bg: var(--st-bg-page-primary); }
+/* Прототип на Steppe: <html data-ds="steppe"> в index.html; веб-Steppe — data-ds="steppe-web" */
+:root[data-ds="steppe"], :root[data-ds="steppe-web"] { --page-bg: var(--st-bg-page-primary); }
 
 .app-stage {
   min-height: 100vh;
