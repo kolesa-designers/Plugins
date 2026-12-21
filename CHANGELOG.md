@@ -34,7 +34,7 @@
 - 2026-12-09 — Передача правок с рабочего Claude через Google Drive: скиллы `prepare-handoff` и `pull-handoff` (PR #4).
 
 ## Kolesa Design Buddy 0.48.3 — 2026-12-21
-- Статусы компонентов ДС сверены с таблицей «DS-Компоненты»: в вебе (Vue) готовы NavBar, Input, Select и FAB, у NoticeBanner готов Android, у ServiceCard Android на тесте. Claude опирается на свежие статусы, когда говорит, что готово для интеграции. (PR #N)
+- Статусы компонентов ДС сверены с таблицей «DS-Компоненты»: в вебе (Vue) готовы NavBar, Input, Select и FAB, у NoticeBanner готов Android, у ServiceCard Android на тесте. Claude опирается на свежие статусы, когда говорит, что готово для интеграции. (PR #64)
 
 ## Kolesa Design Buddy 0.48.2 — 2026-12-18
 
