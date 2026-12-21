@@ -124,18 +124,18 @@ skills/update-plugin/                 скилл «обнови плагин»: 
 skills/what-can-you-do/SKILL.md      скилл «что ты умеешь?»: собирает список возможностей из шапок всех скиллов
 hooks/                               анонимная статистика: stats.mjs считает запуски команд и время работы, шлёт в Google-форму (выключить: ~/.kolesa-design-buddy/no-stats); profile.mjs — на старте чата просит Claude узнать продукт дизайнера, если он ещё не записан
 WHATSNEW.md                          что нового по версиям: собирается из CHANGELOG.md скриптом scripts/build_whatsnew.py
-manifest/components.json             манифест новой ДС: ключ Figma → компонент кита и пропсы
+manifest/core-ui.json                манифест новой ДС (Core UI): ключ Figma → компонент кита и пропсы
 manifest/steppe.json                 манифест легаси-ДС Steppe (отдельно, чтобы удалить целиком)
 manifest/steppe-web.json             манифест веб-библиотеки Steppe (те же компоненты, свои ключи)
 manifest/templates.json              каталог шаблонов экранов Kolesa, Krisha, Avtoelon: разделы, флоу, ключи, что свёрстано
 docs/designer-profile.md             как Claude узнаёт продукт дизайнера и где его запоминает
 kit/                                 шаблон прототипа: React + Vite + TS
-  src/components/, src/tokens/       новая ДС
+  src/core-ui/, src/tokens/          новая ДС (Core UI)
   src/steppe/                        Steppe: компоненты, токены --st-*, иконки Tanba; web.css — веб-тема
   src/templates/                     шаблоны экранов из Templates 2.0 (витрина /#kit-templates)
   src/showcase/                      витрины кита: открываются только в npm run dev и npm run build:kit, в прототип не попадают
   scripts/icon-subset.mjs            в сборку прототипа — только иконки и иллюстрации, которые он использует
-scripts/build_manifest.py            генератор components.json (правим данные тут, не JSON руками)
+scripts/build_manifest.py            генератор core-ui.json (правим данные тут, не JSON руками)
 scripts/build_steppe_manifest.py     генератор steppe.json
 scripts/build_steppe_web_manifest.py генератор steppe-web.json
 scripts/build_templates_catalog.py   генератор templates.json (снимок Figma — scripts/data/)
@@ -155,7 +155,7 @@ docs/                                скриншоты витрин для READ
 5. Устаревшие (deprecated) компоненты и иконки в кит не переносятся: в прототипе рисуется актуальная замена, а дизайнер получает в отчёте список таких инстансов, чтобы заменить их в макете.
 
 ### Новая ДС: 36 компонентов
-Список — `manifest/components.json`. Для каждого в манифесте: ключ набора из опубликованной библиотеки, оси вариантов, свойства, вложенные части, статусы по платформам (из таблицы «DS-Компоненты» на 03.12.2026) и предложенный API в коде.
+Список — `manifest/core-ui.json`. Для каждого в манифесте: ключ набора из опубликованной библиотеки, оси вариантов, свойства, вложенные части, статусы по платформам (из таблицы «DS-Компоненты» на 03.12.2026) и предложенный API в коде.
 
 ### Steppe
 Все актуальные компоненты «Steppe UI – Android library» (список — `manifest/steppe.json`), Card и ColumnCard из «Templates 2.0». Подробности и расхождения — `kit/src/steppe/README.md`.
