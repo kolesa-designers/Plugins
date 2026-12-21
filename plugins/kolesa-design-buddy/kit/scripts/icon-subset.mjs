@@ -1,6 +1,6 @@
 // Плагин Vite: в сборку прототипа попадают только те иконки и иллюстрации, которые он использует.
 //
-// Наборы иконок кита — Core Icons (src/components/Icon/coreIcons.ts, 551 шт.) и Tanba
+// Наборы иконок кита — Core Icons (src/core-ui/Icon/coreIcons.ts, 551 шт.) и Tanba
 // (src/steppe/tanbaIcons.ts, 528 шт.) — это словари «имя → SVG», и компонент Icon ищет
 // иконку по имени, поэтому сборщик сам не может выкинуть лишние: целиком весили ~700 КБ.
 //
@@ -21,10 +21,10 @@ import { basename, dirname, join, posix } from 'node:path'
 import { transformWithEsbuild } from 'vite'
 
 const SETS = [
-  { id: 'core', file: '/src/components/Icon/coreIcons.ts', map: 'coreIcons', groups: 'coreIconGroups', always: ['icon-place'] },
+  { id: 'core', file: '/src/core-ui/Icon/coreIcons.ts', map: 'coreIcons', groups: 'coreIconGroups', always: ['icon-place'] },
   { id: 'tanba', file: '/src/steppe/tanbaIcons.ts', map: 'tanbaIcons', groups: 'tanbaGroups', always: [] },
 ]
-// Старые имена Core Icons (см. iconAliases в src/components/Icon/index.tsx).
+// Старые имена Core Icons (см. iconAliases в src/core-ui/Icon/index.tsx).
 const CORE_ALIASES = {
   placeholder: 'icon-place', heart: 'like', chat: 'message', filter: 'filter-horizontal',
   share: 'share-ios', warning: 'attention', check: 'checkmark', add: 'add-plus',

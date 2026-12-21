@@ -1,9 +1,9 @@
-# Компоненты кита
+# Core UI — новая ДС в ките
 
-> Здесь только новая ДС. Легаси-ДС Steppe — отдельно в `../steppe/` (свой README и манифест `manifest/steppe.json`).
+> Здесь только новая ДС (Core UI). Легаси-ДС Steppe — отдельно в `../steppe/` (свой README и манифест `manifest/steppe.json`).
 
 Пилот из 8 компонентов свёрстан по опубликованным библиотекам Figma (снято 03.12.2026).
-Витрина: `npm run dev` → `/#kit`. Импорт: `import { Button, Cell, … } from './components'`.
+Витрина: `npm run dev` → `/#kit`. Импорт: `import { Button, Cell, … } from './core-ui'`.
 
 | Компонент | Что покрыто | Расхождения и допущения |
 |---|---|---|
@@ -56,5 +56,5 @@
 
 ## Иллюстрации
 
-`src/assets/illustrations/` — 39 ассетов из Figma «• Core Illustrations Kolesa» (wR7ojW1XjbqdmvdRd40LNS): 35 `plug-*` (400 = 150×108, 500 = 186×144) и 4 `illustration-place-*` для CategoryCard. Карта `illustrations` (имя → URL) и `illustrationNames` экспортируются из `components`. Галерея — раздел `#illustrations` витрины.
+`src/assets/illustrations/` — 39 ассетов из Figma «• Core Illustrations Kolesa» (wR7ojW1XjbqdmvdRd40LNS): 35 `plug-*` (400 = 150×108, 500 = 186×144) и 4 `illustration-place-*` для CategoryCard. Карта `illustrations` (имя → URL) и `illustrationNames` экспортируются из `core-ui`. Галерея — раздел `#illustrations` витрины.
 Не выгружены (большой объём растра): фото категорий `mobile-*`, `plug-page-not-found-building-500`, растровые `plug-profile-*`, `plug-collections-empty-400`, `plug-favorites-properties/residential-complexes-empty-400`, `plug-video-verification-*-500`, `plug-status-*-500`. Нужны — экспортируй из Figma и положи в ту же папку под тем же именем.

@@ -5,7 +5,7 @@ import { Badge, Button, ButtonBar, Cell, CellImage, ChipGroup, Chip, ChipSelect,
   Checkbox, RadioButton, RadioGroup, Toggle, Select, SearchBar, InputSearch, Link,
   Divider, Spinner, ProgressBar, ProgressCircle, StepBar, Tooltip, Rating, PaidIconsGroup, Logo, BadgePlus, Image, FAB,
   NoticeBanner, ResultState, EmptyState, UnavailableState,
-  CellCard, CategoryCard, StoriesGroup, CabinetCard, ServiceCard, Icon, coreIconGroups, illustrations, illustrationNames } from '../components'
+  CellCard, CategoryCard, StoriesGroup, CabinetCard, ServiceCard, Icon, coreIconGroups, illustrations, illustrationNames } from '../core-ui'
 
 function Section({ id, title, children, pad = true }: { id: string; title: string; children: ReactNode; pad?: boolean }) {
   return (
@@ -27,7 +27,7 @@ function RadioDemo() {
 export default function Showcase() {
   return (
     <div className="sc">
-      <p className="sc-note">Новая ДС Kolesa. Легаси-ДС Steppe — <a href="#kit-steppe">#kit-steppe</a></p>
+      <p className="sc-note">Новая ДС <b>Core UI</b>. Легаси-ДС Steppe — <a href="#kit-steppe">#kit-steppe</a></p>
       <Section id="button" title="Button">
         {(['l', 'm', 's', 'xs'] as const).map((s) => (
           <Row key={s}>

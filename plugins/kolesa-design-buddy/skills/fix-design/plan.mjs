@@ -70,7 +70,7 @@ const ROLE_RU = { text: 'Цвет текста', fill: 'Заливка', stroke:
 
 function deprecatedSwaps() {
   const out = new Map();
-  for (const file of ['components.json', 'steppe.json', 'steppe-web.json']) {
+  for (const file of ['core-ui.json', 'steppe.json', 'steppe-web.json']) {
     const m = readJson(path.join(root, 'manifest', file));
     for (const d of m.deprecated || []) {
       if (!d.key || !d.replacedBy) continue;
@@ -84,7 +84,7 @@ function deprecatedSwaps() {
 
 function systemKeys() {
   const res = { new: new Set(), steppe: new Set() };
-  for (const [file, set] of [['components.json', res.new], ['steppe.json', res.steppe], ['steppe-web.json', res.steppe]]) {
+  for (const [file, set] of [['core-ui.json', res.new], ['steppe.json', res.steppe], ['steppe-web.json', res.steppe]]) {
     const m = readJson(path.join(root, 'manifest', file));
     for (const c of m.components || []) for (const k of [c.figma && c.figma.componentSetKey, c.figma && c.figma.componentKey]) if (k) set.add(k);
   }

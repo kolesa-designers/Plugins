@@ -45,7 +45,7 @@ function addManifest(file, lib, suffix = '') {
   }
   for (const d of m.knownNotInKit || []) if (d.key && !known.has(d.key)) known.set(d.key, { lib, name: d.name });
 }
-addManifest('components.json', 'Kolesa DS');
+addManifest('core-ui.json', 'Core UI');
 addManifest('steppe.json', 'Steppe');
 addManifest('steppe-web.json', 'Steppe', ' (веб)'); // веб-Steppe — та же ДС Steppe, свои ключи
 // шаблоны: собираем все объекты с key
@@ -67,7 +67,7 @@ function iconNames(file) {
     return new Set([...src.matchAll(/^\s*["']?([a-z0-9][a-z0-9-]*)["']?\s*:/gm)].map((m) => m[1]));
   } catch { return new Set(); }
 }
-const coreIcons = iconNames('components/Icon/coreIcons.ts');
+const coreIcons = iconNames('core-ui/Icon/coreIcons.ts');
 const tanbaIcons = iconNames('steppe/tanbaIcons.ts');
 
 const DEPRECATED_RE = /deprecat|depricat|устар|_legacy\/|❌/i;
@@ -96,7 +96,7 @@ function normLib(l) {
   if (/core illustrations/i.test(l)) return 'Core Illustrations';
   return l;
 }
-const NEW_DS = new Set(['Kolesa DS', 'Core Icons', 'Core Illustrations']);
+const NEW_DS = new Set(['Core UI', 'Core Icons', 'Core Illustrations']);
 const STEPPE = new Set(['Steppe', 'Tanba']);
 
 // ---------- токены ----------
