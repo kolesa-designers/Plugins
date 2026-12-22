@@ -13,16 +13,18 @@ import * as Steppe from '../../steppe'
 import { ScreenFrame, AndroidStatusBar, Photo, Ill } from '../shared'
 import '../shared.css'
 import './styles.css'
-import catCars from '../assets/cat-cars.png'
-import catParts from '../assets/cat-parts.png'
-import catTrucks from '../assets/cat-trucks.png'
-import catCarLoan from '../assets/cat-car-loan.png'
-import catNewCars from '../assets/cat-new-cars.png'
-import catMoto from '../assets/cat-moto.png'
-import svcHistory from '../assets/svc-car-history.png'
-import svcValuation from '../assets/svc-car-valuation.png'
-import svcNews from '../assets/svc-news.png'
-import svcPlus from '../assets/svc-kolesa-plus.png'
+import catCars from '../assets/home-cars.png'
+import catParts from '../assets/home-parts.png'
+import catTrucks from '../assets/home-trucks.png'
+import catCarLoan from '../assets/home-car-loan.png'
+import catNewCars from '../assets/home-new-cars.png'
+import catMoto from '../assets/home-moto.png'
+import catWater from '../assets/home-water.png'
+import catRepair from '../assets/home-repair.png'
+import svcHistory from '../assets/home-car-history.png'
+import svcValuation from '../assets/home-car-valuation.png'
+import svcNews from '../assets/home-news.png'
+import svcPlus from '../assets/home-kolesa-plus.png'
 import storyFree from '../assets/story-free-posting.png'
 import storyHyundai from '../assets/story-hyundai.jpg'
 import clipboard from '../assets/clipboard.png'
@@ -66,7 +68,7 @@ export const homeDefaults = {
   ] as HomeCategory[],
   carousel: [
     { title: 'Авто в кредит', image: catCarLoan }, { title: 'Новые авто', image: catNewCars },
-    { title: 'Мототехника', image: catMoto }, { title: 'Водный транспорт' }, { title: 'Ремонт и услуги' },
+    { title: 'Мототехника', image: catMoto }, { title: 'Водный транспорт', image: catWater }, { title: 'Ремонт и услуги', image: catRepair },
   ] as HomeCategory[],
   services: [
     { title: 'История авто', image: svcHistory }, { title: 'Оценка авто', image: svcValuation },
