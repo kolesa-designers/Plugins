@@ -8,7 +8,7 @@
 - `layoutSizingHorizontal/Vertical = 'FILL'` и `'HUG'` ставить **после** `appendChild`/`insertChild` в AL-родителя, иначе ошибка.
 - `resize()` сбрасывает sizing в FIXED. Порядок: сначала `resize()`, потом sizing.
 - `HUG` допустим только у фреймов и инстансов с автолейаутом и у текста. Для остальных оставь FIXED.
-- Узлы не клонируются между файлами. Исходник и шаблоны должны быть в одном файле.
+- Узлы не клонируются между файлами. Работай в файле исходника: оболочки там создаст сборщик.
 - Каждый вызов возвращает (`return`) ID созданных и изменённых узлов и список проблем. Ничего не выводи через `console.log`, вся нужная информация — в `return`.
 - Крупные экраны — по одной колонке за вызов, иначе упрёшься в лимиты времени и размера ответа.
 - Финальная проверка — один `get_screenshot` секции.
@@ -17,75 +17,32 @@
 
 Это заготовки. Перед запуском сверь их с тем, что увидел при разведке, и поправь под экран.
 
-### Поиск шаблонов по именам
+### Оболочки: `assets/build-shells.js`
+
+Прочитай файл целиком и передай в `code` вызова `use_figma` без изменений, а перед ним — одну строку с запросом:
 
 ```js
-const page = figma.root.children.find(p => p.name === 'Layouts'); // нет — см. ниже
-await figma.setCurrentPageAsync(page);
-
-const tplRoot = page.findOne(n => n.name === 'iOS · Шаблоны адаптации');
-const resultsRoot = page.findOne(n => n.name === 'iOS' && n.type === 'FRAME');
-
-const VARIANTS = [
-  'Small',
-  'Duo внешний экран',
-  'Duo внутренний вертикальный экран',
-  'Duo внутренний горизонтальный экран',
-];
-const SUFFIX = { long: 'скролл', single: 'фикс. высота' };
-
-function findColumn(variant, type) {
-  const name = `Шаблон · ${variant} · ${SUFFIX[type]}`;
-  return tplRoot.findOne(n => n.name === name);
-}
+const REQUEST = { platform: 'ios', type: 'long', screen: 'Избранное', nearId: '12:345' };
+// дальше — весь текст assets/build-shells.js
 ```
 
-Если страницы «Layouts» нет (файл переименовали), найди фрейм шаблонов на всех страницах: перебери `figma.root.children`, для каждой `await page.loadAsync()` и `page.findOne(...)`. Не нашёл — остановись и спроси дизайнера, где шаблоны.
+| Параметр | Значение |
+|---|---|
+| `platform` | `'ios'` или `'android'` |
+| `type` | `'long'` (скролл, высота по контенту) или `'single'` (фикс. высота) |
+| `screen` | название экрана |
+| `nearId` | ID исходника: секция встанет на его странице справа от всего |
+| `parentId` | вместо `nearId`: ID фрейма результатов «iOS» / «Android», секция ляжет внутрь |
+| `variants` | необязательно: список имён, если нужны не все 4 варианта |
 
-### Секция результата
+Ответ: `{ page, section, row, columns: { '<вариант>': { column, screen, container, slot, size } }, missing }`.
 
-```js
-await figma.loadFontAsync({ family: 'Golos Text', style: 'SemiBold' });
+Бары iOS — инстансы из библиотеки Apple «iOS and iPadOS 27», подключать её к файлу не нужно. Не открылась — на месте бара серая заглушка и строка в `missing`. Если вызов упал с ошибкой, посмотри, не осталась ли на странице недособранная секция, удали её (только свою) и повтори.
 
-const section = figma.createFrame();
-section.name = screenName;
-section.layoutMode = 'VERTICAL';
-section.paddingTop = 40; section.paddingRight = 48;
-section.paddingBottom = 48; section.paddingLeft = 48;
-section.itemSpacing = 32;
-section.cornerRadius = 32;
-section.fills = [{ type: 'SOLID', color: { r: 0xB2/255, g: 0xB8/255, b: 0xC6/255 } }];
-resultsRoot.appendChild(section);
-section.layoutSizingHorizontal = 'HUG';
-section.layoutSizingVertical = 'HUG';
-
-const title = figma.createText();
-title.fontName = { family: 'Golos Text', style: 'SemiBold' };
-title.fontSize = 32;
-title.characters = screenName;
-title.fills = [{ type: 'SOLID', color: { r: 0x1C/255, g: 0x1F/255, b: 0x24/255 } }];
-section.appendChild(title);
-
-const variantsRow = figma.createFrame();
-variantsRow.name = 'Варианты';
-variantsRow.layoutMode = 'HORIZONTAL';
-variantsRow.itemSpacing = 64;
-variantsRow.fills = [];
-section.appendChild(variantsRow);
-variantsRow.layoutSizingHorizontal = 'HUG';
-variantsRow.layoutSizingVertical = 'HUG';
-```
-
-Если у «iOS» нет автолейаута, поставь секцию правее последней: `section.x = max(child.x + child.width) + 80`, `section.y` как у соседей.
-
-### Колонка: клон, слот, контейнер
+### Колонка: слот и контейнер
 
 ```js
-const col = findColumn(variant, type).clone();
-variantsRow.appendChild(col);
-col.name = `${screenName} · ${variant}`;
-
-const slot = col.findOne(n => n.name === 'Slot · Контент');
+const slot = await figma.getNodeByIdAsync(slotId); // columns[variant].slot
 const container = slot.parent;
 let index = container.children.indexOf(slot);
 slot.remove();
@@ -116,7 +73,7 @@ copy.layoutSizingHorizontal = 'FILL';
 copy.layoutSizingVertical = 'FILL';
 ```
 
-### Статус-бар (только Duo)
+### Статус-бар (только iOS Duo)
 
 ```js
 const STATUS = /^status ?bar$/i;
