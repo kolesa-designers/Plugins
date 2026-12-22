@@ -6,3 +6,8 @@
 .st-dialog__actions { display: flex; justify-content: flex-end; margin-right: -12px; }
 .st-dialog__actions--stacked { flex-direction: column; align-items: flex-end; }
 .st-backdrop { position: absolute; inset: 0; z-index: 50; display: grid; place-items: center; background: var(--st-overlay-neutral-70); }
+/* Движение как на iPhone (tokens/tokens.css): затемнение проявляется, диалог мягко появляется; в <Presence> так же уходит */
+.st-backdrop { animation: motion-fade-in var(--motion-fade) ease-out both; }
+.st-backdrop > .st-dialog { animation: motion-dialog-in var(--motion-fade) ease-out both; }
+.is-leaving .st-backdrop { animation: motion-fade-out var(--motion-fade) ease-in both; }
+.is-leaving .st-backdrop > .st-dialog { animation: motion-dialog-out var(--motion-fade) ease-in both; }

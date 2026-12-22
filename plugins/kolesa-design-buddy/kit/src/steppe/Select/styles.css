@@ -1,0 +1,45 @@
+/* Steppe Select (веб). Размеры и токены — с мастера «Select», страница «🧑‍💻 Select». */
+.st-select { display: flex; flex-direction: column; gap: 4px; width: 100%; color: var(--st-fg-default); }
+.st-select__label { font: var(--st-type-body-1-lh22-regular); }
+.st-select__req { color: var(--st-error-default); margin-left: 2px; }
+.st-select__support { font: var(--st-type-caption-regular); color: var(--st-fg-muted); }
+.st-select__anchor { position: relative; }
+.st-select__box {
+  display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 12px; border-radius: 8px;
+  background: var(--st-bg-surface-1); box-shadow: inset 0 0 0 1px var(--st-stroke-neutral-soft); cursor: pointer; outline: none;
+}
+.st-select__box--chips { padding-left: 8px; }
+.st-select__box:hover, .st-select__box:focus-visible, .st-select.is-open .st-select__box { box-shadow: inset 0 0 0 1px var(--st-accent-default); }
+.st-select__value { flex: 1; min-width: 0; display: flex; align-items: center; }
+.st-select__text { font: var(--st-type-body-1-regular); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-select__text.is-placeholder { color: var(--st-fg-muted); }
+.st-select__chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; }
+.st-select__input {
+  flex: 1; min-width: 0; width: 100%; border: 0; outline: 0; padding: 0; background: none; color: var(--st-fg-default);
+  font: var(--st-type-body-1-regular); caret-color: var(--st-accent-default);
+}
+.st-select__input::placeholder { color: var(--st-fg-muted); }
+.st-select__input--inline { flex: 1 0 40px; width: auto; }
+.st-select .st-reset { flex: none; }
+/* выпадающий список поверх контента */
+.st-select__drop { position: absolute; left: 0; right: 0; z-index: 20; }
+.st-select__drop--bottom { top: calc(100% + 4px); }
+.st-select__drop--top { bottom: calc(100% + 4px); }
+/* error */
+.st-select--error .st-select__box, .st-select--error.is-open .st-select__box, .st-select--error .st-select__box:hover { box-shadow: inset 0 0 0 1px var(--st-error-default); }
+.st-select--error .st-select__support { color: var(--st-error-default); }
+/* disabled */
+.st-select--disabled .st-select__box { background: var(--st-bg-disabled); cursor: default; }
+.st-select--disabled .st-select__box:hover { box-shadow: inset 0 0 0 1px var(--st-stroke-neutral-soft); }
+.st-select--disabled .st-select__label, .st-select--disabled .st-select__support,
+.st-select--disabled .st-select__text, .st-select--disabled .st-select__text.is-placeholder { color: var(--st-fg-disabled); }
+
+/* Dropdown */
+.st-dropdown {
+  width: 100%; overflow: hidden auto; border-radius: 8px; background: var(--st-bg-surface-1);
+  box-shadow: var(--st-shadow-black-10-10);
+}
+.st-dropdown--state { display: flex; justify-content: center; align-items: center; padding: 21px 16px; }
+.st-dropdown__empty { font: var(--st-type-body-1-regular); color: var(--st-fg-muted); }
+.st-dropdown__item.is-disabled { opacity: .4; }
+.st-dropdown__item .st-cell--clickable:hover { background-image: linear-gradient(var(--st-state-layer-on-surface), var(--st-state-layer-on-surface)); }

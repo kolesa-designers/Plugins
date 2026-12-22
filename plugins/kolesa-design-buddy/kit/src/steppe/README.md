@@ -63,4 +63,7 @@ Tab / TabGroup, SegmentedControl, HorizontalSteps, VerticalStep / VerticalSteps,
 - Hover-токены сняты с заливок мастера: accent/hover, accent/container-hover, alt-accent/hover, success/hover, brand-kaspi/hover, neutral/container-hover.
 - Button `size="2xl"` (56, = xl Android), Chip `size="s"` (32) и `disabled`.
 - В Figma мастера Button у Hover и Focus заливки местами переставлены (Blue Primary Hover = accent/default, Focus = accent/hover) — в ките оба состояния рисуют hover-цвет.
-- Не в ките: Select (+ Dropdown, Chips group), подсказки Search (Recent/Recommend search), Hover у Table cell, Checkbox, Radio, Toggle, Input, Tab (у Tab наведение было и раньше).
+- `Select` (v0.52.0): Single / Multiselect, Searchable (печать фильтрует список), Compact (через запятую) или чипсы S с крестиком (Chips group), Label + Required, Supporting / Error text, Disabled, Dropdown position bottom / top. Обводка поля stroke/neutral-soft → accent/default при наведении и открытом списке. Список поверх контента, отступ 4.
+- `Dropdown` — список Select отдельно: строки Table cell L (заголовок, подзаголовок, Checkbox в мультиселекте), разделитель сверху со второй строки, Loading (Loading S), Empty («Ничего не найдено»), до 10 строк, дальше прокрутка. Наведение на строку — state layer (приближение до KDB-090).
+- `SearchField` в вебе: фон bg/surface/3 (`--st-bg-surface-3`), наведение neutral/container-hover, без боковых полей 16; `buttonText` — кнопка L Primary справа; `recent` / `recommend` — подсказки Search result под полем при фокусе (иконки clock / search, отступ 8).
+- Не в ките: Hover у Table cell, Checkbox, Radio, Toggle, Input, Tab (у Tab наведение было и раньше).

@@ -10,3 +10,12 @@
 }
 .st-search__input::placeholder { color: var(--st-fg-muted); }
 .st-search__clear { display: inline-flex; border: 0; background: none; padding: 0; cursor: pointer; }
+/* веб: кнопка справа и подсказки (Search result) */
+.st-search--button { display: flex; gap: 8px; align-items: flex-start; }
+.st-search__main { position: relative; flex: 1; min-width: 0; }
+.st-search--button .st-btn { flex: none; width: auto; }
+.st-search__suggest {
+  position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 20; overflow: hidden auto; max-height: 1160px;
+  border-radius: 8px; background: var(--st-bg-surface-1); box-shadow: var(--st-shadow-black-10-10);
+}
+.st-search__suggest .st-cell--clickable:hover { background-image: linear-gradient(var(--st-state-layer-on-surface), var(--st-state-layer-on-surface)); }

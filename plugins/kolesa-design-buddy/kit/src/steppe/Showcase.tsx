@@ -208,6 +208,7 @@ export default function SteppeShowcase({ web = false }: { web?: boolean }) {
           <Row><Steppe.Chip label="Chip M" /><Steppe.Chip label="Chip M" selected /><Steppe.Chip label="Chip S" size="s" /><Steppe.Chip label="Chip S" size="s" selected /><Steppe.Chip label="Disabled" disabled /></Row>
         </Section>
       )}
+      {web && <WebFormsSection />}
       <Section title="Navigation bar" pad={false}>
         <div className="sc-col0">
           <Steppe.NavigationBar title="Title" right={[{ icon: 'settings' }, { icon: 'share-android-fill' }, { icon: 'menu-point-vertical' }]} />
@@ -356,5 +357,45 @@ export default function SteppeShowcase({ web = false }: { web?: boolean }) {
         ))}
       </Section>
     </div>
+  )
+}
+
+const CITIES = ['Алматы', 'Астана', 'Шымкент', 'Караганда', 'Актобе', 'Тараз', 'Павлодар', 'Усть-Каменогорск']
+const MARKS = [
+  { value: 'toyota', label: 'Toyota', subtitle: '12 450 объявлений' },
+  { value: 'hyundai', label: 'Hyundai', subtitle: '8 120 объявлений' },
+  { value: 'kia', label: 'Kia', subtitle: '5 300 объявлений' },
+  { value: 'lexus', label: 'Lexus', subtitle: '2 010 объявлений' },
+]
+
+function WebFormsSection() {
+  return (
+    <>
+      <Section title="Веб · Select (нажми на поле)">
+        <div className="sc-col" style={{ maxWidth: 360, gap: 16 }}>
+          <Steppe.Select label="Город" placeholder="Выберите город" options={CITIES} supportingText="Supporting text" />
+          <Steppe.Select label="Город" required options={CITIES} defaultValue="Алматы" searchable supportingText="Можно искать по названию" />
+          <Steppe.Select label="Марка" multiple options={MARKS} defaultValue={['toyota', 'kia']} supportingText="Compact: через запятую" />
+          <Steppe.Select label="Марка" multiple compact={false} searchable options={MARKS} defaultValue={['toyota', 'kia', 'lexus']} supportingText="Чипсами" />
+          <Steppe.Select label="Город" options={CITIES} error="Выберите город" />
+          <Steppe.Select label="Город" options={CITIES} defaultValue="Астана" disabled supportingText="Disabled" />
+        </div>
+      </Section>
+      <Section title="Веб · Dropdown: строки, мультиселект, загрузка, пусто">
+        <div className="sc-col" style={{ maxWidth: 360, gap: 16 }}>
+          <Steppe.Dropdown options={CITIES.slice(0, 3)} />
+          <Steppe.Dropdown options={MARKS.slice(0, 3)} multiple selected={['kia']} />
+          <Steppe.Dropdown options={[]} loading />
+          <Steppe.Dropdown options={[]} />
+        </div>
+      </Section>
+      <Section title="Веб · Search с подсказками и кнопкой (нажми на поле)">
+        <div className="sc-col" style={{ maxWidth: 480, gap: 16, paddingBottom: 260 }}>
+          <Steppe.SearchField placeholder="Марка, модель" buttonText="Найти"
+            recent={['Toyota Camry 70', 'Hyundai Tucson']} recommend={['Kia Sportage', 'Lexus RX']} />
+          <Steppe.SearchField placeholder="Поиск" defaultValue="Toyota" />
+        </div>
+      </Section>
+    </>
   )
 }

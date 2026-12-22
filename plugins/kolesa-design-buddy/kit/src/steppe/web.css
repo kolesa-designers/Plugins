@@ -22,6 +22,8 @@
   --st-success-hover: #17a623;
   --st-brand-kaspi-hover: #e43928;
   --st-neutral-container-hover: #eaecf1;
+  /* фон поля поиска в веб-библиотеке (bg/surface/3) */
+  --st-bg-surface-3: #f3f6f8;
   --st-focus-ring: 0 0 0 2px var(--st-bg-surface-1), 0 0 0 4px var(--st-accent-container-default);
 
   /* шрифтовые токены повторены здесь, чтобы подхватить Open Sans и вес 600 */
@@ -82,3 +84,8 @@
 :is(:root[data-ds="steppe-web"], .st-web) .st-chip:active { background: var(--st-neutral-container-pressed); }
 :is(:root[data-ds="steppe-web"], .st-web) .st-chip--selected:active { background: var(--st-accent-pressed); }
 :is(:root[data-ds="steppe-web"], .st-web) .st-chip:focus-visible { outline: none; box-shadow: var(--st-focus-ring); }
+
+/* Search (веб, 4a0322a1…): поле bg/surface/3 без боковых полей, при наведении neutral/container-hover */
+:is(:root[data-ds="steppe-web"], .st-web) .st-search { padding: 0; }
+:is(:root[data-ds="steppe-web"], .st-web) .st-search__box { background: var(--st-bg-surface-3); }
+:is(:root[data-ds="steppe-web"], .st-web) .st-search__box:hover { background: var(--st-neutral-container-hover); }
