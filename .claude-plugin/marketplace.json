@@ -17,7 +17,7 @@
       "name": "kolesa-design-buddy",
       "displayName": "Kolesa Design Buddy",
       "source": "./plugins/kolesa-design-buddy",
-      "description": "Помощник дизайнера по Kolesa DS: собирает кликабельный прототип из Figma-флоу на готовых компонентах, проверяет и поправляет макет по ДС, вставляет экраны из шаблонов (бывший Prototype Kit)"
+      "description": "Помощник дизайнера по Kolesa DS: собирает кликабельный прототип из Figma-флоу на готовых компонентах; проверяет макет по ДС и оставляет замечания прямо в Figma, а по команде «поправь» исправляет ошибки и убирает замечания, которых больше нет; вставляет экраны из шаблонов (бывший Prototype Kit)"
     },
     {
       "name": "kolesa-horizontal-adapter",

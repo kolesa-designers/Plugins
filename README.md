@@ -7,7 +7,7 @@
 | Плагин | Что делает | Установка |
 |---|---|---|
 | **Помогайка** (`pomogayka`) | UX-редактор: пишет, сокращает и проверяет тексты интерфейса (пуши, ЛС, экраны, ошибки, баннеры), переводит на казахский, сверяет с редполитикой Kolesa Group | `/plugin install pomogayka@kolesa-designers` |
-| **Kolesa Design Buddy** (`kolesa-design-buddy`) | Помощник дизайнера по ДС: собирает кликабельный прототип из Figma-флоу на готовых компонентах Kolesa DS и Steppe, улучшает готовые прототипы, проверяет макет по ДС, вставляет в Figma экраны из Templates 2.0. Подробно — [plugins/kolesa-design-buddy](plugins/kolesa-design-buddy/README.md) | `/plugin install kolesa-design-buddy@kolesa-designers` |
+| **Kolesa Design Buddy** (`kolesa-design-buddy`) | Помощник дизайнера по ДС: собирает кликабельный прототип из Figma-флоу на готовых компонентах Kolesa DS и Steppe, улучшает готовые прототипы; проверяет макет по ДС и оставляет замечания прямо в Figma, а по команде «поправь» исправляет ошибки и убирает замечания, которых больше нет; вставляет в Figma экраны из Templates 2.0. Подробно — [plugins/kolesa-design-buddy](plugins/kolesa-design-buddy/README.md) | `/plugin install kolesa-design-buddy@kolesa-designers` |
 | **Kolesa Horizontal Adapter** (`kolesa-horizontal-adapter`) | Адаптирует экран из Figma под разные устройства прямо в твоём файле: iOS (Small, iPhone Duo) и Android (360, Galaxy Z Fold). Подробно — [plugins/kolesa-horizontal-adapter](plugins/kolesa-horizontal-adapter/README.md) | `/plugin install kolesa-horizontal-adapter@kolesa-designers` |
 
 **Дизайнеру, который начинает впервые:** [docs/onboarding.md](docs/onboarding.md) — установка, обновления, публикация и первые запросы на одной странице.
