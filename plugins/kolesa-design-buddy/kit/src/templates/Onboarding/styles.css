@@ -1,4 +1,4 @@
-.tpl-onb { background: var(--st-bg-surface-1); color: var(--st-fg-default); min-height: 812px; }
+.tpl-onb { background: var(--st-bg-surface-1); color: var(--st-fg-default); min-height: var(--screen-h, 812px); }
 .tpl-onb__hero { position: relative; height: 423px; background: #e3f0ff; overflow: hidden; display: flex; justify-content: center; }
 .tpl-onb__skip { position: absolute; top: 12px; right: 16px; border: 0; background: none; padding: 4px; font: 500 15px/20px var(--st-font); color: var(--st-accent-default); cursor: pointer; z-index: 1; }
 .tpl-onb__phone { margin-top: 56px; width: 248px; height: 400px; background: #fff; border-radius: 28px 28px 0 0; border: 6px solid #1f2329; border-bottom: 0; padding: 16px 12px; box-sizing: border-box; }

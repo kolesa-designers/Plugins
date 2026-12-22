@@ -1,7 +1,7 @@
 // Общие детали шаблонов экранов (Templates 2.0). Не компонент ДС — служебные обёртки.
 import type { CSSProperties, ReactNode } from 'react'
 
-/** Кадр экрана 360 px (мобильный Android, как в Templates). Контент прокручивается между шапкой и низом. */
+/** Кадр экрана: ширина — вся доступная (в Templates — 360 px), высота — не меньше видимой области .device. Контент прокручивается между шапкой и низом. */
 export function ScreenFrame({ top, bottom, children, background, className = '', style }: {
   top?: ReactNode; bottom?: ReactNode; children: ReactNode; background?: string; className?: string; style?: CSSProperties
 }) {

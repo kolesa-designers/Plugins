@@ -1,5 +1,5 @@
 /* iOS-шаблоны кабинета (ЛК iOS, Мои объявления iOS): 375 px, системный шрифт iOS */
-.tpl-ios { --ios-font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Roboto, sans-serif; position: relative; width: 375px; max-width: 100%; min-height: 640px; display: flex; flex-direction: column; background: #f3f6f8; color: var(--st-fg-default); font-family: var(--ios-font); }
+.tpl-ios { --ios-font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Roboto, sans-serif; position: relative; width: 100%; min-height: var(--screen-h, 640px); display: flex; flex-direction: column; background: #f3f6f8; color: var(--st-fg-default); font-family: var(--ios-font); }
 .tpl-ios button { font-family: var(--ios-font); }
 .tpl-ios__sticky { position: sticky; top: 0; z-index: 2; background: var(--st-bg-surface-1); }
 .tpl-ios__sticky--bottom { top: auto; bottom: 0; margin-top: auto; }

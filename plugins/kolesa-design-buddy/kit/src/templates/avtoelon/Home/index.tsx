@@ -452,7 +452,7 @@ export function AvtoelonDealerCarousel({
 
 /** _Ads (926:18404): рекламный баннер 328×273. */
 export function AvtoelonAdBanner({ image = photoBanner, onClick }: { image?: string; onClick?: () => void }) {
-  return <section className="tpl-ae-banner" onClick={onClick}><Photo src={image} width={328} height={273} radius={6} /></section>
+  return <section className="tpl-ae-banner" onClick={onClick}><Photo src={image} width="100%" height="auto" style={{ aspectRatio: '328 / 273' }} radius={6} /></section>
 }
 
 export type AvtoelonTab = 'main' | 'saved' | 'chat' | 'profile'

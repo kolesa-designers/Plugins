@@ -1,4 +1,4 @@
-.tpl-fav { background: var(--st-bg-surface-1); color: var(--st-fg-default); min-height: 700px; }
+.tpl-fav { background: var(--st-bg-surface-1); color: var(--st-fg-default); min-height: var(--screen-h, 700px); }
 .tpl-fav__chips { display: flex; gap: 8px; padding: 8px 16px; overflow-x: auto; }
 .tpl-fav__seg { padding: 8px 16px; }
 .tpl-fav__empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 32px 32px 48px; gap: 8px; }

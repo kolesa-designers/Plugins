@@ -43,7 +43,7 @@ export interface SteppeBottomSheetProps extends SteppeSheetHeaderProps {
   secondaryPriority?: 'secondary' | 'tertiary'
   onPrimary?: () => void
   onSecondary?: () => void
-  /** Bottomsheet-wrapper: прижать к низу контейнера (position:absolute) поверх Backdrop */
+  /** Bottomsheet-wrapper: шторка у низа видимой области .device поверх Backdrop, при прокрутке не уезжает (вне .device — у низа контейнера) */
   overlay?: boolean
   maxHeight?: number | string
 }

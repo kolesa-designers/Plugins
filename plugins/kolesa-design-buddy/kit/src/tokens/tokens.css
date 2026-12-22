@@ -196,12 +196,18 @@ button { font: inherit; }
   overscroll-behavior: contain;
   scrollbar-width: none;            /* полоса прокрутки не съедает ширину экрана */
   background: var(--page-bg);
+  /* высота видимой области — для экранов, которые должны занять её целиком (min-height) */
+  --screen-h: min(var(--device-h), 100dvh);
+  /* слой оверлеев: точно поверх видимой области .device, см. .screen__overlay */
+  --overlay-position: fixed;
+  --overlay-w: min(var(--device-w), 100vw);
+  --overlay-h: min(var(--device-h), 100dvh);
 }
 .device::-webkit-scrollbar { display: none; }
 
 @media (max-width: 500px) {
   .app-stage { display: block; }
-  .device { width: 100%; height: 100vh; height: 100dvh; }
+  .device { width: 100%; height: 100vh; height: 100dvh; --screen-h: 100dvh; --overlay-w: 100%; --overlay-h: 100dvh; }
 }
 
 /* Раскладка экрана внутри .device */
@@ -218,6 +224,23 @@ button { font: inherit; }
 @media (max-width: 500px) {
   .screen__bottom { padding-bottom: env(safe-area-inset-bottom); }
 }
+/*
+ * Слой оверлея (шторка, диалог, тост, пуш, меню): закреплён за видимой областью .device и не уезжает при прокрутке.
+ * position: absolute внутри .device для этого не годится — слой уедет вместе с контентом.
+ * Steppe BottomSheet overlay, Dialog backdrop и SpinnerModal уже лежат в таком слое, оборачивать их не надо.
+ * Содержимое — у низа; --center — по центру; --top — сверху; --pass — не перехватывает нажатия мимо (тост, пуш).
+ * Цвет затемнения — из макета. Слой считает, что .device стоит по центру окна (.app-stage). Если .device стоит
+ * иначе (рамка телефона по просьбе дизайнера) — оберни его в блок того же размера с contain: layout.
+ */
+.screen__overlay {
+  position: var(--overlay-position, absolute); inset: 0; margin: auto; z-index: 50;
+  width: var(--overlay-w, auto); height: var(--overlay-h, auto);
+  display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden;
+}
+.screen__overlay--center { align-items: center; justify-content: center; }
+.screen__overlay--top { justify-content: flex-start; }
+.screen__overlay--pass { pointer-events: none; }
+.screen__overlay--pass > * { pointer-events: auto; }
 
 /*
  * Движение как на iPhone (правило «Движение как на iPhone» в skills/build-prototype/SKILL.md).
@@ -281,6 +304,8 @@ html { -webkit-tap-highlight-color: transparent; }
 .motion-toast { animation: motion-toast-in var(--motion-fade) ease-out both; }
 .motion-drop { animation: motion-drop-in var(--motion-sheet) var(--motion-ease) both; }
 .is-leaving .motion-backdrop { animation: motion-fade-out var(--motion-fade) ease-in both; }
+/* шторка внутри затемнения: оно гаснет столько же, сколько она уезжает, иначе шторка растает на полпути */
+.is-leaving .motion-backdrop:has(> .motion-sheet) { animation-duration: var(--motion-sheet); }
 .is-leaving .motion-sheet { animation: motion-sheet-out var(--motion-sheet) var(--motion-ease) both; }
 .is-leaving .motion-dialog { animation: motion-dialog-out var(--motion-fade) ease-in both; }
 .is-leaving .motion-toast { animation: motion-toast-out var(--motion-fade) ease-in both; }

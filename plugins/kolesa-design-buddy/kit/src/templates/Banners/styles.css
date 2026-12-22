@@ -1,5 +1,5 @@
 /* Баннеры */
-.tpl-bn { position: relative; width: 328px; min-height: 80px; box-sizing: border-box; display: flex; align-items: stretch; border-radius: 12px; overflow: hidden; background: #f2f5f8; font-family: var(--st-font); color: var(--st-fg-default); }
+.tpl-bn { position: relative; width: 100%; min-height: 80px; box-sizing: border-box; display: flex; align-items: stretch; border-radius: 12px; overflow: hidden; background: #f2f5f8; font-family: var(--st-font); color: var(--st-fg-default); }
 .tpl-bn.is-inv { background: #1e2a3d; }
 .tpl-bn__left { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 12px 0 12px 12px; position: relative; z-index: 1; }
 .tpl-bn--abs .tpl-bn__left { padding-right: 0; margin-right: -60px; }
@@ -17,11 +17,11 @@
 .tpl-bn__ill--small { width: 80px; }
 .tpl-bn__ill--medium { width: 120px; }
 .tpl-bn__ill--large { width: 160px; }
-.tpl-bn__promo { position: relative; width: 328px; height: 157px; box-sizing: border-box; padding: 16px; border-radius: 12px; overflow: hidden; background: #f2f5f8; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; font-family: var(--st-font); }
+.tpl-bn__promo { position: relative; width: 100%; height: 157px; box-sizing: border-box; padding: 16px; border-radius: 12px; overflow: hidden; background: #f2f5f8; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; font-family: var(--st-font); }
 .tpl-bn__promo > b { position: relative; z-index: 1; font: 500 17px/22px var(--st-font); max-width: 260px; }
 .tpl-bn__promo > div, .tpl-bn__promo > .tpl-bn__brand { position: relative; z-index: 1; }
 .tpl-bn__promo > img { position: absolute; right: -16px; bottom: 0; width: 180px; }
-.tpl-bn__sale { position: relative; width: 328px; height: 118px; box-sizing: border-box; padding: 16px; border-radius: 12px; overflow: hidden; background: radial-gradient(120% 140% at 100% 50%, #0d4fae 0%, #0a1a33 60%, #070d18 100%); display: flex; align-items: center; }
+.tpl-bn__sale { position: relative; width: 100%; height: 118px; box-sizing: border-box; padding: 16px; border-radius: 12px; overflow: hidden; background: radial-gradient(120% 140% at 100% 50%, #0d4fae 0%, #0a1a33 60%, #070d18 100%); display: flex; align-items: center; }
 .tpl-bn__sale > img { position: absolute; right: 8px; top: 0; width: 118px; }
 .tpl-bn__sale-c { position: relative; z-index: 1; max-width: 207px; display: flex; flex-direction: column; gap: 4px; color: #fff; font-family: var(--st-font); }
 .tpl-bn__sale-c b { font: 500 17px/22px var(--st-font); }

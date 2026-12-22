@@ -1,5 +1,5 @@
 /* Боттомшит оплаты (Steppe) */
-.tpl-pay { width: 360px; box-sizing: border-box; padding: 8px 16px 24px; display: flex; flex-direction: column; gap: 12px; background: #fff; border-radius: 16px 16px 0 0; font-family: var(--st-font); color: var(--st-fg-default); box-shadow: 0 -4px 24px rgba(0,0,0,.08); }
+.tpl-pay { width: 100%; box-sizing: border-box; padding: 8px 16px 24px; display: flex; flex-direction: column; gap: 12px; background: #fff; border-radius: 16px 16px 0 0; font-family: var(--st-font); color: var(--st-fg-default); box-shadow: 0 -4px 24px rgba(0,0,0,.08); }
 .tpl-pay__grip { align-self: center; width: 36px; height: 4px; border-radius: 2px; background: #d5dae0; margin-bottom: 4px; }
 .tpl-pay__grip--light { background: rgba(255,255,255,.6); }
 .tpl-pay h3 { margin: 0; font: 500 20px/28px var(--st-font); }
@@ -33,7 +33,7 @@
 .tpl-promo__text { margin: -4px 0 4px; font: 400 15px/20px var(--st-font); color: var(--st-fg-muted); }
 
 /* Kolesa Plus */
-.tpl-plus { width: 360px; min-height: 800px; display: flex; flex-direction: column; font-family: var(--st-font); color: var(--st-fg-default); background: linear-gradient(180deg, #0f1b2d 0%, #13294a 100%); }
+.tpl-plus { width: 100%; min-height: var(--screen-h, 800px); display: flex; flex-direction: column; font-family: var(--st-font); color: var(--st-fg-default); background: linear-gradient(180deg, #0f1b2d 0%, #13294a 100%); }
 .tpl-plus .st-status { background: transparent; color: #fff; }
 .tpl-plus__hero { position: relative; padding: 48px 16px 0; color: #fff; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .tpl-plus__back { position: absolute; left: 8px; top: 4px; width: 40px; height: 40px; border: 0; background: none; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; }
@@ -48,7 +48,7 @@
 .tpl-plus__sheet .st-button { margin-top: 16px; }
 
 /* Боттомшит преимуществ Plus */
-.tpl-pf { width: 360px; border-radius: 16px 16px 0 0; overflow: hidden; font-family: var(--st-font); color: var(--st-fg-default); background: #fff; box-shadow: 0 -4px 24px rgba(0,0,0,.08); }
+.tpl-pf { width: 100%; border-radius: 16px 16px 0 0; overflow: hidden; font-family: var(--st-font); color: var(--st-fg-default); background: #fff; box-shadow: 0 -4px 24px rgba(0,0,0,.08); }
 .tpl-pf__top { padding: 8px 24px 24px; background: linear-gradient(135deg, #6a3df5 0%, #3d6cf5 55%, #1a8ff0 100%); display: flex; flex-direction: column; align-items: center; gap: 16px; }
 .tpl-pf__card { align-self: stretch; padding: 12px; border-radius: 12px; background: #fff; display: flex; flex-direction: column; gap: 8px; }
 .tpl-pf__cardhead { display: flex; align-items: center; gap: 8px; font: 400 13px/18px var(--st-font); color: var(--st-fg-muted); }
@@ -72,7 +72,7 @@
 
 /* Саб-компоненты оплаты (blocks.tsx) */
 .tpl-payb__icons { display: inline-flex; gap: 4px; }
-.tpl-payb__card { width: 328px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 8px; border: 1px solid #e3e7ec; border-radius: 8px; background: #fff; font-family: var(--st-font); }
+.tpl-payb__card { width: 100%; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 8px; border: 1px solid #e3e7ec; border-radius: 8px; background: #fff; font-family: var(--st-font); }
 .tpl-payb__card img { width: 72px; height: 54px; border-radius: 6px; object-fit: cover; flex: none; }
 .tpl-payb__card--s img { width: 40px; height: 30px; }
 .tpl-payb__card > div { flex: 1; display: flex; flex-direction: column; font: 400 13px/18px var(--st-font); color: var(--st-fg-muted); }
@@ -82,32 +82,32 @@
 .tpl-payb__line { display: flex; align-items: center; gap: 8px; min-height: 24px; font: 400 13px/18px var(--st-font); }
 .tpl-payb__line > span { flex: 1; }
 .tpl-payb__line > b { font-weight: 400; }
-.tpl-payb__bubble { width: 328px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 12px; background: #f2f5f8; font-family: var(--st-font); }
+.tpl-payb__bubble { width: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 12px; background: #f2f5f8; font-family: var(--st-font); }
 .tpl-payb__bubble > b { font: 500 13px/18px var(--st-font); margin-bottom: 4px; }
-.tpl-payb__svc { width: 360px; box-sizing: border-box; padding: 8px 16px; display: flex; flex-direction: column; gap: 8px; background: #fff; font-family: var(--st-font); }
+.tpl-payb__svc { width: 100%; box-sizing: border-box; padding: 8px 16px; display: flex; flex-direction: column; gap: 8px; background: #fff; font-family: var(--st-font); }
 .tpl-payb__banner { display: flex; gap: 8px; align-items: flex-start; padding: 12px; border-radius: 12px; background: #f2f5f8; font: 400 13px/18px var(--st-font); }
 .tpl-payb__banner > div { flex: 1; display: flex; flex-direction: column; }
 .tpl-payb__banner b { font-weight: 500; }
-.tpl-payb__methods { width: 360px; box-sizing: border-box; padding: 0 16px; background: #fff; font-family: var(--st-font); }
+.tpl-payb__methods { width: 100%; box-sizing: border-box; padding: 0 16px; background: #fff; font-family: var(--st-font); }
 .tpl-payb__head { display: flex; align-items: center; justify-content: space-between; }
 .tpl-payb__head h3 { margin: 0; }
 .tpl-payb__close { border: 0; background: none; padding: 0; cursor: pointer; display: flex; }
 .tpl-payb__more { font-style: normal; width: 24px; text-align: center; font: 700 14px/1 var(--st-font); letter-spacing: -1px; }
-.tpl-payb__btns { width: 360px; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; gap: 8px; background: #fff; }
-.tpl-payb__ext { width: 360px; height: 800px; display: flex; flex-direction: column; background: #fff; font-family: var(--st-font); }
+.tpl-payb__btns { width: 100%; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; gap: 8px; background: #fff; }
+.tpl-payb__ext { width: 100%; height: var(--screen-h, 800px); display: flex; flex-direction: column; background: #fff; font-family: var(--st-font); }
 .tpl-payb__extbody { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; }
 .tpl-payb__extbody b { font: 500 20px/28px var(--st-font); }
 .tpl-payb__extbtn { padding: 16px; }
-.tpl-payb__ph { width: 360px; height: 800px; display: grid; place-items: center; background: #f2f5f8; color: var(--st-fg-muted); font: 400 15px/20px var(--st-font); }
+.tpl-payb__ph { width: 100%; height: var(--screen-h, 800px); display: grid; place-items: center; background: #f2f5f8; color: var(--st-fg-muted); font: 400 15px/20px var(--st-font); }
 /* Kolesa Plus — саб-компоненты */
-.tpl-plusb { width: 360px; }
-.tpl-plusb__bg { width: 360px; min-height: 228px; box-sizing: border-box; }
+.tpl-plusb { width: 100%; }
+.tpl-plusb__bg { width: 100%; min-height: 228px; box-sizing: border-box; }
 .tpl-plusb__dots { display: inline-flex; gap: 8px; align-self: center; }
 .tpl-plusb__dot { width: 8px; height: 8px; border-radius: 50%; background: #d6dbe1; display: inline-block; }
 .tpl-plusb__dot.is-active { background: var(--st-accent-default); }
-.tpl-plusb__row { width: 360px; box-sizing: border-box; padding: 10px 16px; background: #fff; }
+.tpl-plusb__row { width: 100%; box-sizing: border-box; padding: 10px 16px; background: #fff; }
 .tpl-plusb__new { margin-left: 8px; padding: 0 6px; border-radius: 4px; background: #2fb344; color: #fff; font: 400 11px/18px var(--st-font); font-style: normal; }
-.tpl-plusb__banner { width: 328px; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; border: 0; border-radius: 8px; cursor: pointer; color: #fff; font: 400 13px/18px var(--st-font); background: linear-gradient(90deg, #7b2ff7 0%, #3d6cf5 60%, #1aa3f5 100%); }
+.tpl-plusb__banner { width: 100%; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; border: 0; border-radius: 8px; cursor: pointer; color: #fff; font: 400 13px/18px var(--st-font); background: linear-gradient(90deg, #7b2ff7 0%, #3d6cf5 60%, #1aa3f5 100%); }
 .tpl-plusb__banner i { font: italic 800 13px/1 var(--st-font); background: #fff; color: #5a3df5; padding: 4px 8px; border-radius: 10px; }
 .tpl-plusb__banner.is-active { background: #eaf3fb; color: #1a7beb; }
 .tpl-plusb__banner.is-active i { background: linear-gradient(90deg, #7b2ff7, #1aa3f5); color: #fff; }

@@ -6,4 +6,4 @@
   animation: kds-spin .8s linear infinite;
 }
 @keyframes kds-spin { to { transform: rotate(360deg); } }
-.kds-spinner-modal { position: absolute; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; background: var(--colors-transparent-white-80); }
+.kds-spinner-modal { position: var(--overlay-position, absolute); inset: 0; width: var(--overlay-w, auto); height: var(--overlay-h, auto); margin: auto; overflow: hidden; z-index: 50; display: flex; align-items: center; justify-content: center; background: var(--colors-transparent-white-80); }

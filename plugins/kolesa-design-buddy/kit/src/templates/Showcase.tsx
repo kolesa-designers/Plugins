@@ -260,8 +260,8 @@ export default function TemplatesShowcase() {
         <Blk title="_Header, Подача / Лк"><T.PaywallHeader /><T.PaywallHeader type="cabinet" tier="gold" /></Blk>
         <Blk title="_Mockup, Gold Big / Premium Small"><T.PaywallMockup tier="gold" /><T.PaywallMockup tier="premium" small /></Blk>
         <Blk title="_Cards, Premium / Muted · _Shadow"><T.PaywallCards tier="premium" /><T.PaywallCards muted /><T.PaywallShadow /></Blk>
-        <Blk title="_Type select / _Item Pressed"><T.PaywallTypeSelect tier="gold" /><T.PaywallItem pressed title="1 день / 2 ТОПа" price="500 ₸" /></Blk>
-        <Blk title="_Package, Gold, Selected=3"><T.PaywallPackage tier="gold" selected={3} /></Blk>
+        <Blk title="_Type select / _Item Pressed"><div style={{ padding: '0 12px' }}><T.PaywallTypeSelect tier="gold" /></div><T.PaywallItem pressed title="1 день / 2 ТОПа" price="500 ₸" /></Blk>
+        <Blk title="_Package, Gold, Selected=3"><div style={{ padding: '0 16px' }}><T.PaywallPackage tier="gold" selected={3} /></div></Blk>
         <Blk title="_Block · _Button One / Two"><T.PaywallBlock tier="premium" /><T.PaywallButton tier="premium" /><T.PaywallButton two /></Blk>
         <Blk title="_Bg, Premium"><T.PaywallBg tier="premium" /></Blk>
         <Blk title="ЛК: _TOP / _3 in 1 / _VIP and Hot / _Auto"><div style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 16 }}><T.PaywallLkTop sevenDays={false} /><T.PaywallLk3in1 /><T.PaywallLkVipHot /><T.PaywallLkAuto on /></div></Blk>
@@ -273,8 +273,8 @@ export default function TemplatesShowcase() {
         <Blk title="_Top content_2, Пополнение"><T.PayTopContent type="top-up" /></Blk>
         <Blk title="_Top content_2, Сверхлимит оплачен"><T.PayTopContent type="overlimit-paid" /></Blk>
         <Blk title="_Услуга_2: Описание + чекбокс / Плашка / Сверхлимит"><T.PayService type="checkbox" /><T.PayService type="bubble" /><T.PayService type="overlimit" /></Blk>
-        <Blk title="_Bubble Without icons · _Line · _icons"><T.PayBubble icons={false} /><T.PayLine icon={false} /><T.PayIcons many /></Blk>
-        <Blk title="_Card M / S · _Banner"><T.PayAdCard /><T.PayAdCard size="s" icon={false} /><T.PayBanner /></Blk>
+        <Blk title="_Bubble Without icons · _Line · _icons"><div style={{ padding: '0 16px' }}><T.PayBubble icons={false} /></div><T.PayLine icon={false} /><T.PayIcons many /></Blk>
+        <Blk title="_Card M / S · _Banner"><div style={{ padding: '0 16px' }}><T.PayAdCard /><T.PayAdCard size="s" icon={false} /></div><T.PayBanner /></Blk>
         <Blk title="_Методы оплаты · _Button set Kaspi, 2 button"><T.PayMethods /><T.PayButtonSet kaspi two /></Blk>
         <Blk title="_Оплата на стороне, Каспи"><T.PayExternal kaspi /></Blk>
       </div>
