@@ -137,6 +137,47 @@ function stretchButton(btn, margin = 16) {
 
 Сравнивать надо с исходником: собери на разведке список путей (имена от корня) слоёв, которые в Small во всю ширину, и в клоне растягивай только их. Ширину в клоне не меряй: после вставки она уже другая.
 
+### Слои без автолейаута: прижать и отцентровать
+
+Правило «Слои во фреймах без автолейаута» в `rules.md`. `src` — фрейм в исходнике, `dst` — он же в клоне, уже растянутый. Положение бери из исходника. Внутри инстансов не работает: x там не меняется.
+
+```js
+function pinChildren(src, dst) {
+  const W = src.width, dx = dst.width - W, ids = [];
+  src.children.forEach((s, i) => {
+    const d = dst.children[i];
+    if (!d || !s.visible || s.width >= W * 0.9) return; // во всю ширину — это stretch()
+    const c = s.x + s.width / 2;
+    const side = Math.abs(c - W / 2) <= 2 ? 'CENTER' : c > W / 2 ? 'MAX' : 'MIN';
+    if (side === 'MIN') return;
+    d.x = s.x + (side === 'MAX' ? dx : dx / 2);
+    d.constraints = { ...d.constraints, horizontal: side };
+    ids.push(d.id);
+  });
+  return ids;
+}
+```
+
+Это черновая раскладка: слой правее центра не всегда относится к правому краю (подпись сразу после текста слева). Сверь по скриншоту.
+
+### Графики
+
+Коэффициент: `k = (новая ширина − x0) / (правый край кривой в Small − x0)`, где `x0` — левый край кривой.
+
+```js
+// curve — фрейм кривой без автолейаута, x0 не меняется
+function stretchCurve(curve, k) {
+  const saved = curve.children.map(n => ({ n, x: n.x, w: n.width, h: n.height }));
+  curve.resize(curve.width * k, curve.height);
+  for (const { n, x, w, h } of saved) {
+    if (n.type === 'VECTOR') { n.resize(w * k, h); n.x = x * k; }  // линия тянется
+    else { n.resize(w, h); n.x = (x + w / 2) * k - w / 2; }        // точка, иконка, бейдж: только центр
+  }
+}
+```
+
+Колонки дней: шаг × `k`, промежуток прежний, ширина = новый шаг − промежуток, содержимое по центру колонки. Начало ряда сдвинь так, чтобы центр каждой колонки совпал с точкой кривой: `центр = x0 + (старый центр − x0) × k`. Перед правкой колонок с текстом загрузи шрифты.
+
 ### Картинки
 
 ```js
@@ -149,6 +190,71 @@ for (const n of imgs) {
   else problems.push(`${n.name}: не нашёл размер в Small`);
 }
 ```
+
+Фото в карточках объявлений этот код не ловит: у них режим `FILL`, а тянется обёртка фото. В карточке Kolesa это `.ProductCardImage`, рядом с ней `.ProductCardLabelGroup`; обе стоят на FILL и делят ширину пополам. Верни обёртке размер из Small, тексту оставь FILL:
+
+```js
+const photos = copyRoot.findAll(n => n.name === '.ProductCardImage');
+for (const n of photos) {
+  const w = smallWidthByPath[pathOf(n)], h = smallHeightByPath[pathOf(n)];
+  if (!w || !h) { problems.push(`${n.name}: не нашёл размер в Small`); continue; }
+  const vertical = n.layoutSizingVertical;
+  n.resize(w, h);                      // сначала resize: он сбрасывает sizing в FIXED
+  n.layoutSizingHorizontal = 'FIXED';
+  n.layoutSizingVertical = vertical;
+}
+```
+
+В других карточках имя слоя может быть другим: ищи фото, которое стоит в одном горизонтальном ряду с текстом. Инстанс не детачить, хватает оверрайда размера.
+
+### Картинка баннера, обрезанная справа (исключение 3)
+
+У инстанса `Banner` картинка лежит в `illustration`: ABSOLUTE, прижата к правому краю. Сдвинуть её оверрайдом нельзя: `x` внутри инстанса не меняется, `resize()` проходит без ошибки, но ничего не двигает. Поэтому детачим сам баннер. После `detachInstance()` `illustration` теряет ABSOLUTE и встаёт в ряд с текстом, это надо вернуть:
+
+```js
+// small — баннер в Small, b — тот же баннер в широкой колонке
+const smallIll = small.children.find(c => c.name === 'illustration');
+const smallImg = smallIll.findOne(n => n.name === 'Banner img');
+const right = n => n.absoluteBoundingBox.x + n.absoluteBoundingBox.width;
+const visibleRight = Math.max(...smallImg.children.map(right));  // края самих картинок, не обёртки
+const overflow = visibleRight - right(small);                    // > 0 — картинка обрезана
+if (overflow > 0 && b.width > small.width) {
+  const shift = Math.min(overflow + 16, b.width - small.width);
+  const f = b.detachInstance();                                  // ID меняется, дальше работать с f
+  const ill = f.children.find(c => c.name === 'illustration');
+  ill.layoutPositioning = 'ABSOLUTE';
+  ill.resize(smallIll.width, f.height - (small.height - smallIll.height));
+  ill.constraints = { horizontal: 'MAX', vertical: 'STRETCH' };
+  ill.x = f.width - ill.width - shift;
+  ill.y = smallIll.y;
+  ill.clipsContent = false;
+}
+```
+
+Проверь, что высота баннера осталась как до детача, а правый край картинки не выходит за баннер. В других баннерах имена слоёв могут быть другими. Родитель баннера должен быть обычным фреймом: если баннер лежит внутри другого инстанса, детач разорвёт и его. Тогда не детачить, а записать в отчёт.
+
+### Главный баннер: текст слева, картинка по центру (исключение 4)
+
+В инстансе `.Hero banner` текст и картинка центрируются вместе, и на широкой колонке текст уезжает от левого края. `x` внутри инстанса не меняется, поэтому баннер детачим, а фрейм `Text` выносим в шапку сразу над баннером:
+
+```js
+// smallHeader и header — шапка в Small и в широкой колонке, hero — баннер в header
+const isText = n => n.name === 'Text' && n.type === 'FRAME';
+const st = smallHeader.findOne(isText).absoluteBoundingBox;
+const sh = smallHeader.absoluteBoundingBox;
+const x = st.x - sh.x, y = st.y - sh.y;
+const f = hero.type === 'INSTANCE' ? hero.detachInstance() : hero;  // ID меняется, дальше работать с f
+const text = f.findOne(isText);
+for (const t of text.findAllWithCriteria({ types: ['TEXT'] }))
+  for (const s of t.getStyledTextSegments(['fontName'])) await figma.loadFontAsync(s.fontName);
+header.insertChild(header.children.indexOf(f) + 1, text);           // над баннером, под навбаром
+if (header.layoutMode !== 'NONE') text.layoutPositioning = 'ABSOLUTE';
+text.resize(st.width, st.height);
+text.constraints = { horizontal: 'MIN', vertical: 'MIN' };
+text.relativeTransform = [[1, 0, x], [0, 1, y]];                    // не x/y: после переноса текст бывает зеркальным
+```
+
+Проверь на скриншоте, что текст не зеркальный и не под навбаром, а центр картинки совпадает с центром баннера. Если текст уже стоит как в Small, ничего не делать и не детачить. В других баннерах имена слоёв могут быть другими. Если баннер лежит внутри другого инстанса, не детачить, а записать в отчёт.
 
 ### Градиент купона (исключение 2)
 

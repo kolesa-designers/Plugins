@@ -57,7 +57,7 @@ plugins/
 - [CONTEXT.md](CONTEXT.md) — вводная для Claude, который правит репо без истории переписки: цели, решения, правила.
 - [docs/setup.md](docs/setup.md) — как настроить подключения и интеграции: Figma, публикация на Vercel, GitHub, Google.
 - [maintainers/knowledge.md](maintainers/knowledge.md) — рабочие заметки: находки и приёмы по ДС, Figma, Vercel.
-- Claude с входом в GitHub сам пушит правку и открывает PR, мержит мейнтейнер командой из чата. Запасной путь, когда GitHub недоступен, — передача через Google-таблицу в папке Drive «Kolesa Claude Plugins / Kolesa Design Buddy»: там скилл [prepare-handoff](.claude/skills/prepare-handoff/SKILL.md) («подготовь передачу»), здесь — [pull-handoff](.claude/skills/pull-handoff/SKILL.md) («забери обновление»). Формат «файлы целиком» применяет `maintainers/handoff/apply_handoff.py`.
+- Claude с входом в GitHub готовит коммит и даёт одну команду (пуш, PR, проверка, мерж), мейнтейнер запускает её в чате. Запасной путь, когда GitHub недоступен, — передача через Google-таблицу в папке Drive «Kolesa Claude Plugins / Kolesa Design Buddy»: там скилл [prepare-handoff](.claude/skills/prepare-handoff/SKILL.md) («подготовь передачу»), здесь — [pull-handoff](.claude/skills/pull-handoff/SKILL.md) («забери обновление»). Формат «файлы целиком» применяет `maintainers/handoff/apply_handoff.py`.
 - Скиллы в `.claude/skills/` — только для мейнтейнера, в плагины не входят.
 
 ## Как добавить новый плагин
