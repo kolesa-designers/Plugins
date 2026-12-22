@@ -24,7 +24,7 @@
 В приложении: Customize → Plugins → маркетплейс `kolesa-designers` → выбери плагин → «Установить». Или командой из таблицы выше.
 
 ## 3. Обновлять
-Customize → Plugins → маркетплейс `kolesa-designers` → включи автообновление. Вручную:
+В приложении: Plugins → Add → Manage marketplaces → «⋯» у маркетплейса → Check for updates, затем Update у плагина. Там же можно включить Sync automatically, если переключатель есть (он есть не у всех). Kolesa Design Buddy раз в день сам проверяет версию и предлагает обновиться. В терминале:
 ```
 claude plugin marketplace update kolesa-designers
 claude plugin update <плагин>@kolesa-designers
