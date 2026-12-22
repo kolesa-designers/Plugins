@@ -15,6 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DEPRECATED_RE, deprecation } from '../check-design/marks.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..', '..'); // корень плагина
@@ -69,6 +70,7 @@ const STROKE_RE = /^(colors-element-border|st-stroke-)/;
 const ROLE_RU = { text: 'Цвет текста', fill: 'Заливка', stroke: 'Обводка' };
 
 function deprecatedSwaps() {
+  const published = load('published.json', {}); // его сохраняет проверка публикации из check-design
   const out = new Map();
   for (const file of ['core-ui.json', 'steppe.json', 'steppe-web.json']) {
     const m = readJson(path.join(root, 'manifest', file));
@@ -76,7 +78,10 @@ function deprecatedSwaps() {
       if (!d.key || !d.replacedBy) continue;
       const c = (m.components || []).find((x) => x.id === d.replacedBy);
       if (!c || !c.figma) continue;
-      out.set(d.key, { name: d.name, toName: c.name, toSetKey: c.figma.componentSetKey || null, toKey: c.figma.componentKey || null });
+      const toKey = c.figma.componentSetKey || c.figma.componentKey || null;
+      const v = DEPRECATED_RE.test(d.name) ? { ok: true } : deprecation(published, d.key, toKey);
+      const toName = (d.replacedByFigma && d.replacedByFigma.name) || c.figma.setName || c.name;
+      out.set(d.key, { name: d.name, confirmed: v.ok, why: v.why, toName, toSetKey: c.figma.componentSetKey || null, toKey: c.figma.componentKey || null });
     }
   }
   return out;
@@ -217,7 +222,7 @@ function cmdRules() {
     if (seen.has(key) || !swaps.has(key)) continue;
     seen.add(key);
     const d = swaps.get(key);
-    rules.push({ id: `S${++wi}`, type: 'swap', key, name: d.name, toName: d.toName, toSetKey: d.toSetKey, toKey: d.toKey, options: ['swap'], exact: true, label: `Устаревший «${d.name}» → «${d.toName}»` });
+    rules.push({ id: `S${++wi}`, type: 'swap', key, name: d.name, toName: d.toName, toSetKey: d.toSetKey, toKey: d.toKey, options: ['swap'], exact: true, confirmed: d.confirmed, why: d.why, label: `${d.confirmed ? 'Устаревший' : 'Возможно, устаревший'} «${d.name}» → «${d.toName}»` });
   }
 
   save('rules.json', { screens: screens.map((s) => ({ id: s.id, name: s.name })), rules });
@@ -337,7 +342,7 @@ function cmdQuestions() {
     if (r.type === 'swap' && unresolved.has(r.toName || r.toSetKey || r.toKey)) options = [];
     if (!options.length) { r.status = 'leave'; r.why = 'не нашёл в библиотеке ДС, к чему привязать'; leave.push([r, b]); continue; }
     r.options = options;
-    const isAuto = r.type === 'swap' ? b.inexact === 0
+    const isAuto = r.type === 'swap' ? b.inexact === 0 && r.confirmed
       : r.type === 'spacing' || r.type === 'radius' ? r.exact
       : r.exact && r.all.length === 1;
     if (r.type === 'swap') { r.variants = b.variants; r.inexact = b.inexact; }
@@ -362,7 +367,8 @@ function cmdQuestions() {
       if (r.type === 'text' && r.fontChange) head += ` Шрифт ${r.family} не из ДС — стиль сменит его на шрифт ДС.`;
       if (r.type === 'text' && !r.fontChange && !r.exact) head += ' Точного стиля нет, ближайший отличается межстрочным или начертанием.';
       if (r.type === 'spacing' || r.type === 'radius') head += ' Значение заметно меняется — посмотри, как лучше.';
-      if (r.type === 'swap') head += ` Не все свойства старого компонента нашлись у нового: ${[...new Set(r.variants.flatMap((v) => v.missed))].join(', ') || 'варианты'} — проверь после замены.`;
+      if (r.type === 'swap' && !r.confirmed) head += ` Не уверен, что компонент старый: ${r.why}.`;
+      if (r.type === 'swap' && b.inexact) head += ` Не все свойства старого компонента нашлись у нового: ${[...new Set(r.variants.flatMap((v) => v.missed))].join(', ') || 'варианты'} — проверь после замены.`;
       out.push(head);
       const opts2 = r.options.map((o, i) => `${LETTERS[i]}) ${optText(r, o, keys)}${i === 0 && r.options.length > 1 && !r.tie ? ' — рекомендую' : ''}`);
       opts2.push('-) не трогать');

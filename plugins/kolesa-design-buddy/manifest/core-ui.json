@@ -481,7 +481,7 @@
         }
       },
       "notes": [
-        "В мастере набор уже переименован в ButtonGroup (32 варианта: + VerticalReversed/HorizontalReversed, hasThirdButton), но в библиотеке пока опубликован ButtonBar. В таблице статусов — ButtonGroup.",
+        "В Figma набор называется ButtonGroup (32 варианта: + VerticalReversed/HorizontalReversed, hasThirdButton) и лежит в библиотеке «Button»; в ките имя прежнее — ButtonBar. Старый набор ButtonBar больше не опубликован, его ключ — в deprecated.",
         "Кнопка на всю ширину = Button внутри ButtonBar."
       ]
     },
@@ -2222,6 +2222,16 @@
       "name": ".Button (старая версия)",
       "key": "c8861642f1cb8abe5554d89dbc7d107b954d15a8",
       "replacedBy": "button"
+    },
+    {
+      "name": "ButtonBar (старая версия)",
+      "key": "3e7100fc74fac0e5d89c22c3f108ddc47cde2d82",
+      "replacedBy": "buttonbar",
+      "replacedByFigma": {
+        "name": "ButtonGroup",
+        "library": "Button"
+      },
+      "note": "старый набор ButtonBar: по ключу не находится, в библиотеке «Button» опубликован ButtonGroup"
     }
   ]
 }
