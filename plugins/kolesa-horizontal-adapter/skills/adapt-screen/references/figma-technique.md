@@ -191,6 +191,22 @@ for (const n of imgs) {
 }
 ```
 
+Фото в карточках объявлений этот код не ловит: у них режим `FILL`, а тянется обёртка фото. В карточке Kolesa это `.ProductCardImage`, рядом с ней `.ProductCardLabelGroup`; обе стоят на FILL и делят ширину пополам. Верни обёртке размер из Small, тексту оставь FILL:
+
+```js
+const photos = copyRoot.findAll(n => n.name === '.ProductCardImage');
+for (const n of photos) {
+  const w = smallWidthByPath[pathOf(n)], h = smallHeightByPath[pathOf(n)];
+  if (!w || !h) { problems.push(`${n.name}: не нашёл размер в Small`); continue; }
+  const vertical = n.layoutSizingVertical;
+  n.resize(w, h);                      // сначала resize: он сбрасывает sizing в FIXED
+  n.layoutSizingHorizontal = 'FIXED';
+  n.layoutSizingVertical = vertical;
+}
+```
+
+В других карточках имя слоя может быть другим: ищи фото, которое стоит в одном горизонтальном ряду с текстом. Инстанс не детачить, хватает оверрайда размера.
+
 ### Градиент купона (исключение 2)
 
 ```js
