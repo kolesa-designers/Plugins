@@ -23,6 +23,11 @@ if (IOS) {
   catch (e) { missing.push('переменная colors/back/base — поставил цвет #F3F6F8'); }
 }
 
+// Цвет обводки габаритов — переменная colors/back/base-dark; недоступна — чёрный.
+let dark = hex('000000');
+try { dark = figma.variables.setBoundVariableForPaint(dark, 'color', await figma.variables.importVariableByKeyAsync('70dcdb0d60925aeda27f154d0ae9448d60f999c9')); }
+catch (e) { missing.push('переменная colors/back/base-dark — обводка габаритов чёрным #000000'); }
+
 // pad = [top, right, bottom, left]; h, v = 'FIXED' | 'HUG' | 'FILL'
 function box(parent, name, dir, o = {}) {
   const f = figma.createFrame();
@@ -76,6 +81,19 @@ function fold(parent, w, h, x, y, constraints) {
   r.name = 'Складка'; r.fills = [hex('FF8C1A', 0.22)]; r.resize(w, h);
   parent.appendChild(r); r.layoutPositioning = 'ABSOLUTE';
   r.x = x; r.y = y; r.constraints = constraints; r.visible = false;
+}
+
+// Обводка по габаритам устройства: размер всегда как у экрана, вместе с длинным контентом не растёт.
+// Рисуется снаружи, поэтому у оболочки clip выключен. Лежит последним слоем, замок, глазик включён.
+function outline(shell, w, h) {
+  const r = figma.createRectangle();
+  r.name = 'Габариты экрана'; r.fills = []; r.resize(w, h);
+  r.strokes = [dark]; r.strokeWeight = 8; r.strokeAlign = 'OUTSIDE';
+  for (const k of ['topLeftRadius', 'topRightRadius', 'bottomLeftRadius', 'bottomRightRadius']) r[k] = shell[k];
+  shell.clipsContent = false;
+  shell.appendChild(r); r.layoutPositioning = 'ABSOLUTE';
+  r.x = 0; r.y = 0; r.constraints = { horizontal: 'MIN', vertical: 'MIN' }; r.locked = true;
+  return r;
 }
 
 const V = LONG ? 'HUG' : 'FIXED', PANE = LONG ? 'HUG' : 'FILL';
@@ -160,7 +178,9 @@ for (const name of names) {
   text(head, name, 'SemiBold', 24, '1C1F24');
   text(head, size, 'Regular', 16, '000000');
   await build(col);
+  const [devW, devH] = size.match(/\d+/g).map(Number);
+  const frame = outline(col.children[1], devW, devH);
   const s = col.findOne(n => n.name === 'Slot · Контент');
-  columns[name] = { column: col.id, screen: col.children[1].id, container: s.parent.id, slot: s.id, size: [col.children[1].width, col.children[1].height] };
+  columns[name] = { column: col.id, screen: col.children[1].id, container: s.parent.id, slot: s.id, outline: frame.id, size: [col.children[1].width, col.children[1].height] };
 }
 return { page: page.id, section: section.id, row: row.id, columns, missing };
