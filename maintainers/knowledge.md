@@ -12,7 +12,7 @@
 - Папка Figma «Core UI Kit» (команда Kolesa Design System): у настоящих файлов ДС тёмные обложки «Design System · Master» со статусом (Done/DEV/In progress/To do). В одном файле бывает несколько компонентов (Button → ButtonBar/FAB/ButtonBento; ProductCard → Kolesa/Krisha).
 - База знаний kolesa DS (коннектор): `03_COMPONENTS/_figma/<Name>.md` — файл мастера, спецификация, таблица Props API. Так находить мастер-файл компонента: `search_design_system` по имени набора → библиотека → этот файл (поле `figma_file`). Plugin API не отдаёт ключ файла удалённого компонента.
 - ProductCard: файл «ProductCard» `081VRwdQR1IDM3Co9W7FWN` (ProductCardKolesa `5195cca6…`, ProductCardKrisha `d7c8bf34…`); старый ключ `9ad05a8b` — это `_deprecated/ProductCard`.
-- Мастера ушли вперёд публикации: ButtonBar опубликован с 16 вариантами, в мастере ButtonGroup — 32; у Badge в мастере 13-й цвет Blue-alt. TabBar — одиночный компонент, не набор.
+- Мастера ушли вперёд публикации: ButtonBar был опубликован с 16 вариантами, теперь вместо него в библиотеке «Button» опубликован ButtonGroup с 32 (старый ключ не находится, 2026-12-22); у Badge в мастере 13-й цвет Blue-alt. TabBar — одиночный компонент, не набор.
 - Шкалы ДС (база знаний, `01_FOUNDATIONS`): отступы 2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64; скругления 4, 6, 8, 10, 12, 16, 18, 20, 24, 40, 48.
 - Иконки Core Icons называются с размером (`…-500`/`-400`), иконки Tanba (Steppe) — без размера. Старые библиотеки в поиске: Kolesa UI, Krisha UI, General Kolesa Group UI.
 
@@ -54,6 +54,11 @@
 - В приложении: Customize → Plugins → меню маркетплейса → «Проверить обновления», затем у плагина станет активна «Обновить». Если приложение упорно показывает старую версию — удалить маркетплейс и добавить заново по полному URL https://github.com/kolesa-designers/Plugins.git.
 - Prototype Kit (`eclechenza/prototype-kit`) больше не используется: инструкции по переезду убраны из README и онбординга (2026-12-13), репо Владислав собирается удалить.
 - Две копии плагина на одном Mac (проверено 2026-12-10): приложение Claude (Code, Cowork, Chat) берёт плагин из маркетплейса аккаунта (Customize → Plugins, в манифесте приложения `marketplaceKind: account_marketplace`, файлы в `~/Library/Application Support/Claude/local-agent-mode-sessions/…/rpm/`), а Claude Code в терминале — из `~/.claude/plugins` (окно «Manage marketplaces» в приложении показывает именно его). Обновляются независимо: у Владислава в приложении была 0.37.3, в терминале 0.32.1. `claude plugin update` обновляет только терминальную копию; скилл `update-plugin` различает их по пути плагина.
+- Аннотации Figma через `use_figma` (проверено вживую 2026-12-22): при чтении у аннотации есть и `label`, и `labelMarkdown`, а запись обоих сразу падает («Only one of label or labelMarkdown should be given»). Поэтому `[...node.annotations, новая]` не работает, если на слое уже есть аннотация: сначала убрать одно из полей. Рабочий код — `check-design/notes.mjs`.
+- Категории аннотаций (проверено вживую 2026-12-23 отдельной пробой, не кодом `notes.mjs`): `figma.annotations.addAnnotationCategoryAsync({label, color})` создаёт категорию, аннотация с ней — `{labelMarkdown, categoryId}`; тексты сохраняются, дублей нет. Проверены red, yellow, violet; teal («ДС: мелочь») вживую не создавали. Расстановка и уборка самим `notes.mjs` проверены только на поддельном API.
+- Показать аннотации в Figma — Shift+Y (Mac, 2026-12-23; Windows не проверен) или меню → View → Annotations.
+- Комментарии Figma: через MCP их не создать и не удалить, отметить решённым тоже не вышло (у комментария не приходит нужный uuid, 2026-12-22). REST: чтение — `file_comments:read`, отправка и удаление — `file_comments:write`, удалить может только автор (по документации). Удаление проверено вживую 2026-12-23 на трёх пробных: пропали только они.
+- «Not found» при импорте компонента по ключу значит «не опубликован» или «мне недоступен» — ответ один и тот же. Считаем компонент снятым с публикации, только если его замена при этом импортируется.
 
 ## Помогайка
 

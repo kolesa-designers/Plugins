@@ -231,7 +231,7 @@ components = [
             },
         },
         "notes": [
-            "В мастере набор уже переименован в ButtonGroup (32 варианта: + VerticalReversed/HorizontalReversed, hasThirdButton), но в библиотеке пока опубликован ButtonBar. В таблице статусов — ButtonGroup.",
+            "В Figma набор называется ButtonGroup (32 варианта: + VerticalReversed/HorizontalReversed, hasThirdButton) и лежит в библиотеке «Button»; в ките имя прежнее — ButtonBar. Старый набор ButtonBar больше не опубликован, его ключ — в deprecated.",
             "Кнопка на всю ширину = Button внутри ButtonBar.",
         ],
     },
@@ -672,6 +672,9 @@ manifest = {
         {"name": "Button (старая версия, Variant=Accent…)", "key": "2862c6eb9c72698dbf58e010dc28f67a7c508a82", "replacedBy": "button",
          "note": "обёртка над .Button c8861642…; встречается в старых макетах (напр. «Смотреть объявления», M, Accent, Primary)"},
         {"name": ".Button (старая версия)", "key": "c8861642f1cb8abe5554d89dbc7d107b954d15a8", "replacedBy": "button"},
+        {"name": "ButtonBar (старая версия)", "key": "3e7100fc74fac0e5d89c22c3f108ddc47cde2d82", "replacedBy": "buttonbar",
+         "replacedByFigma": {"name": "ButtonGroup", "library": "Button"},
+         "note": "старый набор ButtonBar: по ключу не находится, в библиотеке «Button» опубликован ButtonGroup"},
     ],
 }
 

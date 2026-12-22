@@ -209,6 +209,23 @@ async function overridesCheck(S) {
   return res;
 }
 
+// Где на экране первый слой каждой находки: { id: [x, y] } от левого верхнего угла экрана.
+// Нужно, чтобы поставить комментарий рядом с проблемой; только первый слой — ответ use_figma ограничен.
+async function positions(s, S, ov) {
+  const pos = {};
+  const box = s.absoluteBoundingBox;
+  if (!box) return pos;
+  const scaled = (m) => [...m].filter(([k]) => /\|(off|negative)$/.test(k)).map(([, b]) => b);
+  const found = [S.colors, S.text, S.effects, S.detached, S.vectors, S.instances, ov].flatMap((m) => [...m.values()]).concat(scaled(S.radius), scaled(S.spacing));
+  for (const { ids: [id] } of found) {
+    if (id in pos) continue;
+    let b = null;
+    try { const n = await figma.getNodeByIdAsync(id); b = n && n.absoluteBoundingBox; } catch (e) {} // без места комментарий встанет в угол экрана
+    if (b) pos[id] = [Math.round(b.x - box.x), Math.round(b.y - box.y)];
+  }
+  return pos;
+}
+
 const toObj = (m) => Object.fromEntries([...m.entries()].sort((a, b) => b[1].n - a[1].n));
 
 const screens = await collectScreens();
@@ -233,6 +250,7 @@ for (const s of realScreens) {
     colors: toObj(S.colors), text: toObj(S.text), radius: toObj(S.radius), spacing: toObj(S.spacing),
     effects: toObj(S.effects), detached: toObj(S.detached), vectors: toObj(S.vectors),
     instances: toObj(S.instances), nested: Object.fromEntries(S.nested), overrides: toObj(ov),
+    pos: await positions(s, S, ov),
   });
 }
 
