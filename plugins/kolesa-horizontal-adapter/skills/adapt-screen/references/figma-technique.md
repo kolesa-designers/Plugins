@@ -35,7 +35,7 @@ const REQUEST = { platform: 'ios', type: 'long', screen: 'Избранное', n
 | `parentId` | вместо `nearId`: ID фрейма результатов «iOS» / «Android», секция ляжет внутрь |
 | `variants` | необязательно: список имён, если нужны не все 4 варианта |
 
-Ответ: `{ page, section, row, columns: { '<вариант>': { column, screen, container, slot, size } }, missing }`.
+Ответ: `{ page, section, row, columns: { '<вариант>': { column, screen, container, slot, outline, size } }, missing }`.
 
 Бары iOS — инстансы из библиотеки Apple «iOS and iPadOS 27», подключать её к файлу не нужно. Не открылась — на месте бара серая заглушка и строка в `missing`. Если вызов упал с ошибкой, посмотри, не осталась ли на странице недособранная секция, удали её (только свою) и повтори.
 
