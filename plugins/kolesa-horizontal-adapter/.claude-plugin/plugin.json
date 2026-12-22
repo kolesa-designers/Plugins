@@ -1,7 +1,7 @@
 {
   "name": "kolesa-horizontal-adapter",
   "displayName": "Kolesa Horizontal Adapter",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Kolesa Horizontal Adapter: адаптирует экран из Figma под разные устройства прямо в твоём файле, шаблоны устройств уже внутри. iOS: Small 360, iPhone Duo (внешний, внутренний вертикальный и горизонтальный). Android: 360, Galaxy Z Fold (внешний, внутренний вертикальный и горизонтальный).",
   "author": {
     "name": "kolesa-designers"
