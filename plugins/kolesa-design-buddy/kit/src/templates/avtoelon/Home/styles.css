@@ -78,9 +78,9 @@
   position: relative; height: 164px; overflow: hidden;
   background: linear-gradient(90deg, #003066 0%, #004799 25%, #0077ff 60%, #61acff 100%);
 }
-.tpl-ae-raffle__img { position: absolute; left: 180px; top: 0; width: 180px; height: 164px; object-fit: contain; }
+.tpl-ae-raffle__img { position: absolute; left: 50%; top: 0; width: 50%; height: 164px; object-fit: cover; }
 .tpl-ae-raffle__text {
-  position: absolute; left: 0; top: 0; width: 180px; height: 104px; padding-left: 16px; display: flex; align-items: center;
+  position: absolute; left: 0; top: 0; width: 50%; height: 104px; padding-left: 16px; display: flex; align-items: center;
   font: var(--st-type-h2-semibold); color: var(--st-fg-inverse-default);
 }
 .tpl-ae-raffle__btn { position: absolute; left: 16px; right: 16px; top: 104px; }
@@ -117,7 +117,7 @@
 .tpl-ae-ad__specs { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
 .tpl-ae-spec { display: flex; align-items: center; gap: 4px; font: var(--st-caption); color: var(--st-fg-default); white-space: nowrap; }
 .tpl-ae-spec > span { overflow: hidden; text-overflow: ellipsis; }
-.tpl-ae-ad__call { width: 328px; max-width: calc(100% - 32px); }
+.tpl-ae-ad__call { width: calc(100% - 32px); }
 .tpl-ae-btn-call.st-btn--green { --fg: #0b4f11; }
 .tpl-ae-ad__foot { width: 100%; padding: 8px 16px 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 .tpl-ae-ad__meta { display: flex; align-items: center; gap: 8px; font: var(--st-caption); color: #6f7a8d; }

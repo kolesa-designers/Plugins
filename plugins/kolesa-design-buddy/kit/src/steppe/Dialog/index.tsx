@@ -12,7 +12,7 @@ export interface SteppeDialogProps {
   buttons?: string[]
   stacked?: boolean
   onButton?: (index: number) => void
-  /** Показать с затемнением на весь экран-контейнер (position: absolute) */
+  /** Показать с затемнением на всю видимую область .device, при прокрутке не уезжает (вне .device — на весь контейнер) */
   backdrop?: boolean
 }
 

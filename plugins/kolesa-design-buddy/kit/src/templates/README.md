@@ -11,6 +11,10 @@ import * as T from './templates'
 <T.Filter variant="moto" brand={null} />
 ```
 
+## Размер экрана
+
+Ширины 360 px у шаблонов нет: экран, шторка и блок занимают всю ширину родителя (в витрине рамка 360 px, как в Figma). Экран не ниже видимой области `.device` (`--screen-h` из `tokens/tokens.css`), шапка и нижняя панель закреплены. Шторку-шаблон (`T.PaymentSheet` и др.) показывай в слое `screen__overlay`.
+
 ## Krisha и Avtoelon
 
 У Krisha и Avtoelon свои папки и пространства имён, их нет в `templates/index.ts`, поэтому в сборку прототипов Kolesa они не попадают:

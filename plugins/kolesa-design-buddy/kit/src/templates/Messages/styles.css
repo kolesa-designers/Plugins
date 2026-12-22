@@ -1,4 +1,4 @@
-.tpl-msg, .tpl-chat { background: var(--st-bg-surface-1); color: var(--st-fg-default); min-height: 800px; }
+.tpl-msg, .tpl-chat { background: var(--st-bg-surface-1); color: var(--st-fg-default); min-height: var(--screen-h, 800px); }
 .tpl-msg__tabs { display: flex; gap: 8px; padding: 8px 16px 12px; }
 .tpl-msg__tab { position: relative; display: inline-flex; }
 .tpl-msg__tab--badge .st-chip { padding-right: 30px; }

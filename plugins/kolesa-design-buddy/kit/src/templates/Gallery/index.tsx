@@ -43,7 +43,7 @@ export function Gallery({ orientation = 'vertical', hideUi = false, backdrop = t
       {!horizontal && <Steppe.StatusBar mode="dark" />}
       {bar}
       <div className="tpl-gal__stage">
-        <Photo src={photo} width={horizontal ? 480 : 360} height={horizontal ? 360 : 270} />
+        <Photo src={photo} width={horizontal ? 480 : '100%'} height={horizontal ? 360 : 'auto'} style={horizontal ? undefined : { aspectRatio: '4 / 3' }} />
       </div>
       {!horizontal && backdrop && !hideUi && (
         <div className="tpl-gal__sheet">

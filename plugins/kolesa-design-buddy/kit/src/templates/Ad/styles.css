@@ -1,5 +1,5 @@
 .tpl-ad { background: var(--st-bg-page-primary); color: var(--st-fg-default); font: var(--st-type-body-2-regular); }
-.tpl-ad .tpl-screen__top { height: 0; overflow: visible; }
+.tpl-ad .tpl-screen__top { position: relative; height: 0; overflow: visible; } /* прозрачная шапка над фото уходит вместе с фото */
 .tpl-ad__head { height: 90px; background: linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 100%); }
 .tpl-ad__head .tpl-statusbar { height: 24px; background: transparent; }
 .tpl-ad__head-row { padding: 6px 16px; }
@@ -73,6 +73,9 @@
 .tpl-ad__footer-meta span { display: inline-flex; gap: 4px; align-items: center; }
 .tpl-ad__cta { display: flex; gap: 12px; padding: 12px 16px; background: #fff; box-shadow: 0 -1px 0 var(--st-stroke-neutral-soft); }
 .tpl-ad__backdrop { box-shadow: 0 0 0 100vmax var(--st-overlay-neutral-70); }
+/* В прототипе шторка звонка — у низа видимой области экрана, затемнение на весь экран (tokens/tokens.css) */
+.device .tpl-ad__backdrop { position: var(--overlay-position, absolute); inset: 0; width: var(--overlay-w, auto); height: var(--overlay-h, auto); margin: auto; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-end; box-shadow: none; background: var(--st-overlay-neutral-70); }
 
 /* Блоки (blocks.tsx) */
 .tpl-ad__brand { position: absolute; left: 16px; bottom: -32px; width: 56px; height: 56px; z-index: 1; }

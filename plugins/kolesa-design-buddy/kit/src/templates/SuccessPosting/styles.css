@@ -1,4 +1,4 @@
-.tpl-sp { background: var(--st-bg-surface-1); color: var(--st-fg-default); min-height: 800px; font-family: var(--st-font); }
+.tpl-sp { background: var(--st-bg-surface-1); color: var(--st-fg-default); min-height: var(--screen-h, 800px); font-family: var(--st-font); }
 .tpl-sp__head { padding: 60px 16px 0; text-align: center; }
 .tpl-sp__head h1 { margin: 0 0 8px; font: 500 24px/29px var(--st-font); }
 .tpl-sp__head p { margin: 0; font: 400 15px/22px var(--st-font); }

@@ -5,7 +5,7 @@
 .st-dialog__desc { font: var(--st-type-body-2-lh22-regular); }
 .st-dialog__actions { display: flex; justify-content: flex-end; margin-right: -12px; }
 .st-dialog__actions--stacked { flex-direction: column; align-items: flex-end; }
-.st-backdrop { position: absolute; inset: 0; z-index: 50; display: grid; place-items: center; background: var(--st-overlay-neutral-70); }
+.st-backdrop { position: var(--overlay-position, absolute); inset: 0; width: var(--overlay-w, auto); height: var(--overlay-h, auto); margin: auto; overflow: hidden; z-index: 50; display: grid; place-items: center; background: var(--st-overlay-neutral-70); }
 /* Движение как на iPhone (tokens/tokens.css): затемнение проявляется, диалог мягко появляется; в <Presence> так же уходит */
 .st-backdrop { animation: motion-fade-in var(--motion-fade) ease-out both; }
 .st-backdrop > .st-dialog { animation: motion-dialog-in var(--motion-fade) ease-out both; }
