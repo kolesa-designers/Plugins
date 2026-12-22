@@ -60,6 +60,15 @@
 
 **Источники в Figma** (ключи файлов): «🏛 Templates 2.0» `y6jS12lk7TKj4gNIn0HyFx`, «Krisha Templates 💛» `fwFOPg9iK9PGVonmaRmAcb`, «Avtoelon Templates» `iM2r6QMdLFM83tmmKtewFf`, Steppe UI Android library `IyKuX1yl4gMbB59t9RwZS8`, Steppe UI Web desktop library `8ANm3pItKSJznoj71tYHOD`, Steppe tokens `4TeNgRmixJmZKTBQastRPv`, Tanba icons `RawutDWynVbkVbGtGWNOhc`, Core Icons `F4VCMeHDWdiHapoN3TLu2p`, Core Illustrations Kolesa `wR7ojW1XjbqdmvdRd40LNS`, обзор ДС `eRzXZ1iHr4Hl212itTITzb`. У каждого компонента новой ДС свой файл-библиотека; мастер-файлы только для чтения. Вопросы о статусе ДС — через коннектор kolesa DS (база знаний ДС, `03_COMPONENTS/_figma/<Name>.md`).
 
+## Помогайка
+
+**Цель.** UX-редактор для дизайнеров: тексты интерфейса по редполитике Kolesa Group (RU и KZ).
+
+**Скиллы** (`plugins/pomogayka/skills/`): `pomogayka` (UX-редактор в чате; в `references/` — редполитика RU и KZ, форматы, правила Figma-плагина), `edit-texts` (поправь тексты в макете: по ссылке на Figma собирает тексты, план «было → стало», правит после ответа дизайнера; казахская копия экрана по просьбе).
+
+**Продуктовые правила (решения Владислава — не меняй без него).**
+- Правка текстов в макете (`edit-texts`, решение Владислава 2026-12-17) живёт в Помогайке, чтобы редполитика была в одном месте: скилл читает `skills/pomogayka/references/`, своей копии правил не держит. Сначала план: бесспорное (знаки, валюта, ё, словарь, нейминг) и спорное (формулировки — 2–3 варианта, первым рекомендация) отдельно; до ответа дизайнера макет не меняется; перед первой правкой — версия файла. Мастер-компоненты не трогаем, текст в инстансе меняется переопределением только в экране; меняются только буквы, оформление не трогаем. Деньги, тарифы и запуск услуги — к UX-редактору. Казахский — копией экрана рядом с оригиналом, оригинал не меняется. Подключение Figma — как в Kolesa Design Buddy (`docs/setup.md`).
+
 ## Kolesa Horizontal Adapter
 
 **Цель.** Дизайнер даёт ссылку на экран iOS или Android (ширина 360) в любом файле Figma — Claude раскладывает его по 4 шаблонам устройств: iOS — Small и три экрана iPhone Duo, Android — 360 и три экрана Galaxy Z Fold 7. Результат — секция «<Экран>» в том же файле и отчёт.

@@ -11,7 +11,7 @@
       "name": "pomogayka",
       "displayName": "Помогайка",
       "source": "./plugins/pomogayka",
-      "description": "UX-редактор: тексты интерфейса, пуши, ЛС, экраны ошибок, перевод на казахский по редполитике Kolesa Group"
+      "description": "UX-редактор: тексты интерфейса, пуши, ЛС, экраны ошибок, перевод на казахский по редполитике Kolesa Group; правит тексты прямо в Figma-макете"
     },
     {
       "name": "kolesa-design-buddy",

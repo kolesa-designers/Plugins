@@ -6,7 +6,7 @@
 
 | Плагин | Что делает | Установка |
 |---|---|---|
-| **Помогайка** (`pomogayka`) | UX-редактор: пишет, сокращает и проверяет тексты интерфейса (пуши, ЛС, экраны, ошибки, баннеры), переводит на казахский, сверяет с редполитикой Kolesa Group | `/plugin install pomogayka@kolesa-designers` |
+| **Помогайка** (`pomogayka`) | UX-редактор: пишет, сокращает и проверяет тексты интерфейса (пуши, ЛС, экраны, ошибки, баннеры), переводит на казахский, сверяет с редполитикой Kolesa Group; по ссылке на Figma правит тексты прямо в макете после твоего выбора. Подробно — [plugins/pomogayka](plugins/pomogayka/README.md) | `/plugin install pomogayka@kolesa-designers` |
 | **Kolesa Design Buddy** (`kolesa-design-buddy`) | Помощник дизайнера по ДС: собирает кликабельный прототип из Figma-флоу на готовых компонентах Kolesa DS и Steppe, улучшает готовые прототипы, проверяет макет по ДС, вставляет в Figma экраны из Templates 2.0. Подробно — [plugins/kolesa-design-buddy](plugins/kolesa-design-buddy/README.md) | `/plugin install kolesa-design-buddy@kolesa-designers` |
 | **Kolesa Horizontal Adapter** (`kolesa-horizontal-adapter`) | Адаптирует экран из Figma под разные устройства прямо в твоём файле: iOS (Small, iPhone Duo) и Android (360, Galaxy Z Fold). Подробно — [plugins/kolesa-horizontal-adapter](plugins/kolesa-horizontal-adapter/README.md) | `/plugin install kolesa-horizontal-adapter@kolesa-designers` |
 
@@ -37,7 +37,8 @@ claude plugin update <плагин>@kolesa-designers
 plugins/
   pomogayka/                           Помогайка
     .claude-plugin/plugin.json         описание плагина и версия
-    skills/pomogayka/SKILL.md          сам скилл
+    skills/pomogayka/SKILL.md          UX-редактор в чате
+    skills/edit-texts/                 правка текстов прямо в Figma-макете
     skills/pomogayka/references/       редполитика RU и KZ, форматы, правила Figma-плагина
   kolesa-design-buddy/                 Kolesa Design Buddy
     .claude-plugin/plugin.json         описание плагина и версия
