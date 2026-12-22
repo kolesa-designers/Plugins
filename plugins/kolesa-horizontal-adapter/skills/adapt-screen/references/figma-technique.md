@@ -233,6 +233,29 @@ if (overflow > 0 && b.width > small.width) {
 
 Проверь, что высота баннера осталась как до детача, а правый край картинки не выходит за баннер. В других баннерах имена слоёв могут быть другими. Родитель баннера должен быть обычным фреймом: если баннер лежит внутри другого инстанса, детач разорвёт и его. Тогда не детачить, а записать в отчёт.
 
+### Главный баннер: текст слева, картинка по центру (исключение 4)
+
+В инстансе `.Hero banner` текст и картинка центрируются вместе, и на широкой колонке текст уезжает от левого края. `x` внутри инстанса не меняется, поэтому баннер детачим, а фрейм `Text` выносим в шапку сразу над баннером:
+
+```js
+// smallHeader и header — шапка в Small и в широкой колонке, hero — баннер в header
+const isText = n => n.name === 'Text' && n.type === 'FRAME';
+const st = smallHeader.findOne(isText).absoluteBoundingBox;
+const sh = smallHeader.absoluteBoundingBox;
+const x = st.x - sh.x, y = st.y - sh.y;
+const f = hero.type === 'INSTANCE' ? hero.detachInstance() : hero;  // ID меняется, дальше работать с f
+const text = f.findOne(isText);
+for (const t of text.findAllWithCriteria({ types: ['TEXT'] }))
+  for (const s of t.getStyledTextSegments(['fontName'])) await figma.loadFontAsync(s.fontName);
+header.insertChild(header.children.indexOf(f) + 1, text);           // над баннером, под навбаром
+if (header.layoutMode !== 'NONE') text.layoutPositioning = 'ABSOLUTE';
+text.resize(st.width, st.height);
+text.constraints = { horizontal: 'MIN', vertical: 'MIN' };
+text.relativeTransform = [[1, 0, x], [0, 1, y]];                    // не x/y: после переноса текст бывает зеркальным
+```
+
+Проверь на скриншоте, что текст не зеркальный и не под навбаром, а центр картинки совпадает с центром баннера. Если текст уже стоит как в Small, ничего не делать и не детачить. В других баннерах имена слоёв могут быть другими. Если баннер лежит внутри другого инстанса, не детачить, а записать в отчёт.
+
 ### Градиент купона (исключение 2)
 
 ```js
