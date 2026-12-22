@@ -5,6 +5,7 @@ import { useState, type ReactNode } from 'react'
 import * as Steppe from '../../steppe'
 import { Photo, AndroidStatusBar } from '../shared'
 import clipboard from '../assets/clipboard.png'
+import dealerLogo from '../assets/dealer-kolesa.png'
 import resaleBadge from '../assets/resale-badge.png'
 
 export interface AdCar { title: string; price: string; image?: string; label?: string }
@@ -46,17 +47,17 @@ export function AdTopMain({ title = 'BMW 750, 2008 года', price = '10 500 00
   return <>
     <div className="tpl-ad__photo">
       <Photo src={photo} height={346} />
-      {brandLogo && <span className="tpl-ad__brand"><Steppe.ProjectLogo project="kolesa" background="blue" size="small" /></span>}
+      {brandLogo && <img className="tpl-ad__brand" src={dealerLogo} alt="" />}
       <span className="tpl-ad__photo-count"><Steppe.Label label={`1/${photoCount}`} type="neutral" size="xs" /></span>
     </div>
-    <AdCategory title={title} price={price} badge={badge} priceDrop={priceDrop} />
+    <AdCategory title={title} price={price} badge={badge} priceDrop={priceDrop} brandLogo={brandLogo} />
   </>
 }
 
 /** _Category — название, цена, плашка и действия. */
-export function AdCategory({ title = 'BMW 750, 2008 года', price = '10 500 000 ₸', badge = 'history', priceDrop }: Omit<AdTopMainProps, 'photo' | 'photoCount' | 'brandLogo'>) {
+export function AdCategory({ title = 'BMW 750, 2008 года', price = '10 500 000 ₸', badge = 'history', priceDrop, brandLogo }: Omit<AdTopMainProps, 'photo' | 'photoCount'>) {
   return (
-    <section className="tpl-ad__block tpl-ad__category">
+    <section className={`tpl-ad__block tpl-ad__category${brandLogo ? ' tpl-ad__category--brand' : ''}`}>
       <div className="tpl-ad__cat-main">
         <div className="tpl-ad__cat-title">{title}</div>
         <div className="tpl-ad__cat-price-row">
@@ -252,25 +253,34 @@ export function AdHistoryButtons({ onBuy }: { onBuy?: () => void }) {
 }
 
 export interface AdAvgPrice { title: string; count: string; avg: string; diff: string }
+/** Сумма и «дешевле» / «дороже» в тексте сравнения — цветом: зелёным или красным. */
+function AdDiff({ text }: { text: string }) {
+  const m = text.match(/\d[\d\s]*₸.*?(дешевле|дороже)/)
+  if (!m) return <div>{text}</div>
+  const start = m.index ?? 0
+  return <div>{text.slice(0, start)}<b className={`tpl-ad__diff tpl-ad__diff--${m[1] === 'дешевле' ? 'low' : 'high'}`}>{m[0]}</b>{text.slice(start + m[0].length)}</div>
+}
 /** _Средняя цена (+ _Шкала). */
-export function AdAveragePrice({ price = '10 500 000 ₸', avg = { title: 'BMW 750 2008 г.', count: 'сравнили 34 объявления', avg: '9 015 000 ₸', diff: 'Это авто на 1 485 000 ₸ (16.5%) дороже похожих' } }: { price?: string; avg?: AdAvgPrice }) {
+export function AdAveragePrice({ price = '10 500 000 ₸', avg = { title: 'BMW 750 2008 г.', count: 'сравнили 34 объявления', avg: '9 015 000 ₸', diff: 'Это авто на 1 485 000 ₸ (16.5%) дороже похожих' }, position, photo }: { price?: string; avg?: AdAvgPrice; position?: number; photo?: string }) {
   return <>
     <section className="tpl-ad__block">
       <H>Средняя цена на Kolesa.kz</H>
       <div><div>{avg.title}</div><div className="tpl-ad__muted tpl-ad__small">{avg.count}</div></div>
-      <AdScale price={price} avg={avg.avg} />
-      <div>{avg.diff}</div>
+      <AdScale price={price} avg={avg.avg} position={position} photo={photo} />
+      <AdDiff text={avg.diff} />
     </section>
     <Steppe.TableCell title="Как рассчитывается средняя цена?" right="arrow" bottomSeparator={false} />
   </>
 }
-/** _Шкала — шкала средней цены. */
-export function AdScale({ price = '10 500 000 ₸', avg = '9 015 000 ₸', position = 66 }: { price?: string; avg?: string; position?: number }) {
+/** _Шкала — шкала средней цены: сверху средняя, на шкале фото авто, под ним его цена. position — место авто, % слева. */
+export function AdScale({ price = '10 500 000 ₸', avg = '9 015 000 ₸', position = 61.6, photo }: { price?: string; avg?: string; position?: number; photo?: string }) {
   return (
     <div className="tpl-ad__scale">
-      <div className="tpl-ad__scale-bar"><span className="tpl-ad__scale-mid" /><span className="tpl-ad__scale-dot" style={{ left: `${position}%` }} /></div>
       <div className="tpl-ad__scale-avg"><b>{avg}</b><span>средняя цена</span></div>
-      <div className="tpl-ad__scale-this" style={{ left: `calc(${position}% - 26px)` }}><span>{price}</span><span>это авто</span></div>
+      <span className="tpl-ad__scale-mid" />
+      <div className="tpl-ad__scale-bar" />
+      <span className="tpl-ad__scale-dot" style={{ left: `${position}%` }}><Photo src={photo} width={20} height={20} /></span>
+      <div className="tpl-ad__scale-this" style={{ left: `${position}%` }}><span>{price}</span><span>это авто</span></div>
     </div>
   )
 }

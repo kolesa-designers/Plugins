@@ -174,7 +174,7 @@ export default function TemplatesShowcase() {
       <div className="tplsc__row">
         <Item title="ЛК, Тип=Частник"><T.Cabinet /></Item>
         <Item title="ЛК, Тип=Продавец"><T.Cabinet type="seller" /></Item>
-        <Item title="ЛК, Тип=Дилер, без Resale banner"><T.Cabinet type="dealer" resaleBanner={false} /></Item>
+        <Item title="ЛК, Тип=Дилер"><T.Cabinet type="dealer" /></Item>
         <Item title="Настройки кабинета"><T.CabinetSettings /></Item>
         <Item title="ЛК iOS"><T.CabinetIOS /></Item>
         <Item title="ЛК iOS, без Resale баннера"><T.CabinetIOS resaleBanner={false} /></Item>

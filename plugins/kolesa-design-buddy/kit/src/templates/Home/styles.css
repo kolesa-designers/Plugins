@@ -9,6 +9,19 @@
 .tpl-home__carousel { display: flex; gap: 8px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
 .tpl-home__carousel::-webkit-scrollbar { display: none; }
 .tpl-home__services { display: flex; justify-content: space-between; padding: 16px; }
+/* Картинки категорий — в натуральную величину и на своих местах, как в макете (без растягивания под слот) */
+.tpl-home__cats .kds-catcard__ill img, .tpl-home__services .kds-catcard__ill img { object-fit: scale-down !important; }
+.tpl-home__cats .kds-catcard--xl .kds-catcard__ill img { object-position: 12px 31px; }
+.tpl-home__cats .kds-catcard--l .kds-catcard__ill img { object-position: right bottom; }
+.tpl-home__cats .kds-catcard--l:first-child .kds-catcard__ill img { object-position: right 6px; }
+.tpl-home__cats .kds-catcard--l .kds-catcard__text { max-width: 84px; }
+.tpl-home__carousel .kds-catcard--m, .tpl-home__carousel .kds-catcard--m .kds-catcard__tile { width: 130px; }
+.tpl-home__carousel .kds-catcard--m .kds-catcard__ill { left: 17px; }
+/* Сервисы: подпись целиком, в две строки */
+.tpl-home__services .kds-catcard--s { width: 82px; }
+.tpl-home__services .kds-catcard--s .kds-catcard__ill { overflow: hidden; }
+.tpl-home__services .kds-catcard--s .kds-catcard__ill img { object-position: right bottom; }
+.tpl-home__services .kds-catcard--s .kds-catcard__text { white-space: normal; line-height: 18px; padding: 0 4px; box-sizing: border-box; }
 .tpl-home__loan { background: var(--colors-back-layer1); border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 12px; cursor: pointer; }
 .tpl-home__loan-head { display: flex; gap: 8px; align-items: flex-start; }
 .tpl-home__loan-head > div { flex: 1; display: flex; flex-direction: column; gap: 8px; }

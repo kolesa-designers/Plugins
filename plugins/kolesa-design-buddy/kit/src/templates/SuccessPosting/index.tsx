@@ -38,10 +38,12 @@ export function SuccessPosting({ title = 'Toyota Camry, 2021', price = '12 000 0
           <span className="tpl-sp__title">{title}</span>
           <b className="tpl-sp__price">{price}</b>
           <div className="tpl-sp__row">
-            <Photo src={image} width={116} height={78} radius={4} />
-            <span className="tpl-sp__params">{params}</span>
+            <Photo src={image} width={108} height={78} radius={6} />
+            <div className="tpl-sp__col">
+              <span className="tpl-sp__params">{params}</span>
+              <div className="tpl-sp__foot"><span>{city}</span><Steppe.Icon name="round-top" size={16} color="#ff6e00" /></div>
+            </div>
           </div>
-          <div className="tpl-sp__foot"><span>{city}</span><Steppe.Icon name="round-top" size={16} color="#ff8a00" /></div>
         </div>
       </div>
     </ScreenFrame>
