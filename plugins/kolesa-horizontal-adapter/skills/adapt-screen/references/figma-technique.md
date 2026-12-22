@@ -137,6 +137,37 @@ function stretchButton(btn, margin = 16) {
 
 Сравнивать надо с исходником: собери на разведке список путей (имена от корня) слоёв, которые в Small во всю ширину, и в клоне растягивай только их. Ширину в клоне не меряй: после вставки она уже другая.
 
+### Тексты с фиксированной шириной
+
+Правило «Тексты с фиксированной шириной» в `rules.md`. Запускай на колонках, кроме Small, после растягивания контейнеров. Работает и внутри инстансов.
+
+```js
+async function stretchTexts(root) {
+  const changed = [];
+  for (const t of root.findAllWithCriteria({ types: ['TEXT'] })) {
+    const p = t.parent;
+    if (!t.visible || !('layoutMode' in p) || !['VERTICAL', 'HORIZONTAL'].includes(p.layoutMode)) continue;
+    if (t.layoutPositioning === 'ABSOLUTE' || t.layoutSizingHorizontal !== 'FIXED' || t.textAlignHorizontal === 'CENTER') continue;
+    const fs = typeof t.fontSize === 'number' ? t.fontSize : 16;
+    const lh = typeof t.lineHeight === 'object' && t.lineHeight.unit === 'PIXELS' ? t.lineHeight.value : fs * 1.4;
+    if (t.height < lh * 1.6) continue; // одна строка
+    const flow = p.children.filter(c => c.visible && c.layoutPositioning !== 'ABSOLUTE');
+    if (p.layoutMode === 'HORIZONTAL' && flow.some(c => c !== t && (c.type === 'TEXT' || c.width > 48))) continue; // рядом колонка или картинка
+    const inner = p.width - p.paddingLeft - p.paddingRight;
+    const used = p.layoutMode === 'VERTICAL' ? t.width
+      : flow.reduce((s, c) => s + c.width, 0) + (p.primaryAxisAlignItems === 'SPACE_BETWEEN' ? 0 : p.itemSpacing * (flow.length - 1));
+    if (inner - used < 16) continue; // места нет
+    for (const s of t.getStyledTextSegments(['fontName'])) await figma.loadFontAsync(s.fontName);
+    t.textAutoResize = 'HEIGHT';
+    t.layoutSizingHorizontal = 'FILL';
+    changed.push(t.id);
+  }
+  return changed;
+}
+```
+
+Если контейнер текста сам не растянут, места не будет и текст пропустится: сначала растяни контейнер. Результат проверь на скриншоте.
+
 ### Слои без автолейаута: прижать и отцентровать
 
 Правило «Слои во фреймах без автолейаута» в `rules.md`. `src` — фрейм в исходнике, `dst` — он же в клоне, уже растянутый. Положение бери из исходника. Внутри инстансов не работает: x там не меняется.
