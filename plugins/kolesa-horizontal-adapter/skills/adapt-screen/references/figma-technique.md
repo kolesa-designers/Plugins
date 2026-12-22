@@ -168,6 +168,25 @@ async function stretchTexts(root) {
 
 Если контейнер текста сам не растянут, места не будет и текст пропустится: сначала растяни контейнер. Результат проверь на скриншоте.
 
+### Строки таблиц
+
+Правило «Строки таблиц» в `rules.md`. `row` — строка целиком (часто инстанс), внутри неё горизонтальный контейнер с двумя колонками. Запускай на каждой строке таблицы, на всех колонках, кроме Small. Работает и внутри инстансов.
+
+```js
+function stretchTableRow(row) {
+  const isPair = n => 'layoutMode' in n && n.layoutMode === 'HORIZONTAL' && n.children.filter(c => c.visible).length === 2;
+  const line = isPair(row) ? row : row.children.find(c => c.visible && isPair(c));
+  if (!line) return null; // не две колонки — смотри вручную
+  const [first, value] = line.children.filter(c => c.visible);
+  row.layoutSizingHorizontal = 'FILL';
+  if (line !== row) line.layoutSizingHorizontal = 'FILL';
+  first.layoutSizingHorizontal = 'FILL';
+  return { row: row.width, parent: row.parent.width, firstX: first.x, valueRight: value.x + value.width };
+}
+```
+
+Проверь ответ: `row` равен ширине родителя без его отступов, `firstX` — левому отступу строки, `valueRight` — ширине строки без правого отступа.
+
 ### Слои без автолейаута: прижать и отцентровать
 
 Правило «Слои во фреймах без автолейаута» в `rules.md`. `src` — фрейм в исходнике, `dst` — он же в клоне, уже растянутый. Положение бери из исходника. Внутри инстансов не работает: x там не меняется.
