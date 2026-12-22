@@ -27,7 +27,7 @@ const get = async url => {
 const root = process.env.CLAUDE_PLUGIN_ROOT || join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const out = {
   current: readJson(join(root, '.claude-plugin', 'plugin.json'))?.version || null,
-  source: root.includes('local-agent-mode-sessions') ? 'app'
+  source: root.includes('local-agent-mode-sessions') || root.includes(join('.claude', 'plugins', 'synced')) ? 'app'
     : root.includes(join('.claude', 'plugins', 'cache')) ? 'cli' : 'local',
   latest: null,
   cli: null,
