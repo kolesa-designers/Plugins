@@ -579,27 +579,27 @@
           {
             "name": "Search result",
             "key": "a2c053492bf9108fcd61fef69b903523742ac0a8",
-            "note": "не в ките"
+            "note": "SearchField recent + recommend"
           },
           {
             "name": "Recent search",
             "key": "14133cad14f41ed98ea7b3f26549a88fe0fadeb9",
-            "note": "не в ките"
+            "note": "SearchField recent"
           },
           {
             "name": "Recommend search",
             "key": "273e7e26a33a013551ba5471ce36ba566dbe6a0c",
-            "note": "не в ките"
+            "note": "SearchField recommend"
           },
           {
             "name": "Search/Recent search item",
             "key": "21f0abb1f62f5ae8a10d9250ccf354030b8784e1",
-            "note": "не в ките"
+            "note": "строка recent"
           },
           {
             "name": "Recommend search item",
             "key": "8148d32e19fa32c8372049b1c433bbacd1fc1d77",
-            "note": "не в ките"
+            "note": "строка recommend"
           }
         ]
       },
@@ -608,9 +608,15 @@
         "implemented": true,
         "props": {
           "placeholder": "текст-подсказка",
-          "defaultValue": "Filled=True"
+          "defaultValue": "Filled=True",
+          "recent": "string[] — Recent search (иконка clock)",
+          "recommend": "string[] — Recommend search (иконка search)",
+          "onSelect": "(value) => void — выбрали подсказку",
+          "buttonText": "кнопка справа (Button L Primary)",
+          "onSearch": "(value) => void — Enter или кнопка",
+          "defaultOpen": "подсказки открыты сразу (статичный экран)"
         },
-        "note": "Строка поиска — SearchField. Dropdown=True (подсказки под полем) в ките нет — по мастеру."
+        "note": "Строка поиска — SearchField; в веб-теме фон bg/surface/3 и наведение. Dropdown=True — пропсы recent / recommend: подсказки появляются под полем при фокусе."
       },
       "android": "steppe-search-field",
       "notes": [
@@ -699,9 +705,27 @@
         ]
       },
       "code": {
-        "component": null,
-        "implemented": false,
-        "howTo": "В ките нет: сверстай по мастеру (masterUrl) в стиле Steppe — токены --st-*, веб-тема, иконки Tanba; положи в src/steppe/ прототипа и отметь в отчёте как кандидат в кит."
+        "component": "Select",
+        "implemented": true,
+        "props": {
+          "options": "string[] | {value, label, subtitle?}[]",
+          "value / defaultValue": "string (Single) | string[] (Multiselect)",
+          "onChange": "(value) => void",
+          "multiple": "Type=Multiselect",
+          "searchable": "Searchable=True",
+          "compact": "Compact (мультиселект): true — через запятую, false — Chips group",
+          "label": "Label",
+          "required": "Required",
+          "placeholder": "текст-подсказка",
+          "supportingText": "Supporting text",
+          "error": "текст ошибки → State=Error",
+          "disabled": "State=Disabled",
+          "position": "'bottom' | 'top' — Dropdown position",
+          "loading": "Dropdown State=Loading",
+          "emptyText": "Dropdown State=Empty",
+          "defaultOpen": "открыт сразу (статичный экран)"
+        },
+        "note": "Hover, Focus, Typing и Filled — реальное состояние поля. Отдельный список без поля — Steppe.Dropdown (options, selected, multiple, loading, emptyText, onSelect)."
       },
       "notes": [
         "Только в веб-библиотеке, в Android Steppe его нет."
@@ -1398,7 +1422,7 @@
     {
       "name": "Select (старый)",
       "key": "06123c7d8d698660d1a42137200651555cf0225a",
-      "note": "старая версия Select на той же странице; верстай по мастеру, как Select"
+      "note": "старая версия Select на той же странице — бери Steppe.Select (новый Select)"
     },
     {
       "name": "Dropdown (старый)",
