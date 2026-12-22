@@ -20,14 +20,14 @@ export interface CabinetAd {
 }
 
 export const cabinetAds: CabinetAd[] = [
-  { title: 'Hyundai Accent', params: '4 мин ₸, Шымкент', activeUntil: 'Активно до 18 мая', expiring: true,
+  { title: 'Hyundai Accent', params: '4 млн ₸, Шымкент', activeUntil: 'Активно до 18 мая', expiring: true,
     stats: { views: '291', phoneViews: '21', favorites: '1', searchPlace: '14' } },
-  { title: 'Hyundai Accent', params: '4 мин ₸, Шымкент', activeUntil: 'Активно до 18 мая', expiring: true,
+  { title: 'Hyundai Accent', params: '4 млн ₸, Шымкент', activeUntil: 'Активно до 18 мая', expiring: true,
     stats: { views: '291', phoneViews: '21', favorites: '1', searchPlace: '14' } },
 ]
 
 const services = [
-  { icon: 'round-rocket', color: '#f23d3d', title: 'Пакет услуг Турбо x10', text: 'Объявление просматривают в 10 раз больше', old: '14 575 ₸', price: '1 000 ₸', off: '-93%' },
+  { icon: 'round-crown', color: '#fc2e2b', title: 'Пакет услуг Турбо x10', text: 'Объявление просматривают в 10 раз больше', old: '14 575 ₸', price: '1 000 ₸', off: '-83%' },
   { icon: 'round-crystal', color: '#1a7beb', title: 'Пакет услуг Быстро x5', text: 'Объявление просматривают в 5 раз больше', old: '14 575 ₸', price: '800 ₸', off: '-78%' },
   { icon: 'round-extend', color: '#1a7beb', title: 'Продлить на неделю', text: 'Сбросить просмотры', price: '19 ₸' },
   { icon: 'round-crown', color: '#f23d3d', title: 'Стать VIP на 3 дня', text: 'Выше и заметнее всех', price: '500 ₸' },
@@ -138,9 +138,9 @@ export function Cabinet({ type = 'private', resaleBanner = true, name = 'Кон�
       {resaleBanner && (
         <section className="tpl-cab__card">
           <button type="button" className="tpl-cab__resale" onClick={go('resale')}>
-            <div><b>Выкуп авто от Kolesa.kz</b><span>Ожидайте звонка от Kolesa.kz в течение 15 минут</span></div>
-            <Photo width={44} height={36} radius={4} />
-            <span className="tpl-cab__resale-link">Узнать подробнее <Steppe.Icon name="chevron-right" size={16} /></span>
+            <div><b>Выкуп авто от Kolesa.kz</b><span>Ожидайте звонка от Kolesa.kz в течение <b>15 минут</b></span></div>
+            <Photo width={48} height={48} radius={4} />
+            <span className="tpl-cab__resale-link">Узнать подробнее <Steppe.Icon name="chevron-right" size={20} /></span>
           </button>
         </section>
       )}

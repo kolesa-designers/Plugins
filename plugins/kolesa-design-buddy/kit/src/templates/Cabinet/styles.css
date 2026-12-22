@@ -1,10 +1,11 @@
 .tpl-cab { background: #f3f6f8; color: var(--st-fg-default); min-height: 2273px; font-family: var(--st-font); }
 .tpl-cab__card { background: var(--st-bg-surface-1); margin-bottom: 8px; }
-.tpl-cab__resale { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 12px 8px; margin: 8px 16px 16px; padding: 12px; width: calc(100% - 32px); border-radius: 8px; background: #e9f2fd; }
+.tpl-cab__resale { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 12px 8px; margin: 8px 16px 16px; padding: 16px; width: calc(100% - 32px); border-radius: 8px; background: #e9f2fd; }
 .tpl-cab__resale div { display: flex; flex-direction: column; gap: 4px; }
-.tpl-cab__resale > div > b { font: 500 14px/20px var(--st-font); }
-.tpl-cab__resale > div > span { font: 400 12px/16px var(--st-font); }
-.tpl-cab__resale-link { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; color: var(--st-accent-default); font: 400 13px/18px var(--st-font) !important; }
+.tpl-cab__resale > div > b { font: 500 16px/24px var(--st-font); }
+.tpl-cab__resale > div > span { font: 400 14px/22px var(--st-font); }
+.tpl-cab__resale > div > span b { font-weight: 500; }
+.tpl-cab__resale-link { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; color: var(--st-accent-default); font: 400 16px/24px var(--st-font) !important; padding-top: 12px; border-top: 1px solid #d3e4f8; }
 .tpl-cab__name { margin: 0; padding: 16px 16px 4px; font: 500 20px/26px var(--st-font); }
 .tpl-cab__role { display: flex; align-items: center; gap: 8px; padding: 0 16px 4px; font: 400 13px/18px var(--st-font); color: var(--st-fg-muted); }
 .tpl-cab__plus { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; justify-content: space-between; margin: 8px 16px; width: calc(100% - 32px); height: 36px; padding: 0 12px; border-radius: 8px; color: #fff; font: 400 12px/16px var(--st-font); background: linear-gradient(90deg, #7b2ff7 0%, #3d6cf5 60%, #1aa3f5 100%); }

@@ -102,7 +102,7 @@ export function Ad(props: AdProps) {
       <B.AdRecommendations title="Похожие авто от Kolesa.kz" cars={[{ title: 'Toyota Camry, 2017', price: '12 530 000 ₸' }, { title: 'Toyota Camry, 2021', price: '12 000 000 ₸' },
         { title: 'Toyota Camry, 2018', price: '10 950 000 ₸' }, { title: 'Toyota Corolla, 2021', price: '10 140 000 ₸' }, { title: 'Hyundai Accent, 2021', price: '7 600 000 ₸' }]} />
       <B.AdReviews /><D />
-      <B.AdAveragePrice price="10 730 000 ₸" avg={avg ?? { title: 'Toyota Camry 2019 г.', count: 'сравнили 143 объявления', avg: '11 849 331 ₸', diff: 'Это авто на 1 119 331 ₸ (9.4%) дешевле похожих' }} /><D />
+      <B.AdAveragePrice price="10 730 000 ₸" position={38.4} photo={photos[0]} avg={avg ?? { title: 'Toyota Camry 2019 г.', count: 'сравнили 143 объявления', avg: '11 849 331 ₸', diff: 'Это авто на 1 119 331 ₸ (9.4%) дешевле похожих' }} /><D />
       {footer}
     </>; break
     case 'new': body = <>
@@ -157,7 +157,7 @@ export function Ad(props: AdProps) {
       <B.AdComment text={comment} />
       {loanCalc && <><D /><B.AdLoan state="calculator" price={price} onCredit={onCredit} /></>}
       {carHistory && <><D /><B.AdCarHistory onBuy={onHistory} /></>}
-      {averagePrice && <><D /><B.AdAveragePrice price={price} avg={avg} /></>}
+      {averagePrice && <><D /><B.AdAveragePrice price={price} avg={avg} photo={photos[0]} /></>}
       <D />
       <B.AdSellerCard option="owner" name={seller} others={[['Легковые', '1']]} />
       {loanRecs && <B.AdLoanRecs cars={loanOffers} />}
