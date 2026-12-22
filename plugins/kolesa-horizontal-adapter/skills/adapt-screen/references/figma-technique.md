@@ -207,6 +207,32 @@ for (const n of photos) {
 
 В других карточках имя слоя может быть другим: ищи фото, которое стоит в одном горизонтальном ряду с текстом. Инстанс не детачить, хватает оверрайда размера.
 
+### Картинка баннера, обрезанная справа (исключение 3)
+
+У инстанса `Banner` картинка лежит в `illustration`: ABSOLUTE, прижата к правому краю. Сдвинуть её оверрайдом нельзя: `x` внутри инстанса не меняется, `resize()` проходит без ошибки, но ничего не двигает. Поэтому детачим сам баннер. После `detachInstance()` `illustration` теряет ABSOLUTE и встаёт в ряд с текстом, это надо вернуть:
+
+```js
+// small — баннер в Small, b — тот же баннер в широкой колонке
+const smallIll = small.children.find(c => c.name === 'illustration');
+const smallImg = smallIll.findOne(n => n.name === 'Banner img');
+const right = n => n.absoluteBoundingBox.x + n.absoluteBoundingBox.width;
+const visibleRight = Math.max(...smallImg.children.map(right));  // края самих картинок, не обёртки
+const overflow = visibleRight - right(small);                    // > 0 — картинка обрезана
+if (overflow > 0 && b.width > small.width) {
+  const shift = Math.min(overflow + 16, b.width - small.width);
+  const f = b.detachInstance();                                  // ID меняется, дальше работать с f
+  const ill = f.children.find(c => c.name === 'illustration');
+  ill.layoutPositioning = 'ABSOLUTE';
+  ill.resize(smallIll.width, f.height - (small.height - smallIll.height));
+  ill.constraints = { horizontal: 'MAX', vertical: 'STRETCH' };
+  ill.x = f.width - ill.width - shift;
+  ill.y = smallIll.y;
+  ill.clipsContent = false;
+}
+```
+
+Проверь, что высота баннера осталась как до детача, а правый край картинки не выходит за баннер. В других баннерах имена слоёв могут быть другими. Родитель баннера должен быть обычным фреймом: если баннер лежит внутри другого инстанса, детач разорвёт и его. Тогда не детачить, а записать в отчёт.
+
 ### Градиент купона (исключение 2)
 
 ```js
